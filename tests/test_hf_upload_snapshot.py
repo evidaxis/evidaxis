@@ -211,3 +211,116 @@ def test_dry_run_real_snapshot_has_zero_guard_hits(date, capsys):
     out = capsys.readouterr().out
     assert f"dry-run {date}:" in out
     assert "guard_hits=0" in out
+
+
+# ---------------------------------------------------------------- review fixes 2026-10-04
+from scripts import person_free as pf
+
+
+def _idx(*handles):
+    return pf.build_handle_index(handles)
+
+
+@pytest.mark.parametrize("text", [
+    "https://github.com/q7", "see github.com/q7?tab=repositories", "https://q7.github.io/site",
+    "https://raw.githubusercontent.com/q7/tool/main/a.png", "github.com%2Fsynthuser%2Frepo",
+])
+def test_github_contexts_and_encoding_catch_handles(text):
+    index = _idx("q7", "synthuser")
+    hits = set(pf.handle_hits(text, index)) | set(pf.handle_hits(pf.lenient_decoded(text), index))
+    assert hits & {"q7", "synthuser"}
+
+
+@pytest.mark.parametrize("text", ["growth of 78% in q7 terms", "f is a letter", "github.com/some-org-name"])
+def test_ordinary_text_still_clean(text):
+    assert pf.handle_hits(text, _idx("78", "f")) == []
+
+
+@pytest.mark.parametrize("value", ["f", "78", " F "])
+def test_whole_value_equal_to_short_handle_reveals_it(value):
+    assert pf.reveals_handle(value, _idx("f", "78"))
+
+
+def test_homepage_checked_against_stored_and_canonical_owner():
+    assert pf.safe_user_homepage("https://jd.dev", ("jd-new", "jd")) is None
+    assert pf.safe_user_homepage("https://example.org", ("jd-new", "jd")) == "https://example.org"
+
+
+def test_stated_matcher_cases_hit():
+    index = _idx("f", "78", "jdoe")
+    assert handle_hits("https://github.com/f", index) == ["f"]
+    assert handle_hits("f.github.io", index) == ["f"]
+    assert handle_hits("raw.githubusercontent.com/f/x", index) == ["f"]
+    assert handle_hits("https://github.com/78", index) == ["78"]
+    encoded = "github.com%2Fjdoe%2Frepo"
+    assert handle_hits(encoded, index) == []
+    assert handle_hits(pf.lenient_decoded(encoded), index) == ["jdoe"]
+    assert pf.lenient_decoded("github.com%252Fjdoe%252Frepo%zz") == "github.com/jdoe/repo%zz"
+
+
+def test_whole_value_short_handle_repos_are_neutralized(tmp_path, monkeypatch):
+    repo = _tiny_repo(tmp_path, {
+        "f/f": {"owner_type": "User", "repo_id": 21, "full_name": "f/f"},
+        "78/78": {"owner_type": "User", "repo_id": 22, "full_name": "78/78"},
+    })
+    monkeypatch.setattr(hf, "REPO", repo)
+    projected = hf.project_person_free({"entities": [
+        {
+            "entity_id": "e_Q000000001", "name": "f", "slug": "f", "github_repo": "f/f",
+            "deps": {"system": "pypi", "package": "f"},
+        },
+        {
+            "entity_id": "e_Q000000002", "name": "78", "slug": "78", "github_repo": "78/78",
+            "deps": {"system": "pypi", "package": "78"},
+        },
+    ]})
+    first, second = projected["entities"]
+    assert first["name"] == "System e_Q000000001"
+    assert first["slug"] == "e_q000000001"
+    assert first["repository"]["repo_name"] is None
+    assert first["deps"]["package"] == "package not shown"
+    assert second["name"] == "System e_Q000000002"
+    assert second["slug"] == "e_q000000002"
+    assert second["repository"]["repo_name"] is None
+    assert second["deps"]["package"] == "package not shown"
+
+
+def test_transferred_homepage_drops_stored_short_owner(tmp_path, monkeypatch):
+    repo = _tiny_repo(tmp_path, {
+        "f/widget": {"owner_type": "User", "repo_id": 9, "full_name": "renamed-owner/widget"},
+    })
+    monkeypatch.setattr(hf, "REPO", repo)
+    projected = hf.project_person_free({"entities": [
+        {
+            "entity_id": "e_Q000000010", "name": "Widget", "github_repo": "f/widget",
+            "homepage": "https://notes.example/f",
+        },
+        {
+            "entity_id": "e_Q000000011", "name": "Widget", "github_repo": "f/widget",
+            "homepage": "https://notes.example/docs",
+        },
+    ]})
+    assert "homepage" not in projected["entities"][0]
+    assert projected["entities"][1]["homepage"] == "https://notes.example/docs"
+
+
+def test_guard_hits_percent_encoded_github_path(tmp_path, monkeypatch):
+    repo = _tiny_repo(tmp_path, {
+        "jdoe/repo": {"owner_type": "User", "repo_id": 30, "full_name": "jdoe/repo"},
+    })
+    monkeypatch.setattr(hf, "REPO", repo)
+    stage = tmp_path / "upload"
+    stage.mkdir()
+    (stage / "snapshot.json").write_text("github.com%2Fjdoe%2Frepo")
+    with pytest.raises(SystemExit, match="jdoe") as caught:
+        hf._assert_person_free(stage)
+    assert caught.value.code == 3
+
+
+def test_unclassified_repo_exits_4_not_a_warning(publication_repo, tmp_path, monkeypatch):
+    snap_dir = tmp_path / "snaps" / "2026-10-03"
+    snap_dir.mkdir(parents=True)
+    (snap_dir / "snapshot.json").write_text(json.dumps({"snapshot_date": "2026-10-03", "entities": [
+        {"entity_id": "e_SYNTH0000001", "name": "tool", "github_repo": "unknown-owner/tool"}]}))
+    monkeypatch.setattr(hf, "SNAPSHOTS", tmp_path / "snaps")
+    assert hf.main(["--date", "2026-10-03", "--dry-run"]) == 4

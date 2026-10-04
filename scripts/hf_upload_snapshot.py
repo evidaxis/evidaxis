@@ -7,7 +7,8 @@ that date's folder only.
 
     python3 scripts/hf_upload_snapshot.py [--date YYYY-MM-DD] [--dry-run]
 
-Exit 0 on success, 3 when the person-free guard finds a handle, 1 on any other error.
+Exit 0 on success, 1 on an upload or network failure, 3 when the person-free
+guard finds a handle, 4 on projection, classification, import, or any other error.
 --dry-run builds the stage and runs the guard. It does not upload and needs no token.
 """
 from __future__ import annotations
@@ -27,17 +28,24 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from scripts.person_free import (
-    FREE_TEXT_KEYS,
-    classification_for,
-    handle_hits,
-    is_github_url,
-    load_handle_index,
-    load_owner_types,
-    neutral_name,
-    reveals_handle,
-    safe_user_homepage,
-)
+try:
+    from scripts.person_free import (
+        FREE_TEXT_KEYS,
+        classification_for,
+        handle_hits,
+        lenient_decoded,
+        is_github_url,
+        load_handle_index,
+        load_owner_types,
+        neutral_name,
+        reveals_handle,
+        safe_user_homepage,
+    )
+except Exception as exc:
+    if __name__ == "__main__":
+        print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
+        raise SystemExit(4) from exc
+    raise
 
 REPO = _REPO_ROOT
 SNAPSHOTS = REPO / "data" / "snapshots"
@@ -117,7 +125,8 @@ def _project_entity(entity: dict, registry: dict, index, stats: dict) -> None:
                 stats["fields_redacted"] += 1
             entity.pop("github_repo", None)
             homepage = entity.get("homepage") if isinstance(entity.get("homepage"), str) else None
-            safe = safe_user_homepage(homepage, owner)
+            # After a transfer the stored owner can still sit in the homepage (review 2026-10-04).
+            safe = safe_user_homepage(homepage, (owner, github_repo.split("/", 1)[0]))
             if homepage and safe is None:
                 stats["fields_redacted"] += 1
                 entity.pop("homepage", None)
@@ -141,9 +150,10 @@ def project_person_free(snap: dict) -> dict:
     name/slug neutralization applied when the site loads a snapshot.
 
     User-owned repositories drop ``github_repo`` and any homepage that is a GitHub
-    URL or carries that owner's handle. A repository name that is itself a handle
-    is omitted. Organization repositories keep the canonical ``full_name``, and a
-    GitHub homepage is rewritten to that name. A name or slug that reveals a
+    URL or carries the stored or canonical owner. A repository name that is itself
+    a handle, including a short or all-digit whole value, is omitted. Organization
+    repositories keep the canonical ``full_name``, and a GitHub homepage is rewritten
+    to that name. A name or slug that reveals a
     handle becomes ``System <entity_id>``. A deps.dev package name that reveals a
     handle becomes ``package not shown``. Free text that reveals a handle is dropped.
     """
@@ -187,13 +197,22 @@ def _person_free_hits(folder: Path) -> list[str]:
         if not path.is_file():
             continue
         blob = path.read_text(encoding="utf-8", errors="replace")
-        found = handle_hits(blob, index)
-        lower = blob.lower()
-        seen = set(found)
-        for stale in stale_paths:
-            if re.search(rf"(?<![a-z0-9_.-]){re.escape(stale)}(?![a-z0-9_.-])", lower) and stale not in seen:
-                found.append(stale)
-                seen.add(stale)
+        decoded = lenient_decoded(blob)
+        texts = (blob,) if decoded == blob else (blob, decoded)
+        found: list[str] = []
+        seen: set[str] = set()
+        for text in texts:
+            for handle in handle_hits(text, index):
+                if handle not in seen:
+                    seen.add(handle)
+                    found.append(handle)
+            lower = text.lower()
+            for stale in stale_paths:
+                if stale in seen:
+                    continue
+                if re.search(rf"(?<![a-z0-9_.-]){re.escape(stale)}(?![a-z0-9_.-])", lower):
+                    found.append(stale)
+                    seen.add(stale)
         hits.extend(f"{path.name}:{handle}" for handle in found)
     return hits
 
@@ -223,27 +242,27 @@ def main(argv: list[str] | None = None) -> int:
     src = SNAPSHOTS / date
     if not (src / "snapshot.json").is_file():
         print(f"no snapshot at {src}")
-        return 1
+        return 4
     tok = ""
     cli_name = ""
     if not args.dry_run:
         tok = _load_token()
         if not tok:
             print("HF_TOKEN missing (env or etl/.env) — cannot upload")
-            return 1
+            return 4
         # huggingface_hub >=1.0 ships the `hf` CLI; `huggingface-cli upload` is deprecated
         # and fails on recent versions. Prefer `hf`, fall back to the legacy name.
         cli = shutil.which("hf") or shutil.which("huggingface-cli")
         if not cli:
             print("hf CLI not found: pip install -U huggingface_hub")
-            return 1
+            return 4
         cli_name = Path(cli).name
 
     try:
         snap = project_person_free(json.loads((src / "snapshot.json").read_text(encoding="utf-8")))
     except (OSError, ValueError, json.JSONDecodeError, KeyError) as exc:
-        print(exc)
-        return 1
+        print(exc)  # projection or classification failure: never a silent warning
+        return 4
     stats = project_person_free.last_stats
     with tempfile.TemporaryDirectory() as td:
         stage = Path(td) / date
@@ -276,4 +295,13 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # Exit codes: 0 ok · 1 upload/network failure (the only CI warning) · 3 person-free
+    # abort · 4 projection, classification, import, or any other error. Usage errors
+    # from argparse stay exit 2 and fail CI.
+    try:
+        sys.exit(main())
+    except SystemExit:
+        raise
+    except Exception as exc:  # an unexpected crash must not read as a network warning
+        print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
+        sys.exit(4)

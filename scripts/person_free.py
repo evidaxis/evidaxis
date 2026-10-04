@@ -3,8 +3,10 @@
 Same rules as web/src/lib/personFree.mjs: a GitHub login counts when it appears
 as a path or slug prefix (``handle/``), as an ``@mention``, or as a standalone
 word when it is distinctive (4+ characters and not only digits). Short or
-all-digit handles count only in an explicit GitHub context (``github.com/`` or
-``repos/``).
+all-digit handles also count in an explicit GitHub context: ``github.com/`` or
+``repos/`` before ``handle/``, ``github.com/<handle>`` ended by the string, ``/``,
+``?``, ``#`` or another non-handle character, ``<handle>.github.io``, and
+``githubusercontent.com/<handle>/``.
 """
 from __future__ import annotations
 
@@ -18,6 +20,12 @@ SLUG = re.compile(r"(?<![a-z0-9_.-])([a-z0-9][a-z0-9-]{0,38})(?=/)")
 MENTION = re.compile(r"(?<![a-z0-9_.-])@([a-z0-9][a-z0-9-]{0,38})(?![a-z0-9-])")
 WORD = re.compile(r"(?<![a-z0-9-])[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?![a-z0-9-])")
 GITHUB_CONTEXT = re.compile(r"(?:github\.com/|repos/)$")
+# Explicit GitHub contexts count ANY handle, whatever its length (review 2026-10-04):
+# a profile URL without a trailing slash, a Pages host, a raw-content path.
+GH_PROFILE = re.compile(r"github\.com/([a-z0-9][a-z0-9-]{0,38})(?![a-z0-9-])")
+GH_PAGES = re.compile(r"(?<![a-z0-9-])([a-z0-9][a-z0-9-]{0,38})\.github\.io(?![a-z0-9-])")
+GH_RAW = re.compile(r"githubusercontent\.com/([a-z0-9][a-z0-9-]{0,38})/")
+_PERCENT_RUN = re.compile(r"(?:%[0-9A-Fa-f]{2})+")
 _FULL_NAME = re.compile(r"^[^/]+/[^/]+$")
 _BAD_PERCENT = re.compile(r"%(?![0-9A-Fa-f]{2})")
 _SCHEME = re.compile(r"^[a-zA-Z][a-zA-Z+\-.]*:")
@@ -71,11 +79,45 @@ def handle_hits(text: str, index: HandleIndex) -> list[str]:
         token = match.group(0)
         if token in index.words:
             add(token)
+    for pattern in (GH_PROFILE, GH_PAGES, GH_RAW):
+        for match in pattern.finditer(lower):
+            if match.group(1) in index.all:
+                add(match.group(1))
     return hits
 
 
 def reveals_handle(text: str | None, index: HandleIndex) -> bool:
-    return bool(text) and bool(handle_hits(text, index))
+    if not text:
+        return False
+    # A whole value equal to a handle reveals it, short or all-digit ones included.
+    if str(text).strip().lower() in index.all:
+        return True
+    return bool(handle_hits(text, index))
+
+
+def _unquote_once(value: str) -> str:
+    """One layer of valid percent-encoding. Invalid sequences stay as written."""
+
+    def repl(match: re.Match[str]) -> str:
+        seq = match.group(0)
+        raw = bytes(int(seq[i + 1:i + 3], 16) for i in range(0, len(seq), 3))
+        try:
+            return raw.decode("utf-8")
+        except UnicodeDecodeError:
+            return seq
+
+    return _PERCENT_RUN.sub(repl, value)
+
+
+def lenient_decoded(text: str) -> str:
+    """Percent-decode until the text stops changing. Invalid sequences stay as written."""
+    out = str(text)
+    for _ in range(16):
+        nxt = _unquote_once(out)
+        if nxt == out:
+            return out
+        out = nxt
+    return out
 
 
 def neutral_name(entity_id: str) -> str:
@@ -126,7 +168,7 @@ def is_github_url(value: str) -> bool:
     return host == "github.com"
 
 
-def safe_user_homepage(homepage: str | None, owner: str) -> str | None:
+def safe_user_homepage(homepage: str | None, owner: "str | tuple[str, ...]") -> str | None:
     """web/src/lib/person_free.ts safeUserHomepage. Invalid URLs and any GitHub
     URL (including a percent-encoded one) are dropped, as is a URL whose decoded
     form contains that entity's owner handle."""
@@ -135,7 +177,8 @@ def safe_user_homepage(homepage: str | None, owner: str) -> str | None:
     if not is_valid_url(homepage):
         return None
     decoded = fully_decoded(homepage)
-    if is_github_url(homepage) or is_github_url(decoded) or owner.lower() in decoded:
+    owners = (owner,) if isinstance(owner, str) else tuple(owner)
+    if is_github_url(homepage) or is_github_url(decoded) or any(o.lower() in decoded for o in owners if o):
         return None
     return homepage
 

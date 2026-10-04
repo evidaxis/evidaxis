@@ -1,7 +1,7 @@
 name: hf-mirror
 
 # Manual mirror of selected snapshot dates onto the Hugging Face dataset.
-# Any non-zero exit from the uploader fails the job, including a person-free abort.
+# The uploader's exit 1 (upload or network) warns and continues. Any other non-zero fails.
 
 on:
   workflow_dispatch:
@@ -16,6 +16,8 @@ permissions:
 
 jobs:
   mirror:
+    # HF_TOKEN is exposed to this job: run it only from main, where the guard is reviewed.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
@@ -37,16 +39,28 @@ jobs:
           set -euo pipefail
           if [ -z "${HF_TOKEN:-}" ]; then
             echo "::error::HF_TOKEN missing"
-            exit 1
+            exit 4
           fi
           if [ -z "${DATES// /}" ]; then
             echo "::error::dates input is empty"
-            exit 1
+            exit 4
           fi
           for date in $DATES; do
             case "$date" in
               [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;;
-              *) echo "::error::dates must be space-separated YYYY-MM-DD, got '$date'"; exit 1 ;;
+              *) echo "::error::dates must be space-separated YYYY-MM-DD, got '$date'"; exit 4 ;;
             esac
+            set +e
             python3 scripts/hf_upload_snapshot.py --date "$date"
+            code=$?
+            set -e
+            if [ "$code" -eq 0 ]; then
+              continue
+            fi
+            if [ "$code" -eq 1 ]; then
+              echo "::warning::HF upload deferred for $date (network)"
+              continue
+            fi
+            echo "::error::HF mirror failed for $date (exit $code)"
+            exit "$code"
           done
