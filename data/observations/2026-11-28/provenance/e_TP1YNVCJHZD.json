@@ -1,0 +1,32 @@
+{
+  "name": "torchprofile",
+  "homepage": "https://pypi.org/project/torchprofile/",
+  "topics": [
+    "profiler",
+    "pytorch"
+  ],
+  "created_at": "2019-09-03T00:30:33Z",
+  "visibility": "public",
+  "fork": false,
+  "disabled": false,
+  "watchers_count": 651,
+  "pushed_at": "2026-03-11T07:24:37Z",
+  "full_name": "zhijian-liu/torchprofile",
+  "updated_at": "2026-11-24T19:28:04Z",
+  "stargazers_count": 651,
+  "language": "Python",
+  "id": 205957008,
+  "open_issues_count": 0,
+  "subscribers_count": 10,
+  "size": 91,
+  "description": "Count the MACs / FLOPs of PyTorch models",
+  "forks_count": 46,
+  "private": false,
+  "node_id": "MDEwOlJlcG9zaXRvcnkyMDU5NTcwMDg=",
+  "default_branch": "main",
+  "network_count": 46,
+  "archived": false,
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

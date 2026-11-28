@@ -1,0 +1,32 @@
+{
+  "name": "SkillOpt",
+  "homepage": "https://aka.ms/skillopt",
+  "topics": [
+    "agent-skills",
+    "self-evolving-agents"
+  ],
+  "created_at": "2026-05-08T06:41:01Z",
+  "visibility": "public",
+  "fork": false,
+  "disabled": false,
+  "watchers_count": 19328,
+  "pushed_at": "2026-11-28T09:40:50Z",
+  "full_name": "microsoft/SkillOpt",
+  "updated_at": "2026-11-28T15:09:32Z",
+  "stargazers_count": 19328,
+  "language": "Python",
+  "id": 1232669890,
+  "open_issues_count": 81,
+  "subscribers_count": 64,
+  "size": 25561,
+  "description": "SkillOpt is a text-space optimizer that trains reusable natural-language skills for frozen LLM agents through trajectory-driven edits, validation-gated updates, and deployable best_skill.md artifacts.",
+  "forks_count": 1844,
+  "private": false,
+  "node_id": "R_kgDOSXkMwg",
+  "default_branch": "main",
+  "network_count": 1844,
+  "archived": false,
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "whichllm",
+  "homepage": "",
+  "topics": [
+    "localllm"
+  ],
+  "created_at": "2026-03-04T13:16:00Z",
+  "visibility": "public",
+  "fork": false,
+  "disabled": false,
+  "watchers_count": 6880,
+  "pushed_at": "2026-11-19T13:47:29Z",
+  "full_name": "Andyyyy64/whichllm",
+  "updated_at": "2026-11-28T11:39:36Z",
+  "stargazers_count": 6880,
+  "language": "Python",
+  "id": 1172574522,
+  "open_issues_count": 10,
+  "subscribers_count": 23,
+  "size": 10759,
+  "description": "Find the local LLM that actually runs and performs best on your hardware. Ranked by real, recency-aware benchmarks, not parameter count. One command, run it instantly.",
+  "forks_count": 381,
+  "private": false,
+  "node_id": "R_kgDOReQROg",
+  "default_branch": "main",
+  "network_count": 381,
+  "archived": false,
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "SimCSE",
+  "homepage": "",
+  "topics": [
+    "nlp",
+    "sentence-embeddings"
+  ],
+  "created_at": "2021-04-16T02:57:04Z",
+  "visibility": "public",
+  "fork": false,
+  "disabled": false,
+  "watchers_count": 3658,
+  "pushed_at": "2026-10-27T14:45:26Z",
+  "full_name": "princeton-nlp/SimCSE",
+  "updated_at": "2026-11-27T06:33:43Z",
+  "stargazers_count": 3658,
+  "language": "Python",
+  "id": 358458050,
+  "open_issues_count": 0,
+  "subscribers_count": 23,
+  "size": 42402,
+  "description": "[EMNLP 2021] SimCSE: Simple Contrastive Learning of Sentence Embeddings https://arxiv.org/abs/2104.08821",
+  "forks_count": 531,
+  "private": false,
+  "node_id": "MDEwOlJlcG9zaXRvcnkzNTg0NTgwNTA=",
+  "default_branch": "main",
+  "network_count": 531,
+  "archived": false,
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

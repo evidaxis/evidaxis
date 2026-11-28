@@ -1,0 +1,56 @@
+{
+  "collector_version": "t2_m0",
+  "captured_at": "2026-11-28T15:43:04Z",
+  "date": "2026-11-28",
+  "period": "2026-w48",
+  "entity_count": 6695,
+  "error_count": 1,
+  "error_rate": 0.0001,
+  "max_error_rate": 0.2,
+  "degraded": false,
+  "errors": [
+    {
+      "repo": "Ebony-Vinyl/dsh-our-free-model",
+      "http_status": 404
+    }
+  ],
+  "observations_sha256": "e2862b724a0e9f75db257837e993fb4a71fe85f34e667c8743680efa9a1ca340",
+  "signal_spec": [
+    {
+      "name": "watchers",
+      "github_field": "subscribers_count",
+      "reconstructable": "false"
+    },
+    {
+      "name": "open_issues",
+      "github_field": "open_issues_count",
+      "reconstructable": "partial"
+    },
+    {
+      "name": "forks",
+      "github_field": "forks_count",
+      "reconstructable": "partial"
+    },
+    {
+      "name": "network",
+      "github_field": "network_count",
+      "reconstructable": "partial"
+    },
+    {
+      "name": "stars_reference_not_scored",
+      "github_field": "stargazers_count",
+      "reconstructable": "partial"
+    },
+    {
+      "name": "size_kb",
+      "github_field": "size",
+      "reconstructable": "true"
+    },
+    {
+      "name": "pushed_at",
+      "github_field": "pushed_at",
+      "reconstructable": "true"
+    }
+  ],
+  "note": "Type-2 (non-reconstructable) point-in-time capture; NOT scored; additive to frozen etl/."
+}

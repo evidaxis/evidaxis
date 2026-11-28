@@ -1,0 +1,33 @@
+{
+  "name": "rotary-embedding-torch",
+  "homepage": "",
+  "topics": [
+    "artificial-intelligence",
+    "deep-learning",
+    "positional-encoding"
+  ],
+  "created_at": "2021-06-29T19:05:39Z",
+  "visibility": "public",
+  "fork": false,
+  "disabled": false,
+  "watchers_count": 828,
+  "pushed_at": "2026-11-07T14:09:29Z",
+  "full_name": "lucidrains/rotary-embedding-torch",
+  "updated_at": "2026-11-27T21:21:03Z",
+  "stargazers_count": 828,
+  "language": "Python",
+  "id": 381470350,
+  "open_issues_count": 29,
+  "subscribers_count": 9,
+  "size": 125,
+  "description": "Implementation of Rotary Embeddings, from the Roformer paper, in Pytorch",
+  "forks_count": 71,
+  "private": false,
+  "node_id": "MDEwOlJlcG9zaXRvcnkzODE0NzAzNTA=",
+  "default_branch": "main",
+  "network_count": 71,
+  "archived": false,
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "civitai",
+  "homepage": "https://civitai.com",
+  "topics": [
+    "ai",
+    "social-network",
+    "stable-diffusion"
+  ],
+  "created_at": "2022-10-11T20:03:20Z",
+  "visibility": "public",
+  "fork": false,
+  "disabled": false,
+  "watchers_count": 7332,
+  "pushed_at": "2026-11-28T15:40:53Z",
+  "full_name": "civitai/civitai",
+  "updated_at": "2026-11-28T10:20:11Z",
+  "stargazers_count": 7332,
+  "language": "TypeScript",
+  "id": 549830413,
+  "open_issues_count": 161,
+  "subscribers_count": 64,
+  "size": 473298,
+  "description": "A repository of models, textual inversions, and more",
+  "forks_count": 742,
+  "private": false,
+  "node_id": "R_kgDOIMW_DQ",
+  "default_branch": "main",
+  "network_count": 742,
+  "archived": false,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
