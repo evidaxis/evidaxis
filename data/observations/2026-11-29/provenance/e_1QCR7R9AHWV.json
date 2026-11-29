@@ -1,0 +1,33 @@
+{
+  "watchers_count": 661,
+  "open_issues_count": 8,
+  "homepage": "",
+  "id": 505551757,
+  "language": "Python",
+  "size": 99,
+  "node_id": "R_kgDOHiIbjQ",
+  "fork": false,
+  "created_at": "2022-06-20T18:18:17Z",
+  "updated_at": "2026-11-28T18:31:30Z",
+  "subscribers_count": 2,
+  "stargazers_count": 661,
+  "archived": false,
+  "default_branch": "main",
+  "network_count": 42,
+  "topics": [
+    "artificial-intelligence",
+    "deep-learning",
+    "exponential-moving-average"
+  ],
+  "forks_count": 42,
+  "private": false,
+  "full_name": "lucidrains/ema-pytorch",
+  "pushed_at": "2026-07-31T15:36:11Z",
+  "visibility": "public",
+  "disabled": false,
+  "name": "ema-pytorch",
+  "description": "A simple way to keep track of an Exponential Moving Average (EMA) version of your Pytorch model",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
