@@ -842,3 +842,33 @@ EVALUATED, official cutoff **2026-11-09**, 48 voting / 7 rising, 1 unstable veto
 **`score_m3.py --verify`: PASS** — "files match recomputation".
 
 **Next tact:** Monday 2026-11-30, partition 2026-11-23; 2026-11-16 becomes eligible for CLEAN.
+
+## 2026-11-30 — tact: partition 2026-11-23, 6/6; score_m3 --verify PASS
+
+On schedule (weekly ritual; run over SSH from the home server on the laptop's Evidaxis copy). Files land under `data/observations/2026-11-30/`.
+
+**Capture.** `t2_deps_v2h1_collect.py --snapshot 2026-11-23` — panel manifest `026eaa45377a…`
+(90 systems / 628 frozen packages + 12 canaries): **1207/2432 matched**
+(`bqjob_r238bc51523908d93_000001a22e82436b_1`, ~41 min). Manifest
+`deps_v2h1-2026-11-23-manifest.json`: `captured_at` 2026-11-30T22:51:57Z, `partition_day`
+2026-11-23, upstream SnapshotAt 2026-11-23 21:00:54, observations sha256 `522a509cf60a…`.
+Coverage 1207 → 1207. A first attempt the same evening failed before any query (`bq` not on the
+non-login SSH PATH); it wrote nothing to the tree and was re-run with `/opt/homebrew/bin` on PATH.
+
+**Sidecar** (`--sidecar 2026-11-23`): PV2P 1156 rows, Projects 4623 rows. Retention tripwire:
+earliest 20230410, latest 20261123, n 188.
+
+**Sanity gate** (calibration `sanity-calibration-3e51319d9817.json`, `--series v2h1`): 36 partitions
+checked; **2026-11-16 promoted CLEAN** (cov=1207); 2026-11-23 PROVISIONAL (cov=1207). KILL-BAR PASS,
+flagged exactly the two known-bad partitions. Artifact
+`data/quarantine/axis3-deps-v2/sanity-check-d632363b3a7f.json`.
+
+**Evaluation** (`--as-of 2026-11-16 --label live`, evaluator `axis3_v2h1_eval_2`): status
+EVALUATED, official cutoff **2026-11-16**, 48 voting / 7 rising, 1 unstable vetoed
+(`e_J16JY8N155H`, same as 2026-11-09). **c1–c6 PASS — 6/6.** Rising set identical to the
+2026-11-09 evaluation (none in, none out). Artifact
+`data/quarantine/axis3-deps-v2/eval/v2h1-live-2026-11-16-5e30e834142c.json`.
+
+**`score_m3.py --verify`: PASS** — "files match recomputation".
+
+**Next tact:** Monday 2026-12-07, partition 2026-11-30; 2026-11-23 becomes eligible for CLEAN.
