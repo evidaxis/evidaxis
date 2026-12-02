@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "id": 783558843,
+  "forks_count": 51,
+  "updated_at": "2026-12-01T23:24:28Z",
+  "language": "Python",
+  "created_at": "2024-04-08T06:10:36Z",
+  "size": 17865,
+  "disabled": false,
+  "stargazers_count": 833,
+  "description": "WilmerAI is one of the oldest LLM semantic routers. It uses multi-layer prompt routing and complex workflows to allow you to not only create practical chatbots, but to extend any kind of application that connects to an LLM via REST API. Wilmer sits between your app and your many LLM APIs, so that you can manipulate prompts as needed.",
+  "open_issues_count": 3,
+  "visibility": "public",
+  "name": "WilmerAI",
+  "default_branch": "master",
+  "network_count": 51,
+  "full_name": "SomeOddCodeGuy/WilmerAI",
+  "fork": false,
+  "watchers_count": 833,
+  "homepage": "",
+  "archived": false,
+  "topics": [
+    "ai",
+    "generative-ai",
+    "llms"
+  ],
+  "subscribers_count": 15,
+  "pushed_at": "2026-10-25T04:30:46Z",
+  "node_id": "R_kgDOLrQouw",
+  "owner_type": "User",
+  "license_spdx_id": "GPL-3.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

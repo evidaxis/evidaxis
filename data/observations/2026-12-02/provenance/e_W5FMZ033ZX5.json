@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "id": 139729179,
+  "forks_count": 185,
+  "updated_at": "2026-11-28T14:01:21Z",
+  "language": "Python",
+  "created_at": "2018-07-04T13:57:07Z",
+  "size": 627,
+  "disabled": false,
+  "stargazers_count": 744,
+  "description": "[ICRA] Crowd-aware Robot Navigation",
+  "open_issues_count": 31,
+  "visibility": "public",
+  "name": "CrowdNav",
+  "default_branch": "master",
+  "network_count": 185,
+  "full_name": "vita-epfl/CrowdNav",
+  "fork": false,
+  "watchers_count": 744,
+  "homepage": "",
+  "archived": false,
+  "topics": [
+    "collision-avoidance",
+    "crowd-navigation",
+    "reinforcement-learning"
+  ],
+  "subscribers_count": 11,
+  "pushed_at": "2022-08-26T14:04:26Z",
+  "node_id": "MDEwOlJlcG9zaXRvcnkxMzk3MjkxNzk=",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

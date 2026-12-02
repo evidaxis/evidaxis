@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "id": 963030058,
+  "forks_count": 88,
+  "updated_at": "2026-11-30T12:41:01Z",
+  "language": "Python",
+  "created_at": "2025-04-09T03:46:14Z",
+  "size": 1587129,
+  "disabled": false,
+  "stargazers_count": 712,
+  "description": "Trinity-RFT is a general-purpose, flexible and scalable framework designed for reinforcement fine-tuning (RFT) of large language models (LLM).",
+  "open_issues_count": 69,
+  "visibility": "public",
+  "name": "Trinity-RFT",
+  "default_branch": "main",
+  "network_count": 88,
+  "full_name": "agentscope-ai/Trinity-RFT",
+  "fork": false,
+  "watchers_count": 712,
+  "homepage": "https://agentscope-ai.github.io/Trinity-RFT/",
+  "archived": false,
+  "topics": [
+    "agent",
+    "llm",
+    "rlhf"
+  ],
+  "subscribers_count": 6,
+  "pushed_at": "2026-10-08T07:04:47Z",
+  "node_id": "R_kgDOOWasKg",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

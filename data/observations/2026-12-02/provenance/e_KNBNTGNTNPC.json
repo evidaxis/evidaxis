@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "id": 84183882,
+  "forks_count": 1404,
+  "updated_at": "2026-11-30T22:21:08Z",
+  "language": "C++",
+  "created_at": "2017-03-07T10:03:48Z",
+  "size": 48720,
+  "disabled": false,
+  "stargazers_count": 12186,
+  "description": "Unsupervised text tokenizer for Neural Network-based text generation.",
+  "open_issues_count": 8,
+  "visibility": "public",
+  "name": "sentencepiece",
+  "default_branch": "master",
+  "network_count": 1404,
+  "full_name": "google/sentencepiece",
+  "fork": false,
+  "watchers_count": 12186,
+  "homepage": "https://google.github.io/sentencepiece/",
+  "archived": false,
+  "topics": [
+    "natural-language-processing",
+    "neural-machine-translation",
+    "word-segmentation"
+  ],
+  "subscribers_count": 120,
+  "pushed_at": "2026-12-02T05:39:35Z",
+  "node_id": "MDEwOlJlcG9zaXRvcnk4NDE4Mzg4Mg==",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
