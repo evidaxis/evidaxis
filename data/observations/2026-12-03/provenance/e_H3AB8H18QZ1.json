@@ -1,0 +1,33 @@
+{
+  "created_at": "2020-04-01T18:21:12Z",
+  "full_name": "bytecodealliance/wasmtime-dotnet",
+  "updated_at": "2026-11-23T09:01:32Z",
+  "language": "C#",
+  "network_count": 73,
+  "forks_count": 73,
+  "private": false,
+  "fork": false,
+  "description": ".NET embedding of Wasmtime https://bytecodealliance.github.io/wasmtime-dotnet/",
+  "pushed_at": "2026-11-06T14:41:52Z",
+  "watchers_count": 523,
+  "subscribers_count": 21,
+  "homepage": "",
+  "visibility": "public",
+  "node_id": "MDEwOlJlcG9zaXRvcnkyNTIyNTQwNDE=",
+  "id": 252254041,
+  "stargazers_count": 523,
+  "topics": [
+    "dotnet",
+    "wasmtime",
+    "webassembly"
+  ],
+  "disabled": false,
+  "archived": false,
+  "open_issues_count": 17,
+  "default_branch": "main",
+  "name": "wasmtime-dotnet",
+  "size": 2125,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
