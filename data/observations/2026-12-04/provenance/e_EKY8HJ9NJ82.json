@@ -1,0 +1,33 @@
+{
+  "fork": false,
+  "full_name": "dickreuter/Poker",
+  "node_id": "MDEwOlJlcG9zaXRvcnk1NTAxODYzNA==",
+  "homepage": "http://www.deepermind-pokerbot.com",
+  "topics": [
+    "artificial-intelligence",
+    "poker",
+    "pokerstars"
+  ],
+  "description": "Fully functional Pokerbot that works on PartyPoker, PokerStars and GGPoker, scraping tables with Open-CV (adaptable via gui) or neural network and making decisions based on a genetic algorithm and montecarlo simulation for poker equity calculation. Binaries can be downloaded with this link:",
+  "subscribers_count": 150,
+  "disabled": false,
+  "stargazers_count": 2505,
+  "forks_count": 588,
+  "name": "Poker",
+  "private": false,
+  "created_at": "2016-03-29T23:58:12Z",
+  "language": "Python",
+  "archived": false,
+  "network_count": 588,
+  "default_branch": "master",
+  "open_issues_count": 35,
+  "id": 55018634,
+  "size": 155507,
+  "updated_at": "2026-12-04T15:11:21Z",
+  "pushed_at": "2025-06-26T21:29:10Z",
+  "visibility": "public",
+  "watchers_count": 2505,
+  "owner_type": "User",
+  "license_spdx_id": "GPL-3.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
