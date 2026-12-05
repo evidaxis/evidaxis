@@ -4,6 +4,24 @@
   "record": "governance/PROJECT-ACCOUNTS-2026-10-05.md",
   "note": "GitHub User accounts that are a project's identity, not a person's. Published like an Organization repository; owner_types.json keeps the GitHub type. Review 2026-10-05 (second opinion): an account needs a positive link to a team or organisation; aingdesk, sentrux and jax-md stay masked until one exists.",
   "accounts": {
+    "ace-step": {
+      "repo": "ace-step/ACE-Step",
+      "entity_id": "e_ZQ2MJNFAEZS",
+      "github_owner_type": "Organization",
+      "github_account_id": 209436471,
+      "renamed_to": "ACE-Music",
+      "login_now_held_by": {
+        "github_account_id": 364701651,
+        "github_owner_type": "Organization",
+        "created_at": "2026-12-04"
+      },
+      "record": "governance/PROJECT-ACCOUNTS-ADDENDUM-2026-12-05.md",
+      "evidence": [
+        "https://api.github.com/orgs/ACE-Music",
+        "https://api.github.com/repositories/974040574",
+        "https://api.github.com/orgs/ace-step"
+      ]
+    },
     "alfworld": {
       "repo": "alfworld/alfworld",
       "entity_id": "e_7CXB9Y3BZH0",

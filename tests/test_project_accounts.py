@@ -17,9 +17,16 @@ def _accounts() -> dict:
     return document["accounts"]
 
 
+def _is_org_account(meta: dict) -> bool:
+    # A live GitHub Organization listed so rule c's exemption covers it after an
+    # organization-to-organization transfer (governance/PROJECT-ACCOUNTS-ADDENDUM-2026-12-05.md).
+    return meta.get("github_owner_type") == "Organization"
+
+
 def test_load_owner_types_marks_each_project_account():
     accounts = _accounts()
-    assert len(accounts) == 10
+    assert len(accounts) == 11
+    assert sum(_is_org_account(meta) for meta in accounts.values()) == 1
     # loaders match the lower-cased canonical owner; a mixed-case key would silently stay masked
     assert all(handle == handle.lower() for handle in accounts)
     registry = load_owner_types(REPO)
@@ -27,6 +34,11 @@ def test_load_owner_types_marks_each_project_account():
     for meta in accounts.values():
         repo = meta["repo"]
         entry = registry[repo]
+        if _is_org_account(meta):
+            assert isinstance(meta["github_account_id"], int) and meta["github_account_id"] > 0
+            # The exemption names the former owner; the successor row keeps its own type.
+            assert entry == raw[repo]
+            continue
         assert entry["owner_type"] == "Organization"
         assert entry["github_owner_type"] == "User"
         assert entry["publication_basis"] == "project_account"
@@ -55,13 +67,18 @@ def test_projection_keeps_project_account_names_and_neutralizes_twelve():
     for meta in accounts.values():
         entity_id = meta["entity_id"]
         assert by_id[entity_id]["name"] == original[entity_id]["name"]
+    # The former owner of a transferred Organization repository, listed as a known organization.
+    assert by_id["e_ZQ2MJNFAEZS"]["name"] == "ACE-Step"
 
 
-def test_empty_accounts_map_neutralizes_22(monkeypatch):
+def test_empty_accounts_map_neutralizes_23(monkeypatch):
     monkeypatch.setattr("scripts.person_free.load_project_accounts", lambda _repo: {})
     snap = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
-    hf.project_person_free(snap)
-    assert hf.project_person_free.last_stats["names_neutralized"] == 22
+    projected = hf.project_person_free(snap)
+    # 12 masked + 10 User project accounts + the transferred ace-step organization.
+    assert hf.project_person_free.last_stats["names_neutralized"] == 23
+    by_id = {entity["entity_id"]: entity for entity in projected["entities"]}
+    assert by_id["e_ZQ2MJNFAEZS"]["name"] == "System e_ZQ2MJNFAEZS"
 
 
 def test_missing_accounts_file_leaves_user_types(tmp_path):
@@ -71,7 +88,21 @@ def test_missing_accounts_file_leaves_user_types(tmp_path):
     (etl / "owner_types.json").write_text(json.dumps(raw), encoding="utf-8")
     registry = load_owner_types(tmp_path)
     for meta in _accounts().values():
+        if _is_org_account(meta):
+            continue
         entry = registry[meta["repo"]]
         assert entry["owner_type"] == "User"
         assert "github_owner_type" not in entry
         assert "publication_basis" not in entry
+
+
+def test_organization_account_login_has_no_user_rows():
+    """Tripwire: an Organization entry is exempt only while no User owns a row under its login."""
+    raw = json.loads((REPO / "etl" / "owner_types.json").read_text(encoding="utf-8"))["repos"]
+    for login, meta in _accounts().items():
+        if not _is_org_account(meta):
+            continue
+        assert meta["login_now_held_by"]["github_owner_type"] == "Organization"
+        for stored, entry in raw.items():
+            if entry["full_name"].split("/")[0].lower() == login:
+                assert entry["owner_type"] == "Organization", stored
