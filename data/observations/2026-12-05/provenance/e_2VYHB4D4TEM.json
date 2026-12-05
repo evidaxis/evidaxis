@@ -1,0 +1,32 @@
+{
+  "default_branch": "master",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 86,
+  "updated_at": "2026-12-05T16:39:55Z",
+  "name": "tokensave-cli",
+  "homepage": "http://tokensave.dev/",
+  "pushed_at": "2026-12-05T12:47:25Z",
+  "description": "Local code intelligence MCP server and CLI for AI coding agents. Indexes your repository into a knowledge graph of symbols, calls and types, so agents explore code with fewer tokens and tool calls. 80+ tools, 50+ languages, 12+ agent integrations. Your code never leaves your machine.",
+  "node_id": "R_kgDORZdqzQ",
+  "network_count": 86,
+  "watchers_count": 771,
+  "disabled": false,
+  "stargazers_count": 771,
+  "created_at": "2026-02-26T12:21:36Z",
+  "full_name": "tokensave-dev/tokensave-cli",
+  "subscribers_count": 7,
+  "open_issues_count": 28,
+  "topics": [
+    "mcp-server",
+    "rust"
+  ],
+  "size": 30083,
+  "id": 1167551181,
+  "language": "Rust",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

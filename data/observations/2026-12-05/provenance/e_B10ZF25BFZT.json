@@ -1,0 +1,32 @@
+{
+  "default_branch": "main",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 1490,
+  "updated_at": "2026-12-05T13:52:04Z",
+  "name": "axolotl",
+  "homepage": "https://docs.axolotl.ai",
+  "pushed_at": "2026-12-05T06:53:58Z",
+  "description": "Go ahead and axolotl questions",
+  "node_id": "R_kgDOJWpdTQ",
+  "network_count": 1490,
+  "watchers_count": 12774,
+  "disabled": false,
+  "stargazers_count": 12774,
+  "created_at": "2023-04-14T04:25:47Z",
+  "full_name": "axolotl-ai-cloud/axolotl",
+  "subscribers_count": 54,
+  "open_issues_count": 257,
+  "topics": [
+    "fine-tuning",
+    "llm"
+  ],
+  "size": 78747,
+  "id": 627727693,
+  "language": "Python",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

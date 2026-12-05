@@ -1,0 +1,31 @@
+{
+  "default_branch": "main",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 1741,
+  "updated_at": "2026-12-05T15:47:21Z",
+  "name": "buzz",
+  "homepage": "https://chidiwilliams.github.io/buzz",
+  "pushed_at": "2026-12-05T11:57:10Z",
+  "description": "Buzz transcribes and translates audio offline on your personal computer. Powered by OpenAI's Whisper.",
+  "node_id": "R_kgDOIDya2Q",
+  "network_count": 1741,
+  "watchers_count": 23308,
+  "disabled": false,
+  "stargazers_count": 23308,
+  "created_at": "2022-09-24T13:43:23Z",
+  "full_name": "chidiwilliams/buzz",
+  "subscribers_count": 121,
+  "open_issues_count": 22,
+  "topics": [
+    "whisper"
+  ],
+  "size": 50470,
+  "id": 540842713,
+  "language": "Python",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

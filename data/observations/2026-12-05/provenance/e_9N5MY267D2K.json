@@ -1,0 +1,32 @@
+{
+  "default_branch": "main",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 593,
+  "updated_at": "2026-12-05T15:19:33Z",
+  "name": "docker-agent",
+  "homepage": "https://docker.github.io/docker-agent/",
+  "pushed_at": "2026-12-05T15:05:31Z",
+  "description": "AI Agent Builder and Runtime by Docker Engineering",
+  "node_id": "R_kgDOPn2YWg",
+  "network_count": 593,
+  "watchers_count": 4736,
+  "disabled": false,
+  "stargazers_count": 4736,
+  "created_at": "2025-09-01T12:14:45Z",
+  "full_name": "docker/docker-agent",
+  "subscribers_count": 17,
+  "open_issues_count": 79,
+  "topics": [
+    "agents",
+    "ai"
+  ],
+  "size": 95413,
+  "id": 1048418394,
+  "language": "Go",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

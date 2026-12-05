@@ -1,0 +1,31 @@
+{
+  "default_branch": "main",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 676,
+  "updated_at": "2026-12-05T14:25:15Z",
+  "name": "agent-scripts",
+  "homepage": "https://steipete.me",
+  "pushed_at": "2026-12-04T22:28:07Z",
+  "description": "Scripts for agents, shared between my repositories.",
+  "node_id": "R_kgDOQRhe8Q",
+  "network_count": 676,
+  "watchers_count": 7588,
+  "disabled": false,
+  "stargazers_count": 7588,
+  "created_at": "2025-11-08T02:55:55Z",
+  "full_name": "steipete/agent-scripts",
+  "subscribers_count": 62,
+  "open_issues_count": 1,
+  "topics": [
+    "ai-agents"
+  ],
+  "size": 2152,
+  "id": 1092116209,
+  "language": "Shell",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

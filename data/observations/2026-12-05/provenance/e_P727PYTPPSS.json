@@ -1,0 +1,33 @@
+{
+  "default_branch": "main",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 288,
+  "updated_at": "2026-12-02T11:39:35Z",
+  "name": "examples",
+  "homepage": "https://elevenlabs.io/docs/api-reference/getting-started",
+  "pushed_at": "2026-12-04T21:21:49Z",
+  "description": null,
+  "node_id": "R_kgDOLgO9fg",
+  "network_count": 288,
+  "watchers_count": 638,
+  "disabled": false,
+  "stargazers_count": 638,
+  "created_at": "2024-03-14T10:40:22Z",
+  "full_name": "elevenlabs/examples",
+  "subscribers_count": 26,
+  "open_issues_count": 2,
+  "topics": [
+    "dubbing",
+    "elevenlabs",
+    "text-to-speech"
+  ],
+  "size": 46673,
+  "id": 771997054,
+  "language": "TypeScript",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

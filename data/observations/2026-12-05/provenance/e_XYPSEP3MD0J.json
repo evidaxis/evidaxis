@@ -1,0 +1,33 @@
+{
+  "default_branch": "main",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 73,
+  "updated_at": "2026-11-28T20:10:51Z",
+  "name": "instructor-js",
+  "homepage": "https://js.useinstructor.com",
+  "pushed_at": "2025-01-27T23:44:58Z",
+  "description": "structured extraction for llms",
+  "node_id": "R_kgDOK_uB6A",
+  "network_count": 73,
+  "watchers_count": 805,
+  "disabled": false,
+  "stargazers_count": 805,
+  "created_at": "2024-01-01T22:52:25Z",
+  "full_name": "567-labs/instructor-js",
+  "subscribers_count": 10,
+  "open_issues_count": 14,
+  "topics": [
+    "llm",
+    "openai",
+    "zod"
+  ],
+  "size": 2804,
+  "id": 737903080,
+  "language": "TypeScript",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

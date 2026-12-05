@@ -1,0 +1,33 @@
+{
+  "default_branch": "main",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 488,
+  "updated_at": "2026-12-05T13:36:49Z",
+  "name": "elevenlabs-python",
+  "homepage": "https://elevenlabs.io/docs/api-reference/overview",
+  "pushed_at": "2026-12-04T08:41:45Z",
+  "description": "The official Python SDK for the ElevenLabs API.",
+  "node_id": "R_kgDOJOdgwQ",
+  "network_count": 488,
+  "watchers_count": 3207,
+  "disabled": false,
+  "stargazers_count": 3207,
+  "created_at": "2023-03-26T11:59:52Z",
+  "full_name": "elevenlabs/elevenlabs-python",
+  "subscribers_count": 53,
+  "open_issues_count": 66,
+  "topics": [
+    "artificial-intelligence",
+    "conversational-ai",
+    "text-to-speech"
+  ],
+  "size": 12907,
+  "id": 619143361,
+  "language": "Python",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

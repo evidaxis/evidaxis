@@ -1,0 +1,33 @@
+{
+  "default_branch": "main",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 59,
+  "updated_at": "2026-12-01T18:51:36Z",
+  "name": "LARS",
+  "homepage": "https://www.youtube.com/watch?v=Mam1i86n8sU&ab_channel=AbheekGulati",
+  "pushed_at": "2024-10-29T01:11:59Z",
+  "description": "An application for running LLMs locally on your device, with your documents, facilitating detailed citations in generated responses.",
+  "node_id": "R_kgDOMFX4Nw",
+  "network_count": 59,
+  "watchers_count": 635,
+  "disabled": false,
+  "stargazers_count": 635,
+  "created_at": "2024-06-05T16:31:08Z",
+  "full_name": "abgulati/LARS",
+  "subscribers_count": 14,
+  "open_issues_count": 4,
+  "topics": [
+    "genai",
+    "llms",
+    "rag"
+  ],
+  "size": 40159,
+  "id": 810940471,
+  "language": "Python",
+  "owner_type": "User",
+  "license_spdx_id": "AGPL-3.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

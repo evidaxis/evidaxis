@@ -1,0 +1,31 @@
+{
+  "default_branch": "6.3",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 290,
+  "updated_at": "2026-12-02T04:57:45Z",
+  "name": "DDSP-SVC",
+  "homepage": "",
+  "pushed_at": "2026-11-03T12:14:43Z",
+  "description": "Real-time end-to-end singing voice conversion system based on DDSP (Differentiable Digital Signal Processing)",
+  "node_id": "R_kgDOJFW3eg",
+  "network_count": 290,
+  "watchers_count": 2731,
+  "disabled": false,
+  "stargazers_count": 2731,
+  "created_at": "2023-03-04T16:56:39Z",
+  "full_name": "yxlllc/DDSP-SVC",
+  "subscribers_count": 23,
+  "open_issues_count": 39,
+  "topics": [
+    "pytorch"
+  ],
+  "size": 28998,
+  "id": 609597306,
+  "language": "Python",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

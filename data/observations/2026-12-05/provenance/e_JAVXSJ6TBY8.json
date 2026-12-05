@@ -1,0 +1,32 @@
+{
+  "default_branch": "main",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 223,
+  "updated_at": "2026-12-05T14:16:15Z",
+  "name": "agent-academy",
+  "homepage": "https://aka.ms/agent-academy",
+  "pushed_at": "2026-12-03T14:35:01Z",
+  "description": "Curated lessons on getting started building agents with Copilot Studio",
+  "node_id": "R_kgDOOG-49Q",
+  "network_count": 223,
+  "watchers_count": 3797,
+  "disabled": false,
+  "stargazers_count": 3797,
+  "created_at": "2025-03-11T19:07:11Z",
+  "full_name": "microsoft/agent-academy",
+  "subscribers_count": 22,
+  "open_issues_count": 8,
+  "topics": [
+    "agents",
+    "copilot"
+  ],
+  "size": 4588309,
+  "id": 946845941,
+  "language": "JavaScript",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

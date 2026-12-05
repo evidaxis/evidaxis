@@ -1,0 +1,33 @@
+{
+  "default_branch": "main",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 105,
+  "updated_at": "2026-12-05T13:20:30Z",
+  "name": "itext2kg",
+  "homepage": "",
+  "pushed_at": "2026-09-04T16:26:43Z",
+  "description": "We build KGs the way nature builds matter",
+  "node_id": "R_kgDOMS23eA",
+  "network_count": 105,
+  "watchers_count": 980,
+  "disabled": false,
+  "stargazers_count": 980,
+  "created_at": "2024-07-06T17:57:11Z",
+  "full_name": "AuvaLab/itext2kg",
+  "subscribers_count": 19,
+  "open_issues_count": 4,
+  "topics": [
+    "knowledge-graph",
+    "llms",
+    "temporal-knowledge-graph"
+  ],
+  "size": 67750,
+  "id": 825079672,
+  "language": "Python",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

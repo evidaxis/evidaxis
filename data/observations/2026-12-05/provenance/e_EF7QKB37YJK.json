@@ -1,0 +1,33 @@
+{
+  "default_branch": "main",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 1076,
+  "updated_at": "2026-12-05T14:03:42Z",
+  "name": "SWE-bench",
+  "homepage": "https://www.swebench.com",
+  "pushed_at": "2026-09-18T05:08:56Z",
+  "description": "SWE-bench: Can Language Models Resolve Real-world Github Issues?",
+  "node_id": "R_kgDOKbrykg",
+  "network_count": 1076,
+  "watchers_count": 6300,
+  "disabled": false,
+  "stargazers_count": 6300,
+  "created_at": "2023-10-04T01:22:46Z",
+  "full_name": "SWE-bench/SWE-bench",
+  "subscribers_count": 37,
+  "open_issues_count": 80,
+  "topics": [
+    "benchmark",
+    "language-model",
+    "software-engineering"
+  ],
+  "size": 80183,
+  "id": 700117650,
+  "language": "Python",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

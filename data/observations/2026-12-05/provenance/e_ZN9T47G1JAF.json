@@ -1,0 +1,33 @@
+{
+  "default_branch": "main",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 56,
+  "updated_at": "2026-12-04T21:30:38Z",
+  "name": "sammo",
+  "homepage": "",
+  "pushed_at": "2026-11-20T12:15:32Z",
+  "description": "A library for prompt engineering and optimization (SAMMO = Structure-aware Multi-Objective Metaprompt Optimization)",
+  "node_id": "R_kgDOK1woyQ",
+  "network_count": 56,
+  "watchers_count": 786,
+  "disabled": false,
+  "stargazers_count": 786,
+  "created_at": "2023-12-04T22:49:34Z",
+  "full_name": "microsoft/sammo",
+  "subscribers_count": 7,
+  "open_issues_count": 5,
+  "topics": [
+    "llms",
+    "prompt-engineering",
+    "prompt-tuning"
+  ],
+  "size": 2976,
+  "id": 727460041,
+  "language": "Python",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

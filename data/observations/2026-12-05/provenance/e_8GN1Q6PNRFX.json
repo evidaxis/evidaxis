@@ -1,0 +1,33 @@
+{
+  "default_branch": "main",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 105,
+  "updated_at": "2026-12-05T00:09:09Z",
+  "name": "create-context-graph",
+  "homepage": "https://create-context-graph.dev",
+  "pushed_at": "2026-10-09T14:51:27Z",
+  "description": "AI agents with graph based reasoning memory, scaffolded in seconds",
+  "node_id": "R_kgDORtz6sQ",
+  "network_count": 105,
+  "watchers_count": 752,
+  "disabled": false,
+  "stargazers_count": 752,
+  "created_at": "2026-03-22T18:04:44Z",
+  "full_name": "neo4j-labs/create-context-graph",
+  "subscribers_count": 5,
+  "open_issues_count": 10,
+  "topics": [
+    "agent-memory",
+    "context-graph",
+    "neo4j"
+  ],
+  "size": 10484,
+  "id": 1188887217,
+  "language": "Python",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

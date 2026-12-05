@@ -1,0 +1,33 @@
+{
+  "default_branch": "main",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 64,
+  "updated_at": "2026-12-03T10:48:54Z",
+  "name": "cognetivy",
+  "homepage": "https://cognetivy.com",
+  "pushed_at": "2026-05-09T04:51:13Z",
+  "description": "The open-source state layer for AI coding agents. Turn chaotic agent sessions into structured, traceable workflows with a local workspace for runs, events, and collections.",
+  "node_id": "R_kgDORXGvNg",
+  "network_count": 64,
+  "watchers_count": 787,
+  "disabled": false,
+  "stargazers_count": 787,
+  "created_at": "2026-02-23T19:57:13Z",
+  "full_name": "meitarbe/cognetivy",
+  "subscribers_count": 5,
+  "open_issues_count": 18,
+  "topics": [
+    "agents",
+    "ai",
+    "workflows"
+  ],
+  "size": 23365,
+  "id": 1165078326,
+  "language": "TypeScript",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

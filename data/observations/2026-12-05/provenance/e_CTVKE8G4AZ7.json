@@ -1,0 +1,33 @@
+{
+  "default_branch": "main",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 353,
+  "updated_at": "2026-12-03T13:51:02Z",
+  "name": "scGPT",
+  "homepage": "https://scgpt.readthedocs.io/en/latest/",
+  "pushed_at": "2026-04-29T17:41:42Z",
+  "description": null,
+  "node_id": "R_kgDOJacRTQ",
+  "network_count": 353,
+  "watchers_count": 1685,
+  "disabled": false,
+  "stargazers_count": 1685,
+  "created_at": "2023-04-23T21:15:27Z",
+  "full_name": "bowang-lab/scGPT",
+  "subscribers_count": 33,
+  "open_issues_count": 175,
+  "topics": [
+    "foundation-model",
+    "gpt",
+    "single-cell"
+  ],
+  "size": 35678,
+  "id": 631705933,
+  "language": "Jupyter Notebook",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

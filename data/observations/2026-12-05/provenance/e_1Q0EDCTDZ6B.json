@@ -1,0 +1,32 @@
+{
+  "default_branch": "master",
+  "private": false,
+  "fork": false,
+  "archived": false,
+  "visibility": "public",
+  "forks_count": 478,
+  "updated_at": "2026-12-04T23:31:28Z",
+  "name": "privacy",
+  "homepage": "",
+  "pushed_at": "2026-12-02T21:02:24Z",
+  "description": "Library for training machine learning models with privacy for training data",
+  "node_id": "MDEwOlJlcG9zaXRvcnkxNjI3NDcyOTI=",
+  "network_count": 478,
+  "watchers_count": 2041,
+  "disabled": false,
+  "stargazers_count": 2041,
+  "created_at": "2018-12-21T18:46:46Z",
+  "full_name": "tensorflow/privacy",
+  "subscribers_count": 60,
+  "open_issues_count": 139,
+  "topics": [
+    "machine-learning",
+    "privacy"
+  ],
+  "size": 3283,
+  "id": 162747292,
+  "language": "Python",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
