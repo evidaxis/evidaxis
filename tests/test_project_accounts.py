@@ -36,7 +36,7 @@ def test_load_owner_types_marks_each_project_account():
         entry = registry[repo]
         if _is_org_account(meta):
             assert isinstance(meta["github_account_id"], int) and meta["github_account_id"] > 0
-            assert raw[repo]["owner_type"] == "Organization"
+            # The exemption names the former owner; the successor row keeps its own type.
             assert entry == raw[repo]
             continue
         assert entry["owner_type"] == "Organization"

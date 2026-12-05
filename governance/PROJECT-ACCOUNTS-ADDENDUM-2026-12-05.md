@@ -40,7 +40,19 @@ by a publication change (OWNER-TRANSFER-2026-10-03.md). Zenodo staging stays str
 ## Review
 The verified fact is the pair: login `ace-step` with account id 364701651 of type Organization.
 If the login stops resolving to that id, or the account becomes a User, the entry is removed in the
-next snapshot and the name returns to the mask. The entry is re-checked at each quarterly deposit.
+next snapshot and the name returns to the mask. The same commit replaces the stored hash of
+`badge/e_ZQ2MJNFAEZS/2026-w38.svg` in `web/scripts/dated-badge-hashes.json` and names this record;
+`badge-dist` keeps checking every other dated badge. Without the new hash the masked build cannot
+deploy. The entry is re-checked at each quarterly deposit and at each weekday rehearsal that
+reports a change for this account.
+
+## Known limits
+Both classifiers key the exemption on the login only, as for every project account. The owner cache
+stores repository ids, not owner account ids, so code cannot compare `github_account_id` today. A
+future User row under the same login would be treated as public. No such row exists on 2026-12-05.
+Binding the exemption to the account id needs a collector change and is outside this fix.
+The fixture hygiene test derives handles without the accounts map, so it still lists this login.
+The frozen fixture of 2026-10-17 is unaffected; a regenerated fixture would need that test aligned.
 
 ## Recurrence
 Any organization-to-organization transfer where the system name equals the former organization's
