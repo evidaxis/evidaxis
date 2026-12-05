@@ -14,22 +14,22 @@ classification:
   sub_niche: gui-agents
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 7bf8281671a3
-  captured_at: 2026-11-28T03:40:51+00:00
-  period: 2026-w48
-  momentum: 85.7
-  percentile: 83
+  snapshot_id: 3407fedb0f00
+  captured_at: 2026-12-05T03:45:58+00:00
+  period: 2026-w49
+  momentum: 88.5
+  percentile: 100
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: ["github_commit_velocity"]
   rising: false
   status: watch
   axes:
-    github_commit_velocity: {"slope": 0.03129832391021979, "cohort_z": 2.853, "recent_weekly_commits": 8.9, "stars_not_scored": 3279}
-    openalex_citation_momentum: {"status": "present", "slope": 2.5992485156329126, "cohort_z": null, "total_citations": 2053, "by_year": {"2026": 1644, "2025": 361, "2024": 47, "2023": 1}, "proxy": null}
+    github_commit_velocity: {"slope": 0.027413334150146622, "cohort_z": 3.076, "recent_weekly_commits": 9.3, "stars_not_scored": 3285}
+    openalex_citation_momentum: {"status": "present", "slope": 2.6020033435383976, "cohort_z": null, "total_citations": 2140, "by_year": {"2026": 1729, "2025": 363, "2024": 47, "2023": 1}, "proxy": null}
     deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": 0, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 ---
 
 # OSWorld
 
-Evidaxis measures **OSWorld** on methodology m5. Momentum 85.7/100; 1 axes present, 1 axes converging.
+Evidaxis measures **OSWorld** on methodology m5. Momentum 88.5/100; 1 axes present, 1 axes converging.

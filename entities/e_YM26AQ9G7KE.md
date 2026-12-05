@@ -14,18 +14,18 @@ classification:
   sub_niche: unassigned
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 7bf8281671a3
-  captured_at: 2026-11-28T03:40:51+00:00
-  period: 2026-w48
-  momentum: 59.9
-  percentile: 74
+  snapshot_id: 3407fedb0f00
+  captured_at: 2026-12-05T03:45:58+00:00
+  period: 2026-w49
+  momentum: 37.5
+  percentile: 20
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: []
   rising: false
   status: single-axis
   axes:
-    github_commit_velocity: {"slope": 0.011954325156513934, "cohort_z": 0.792, "recent_weekly_commits": 6.8, "stars_not_scored": 1886}
+    github_commit_velocity: {"slope": -0.015056889450291688, "cohort_z": -1.002, "recent_weekly_commits": 6.5, "stars_not_scored": 1907}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
@@ -33,4 +33,4 @@ note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
 
 # turb-gpt-free-register
 
-Evidaxis measures **turb-gpt-free-register** on methodology m5. Momentum 59.9/100; 1 axes present, 0 axes converging.
+Evidaxis measures **turb-gpt-free-register** on methodology m5. Momentum 37.5/100; 1 axes present, 0 axes converging.

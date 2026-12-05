@@ -14,18 +14,18 @@ classification:
   sub_niche: coding-agents
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 7bf8281671a3
-  captured_at: 2026-11-28T03:40:51+00:00
-  period: 2026-w48
-  momentum: 53.4
-  percentile: 72
+  snapshot_id: 3407fedb0f00
+  captured_at: 2026-12-05T03:45:58+00:00
+  period: 2026-w49
+  momentum: 58.4
+  percentile: 83
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: []
   rising: false
   status: single-axis
   axes:
-    github_commit_velocity: {"slope": 0.0022103011065504057, "cohort_z": 0.268, "recent_weekly_commits": 44.8, "stars_not_scored": 29221}
+    github_commit_velocity: {"slope": 0.017771553693288564, "cohort_z": 0.674, "recent_weekly_commits": 61.0, "stars_not_scored": 29273}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
     deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": 0, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "batch#01 2026-07-01 (taxonomy v1, provisional, not-yet-deployed)"
@@ -33,4 +33,4 @@ note: "batch#01 2026-07-01 (taxonomy v1, provisional, not-yet-deployed)"
 
 # Crush
 
-Evidaxis measures **Crush** on methodology m5. Momentum 53.4/100; 1 axes present, 0 axes converging.
+Evidaxis measures **Crush** on methodology m5. Momentum 58.4/100; 1 axes present, 0 axes converging.

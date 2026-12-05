@@ -1,0 +1,12 @@
+{
+  "v": "merkle_1",
+  "algorithm": "sha256 binary Merkle; leaves domain-separated 0x00 (path\\0content), nodes 0x01; odd node promoted",
+  "scope": "every file under data/ except data/integrity/",
+  "root": "sha256:65bf3c8c88cb811728e7fc496df51fcc85c23056d34f4cff0ec17a37d807dab6",
+  "n_files": 463329,
+  "file_list_sha256": "sha256:7d4d2cdefb8c4ff3d4ed3ba4b9bca181fd96aa391d93dc2811a3db1191f8d954",
+  "date": "2026-12-05",
+  "period": "2026-w49",
+  "computed_at": "2026-12-05T05:02:56Z",
+  "prev_root": "sha256:9ff8c9d39050d23b72a92950d273a410454f73c3d016166421bd593cabd0aaf7"
+}

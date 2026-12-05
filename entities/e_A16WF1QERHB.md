@@ -14,18 +14,18 @@ classification:
   sub_niche: unassigned
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 7bf8281671a3
-  captured_at: 2026-11-28T03:40:51+00:00
-  period: 2026-w48
-  momentum: 87.9
-  percentile: 94
+  snapshot_id: 3407fedb0f00
+  captured_at: 2026-12-05T03:45:58+00:00
+  period: 2026-w49
+  momentum: 88.0
+  percentile: 95
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: ["github_commit_velocity"]
   rising: false
   status: watch
   axes:
-    github_commit_velocity: {"slope": 0.05883654124396589, "cohort_z": 3.035, "recent_weekly_commits": 67.0, "stars_not_scored": 1458}
+    github_commit_velocity: {"slope": 0.05186780626638186, "cohort_z": 3.036, "recent_weekly_commits": 66.3, "stars_not_scored": 1458}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
@@ -33,4 +33,4 @@ note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
 
 # Oceananigans.jl
 
-Evidaxis measures **Oceananigans.jl** on methodology m5. Momentum 87.9/100; 1 axes present, 1 axes converging.
+Evidaxis measures **Oceananigans.jl** on methodology m5. Momentum 88.0/100; 1 axes present, 1 axes converging.

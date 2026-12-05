@@ -14,9 +14,9 @@ classification:
   sub_niche: llm-inference-serving
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 7bf8281671a3
-  captured_at: 2026-11-28T03:40:51+00:00
-  period: 2026-w48
+  snapshot_id: 3407fedb0f00
+  captured_at: 2026-12-05T03:45:58+00:00
+  period: 2026-w49
   momentum: 60.0
   percentile: 92
   confidence: medium
@@ -25,9 +25,9 @@ score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   rising: false
   status: calibration
   axes:
-    github_commit_velocity: {"slope": 0.03833603489523842, "cohort_z": 0.467, "recent_weekly_commits": 192.1, "stars_not_scored": 136453}
+    github_commit_velocity: {"slope": 0.04062869105320552, "cohort_z": 0.421, "recent_weekly_commits": 199.4, "stars_not_scored": 137312}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
-    deps_direct_dependents_momentum: {"status": "scored", "slope": 0.025082, "theil_sen": 0.023489, "cohort_z": 1.131, "latest": 81, "points": 32, "points_reconstructable": 15, "as_of_partition": "2026-11-09", "unstable": false, "rising_vote": true}
+    deps_direct_dependents_momentum: {"status": "scored", "slope": 0.024765, "theil_sen": 0.023234, "cohort_z": 1.175, "latest": 83, "points": 33, "points_reconstructable": 15, "as_of_partition": "2026-11-16", "unstable": false, "rising_vote": true}
 note: "incumbent (calibration); batch#01 2026-07-01 (taxonomy v1, provisional, not-yet-deployed)"
 ---
 

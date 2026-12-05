@@ -14,23 +14,23 @@ classification:
   sub_niche: embodied-ai
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 7bf8281671a3
-  captured_at: 2026-11-28T03:40:51+00:00
-  period: 2026-w48
-  momentum: 63.0
-  percentile: 87
+  snapshot_id: 3407fedb0f00
+  captured_at: 2026-12-05T03:45:58+00:00
+  period: 2026-w49
+  momentum: 72.2
+  percentile: 93
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: ["github_commit_velocity"]
   rising: false
   status: watch
   axes:
-    github_commit_velocity: {"slope": 0.037333261575176885, "cohort_z": 1.039, "recent_weekly_commits": 31.8, "stars_not_scored": 30329}
+    github_commit_velocity: {"slope": 0.040868497393044205, "cohort_z": 1.78, "recent_weekly_commits": 31.8, "stars_not_scored": 30361}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
-    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 4, "points": 32, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
+    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 4, "points": 33, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "No canonical peer paper in OpenAlex; axis-2 absent."
 ---
 
 # Genesis
 
-Evidaxis measures **Genesis** on methodology m5. Momentum 63.0/100; 1 axes present, 1 axes converging.
+Evidaxis measures **Genesis** on methodology m5. Momentum 72.2/100; 1 axes present, 1 axes converging.

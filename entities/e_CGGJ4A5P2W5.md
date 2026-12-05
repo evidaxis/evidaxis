@@ -14,18 +14,18 @@ classification:
   sub_niche: unassigned
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 7bf8281671a3
-  captured_at: 2026-11-28T03:40:51+00:00
-  period: 2026-w48
-  momentum: 45.5
-  percentile: 26
+  snapshot_id: 3407fedb0f00
+  captured_at: 2026-12-05T03:45:58+00:00
+  period: 2026-w49
+  momentum: 52.6
+  percentile: 67
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: []
   rising: false
   status: single-axis
   axes:
-    github_commit_velocity: {"slope": -0.006000951345062375, "cohort_z": -0.36, "recent_weekly_commits": 0.8, "stars_not_scored": 1438}
+    github_commit_velocity: {"slope": 0.0025169062728512544, "cohort_z": 0.206, "recent_weekly_commits": 0.8, "stars_not_scored": 1438}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
@@ -33,4 +33,4 @@ note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
 
 # AI-Fullstack-SaaS-Boilerplate
 
-Evidaxis measures **AI-Fullstack-SaaS-Boilerplate** on methodology m5. Momentum 45.5/100; 1 axes present, 0 axes converging.
+Evidaxis measures **AI-Fullstack-SaaS-Boilerplate** on methodology m5. Momentum 52.6/100; 1 axes present, 0 axes converging.

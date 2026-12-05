@@ -14,22 +14,22 @@ classification:
   sub_niche: drug-discovery
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 7bf8281671a3
-  captured_at: 2026-11-28T03:40:51+00:00
-  period: 2026-w48
-  momentum: 73.7
-  percentile: 89
+  snapshot_id: 3407fedb0f00
+  captured_at: 2026-12-05T03:45:58+00:00
+  period: 2026-w49
+  momentum: 73.6
+  percentile: 94
   confidence: medium
   axes_present: ["github_commit_velocity", "openalex_citation_momentum"]
   convergent_axes: []
   rising: false
   status: tracked
   axes:
-    github_commit_velocity: {"slope": 0.023543343404681758, "cohort_z": 3.109, "recent_weekly_commits": 2.5, "stars_not_scored": 1333}
-    openalex_citation_momentum: {"status": "present", "slope": 1.4097419862805043, "cohort_z": 0.679, "total_citations": 3177, "by_year": {"2026": 1404, "2025": 959, "2024": 582, "2023": 186, "2022": 43, "2020": 1, "2016": 1, "2012": 1}, "proxy": null}
+    github_commit_velocity: {"slope": 0.024302841494271244, "cohort_z": 3.088, "recent_weekly_commits": 2.8, "stars_not_scored": 1337}
+    openalex_citation_momentum: {"status": "present", "slope": 1.410394666761282, "cohort_z": 0.694, "total_citations": 3220, "by_year": {"2026": 1448, "2025": 955, "2024": 585, "2023": 187, "2022": 42, "2020": 1, "2016": 1, "2012": 1}, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 ---
 
 # Foldseek
 
-Evidaxis measures **Foldseek** on methodology m5. Momentum 73.7/100; 2 axes present, 0 axes converging.
+Evidaxis measures **Foldseek** on methodology m5. Momentum 73.6/100; 2 axes present, 0 axes converging.

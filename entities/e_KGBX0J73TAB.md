@@ -14,23 +14,23 @@ classification:
   sub_niche: unassigned
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 7bf8281671a3
-  captured_at: 2026-11-28T03:40:51+00:00
-  period: 2026-w48
-  momentum: 85.0
-  percentile: 88
+  snapshot_id: 3407fedb0f00
+  captured_at: 2026-12-05T03:45:58+00:00
+  period: 2026-w49
+  momentum: 87.8
+  percentile: 94
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: []
   rising: false
   status: single-axis
   axes:
-    github_commit_velocity: {"slope": 0.042053689503098034, "cohort_z": 2.801, "recent_weekly_commits": 4.1, "stars_not_scored": 1626}
+    github_commit_velocity: {"slope": 0.050631572727893315, "cohort_z": 3.022, "recent_weekly_commits": 4.3, "stars_not_scored": 1626}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
-    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 33, "points": 4, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
+    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 33, "points": 5, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
 ---
 
 # openTSNE
 
-Evidaxis measures **openTSNE** on methodology m5. Momentum 85.0/100; 1 axes present, 0 axes converging.
+Evidaxis measures **openTSNE** on methodology m5. Momentum 87.8/100; 1 axes present, 0 axes converging.

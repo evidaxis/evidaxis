@@ -14,10 +14,10 @@ classification:
   sub_niche: embodied-ai
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 7bf8281671a3
-  captured_at: 2026-11-28T03:40:51+00:00
-  period: 2026-w48
-  momentum: 60.5
+  snapshot_id: 3407fedb0f00
+  captured_at: 2026-12-05T03:45:58+00:00
+  period: 2026-w49
+  momentum: 61.8
   percentile: 80
   confidence: medium
   axes_present: ["github_commit_velocity", "openalex_citation_momentum"]
@@ -25,11 +25,11 @@ score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   rising: false
   status: watch
   axes:
-    github_commit_velocity: {"slope": 0.01098958756391221, "cohort_z": 0.231, "recent_weekly_commits": 76.8, "stars_not_scored": 8739}
-    openalex_citation_momentum: {"status": "present", "slope": 1.3287596962274972, "cohort_z": 1.455, "total_citations": 764, "by_year": {"2026": 347, "2025": 327, "2024": 68, "2023": 22}, "proxy": "Orbit (the predecessor framework that became Isaac Lab)"}
+    github_commit_velocity: {"slope": 0.011376833599305193, "cohort_z": 0.444, "recent_weekly_commits": 74.1, "stars_not_scored": 8795}
+    openalex_citation_momentum: {"status": "present", "slope": 1.3333120797239566, "cohort_z": 1.446, "total_citations": 796, "by_year": {"2026": 375, "2025": 330, "2024": 69, "2023": 22}, "proxy": "Orbit (the predecessor framework that became Isaac Lab)"}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 ---
 
 # Isaac Lab
 
-Evidaxis measures **Isaac Lab** on methodology m5. Momentum 60.5/100; 2 axes present, 1 axes converging.
+Evidaxis measures **Isaac Lab** on methodology m5. Momentum 61.8/100; 2 axes present, 1 axes converging.
