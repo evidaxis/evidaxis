@@ -94,3 +94,15 @@ def test_missing_accounts_file_leaves_user_types(tmp_path):
         assert entry["owner_type"] == "User"
         assert "github_owner_type" not in entry
         assert "publication_basis" not in entry
+
+
+def test_organization_account_login_has_no_user_rows():
+    """Tripwire: an Organization entry is exempt only while no User owns a row under its login."""
+    raw = json.loads((REPO / "etl" / "owner_types.json").read_text(encoding="utf-8"))["repos"]
+    for login, meta in _accounts().items():
+        if not _is_org_account(meta):
+            continue
+        assert meta["login_now_held_by"]["github_owner_type"] == "Organization"
+        for stored, entry in raw.items():
+            if entry["full_name"].split("/")[0].lower() == login:
+                assert entry["owner_type"] == "Organization", stored
