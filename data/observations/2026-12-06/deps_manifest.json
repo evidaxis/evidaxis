@@ -1,0 +1,16 @@
+{
+  "collector_version": "t2_deps_m2",
+  "captured_at": "2026-12-06T16:58:49Z",
+  "date": "2026-12-06",
+  "period": "2026-w49",
+  "entity_count": 6694,
+  "matched": 1364,
+  "unmatched": 4806,
+  "fetch_errors": 0,
+  "pins_broken": 0,
+  "versions_pending": 524,
+  "new_pins": 0,
+  "observations_sha256": "eb9ad21e042ecf5ae21eb66bfda171965b16372bb914efd4418ea332c214cc30",
+  "signal": "deps_dev_dependents (R0/adoption: how many packages depend on this system)",
+  "note": "TYPE-2 point-in-time via live deps.dev REST; additive, NOT scored, person-free; identity pinned in data/deps_id_map.json."
+}

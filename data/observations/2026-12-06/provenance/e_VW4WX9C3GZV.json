@@ -1,0 +1,32 @@
+{
+  "watchers_count": 919,
+  "language": "Go",
+  "network_count": 221,
+  "id": 761580012,
+  "name": "lws",
+  "topics": [
+    "llm-inference",
+    "sig-apps"
+  ],
+  "homepage": "https://lws.sigs.k8s.io",
+  "visibility": "public",
+  "description": "LeaderWorkerSet & DisaggregatedSet: Kubernetes APIs for Distributed and Disaggregated AI Serving",
+  "disabled": false,
+  "stargazers_count": 919,
+  "pushed_at": "2026-12-05T15:22:18Z",
+  "archived": false,
+  "full_name": "kubernetes-sigs/lws",
+  "size": 33267,
+  "subscribers_count": 11,
+  "private": false,
+  "default_branch": "main",
+  "open_issues_count": 58,
+  "forks_count": 221,
+  "updated_at": "2026-12-04T02:01:43Z",
+  "fork": false,
+  "created_at": "2024-02-22T05:07:17Z",
+  "node_id": "R_kgDOLWTJ7A",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

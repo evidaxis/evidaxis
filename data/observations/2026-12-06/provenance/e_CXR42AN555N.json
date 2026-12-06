@@ -1,0 +1,32 @@
+{
+  "watchers_count": 663,
+  "language": "Java",
+  "network_count": 48,
+  "id": 688398456,
+  "name": "ai-dial-core",
+  "topics": [
+    "ai-dial",
+    "llm"
+  ],
+  "homepage": "https://dialx.ai",
+  "visibility": "public",
+  "description": "The main component of AI DIAL, which provides unified API to different chat completion and embedding models, assistants, and applications",
+  "disabled": false,
+  "stargazers_count": 663,
+  "pushed_at": "2026-12-05T12:47:51Z",
+  "archived": false,
+  "full_name": "epam/ai-dial-core",
+  "size": 17505,
+  "subscribers_count": 19,
+  "private": false,
+  "default_branch": "development",
+  "open_issues_count": 170,
+  "forks_count": 48,
+  "updated_at": "2026-12-02T14:05:59Z",
+  "fork": false,
+  "created_at": "2023-09-07T09:10:27Z",
+  "node_id": "R_kgDOKQggeA",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
