@@ -20,13 +20,17 @@ on:
       - "taxonomy/**"
       - "redirects.yaml"
       - "scripts/**"
+      - "etl/**"
       - ".github/workflows/web-ci.yml"
+  # A pull request that changed only etl/ (owner classification) did not build the site on 2026-12-05; deploy-web already watches etl/.
   pull_request:
     paths:
       - "web/**"
       - "methodology/**"
       - "data/**"
       - "taxonomy/**"
+      - "scripts/**"
+      - "etl/**"
   workflow_dispatch:
 
 jobs:
