@@ -7,7 +7,8 @@
   "census_2026-08": "2026-09-01: activation tranche of 11 members (policy: max(10, 6% of live cards), forward queue then backlog)",
   "census_2026-09": "2026-09-20: activation tranche of 5705 members (policy: max(10, 6% of live cards), forward queue then backlog)",
   "census_2026-10": "2026-10-05: activation tranche of 408 members (policy: max(10, 6% of live cards), forward queue then backlog)",
-  "census_2026-11": "2026-11-02: activation tranche of 403 members (policy: max(10, 6% of live cards), forward queue then backlog)"
+  "census_2026-11": "2026-11-02: activation tranche of 403 members (policy: max(10, 6% of live cards), forward queue then backlog)",
+  "census_2026-12": "2026-12-07: activation tranche of 533 members (policy: max(10, 6% of live cards), forward queue then backlog)"
  },
  "domain": {
   "slug": "ai",
@@ -60498,6 +60499,4803 @@
      "homepage": "https://github.com/google-deepmind/ferminet",
      "openalex_work_ids": [],
      "note": "Admitted by AI-v1 census 2026-11; axis-2 unresolved."
+    },
+    {
+     "github_repo": "garrytan/gstack",
+     "entity_type": "repo",
+     "repo_id": 1179264259,
+     "name": "gstack",
+     "homepage": "https://github.com/garrytan/gstack",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ruvnet/RuView",
+     "entity_type": "repo",
+     "repo_id": 997737944,
+     "name": "RuView",
+     "homepage": "https://github.com/ruvnet/RuView",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "JustVugg/colibri",
+     "entity_type": "repo",
+     "repo_id": 1286080397,
+     "name": "colibri",
+     "homepage": "https://github.com/JustVugg/colibri",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "gogs/gogs",
+     "entity_type": "repo",
+     "repo_id": 16752620,
+     "name": "gogs",
+     "homepage": "https://github.com/gogs/gogs",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "alchaincyf/nuwa-skill",
+     "entity_type": "repo",
+     "repo_id": 1201730379,
+     "name": "nuwa-skill",
+     "homepage": "https://github.com/alchaincyf/nuwa-skill",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "TheAlgorithms/C-Plus-Plus",
+     "entity_type": "repo",
+     "repo_id": 63477612,
+     "name": "C-Plus-Plus",
+     "homepage": "https://github.com/TheAlgorithms/C-Plus-Plus",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "davila7/claude-code-templates",
+     "entity_type": "repo",
+     "repo_id": 1013480284,
+     "name": "claude-code-templates",
+     "homepage": "https://github.com/davila7/claude-code-templates",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Fincept-Corporation/FinceptTerminal",
+     "entity_type": "repo",
+     "repo_id": 849406496,
+     "name": "FinceptTerminal",
+     "homepage": "https://github.com/Fincept-Corporation/FinceptTerminal",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "BaaRai/ARTEX",
+     "entity_type": "repo",
+     "repo_id": 1410961834,
+     "name": "ARTEX",
+     "homepage": "https://github.com/BaaRai/ARTEX",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "atuinsh/atuin",
+     "entity_type": "repo",
+     "repo_id": 301244405,
+     "name": "atuin",
+     "homepage": "https://github.com/atuinsh/atuin",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "feder-cr/Jobs_Applier_AI_Agent",
+     "entity_type": "repo",
+     "repo_id": 837911756,
+     "name": "Jobs_Applier_AI_Agent",
+     "homepage": "https://github.com/feder-cr/Jobs_Applier_AI_Agent",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "vercel/turborepo",
+     "entity_type": "repo",
+     "repo_id": 413918947,
+     "name": "turborepo",
+     "homepage": "https://github.com/vercel/turborepo",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "czlonkowski/n8n-mcp",
+     "entity_type": "repo",
+     "repo_id": 997890921,
+     "name": "n8n-mcp",
+     "homepage": "https://github.com/czlonkowski/n8n-mcp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "eclipse-theia/theia",
+     "entity_type": "repo",
+     "repo_id": 83050680,
+     "name": "theia",
+     "homepage": "https://github.com/eclipse-theia/theia",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "a2ui-project/a2ui",
+     "entity_type": "repo",
+     "repo_id": 1063641074,
+     "name": "a2ui",
+     "homepage": "https://github.com/a2ui-project/a2ui",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "nexu-io/openmotion",
+     "entity_type": "repo",
+     "repo_id": 1235403234,
+     "name": "openmotion",
+     "homepage": "https://github.com/nexu-io/openmotion",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ParadevAI/Paradev",
+     "entity_type": "repo",
+     "repo_id": 1080370450,
+     "name": "Paradev",
+     "homepage": "https://github.com/ParadevAI/Paradev",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "JuneYaooo/rea-video",
+     "entity_type": "repo",
+     "repo_id": 1438661890,
+     "name": "rea-video",
+     "homepage": "https://github.com/JuneYaooo/rea-video",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "spree/spree",
+     "entity_type": "repo",
+     "repo_id": 3314,
+     "name": "spree",
+     "homepage": "https://github.com/spree/spree",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "tonhowtf/omniget",
+     "entity_type": "repo",
+     "repo_id": 1155787322,
+     "name": "omniget",
+     "homepage": "https://github.com/tonhowtf/omniget",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "e2e-inc/e2e",
+     "entity_type": "repo",
+     "repo_id": 1308631234,
+     "name": "e2e",
+     "homepage": "https://github.com/e2e-inc/e2e",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "OpenByteInc/QuantDinger",
+     "entity_type": "repo",
+     "repo_id": 1124295269,
+     "name": "QuantDinger",
+     "homepage": "https://github.com/OpenByteInc/QuantDinger",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "jacobgil/pytorch-grad-cam",
+     "entity_type": "repo",
+     "repo_id": 92983437,
+     "name": "pytorch-grad-cam",
+     "homepage": "https://github.com/jacobgil/pytorch-grad-cam",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "max-sixty/worktrunk",
+     "entity_type": "repo",
+     "repo_id": 1078528927,
+     "name": "worktrunk",
+     "homepage": "https://github.com/max-sixty/worktrunk",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "encoredev/encore",
+     "entity_type": "repo",
+     "repo_id": 339786950,
+     "name": "encore",
+     "homepage": "https://github.com/encoredev/encore",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "GoogleChrome/modern-web-guidance-src",
+     "entity_type": "repo",
+     "repo_id": 1143633223,
+     "name": "modern-web-guidance-src",
+     "homepage": "https://github.com/GoogleChrome/modern-web-guidance-src",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "wrong-nebula/sculta",
+     "entity_type": "repo",
+     "repo_id": 1481116531,
+     "name": "sculta",
+     "homepage": "https://github.com/wrong-nebula/sculta",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Edge0-AI/Edge0",
+     "entity_type": "repo",
+     "repo_id": 1361439328,
+     "name": "Edge0",
+     "homepage": "https://github.com/Edge0-AI/Edge0",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "pymupdf/PyMuPDF",
+     "entity_type": "repo",
+     "repo_id": 6105714,
+     "name": "PyMuPDF",
+     "homepage": "https://github.com/pymupdf/PyMuPDF",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "pixel-agents-hq/pixel-agents",
+     "entity_type": "repo",
+     "repo_id": 1153013870,
+     "name": "pixel-agents",
+     "homepage": "https://github.com/pixel-agents-hq/pixel-agents",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Lightricks/LTX-2",
+     "entity_type": "repo",
+     "repo_id": 1127234517,
+     "name": "LTX-2",
+     "homepage": "https://github.com/Lightricks/LTX-2",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "mutonby/openshorts",
+     "entity_type": "repo",
+     "repo_id": 1119542383,
+     "name": "openshorts",
+     "homepage": "https://github.com/mutonby/openshorts",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "mdiri-ai/SoduWork",
+     "entity_type": "repo",
+     "repo_id": 1437869585,
+     "name": "SoduWork",
+     "homepage": "https://github.com/mdiri-ai/SoduWork",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "lollipopkit/flutter_server_box",
+     "entity_type": "repo",
+     "repo_id": 405856817,
+     "name": "flutter_server_box",
+     "homepage": "https://github.com/lollipopkit/flutter_server_box",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "cookieY/Yearning",
+     "entity_type": "repo",
+     "repo_id": 107417113,
+     "name": "Yearning",
+     "homepage": "https://github.com/cookieY/Yearning",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "aimacode/aima-python",
+     "entity_type": "repo",
+     "repo_id": 50881110,
+     "name": "aima-python",
+     "homepage": "https://github.com/aimacode/aima-python",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "gosom/google-maps-scraper",
+     "entity_type": "repo",
+     "repo_id": 631285104,
+     "name": "google-maps-scraper",
+     "homepage": "https://github.com/gosom/google-maps-scraper",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "homeassistant-ai/ha-mcp",
+     "entity_type": "repo",
+     "repo_id": 1056618941,
+     "name": "ha-mcp",
+     "homepage": "https://github.com/homeassistant-ai/ha-mcp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "gepa-ai/gepa",
+     "entity_type": "repo",
+     "repo_id": 1032419366,
+     "name": "gepa",
+     "homepage": "https://github.com/gepa-ai/gepa",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "mvdctop/Movie_Data_Capture",
+     "entity_type": "repo",
+     "repo_id": 188673950,
+     "name": "Movie_Data_Capture",
+     "homepage": "https://github.com/mvdctop/Movie_Data_Capture",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "KKKKhazix/agent-autoloop",
+     "entity_type": "repo",
+     "repo_id": 1443985070,
+     "name": "agent-autoloop",
+     "homepage": "https://github.com/KKKKhazix/agent-autoloop",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "n8n-io/nod",
+     "entity_type": "repo",
+     "repo_id": 1387586059,
+     "name": "nod",
+     "homepage": "https://github.com/n8n-io/nod",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "EL4CTEO/fast-anything",
+     "entity_type": "repo",
+     "repo_id": 1466635339,
+     "name": "fast-anything",
+     "homepage": "https://github.com/EL4CTEO/fast-anything",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "outsourc-e/hermes-workspace",
+     "entity_type": "repo",
+     "repo_id": 1182887460,
+     "name": "hermes-workspace",
+     "homepage": "https://github.com/outsourc-e/hermes-workspace",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "alesha-pro/llm.asm",
+     "entity_type": "repo",
+     "repo_id": 1471422729,
+     "name": "llm.asm",
+     "homepage": "https://github.com/alesha-pro/llm.asm",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "WUBING2023/PaperSpine",
+     "entity_type": "repo",
+     "repo_id": 1241325722,
+     "name": "PaperSpine",
+     "homepage": "https://github.com/WUBING2023/PaperSpine",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "rlaope/oh-my-hermes",
+     "entity_type": "repo",
+     "repo_id": 1258301311,
+     "name": "oh-my-hermes",
+     "homepage": "https://github.com/rlaope/oh-my-hermes",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "mostlygeek/llama-swap",
+     "entity_type": "repo",
+     "repo_id": 867433720,
+     "name": "llama-swap",
+     "homepage": "https://github.com/mostlygeek/llama-swap",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Sylinko/Everywhere",
+     "entity_type": "repo",
+     "repo_id": 971243074,
+     "name": "Everywhere",
+     "homepage": "https://github.com/Sylinko/Everywhere",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "backnotprop/pstack",
+     "entity_type": "repo",
+     "repo_id": 1250835709,
+     "name": "pstack",
+     "homepage": "https://github.com/backnotprop/pstack",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "vAPI-Network/vapi-network",
+     "entity_type": "repo",
+     "repo_id": 1401744296,
+     "name": "vapi-network",
+     "homepage": "https://github.com/vAPI-Network/vapi-network",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "apache/pinot",
+     "entity_type": "repo",
+     "repo_id": 19961085,
+     "name": "pinot",
+     "homepage": "https://github.com/apache/pinot",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "nexu-io/opengame",
+     "entity_type": "repo",
+     "repo_id": 1471624301,
+     "name": "opengame",
+     "homepage": "https://github.com/nexu-io/opengame",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "expo/exact",
+     "entity_type": "repo",
+     "repo_id": 1442385098,
+     "name": "exact",
+     "homepage": "https://github.com/expo/exact",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "btraceio/btrace",
+     "entity_type": "repo",
+     "repo_id": 23439463,
+     "name": "btrace",
+     "homepage": "https://github.com/btraceio/btrace",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "microsoft/FreeHand",
+     "entity_type": "repo",
+     "repo_id": 1461163610,
+     "name": "FreeHand",
+     "homepage": "https://github.com/microsoft/FreeHand",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "chrisleekr/binance-trading-bot",
+     "entity_type": "repo",
+     "repo_id": 286488508,
+     "name": "binance-trading-bot",
+     "homepage": "https://github.com/chrisleekr/binance-trading-bot",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "fallow-rs/fallow",
+     "entity_type": "repo",
+     "repo_id": 1184090452,
+     "name": "fallow",
+     "homepage": "https://github.com/fallow-rs/fallow",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "DeadInternetStudios/100x-engineer-skill",
+     "entity_type": "repo",
+     "repo_id": 1468649172,
+     "name": "100x-engineer-skill",
+     "homepage": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "XinaTian/MROffice",
+     "entity_type": "repo",
+     "repo_id": 1453006141,
+     "name": "MROffice",
+     "homepage": "https://github.com/XinaTian/MROffice",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "nickrunning/wechat-selkies",
+     "entity_type": "repo",
+     "repo_id": 1074699914,
+     "name": "wechat-selkies",
+     "homepage": "https://github.com/nickrunning/wechat-selkies",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "dimensionalOS/dimos",
+     "entity_type": "repo",
+     "repo_id": 875378461,
+     "name": "dimos",
+     "homepage": "https://github.com/dimensionalOS/dimos",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "xxnuo/MTranServer",
+     "entity_type": "repo",
+     "repo_id": 928438232,
+     "name": "MTranServer",
+     "homepage": "https://github.com/xxnuo/MTranServer",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "INK-Q/agy-fast",
+     "entity_type": "repo",
+     "repo_id": 1463683138,
+     "name": "agy-fast",
+     "homepage": "https://github.com/INK-Q/agy-fast",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "unum-cloud/USearch",
+     "entity_type": "repo",
+     "repo_id": 605020435,
+     "name": "USearch",
+     "homepage": "https://github.com/unum-cloud/USearch",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "wquguru/cicada",
+     "entity_type": "repo",
+     "repo_id": 1441521221,
+     "name": "cicada",
+     "homepage": "https://github.com/wquguru/cicada",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "goodnight000/api-anything",
+     "entity_type": "repo",
+     "repo_id": 1390721556,
+     "name": "api-anything",
+     "homepage": "https://github.com/goodnight000/api-anything",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Paper2Poster/Paper2Poster",
+     "entity_type": "repo",
+     "repo_id": 984625191,
+     "name": "Paper2Poster",
+     "homepage": "https://github.com/Paper2Poster/Paper2Poster",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "anymorph-ai/morph-code",
+     "entity_type": "repo",
+     "repo_id": 1041176052,
+     "name": "morph-code",
+     "homepage": "https://github.com/anymorph-ai/morph-code",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "shanselman/gputaskman",
+     "entity_type": "repo",
+     "repo_id": 1443650212,
+     "name": "gputaskman",
+     "homepage": "https://github.com/shanselman/gputaskman",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "anywhere-labs/Agents-Anywhere",
+     "entity_type": "repo",
+     "repo_id": 1246211773,
+     "name": "Agents-Anywhere",
+     "homepage": "https://github.com/anywhere-labs/Agents-Anywhere",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "jesdga95/basalt",
+     "entity_type": "repo",
+     "repo_id": 1407972121,
+     "name": "basalt",
+     "homepage": "https://github.com/jesdga95/basalt",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "pierridotite/mobile-agent-testers",
+     "entity_type": "repo",
+     "repo_id": 1460452633,
+     "name": "mobile-agent-testers",
+     "homepage": "https://github.com/pierridotite/mobile-agent-testers",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "lixiaoxiao9888-create/manju-laoli-skill",
+     "entity_type": "repo",
+     "repo_id": 1334904197,
+     "name": "manju-laoli-skill",
+     "homepage": "https://github.com/lixiaoxiao9888-create/manju-laoli-skill",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "GanymedeNil/document.ai",
+     "entity_type": "repo",
+     "repo_id": 612015006,
+     "name": "document.ai",
+     "homepage": "https://github.com/GanymedeNil/document.ai",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ExplosiveCoderflome/AI-Novel-Writing-Assistant",
+     "entity_type": "repo",
+     "repo_id": 934527631,
+     "name": "AI-Novel-Writing-Assistant",
+     "homepage": "https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "opensetlabs/openset-llm",
+     "entity_type": "repo",
+     "repo_id": 1456590729,
+     "name": "openset-llm",
+     "homepage": "https://github.com/opensetlabs/openset-llm",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "t8y2/motty",
+     "entity_type": "repo",
+     "repo_id": 1429553852,
+     "name": "motty",
+     "homepage": "https://github.com/t8y2/motty",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Mangi-11/Eta",
+     "entity_type": "repo",
+     "repo_id": 1192845474,
+     "name": "Eta",
+     "homepage": "https://github.com/Mangi-11/Eta",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "iamajmeena/neonclipping",
+     "entity_type": "repo",
+     "repo_id": 1463963309,
+     "name": "neonclipping",
+     "homepage": "https://github.com/iamajmeena/neonclipping",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "haydenbleasel/ultracite",
+     "entity_type": "repo",
+     "repo_id": 471249443,
+     "name": "ultracite",
+     "homepage": "https://github.com/haydenbleasel/ultracite",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "AlphaGBM/skills",
+     "entity_type": "repo",
+     "repo_id": 1202559832,
+     "name": "skills",
+     "homepage": "https://github.com/AlphaGBM/skills",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "signerlabs/ShipSwift",
+     "entity_type": "repo",
+     "repo_id": 1116604175,
+     "name": "ShipSwift",
+     "homepage": "https://github.com/signerlabs/ShipSwift",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "liyown/ai-trend-publish",
+     "entity_type": "repo",
+     "repo_id": 916084587,
+     "name": "ai-trend-publish",
+     "homepage": "https://github.com/liyown/ai-trend-publish",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "dnote/dnote",
+     "entity_type": "repo",
+     "repo_id": 86756976,
+     "name": "dnote",
+     "homepage": "https://github.com/dnote/dnote",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "openctp/openctp",
+     "entity_type": "repo",
+     "repo_id": 393442632,
+     "name": "openctp",
+     "homepage": "https://github.com/openctp/openctp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "beilunyang/moemail",
+     "entity_type": "repo",
+     "repo_id": 896908848,
+     "name": "moemail",
+     "homepage": "https://github.com/beilunyang/moemail",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "beautifulrem/forge-neo-remi",
+     "entity_type": "repo",
+     "repo_id": 1322269767,
+     "name": "forge-neo-remi",
+     "homepage": "https://github.com/beautifulrem/forge-neo-remi",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "3641397194-wq/gpt6-Astra",
+     "entity_type": "repo",
+     "repo_id": 1337578818,
+     "name": "gpt6-Astra",
+     "homepage": "https://github.com/3641397194-wq/gpt6-Astra",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "elviscjn-cjn/antigravity-context-viewer",
+     "entity_type": "repo",
+     "repo_id": 1079825753,
+     "name": "antigravity-context-viewer",
+     "homepage": "https://github.com/elviscjn-cjn/antigravity-context-viewer",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "atuizz/posewear",
+     "entity_type": "repo",
+     "repo_id": 1440131709,
+     "name": "posewear",
+     "homepage": "https://github.com/atuizz/posewear",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "JosssphZhou/poki",
+     "entity_type": "repo",
+     "repo_id": 1447145240,
+     "name": "poki",
+     "homepage": "https://github.com/JosssphZhou/poki",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Nexting-ai/nexting",
+     "entity_type": "repo",
+     "repo_id": 1177640089,
+     "name": "nexting",
+     "homepage": "https://github.com/Nexting-ai/nexting",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Illyism/seo-skills",
+     "entity_type": "repo",
+     "repo_id": 1265359383,
+     "name": "seo-skills",
+     "homepage": "https://github.com/Illyism/seo-skills",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "FANzR-arch/Numerologist_skills",
+     "entity_type": "repo",
+     "repo_id": 1191558200,
+     "name": "Numerologist_skills",
+     "homepage": "https://github.com/FANzR-arch/Numerologist_skills",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "HKUDS/TokenWise",
+     "entity_type": "repo",
+     "repo_id": 1156879010,
+     "name": "TokenWise",
+     "homepage": "https://github.com/HKUDS/TokenWise",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Goblinmine/homelab-diagram",
+     "entity_type": "repo",
+     "repo_id": 1449349157,
+     "name": "homelab-diagram",
+     "homepage": "https://github.com/Goblinmine/homelab-diagram",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "HKUDS/Game-Anything",
+     "entity_type": "repo",
+     "repo_id": 1485412935,
+     "name": "Game-Anything",
+     "homepage": "https://github.com/HKUDS/Game-Anything",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "gitkb/meta",
+     "entity_type": "repo",
+     "repo_id": 76408906,
+     "name": "meta",
+     "homepage": "https://github.com/gitkb/meta",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "nihui/h3-ncnn-vulkan",
+     "entity_type": "repo",
+     "repo_id": 1463835167,
+     "name": "h3-ncnn-vulkan",
+     "homepage": "https://github.com/nihui/h3-ncnn-vulkan",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "nv-tlabs/vipe",
+     "entity_type": "repo",
+     "repo_id": 1035697953,
+     "name": "vipe",
+     "homepage": "https://github.com/nv-tlabs/vipe",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "agentes-chat/agentes-chat",
+     "entity_type": "repo",
+     "repo_id": 1450794567,
+     "name": "agentes-chat",
+     "homepage": "https://github.com/agentes-chat/agentes-chat",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "rynfar/meridian",
+     "entity_type": "repo",
+     "repo_id": 1138589051,
+     "name": "meridian",
+     "homepage": "https://github.com/rynfar/meridian",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "daveebbelaar/bama",
+     "entity_type": "repo",
+     "repo_id": 1431986839,
+     "name": "bama",
+     "homepage": "https://github.com/daveebbelaar/bama",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "tembo/voxl",
+     "entity_type": "repo",
+     "repo_id": 1273845951,
+     "name": "voxl",
+     "homepage": "https://github.com/tembo/voxl",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ozgrozer/ai-renamer",
+     "entity_type": "repo",
+     "repo_id": 825279449,
+     "name": "ai-renamer",
+     "homepage": "https://github.com/ozgrozer/ai-renamer",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "sol1560/Captae",
+     "entity_type": "repo",
+     "repo_id": 1473475459,
+     "name": "Captae",
+     "homepage": "https://github.com/sol1560/Captae",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "rustrak/rustrak",
+     "entity_type": "repo",
+     "repo_id": 1139727427,
+     "name": "rustrak",
+     "homepage": "https://github.com/rustrak/rustrak",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Remocn/remocn",
+     "entity_type": "repo",
+     "repo_id": 1204316823,
+     "name": "remocn",
+     "homepage": "https://github.com/Remocn/remocn",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "clipy-recorder/clipy",
+     "entity_type": "repo",
+     "repo_id": 1467736489,
+     "name": "clipy",
+     "homepage": "https://github.com/clipy-recorder/clipy",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "converge-ai-labs/agent-foundation",
+     "entity_type": "repo",
+     "repo_id": 1338394944,
+     "name": "agent-foundation",
+     "homepage": "https://github.com/converge-ai-labs/agent-foundation",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "tickmao/Novel",
+     "entity_type": "repo",
+     "repo_id": 284582964,
+     "name": "Novel",
+     "homepage": "https://github.com/tickmao/Novel",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "FareedKhan-dev/all-rl-algorithms",
+     "entity_type": "repo",
+     "repo_id": 957479413,
+     "name": "all-rl-algorithms",
+     "homepage": "https://github.com/FareedKhan-dev/all-rl-algorithms",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ai-infra-curriculum/ai-infra-engineer-learning",
+     "entity_type": "repo",
+     "repo_id": 1083330204,
+     "name": "ai-infra-engineer-learning",
+     "homepage": "https://github.com/ai-infra-curriculum/ai-infra-engineer-learning",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "TheSpaghettiDetective/obico-server",
+     "entity_type": "repo",
+     "repo_id": 163857886,
+     "name": "obico-server",
+     "homepage": "https://github.com/TheSpaghettiDetective/obico-server",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "VaneAi888/vane-gpt-image-skills",
+     "entity_type": "repo",
+     "repo_id": 1446722105,
+     "name": "vane-gpt-image-skills",
+     "homepage": "https://github.com/VaneAi888/vane-gpt-image-skills",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "john-rocky/CoreML-Models",
+     "entity_type": "repo",
+     "repo_id": 286898814,
+     "name": "CoreML-Models",
+     "homepage": "https://github.com/john-rocky/CoreML-Models",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "omonkeyz/xbox-emulator",
+     "entity_type": "repo",
+     "repo_id": 1466325515,
+     "name": "xbox-emulator",
+     "homepage": "https://github.com/omonkeyz/xbox-emulator",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "microsoft/Mage",
+     "entity_type": "repo",
+     "repo_id": 1269879658,
+     "name": "Mage",
+     "homepage": "https://github.com/microsoft/Mage",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Zleap-AI/SAG-Wiki",
+     "entity_type": "repo",
+     "repo_id": 1424484225,
+     "name": "SAG-Wiki",
+     "homepage": "https://github.com/Zleap-AI/SAG-Wiki",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "0sec-labs/0security",
+     "entity_type": "repo",
+     "repo_id": 1339271188,
+     "name": "0security",
+     "homepage": "https://github.com/0sec-labs/0security",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "libfann/fann",
+     "entity_type": "repo",
+     "repo_id": 14833195,
+     "name": "fann",
+     "homepage": "https://github.com/libfann/fann",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "metadist/synaplan",
+     "entity_type": "repo",
+     "repo_id": 957592072,
+     "name": "synaplan",
+     "homepage": "https://github.com/metadist/synaplan",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "datawhalechina/agentic-rl-lab",
+     "entity_type": "repo",
+     "repo_id": 1290768088,
+     "name": "agentic-rl-lab",
+     "homepage": "https://github.com/datawhalechina/agentic-rl-lab",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "snap-stanford/memorilla",
+     "entity_type": "repo",
+     "repo_id": 1277594775,
+     "name": "memorilla",
+     "homepage": "https://github.com/snap-stanford/memorilla",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Nimbleway/webrouter",
+     "entity_type": "repo",
+     "repo_id": 1410855623,
+     "name": "webrouter",
+     "homepage": "https://github.com/Nimbleway/webrouter",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ffroliva/gflow-cli",
+     "entity_type": "repo",
+     "repo_id": 1233956613,
+     "name": "gflow-cli",
+     "homepage": "https://github.com/ffroliva/gflow-cli",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "haolpku/Omni-Edu",
+     "entity_type": "repo",
+     "repo_id": 1371661280,
+     "name": "Omni-Edu",
+     "homepage": "https://github.com/haolpku/Omni-Edu",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Dpro-at/Girru",
+     "entity_type": "repo",
+     "repo_id": 993148803,
+     "name": "Girru",
+     "homepage": "https://github.com/Dpro-at/Girru",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ZFTurbo/Music-Source-Separation-Training",
+     "entity_type": "repo",
+     "repo_id": 715096001,
+     "name": "Music-Source-Separation-Training",
+     "homepage": "https://github.com/ZFTurbo/Music-Source-Separation-Training",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "willmiao/ComfyUI-Lora-Manager",
+     "entity_type": "repo",
+     "repo_id": 922873328,
+     "name": "ComfyUI-Lora-Manager",
+     "homepage": "https://github.com/willmiao/ComfyUI-Lora-Manager",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "RunanywhereAI/trnrt",
+     "entity_type": "repo",
+     "repo_id": 1440096236,
+     "name": "trnrt",
+     "homepage": "https://github.com/RunanywhereAI/trnrt",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "mohitagw15856/pm-claude-skills",
+     "entity_type": "repo",
+     "repo_id": 1144946140,
+     "name": "pm-claude-skills",
+     "homepage": "https://github.com/mohitagw15856/pm-claude-skills",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Neywa-Labs/nativ",
+     "entity_type": "repo",
+     "repo_id": 1306758289,
+     "name": "nativ",
+     "homepage": "https://github.com/Neywa-Labs/nativ",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "aimacode/aima-java",
+     "entity_type": "repo",
+     "repo_id": 32103526,
+     "name": "aima-java",
+     "homepage": "https://github.com/aimacode/aima-java",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ant-research/4DAnyone",
+     "entity_type": "repo",
+     "repo_id": 1329561971,
+     "name": "4DAnyone",
+     "homepage": "https://github.com/ant-research/4DAnyone",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "xalgorix/xalgorix",
+     "entity_type": "repo",
+     "repo_id": 1180642359,
+     "name": "xalgorix",
+     "homepage": "https://github.com/xalgorix/xalgorix",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "microsoft/waza",
+     "entity_type": "repo",
+     "repo_id": 1168847385,
+     "name": "waza",
+     "homepage": "https://github.com/microsoft/waza",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "octotools/octotools",
+     "entity_type": "repo",
+     "repo_id": 933392619,
+     "name": "octotools",
+     "homepage": "https://github.com/octotools/octotools",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "BoardUI/boardui",
+     "entity_type": "repo",
+     "repo_id": 1354117265,
+     "name": "boardui",
+     "homepage": "https://github.com/BoardUI/boardui",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "synchopate/llama-modchip",
+     "entity_type": "repo",
+     "repo_id": 1438254436,
+     "name": "llama-modchip",
+     "homepage": "https://github.com/synchopate/llama-modchip",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "CallMeGuLab/dsh-purge-safe",
+     "entity_type": "repo",
+     "repo_id": 1449581967,
+     "name": "dsh-purge-safe",
+     "homepage": "https://github.com/CallMeGuLab/dsh-purge-safe",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "datavane/tis",
+     "entity_type": "repo",
+     "repo_id": 167190269,
+     "name": "tis",
+     "homepage": "https://github.com/datavane/tis",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "OpenSenseNova/SenseNova-RoboRSI",
+     "entity_type": "repo",
+     "repo_id": 1411978943,
+     "name": "SenseNova-RoboRSI",
+     "homepage": "https://github.com/OpenSenseNova/SenseNova-RoboRSI",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ThreatDefence/agentic-attack-detections",
+     "entity_type": "repo",
+     "repo_id": 1464795219,
+     "name": "agentic-attack-detections",
+     "homepage": "https://github.com/ThreatDefence/agentic-attack-detections",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "open-gigaai/giga-world-policy",
+     "entity_type": "repo",
+     "repo_id": 1171437687,
+     "name": "giga-world-policy",
+     "homepage": "https://github.com/open-gigaai/giga-world-policy",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "expo/eas-cli",
+     "entity_type": "repo",
+     "repo_id": 287069971,
+     "name": "eas-cli",
+     "homepage": "https://github.com/expo/eas-cli",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "simpsoka/zigzag",
+     "entity_type": "repo",
+     "repo_id": 1439161577,
+     "name": "zigzag",
+     "homepage": "https://github.com/simpsoka/zigzag",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "everyinfra/everyinfra-agent-plugins",
+     "entity_type": "repo",
+     "repo_id": 1353897250,
+     "name": "everyinfra-agent-plugins",
+     "homepage": "https://github.com/everyinfra/everyinfra-agent-plugins",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Softcatala/whisper-ctranslate2",
+     "entity_type": "repo",
+     "repo_id": 615270502,
+     "name": "whisper-ctranslate2",
+     "homepage": "https://github.com/Softcatala/whisper-ctranslate2",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "CtrlSpice/otel-desktop-viewer",
+     "entity_type": "repo",
+     "repo_id": 551597207,
+     "name": "otel-desktop-viewer",
+     "homepage": "https://github.com/CtrlSpice/otel-desktop-viewer",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Dodaios/ste80-humanizer",
+     "entity_type": "repo",
+     "repo_id": 1451662178,
+     "name": "ste80-humanizer",
+     "homepage": "https://github.com/Dodaios/ste80-humanizer",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "LiveBench/LiveBench",
+     "entity_type": "repo",
+     "repo_id": 814138036,
+     "name": "LiveBench",
+     "homepage": "https://github.com/LiveBench/LiveBench",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "basementstudio/xmcp",
+     "entity_type": "repo",
+     "repo_id": 985096937,
+     "name": "xmcp",
+     "homepage": "https://github.com/basementstudio/xmcp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "reticlehq/reticle",
+     "entity_type": "repo",
+     "repo_id": 1265947881,
+     "name": "reticle",
+     "homepage": "https://github.com/reticlehq/reticle",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "heardlabs/heard",
+     "entity_type": "repo",
+     "repo_id": 1219748199,
+     "name": "heard",
+     "homepage": "https://github.com/heardlabs/heard",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "anomalyco/browse",
+     "entity_type": "repo",
+     "repo_id": 1435849068,
+     "name": "browse",
+     "homepage": "https://github.com/anomalyco/browse",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "onnx/onnx-tensorflow",
+     "entity_type": "repo",
+     "repo_id": 105942505,
+     "name": "onnx-tensorflow",
+     "homepage": "https://github.com/onnx/onnx-tensorflow",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "huggingface/pybot",
+     "entity_type": "repo",
+     "repo_id": 1455216001,
+     "name": "pybot",
+     "homepage": "https://github.com/huggingface/pybot",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "flyl1u/fly-island",
+     "entity_type": "repo",
+     "repo_id": 1289484140,
+     "name": "fly-island",
+     "homepage": "https://github.com/flyl1u/fly-island",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "seeARMS/keystone",
+     "entity_type": "repo",
+     "repo_id": 1479797392,
+     "name": "keystone",
+     "homepage": "https://github.com/seeARMS/keystone",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "respanai/respan-gateway",
+     "entity_type": "repo",
+     "repo_id": 1386716762,
+     "name": "respan-gateway",
+     "homepage": "https://github.com/respanai/respan-gateway",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "xiaomi-research/Xiaomi-OCR-0",
+     "entity_type": "repo",
+     "repo_id": 1392566629,
+     "name": "Xiaomi-OCR-0",
+     "homepage": "https://github.com/xiaomi-research/Xiaomi-OCR-0",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "cutetailbud/ff-ruyijs",
+     "entity_type": "repo",
+     "repo_id": 1436993930,
+     "name": "ff-ruyijs",
+     "homepage": "https://github.com/cutetailbud/ff-ruyijs",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "mankidev/antialgorithm",
+     "entity_type": "repo",
+     "repo_id": 1457605310,
+     "name": "antialgorithm",
+     "homepage": "https://github.com/mankidev/antialgorithm",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "garylab/MakeMoneyWithAI",
+     "entity_type": "repo",
+     "repo_id": 951163887,
+     "name": "MakeMoneyWithAI",
+     "homepage": "https://github.com/garylab/MakeMoneyWithAI",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "mistralai/timestral",
+     "entity_type": "repo",
+     "repo_id": 1420531062,
+     "name": "timestral",
+     "homepage": "https://github.com/mistralai/timestral",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Continuum-AI-Corp/OrcaReplay",
+     "entity_type": "repo",
+     "repo_id": 1350419329,
+     "name": "OrcaReplay",
+     "homepage": "https://github.com/Continuum-AI-Corp/OrcaReplay",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "sous-labs/songe",
+     "entity_type": "repo",
+     "repo_id": 1465322684,
+     "name": "songe",
+     "homepage": "https://github.com/sous-labs/songe",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "zinggAI/zingg",
+     "entity_type": "repo",
+     "repo_id": 399775320,
+     "name": "zingg",
+     "homepage": "https://github.com/zinggAI/zingg",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "jazzenchen/agent-hud-open",
+     "entity_type": "repo",
+     "repo_id": 1429521601,
+     "name": "agent-hud-open",
+     "homepage": "https://github.com/jazzenchen/agent-hud-open",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "alexeyw/lot-map",
+     "entity_type": "repo",
+     "repo_id": 1451775929,
+     "name": "lot-map",
+     "homepage": "https://github.com/alexeyw/lot-map",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "TechyCSR/OpenCluely",
+     "entity_type": "repo",
+     "repo_id": 1032382011,
+     "name": "OpenCluely",
+     "homepage": "https://github.com/TechyCSR/OpenCluely",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "dreddnafious/thereisnospoon",
+     "entity_type": "repo",
+     "repo_id": 1195557790,
+     "name": "thereisnospoon",
+     "homepage": "https://github.com/dreddnafious/thereisnospoon",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "hyperionaidev/smolmaxxing",
+     "entity_type": "repo",
+     "repo_id": 1445286453,
+     "name": "smolmaxxing",
+     "homepage": "https://github.com/hyperionaidev/smolmaxxing",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "xoofx/ultra",
+     "entity_type": "repo",
+     "repo_id": 890279592,
+     "name": "ultra",
+     "homepage": "https://github.com/xoofx/ultra",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Zefan-Cai/R-KV",
+     "entity_type": "repo",
+     "repo_id": 992765151,
+     "name": "R-KV",
+     "homepage": "https://github.com/Zefan-Cai/R-KV",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "wici-ai/inferssd",
+     "entity_type": "repo",
+     "repo_id": 1429601047,
+     "name": "inferssd",
+     "homepage": "https://github.com/wici-ai/inferssd",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "bex-co/beancount-io",
+     "entity_type": "repo",
+     "repo_id": 300529232,
+     "name": "beancount-io",
+     "homepage": "https://github.com/bex-co/beancount-io",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "chrishayuk/larql",
+     "entity_type": "repo",
+     "repo_id": 1193168992,
+     "name": "larql",
+     "homepage": "https://github.com/chrishayuk/larql",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "flohoeller/affectui",
+     "entity_type": "repo",
+     "repo_id": 1403590652,
+     "name": "affectui",
+     "homepage": "https://github.com/flohoeller/affectui",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "everyinfra/seo-skills",
+     "entity_type": "repo",
+     "repo_id": 1393831015,
+     "name": "seo-skills",
+     "homepage": "https://github.com/everyinfra/seo-skills",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "WeWorker/WeWorker",
+     "entity_type": "repo",
+     "repo_id": 1369386589,
+     "name": "WeWorker",
+     "homepage": "https://github.com/WeWorker/WeWorker",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ccfos/huatuo",
+     "entity_type": "repo",
+     "repo_id": 1031624042,
+     "name": "huatuo",
+     "homepage": "https://github.com/ccfos/huatuo",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "DannyMac180/fable-advisor",
+     "entity_type": "repo",
+     "repo_id": 1287769478,
+     "name": "fable-advisor",
+     "homepage": "https://github.com/DannyMac180/fable-advisor",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "codepawl/crucible",
+     "entity_type": "repo",
+     "repo_id": 1410899895,
+     "name": "crucible",
+     "homepage": "https://github.com/codepawl/crucible",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "INSANE0777/Awwwards-mcp",
+     "entity_type": "repo",
+     "repo_id": 1375735725,
+     "name": "Awwwards-mcp",
+     "homepage": "https://github.com/INSANE0777/Awwwards-mcp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ChatCut-Inc/agent-plugin",
+     "entity_type": "repo",
+     "repo_id": 1280129499,
+     "name": "agent-plugin",
+     "homepage": "https://github.com/ChatCut-Inc/agent-plugin",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "openartifactsai/open-artifacts",
+     "entity_type": "repo",
+     "repo_id": 1460814476,
+     "name": "open-artifacts",
+     "homepage": "https://github.com/openartifactsai/open-artifacts",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "diivi/aseprite-mcp",
+     "entity_type": "repo",
+     "repo_id": 961156308,
+     "name": "aseprite-mcp",
+     "homepage": "https://github.com/diivi/aseprite-mcp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "herdrdev/herdr-core",
+     "entity_type": "repo",
+     "repo_id": 1422648422,
+     "name": "herdr-core",
+     "homepage": "https://github.com/herdrdev/herdr-core",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "NB-Corp/gpt-with-taste",
+     "entity_type": "repo",
+     "repo_id": 1415870680,
+     "name": "gpt-with-taste",
+     "homepage": "https://github.com/NB-Corp/gpt-with-taste",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "whaleyxbt/claude-motion",
+     "entity_type": "repo",
+     "repo_id": 1396367467,
+     "name": "claude-motion",
+     "homepage": "https://github.com/whaleyxbt/claude-motion",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "CurvineIO/curvine",
+     "entity_type": "repo",
+     "repo_id": 991109362,
+     "name": "curvine",
+     "homepage": "https://github.com/CurvineIO/curvine",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "secfoo-com/secfoo",
+     "entity_type": "repo",
+     "repo_id": 1343960452,
+     "name": "secfoo",
+     "homepage": "https://github.com/secfoo-com/secfoo",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "yuhuan-dev/antigravity-usage-monitor",
+     "entity_type": "repo",
+     "repo_id": 1417850082,
+     "name": "antigravity-usage-monitor",
+     "homepage": "https://github.com/yuhuan-dev/antigravity-usage-monitor",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "buggregator/server",
+     "entity_type": "repo",
+     "repo_id": 490708696,
+     "name": "server",
+     "homepage": "https://github.com/buggregator/server",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "thegeekyb0y/learnpython",
+     "entity_type": "repo",
+     "repo_id": 497356715,
+     "name": "learnpython",
+     "homepage": "https://github.com/thegeekyb0y/learnpython",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "SonicloudTech/mouse-mcp",
+     "entity_type": "repo",
+     "repo_id": 1426577182,
+     "name": "mouse-mcp",
+     "homepage": "https://github.com/SonicloudTech/mouse-mcp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "erkamyaman/safe-anything",
+     "entity_type": "repo",
+     "repo_id": 1467769720,
+     "name": "safe-anything",
+     "homepage": "https://github.com/erkamyaman/safe-anything",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Zaneris/passenger",
+     "entity_type": "repo",
+     "repo_id": 1414867785,
+     "name": "passenger",
+     "homepage": "https://github.com/Zaneris/passenger",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "hrynko/vue-pdf-embed",
+     "entity_type": "repo",
+     "repo_id": 370417891,
+     "name": "vue-pdf-embed",
+     "homepage": "https://github.com/hrynko/vue-pdf-embed",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "flyhero/antumi",
+     "entity_type": "repo",
+     "repo_id": 1387088139,
+     "name": "antumi",
+     "homepage": "https://github.com/flyhero/antumi",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "FareedKhan-dev/production-grade-agentic-system",
+     "entity_type": "repo",
+     "repo_id": 1118620356,
+     "name": "production-grade-agentic-system",
+     "homepage": "https://github.com/FareedKhan-dev/production-grade-agentic-system",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "fwdai/rowel",
+     "entity_type": "repo",
+     "repo_id": 194523292,
+     "name": "rowel",
+     "homepage": "https://github.com/fwdai/rowel",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "dapr/docs",
+     "entity_type": "repo",
+     "repo_id": 209614512,
+     "name": "docs",
+     "homepage": "https://github.com/dapr/docs",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Cygnux-Labs/Tracekit",
+     "entity_type": "repo",
+     "repo_id": 1389096530,
+     "name": "Tracekit",
+     "homepage": "https://github.com/Cygnux-Labs/Tracekit",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "mdpsec/bug-bounty-hunting-prompts",
+     "entity_type": "repo",
+     "repo_id": 1397088773,
+     "name": "bug-bounty-hunting-prompts",
+     "homepage": "https://github.com/mdpsec/bug-bounty-hunting-prompts",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "SXP-Simon/Panache",
+     "entity_type": "repo",
+     "repo_id": 1398152694,
+     "name": "Panache",
+     "homepage": "https://github.com/SXP-Simon/Panache",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "n4ze3m/tiny-voca",
+     "entity_type": "repo",
+     "repo_id": 1457919852,
+     "name": "tiny-voca",
+     "homepage": "https://github.com/n4ze3m/tiny-voca",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "open-net-worth-ai/open-net-worth",
+     "entity_type": "repo",
+     "repo_id": 1420862684,
+     "name": "open-net-worth",
+     "homepage": "https://github.com/open-net-worth-ai/open-net-worth",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "beautifulrem/tower",
+     "entity_type": "repo",
+     "repo_id": 1434215397,
+     "name": "tower",
+     "homepage": "https://github.com/beautifulrem/tower",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Tejas-TA/predikit",
+     "entity_type": "repo",
+     "repo_id": 1249550191,
+     "name": "predikit",
+     "homepage": "https://github.com/Tejas-TA/predikit",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "sherwinvishesh/SurrogateShield",
+     "entity_type": "repo",
+     "repo_id": 1238016350,
+     "name": "SurrogateShield",
+     "homepage": "https://github.com/sherwinvishesh/SurrogateShield",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "vstorm-co/agenticos",
+     "entity_type": "repo",
+     "repo_id": 1318197751,
+     "name": "agenticos",
+     "homepage": "https://github.com/vstorm-co/agenticos",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "fudan-generative-vision/Remory",
+     "entity_type": "repo",
+     "repo_id": 1408334244,
+     "name": "Remory",
+     "homepage": "https://github.com/fudan-generative-vision/Remory",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "sherwinvishesh/clara",
+     "entity_type": "repo",
+     "repo_id": 1473781940,
+     "name": "clara",
+     "homepage": "https://github.com/sherwinvishesh/clara",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Johnson-Durui/Companion-Space",
+     "entity_type": "repo",
+     "repo_id": 1338445797,
+     "name": "Companion-Space",
+     "homepage": "https://github.com/Johnson-Durui/Companion-Space",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "phuryn/product-engineering",
+     "entity_type": "repo",
+     "repo_id": 1438330757,
+     "name": "product-engineering",
+     "homepage": "https://github.com/phuryn/product-engineering",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "awarexone/AXguard",
+     "entity_type": "repo",
+     "repo_id": 1370275466,
+     "name": "AXguard",
+     "homepage": "https://github.com/awarexone/AXguard",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "djlint/djLint",
+     "entity_type": "repo",
+     "repo_id": 385344359,
+     "name": "djLint",
+     "homepage": "https://github.com/djlint/djLint",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ByteAsk/cli",
+     "entity_type": "repo",
+     "repo_id": 1290800000,
+     "name": "cli",
+     "homepage": "https://github.com/ByteAsk/cli",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "unbrowse-ai/unbrowse",
+     "entity_type": "repo",
+     "repo_id": 1143440578,
+     "name": "unbrowse",
+     "homepage": "https://github.com/unbrowse-ai/unbrowse",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ai-timon/timon",
+     "entity_type": "repo",
+     "repo_id": 1448553198,
+     "name": "timon",
+     "homepage": "https://github.com/ai-timon/timon",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Robbyant/lingbot-touch",
+     "entity_type": "repo",
+     "repo_id": 1451142649,
+     "name": "lingbot-touch",
+     "homepage": "https://github.com/Robbyant/lingbot-touch",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "hehehai/VoxtMini",
+     "entity_type": "repo",
+     "repo_id": 1167178106,
+     "name": "VoxtMini",
+     "homepage": "https://github.com/hehehai/VoxtMini",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "tangency-labs/fieldcraft",
+     "entity_type": "repo",
+     "repo_id": 1417656475,
+     "name": "fieldcraft",
+     "homepage": "https://github.com/tangency-labs/fieldcraft",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "genex-games/genex-desktop",
+     "entity_type": "repo",
+     "repo_id": 1402121018,
+     "name": "genex-desktop",
+     "homepage": "https://github.com/genex-games/genex-desktop",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "since2006/shell-rs",
+     "entity_type": "repo",
+     "repo_id": 1366081475,
+     "name": "shell-rs",
+     "homepage": "https://github.com/since2006/shell-rs",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "innovatorved/whisper.api",
+     "entity_type": "repo",
+     "repo_id": 677832501,
+     "name": "whisper.api",
+     "homepage": "https://github.com/innovatorved/whisper.api",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Zfinix/another",
+     "entity_type": "repo",
+     "repo_id": 1195341792,
+     "name": "another",
+     "homepage": "https://github.com/Zfinix/another",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "instavm/coderunner",
+     "entity_type": "repo",
+     "repo_id": 1006993051,
+     "name": "coderunner",
+     "homepage": "https://github.com/instavm/coderunner",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Junchao-cs/SolarWM",
+     "entity_type": "repo",
+     "repo_id": 1342101236,
+     "name": "SolarWM",
+     "homepage": "https://github.com/Junchao-cs/SolarWM",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "PrismorSec/prismor",
+     "entity_type": "repo",
+     "repo_id": 1162750276,
+     "name": "prismor",
+     "homepage": "https://github.com/PrismorSec/prismor",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ythx-101/live-panel-skill",
+     "entity_type": "repo",
+     "repo_id": 1403431984,
+     "name": "live-panel-skill",
+     "homepage": "https://github.com/ythx-101/live-panel-skill",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler",
+     "entity_type": "repo",
+     "repo_id": 1336707765,
+     "name": "Comfyui_Minimax_h3_latent_Upscaler",
+     "homepage": "https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ahmadrosid/nakama",
+     "entity_type": "repo",
+     "repo_id": 1247294715,
+     "name": "nakama",
+     "homepage": "https://github.com/ahmadrosid/nakama",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Vinay-Umrethe/heretic",
+     "entity_type": "repo",
+     "repo_id": 1102546668,
+     "name": "heretic",
+     "homepage": "https://github.com/Vinay-Umrethe/heretic",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "electricsheephq/lcm-x",
+     "entity_type": "repo",
+     "repo_id": 1333049175,
+     "name": "lcm-x",
+     "homepage": "https://github.com/electricsheephq/lcm-x",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "weavon/weavon",
+     "entity_type": "repo",
+     "repo_id": 1451867290,
+     "name": "weavon",
+     "homepage": "https://github.com/weavon/weavon",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "caiyuanhao1998/Open-DiffusionGS",
+     "entity_type": "repo",
+     "repo_id": 889730722,
+     "name": "Open-DiffusionGS",
+     "homepage": "https://github.com/caiyuanhao1998/Open-DiffusionGS",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ngocanhnckh/renderlint",
+     "entity_type": "repo",
+     "repo_id": 1433367790,
+     "name": "renderlint",
+     "homepage": "https://github.com/ngocanhnckh/renderlint",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "devvmhq/devvm",
+     "entity_type": "repo",
+     "repo_id": 1447939618,
+     "name": "devvm",
+     "homepage": "https://github.com/devvmhq/devvm",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "w01fb0ss/PiBot",
+     "entity_type": "repo",
+     "repo_id": 1466272233,
+     "name": "PiBot",
+     "homepage": "https://github.com/w01fb0ss/PiBot",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "phone-harness/mcp",
+     "entity_type": "repo",
+     "repo_id": 1430664237,
+     "name": "mcp",
+     "homepage": "https://github.com/phone-harness/mcp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "DimitriFourny/vibeOS",
+     "entity_type": "repo",
+     "repo_id": 1483184272,
+     "name": "vibeOS",
+     "homepage": "https://github.com/DimitriFourny/vibeOS",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "pullboard-dev/pullboard",
+     "entity_type": "repo",
+     "repo_id": 1408228998,
+     "name": "pullboard",
+     "homepage": "https://github.com/pullboard-dev/pullboard",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "yuan278501381/Tools3000",
+     "entity_type": "repo",
+     "repo_id": 1274193533,
+     "name": "Tools3000",
+     "homepage": "https://github.com/yuan278501381/Tools3000",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Generated-Computers/Locals",
+     "entity_type": "repo",
+     "repo_id": 1415935623,
+     "name": "Locals",
+     "homepage": "https://github.com/Generated-Computers/Locals",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "islandmed/SculptForge",
+     "entity_type": "repo",
+     "repo_id": 1427823436,
+     "name": "SculptForge",
+     "homepage": "https://github.com/islandmed/SculptForge",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "wangrongding/SuperHive",
+     "entity_type": "repo",
+     "repo_id": 688324992,
+     "name": "SuperHive",
+     "homepage": "https://github.com/wangrongding/SuperHive",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "SAOS-3624/dsh-see-now",
+     "entity_type": "repo",
+     "repo_id": 1441851226,
+     "name": "dsh-see-now",
+     "homepage": "https://github.com/SAOS-3624/dsh-see-now",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "WSK-build/DSHBox",
+     "entity_type": "repo",
+     "repo_id": 1336708336,
+     "name": "DSHBox",
+     "homepage": "https://github.com/WSK-build/DSHBox",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "SakanaAI/AI-Scientist-v3",
+     "entity_type": "repo",
+     "repo_id": 1414362482,
+     "name": "AI-Scientist-v3",
+     "homepage": "https://github.com/SakanaAI/AI-Scientist-v3",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "vercel/next-devtools-mcp",
+     "entity_type": "repo",
+     "repo_id": 1075693960,
+     "name": "next-devtools-mcp",
+     "homepage": "https://github.com/vercel/next-devtools-mcp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Playa-Cyrene/Cyrene-Agent",
+     "entity_type": "repo",
+     "repo_id": 1291503861,
+     "name": "Cyrene-Agent",
+     "homepage": "https://github.com/Playa-Cyrene/Cyrene-Agent",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "infinitary-labs/infinitary-apps",
+     "entity_type": "repo",
+     "repo_id": 1464393445,
+     "name": "infinitary-apps",
+     "homepage": "https://github.com/infinitary-labs/infinitary-apps",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "sarvarbekabdupattoyev/dictator-win",
+     "entity_type": "repo",
+     "repo_id": 1482049523,
+     "name": "dictator-win",
+     "homepage": "https://github.com/sarvarbekabdupattoyev/dictator-win",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "mimo-x/Code-Review-GPT-Gitlab",
+     "entity_type": "repo",
+     "repo_id": 707248455,
+     "name": "Code-Review-GPT-Gitlab",
+     "homepage": "https://github.com/mimo-x/Code-Review-GPT-Gitlab",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "TauricResearch/Trading-R1",
+     "entity_type": "repo",
+     "repo_id": 1056943759,
+     "name": "Trading-R1",
+     "homepage": "https://github.com/TauricResearch/Trading-R1",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "openJiuwen-ai/agent-core",
+     "entity_type": "repo",
+     "repo_id": 1167397072,
+     "name": "agent-core",
+     "homepage": "https://github.com/openJiuwen-ai/agent-core",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "datadog-labs/ephyra",
+     "entity_type": "repo",
+     "repo_id": 1422246121,
+     "name": "ephyra",
+     "homepage": "https://github.com/datadog-labs/ephyra",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "KoljaB/Linguflex",
+     "entity_type": "repo",
+     "repo_id": 649035177,
+     "name": "Linguflex",
+     "homepage": "https://github.com/KoljaB/Linguflex",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ShinMegamiBoson/lookatmyquant",
+     "entity_type": "repo",
+     "repo_id": 1441104149,
+     "name": "lookatmyquant",
+     "homepage": "https://github.com/ShinMegamiBoson/lookatmyquant",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "FareedKhan-dev/train-deepseek-r1",
+     "entity_type": "repo",
+     "repo_id": 932741577,
+     "name": "train-deepseek-r1",
+     "homepage": "https://github.com/FareedKhan-dev/train-deepseek-r1",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "zavora-ai/adk-rust",
+     "entity_type": "repo",
+     "repo_id": 1102340385,
+     "name": "adk-rust",
+     "homepage": "https://github.com/zavora-ai/adk-rust",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "chu0119/Pojun",
+     "entity_type": "repo",
+     "repo_id": 1412274511,
+     "name": "Pojun",
+     "homepage": "https://github.com/chu0119/Pojun",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "HRuiCcc/RuiC-oc-ferry",
+     "entity_type": "repo",
+     "repo_id": 1412981259,
+     "name": "RuiC-oc-ferry",
+     "homepage": "https://github.com/HRuiCcc/RuiC-oc-ferry",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "SamuelZ12/research-sources",
+     "entity_type": "repo",
+     "repo_id": 1465801358,
+     "name": "research-sources",
+     "homepage": "https://github.com/SamuelZ12/research-sources",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "gokayfem/shader-skills",
+     "entity_type": "repo",
+     "repo_id": 1275327182,
+     "name": "shader-skills",
+     "homepage": "https://github.com/gokayfem/shader-skills",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "relatedb/relate",
+     "entity_type": "repo",
+     "repo_id": 1445876569,
+     "name": "relate",
+     "homepage": "https://github.com/relatedb/relate",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "DresdenGman/QuietFrame",
+     "entity_type": "repo",
+     "repo_id": 1112843011,
+     "name": "QuietFrame",
+     "homepage": "https://github.com/DresdenGman/QuietFrame",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "MrTangLuyao/sniplite",
+     "entity_type": "repo",
+     "repo_id": 1451520438,
+     "name": "sniplite",
+     "homepage": "https://github.com/MrTangLuyao/sniplite",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "pdovhomilja/nextcrm-app",
+     "entity_type": "repo",
+     "repo_id": 663249691,
+     "name": "nextcrm-app",
+     "homepage": "https://github.com/pdovhomilja/nextcrm-app",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Endokelp/Endoplexity",
+     "entity_type": "repo",
+     "repo_id": 1334430510,
+     "name": "Endoplexity",
+     "homepage": "https://github.com/Endokelp/Endoplexity",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "strands-agents/box",
+     "entity_type": "repo",
+     "repo_id": 1402328864,
+     "name": "box",
+     "homepage": "https://github.com/strands-agents/box",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "zenvyzenshiro/zenlink",
+     "entity_type": "repo",
+     "repo_id": 1444153869,
+     "name": "zenlink",
+     "homepage": "https://github.com/zenvyzenshiro/zenlink",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "leggedrobotics/robotic_world_model",
+     "entity_type": "repo",
+     "repo_id": 1103233444,
+     "name": "robotic_world_model",
+     "homepage": "https://github.com/leggedrobotics/robotic_world_model",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "uclanlp/OpenVLHarness",
+     "entity_type": "repo",
+     "repo_id": 1420250493,
+     "name": "OpenVLHarness",
+     "homepage": "https://github.com/uclanlp/OpenVLHarness",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Root0ne/gguf-radar",
+     "entity_type": "repo",
+     "repo_id": 1474678664,
+     "name": "gguf-radar",
+     "homepage": "https://github.com/Root0ne/gguf-radar",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "margrop/wrong-notebook",
+     "entity_type": "repo",
+     "repo_id": 1424162608,
+     "name": "wrong-notebook",
+     "homepage": "https://github.com/margrop/wrong-notebook",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "100yenadmin/hermes-plan-mode",
+     "entity_type": "repo",
+     "repo_id": 1383187182,
+     "name": "hermes-plan-mode",
+     "homepage": "https://github.com/100yenadmin/hermes-plan-mode",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "kanaworksai-hue/audio-studio-mcp",
+     "entity_type": "repo",
+     "repo_id": 1424285974,
+     "name": "audio-studio-mcp",
+     "homepage": "https://github.com/kanaworksai-hue/audio-studio-mcp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "chekusu/wanman",
+     "entity_type": "repo",
+     "repo_id": 1218088263,
+     "name": "wanman",
+     "homepage": "https://github.com/chekusu/wanman",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "adventists-ai/sophon-realtime",
+     "entity_type": "repo",
+     "repo_id": 1446277821,
+     "name": "sophon-realtime",
+     "homepage": "https://github.com/adventists-ai/sophon-realtime",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Fanch-hui/agy-lab",
+     "entity_type": "repo",
+     "repo_id": 1472852514,
+     "name": "agy-lab",
+     "homepage": "https://github.com/Fanch-hui/agy-lab",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "88lin/computer-repair-skill",
+     "entity_type": "repo",
+     "repo_id": 1312519173,
+     "name": "computer-repair-skill",
+     "homepage": "https://github.com/88lin/computer-repair-skill",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Jeomon/Windows-Use",
+     "entity_type": "repo",
+     "repo_id": 1177532603,
+     "name": "Windows-Use",
+     "homepage": "https://github.com/Jeomon/Windows-Use",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "cropflre/nowen-note",
+     "entity_type": "repo",
+     "repo_id": 1155919734,
+     "name": "nowen-note",
+     "homepage": "https://github.com/cropflre/nowen-note",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "jushengzhang/robot-weight-debugging",
+     "entity_type": "repo",
+     "repo_id": 1450953914,
+     "name": "robot-weight-debugging",
+     "homepage": "https://github.com/jushengzhang/robot-weight-debugging",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "MMFoundation/OhMyShot",
+     "entity_type": "repo",
+     "repo_id": 1412044750,
+     "name": "OhMyShot",
+     "homepage": "https://github.com/MMFoundation/OhMyShot",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ericrisco/rsc-harness",
+     "entity_type": "repo",
+     "repo_id": 1254957761,
+     "name": "rsc-harness",
+     "homepage": "https://github.com/ericrisco/rsc-harness",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "hovocope135-tech/DSH-projects",
+     "entity_type": "repo",
+     "repo_id": 1461076894,
+     "name": "DSH-projects",
+     "homepage": "https://github.com/hovocope135-tech/DSH-projects",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+     "entity_type": "repo",
+     "repo_id": 1469563197,
+     "name": "BioSignal-Guided-LLM-Reinforcement-Learning",
+     "homepage": "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "patch-gg/anymove",
+     "entity_type": "repo",
+     "repo_id": 1435425970,
+     "name": "anymove",
+     "homepage": "https://github.com/patch-gg/anymove",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "mocasus/unprompted",
+     "entity_type": "repo",
+     "repo_id": 1476749632,
+     "name": "unprompted",
+     "homepage": "https://github.com/mocasus/unprompted",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "alexsergivan/kwant",
+     "entity_type": "repo",
+     "repo_id": 1430140009,
+     "name": "kwant",
+     "homepage": "https://github.com/alexsergivan/kwant",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "orwa-mahmoud/nightshift",
+     "entity_type": "repo",
+     "repo_id": 1300273081,
+     "name": "nightshift",
+     "homepage": "https://github.com/orwa-mahmoud/nightshift",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "EL4CTEO/rust-blender-mcp",
+     "entity_type": "repo",
+     "repo_id": 1482595583,
+     "name": "rust-blender-mcp",
+     "homepage": "https://github.com/EL4CTEO/rust-blender-mcp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ZhuLinsen/alphasift",
+     "entity_type": "repo",
+     "repo_id": 1208414797,
+     "name": "alphasift",
+     "homepage": "https://github.com/ZhuLinsen/alphasift",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Picovoice/speech-to-text-benchmark",
+     "entity_type": "repo",
+     "repo_id": 143492492,
+     "name": "speech-to-text-benchmark",
+     "homepage": "https://github.com/Picovoice/speech-to-text-benchmark",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Leonxlnx/tastecode",
+     "entity_type": "repo",
+     "repo_id": 1314983809,
+     "name": "tastecode",
+     "homepage": "https://github.com/Leonxlnx/tastecode",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Developing-Gamer/agent-sim",
+     "entity_type": "repo",
+     "repo_id": 1466927775,
+     "name": "agent-sim",
+     "homepage": "https://github.com/Developing-Gamer/agent-sim",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "feder-cr/invisible_playwright_mcp",
+     "entity_type": "repo",
+     "repo_id": 1396688303,
+     "name": "playwright_mcp",
+     "homepage": "https://github.com/oss-invisible/playwright_mcp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "J3n5en/voicekey",
+     "entity_type": "repo",
+     "repo_id": 1399105617,
+     "name": "voicekey",
+     "homepage": "https://github.com/J3n5en/voicekey",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "solongate/agent-security",
+     "entity_type": "repo",
+     "repo_id": 1390650682,
+     "name": "agent-security",
+     "homepage": "https://github.com/solongate/agent-security",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "iskandaryv/meetingly-ai",
+     "entity_type": "repo",
+     "repo_id": 1050705116,
+     "name": "meetingly-ai",
+     "homepage": "https://github.com/iskandaryv/meetingly-ai",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "keptinventory/kept",
+     "entity_type": "repo",
+     "repo_id": 1387755954,
+     "name": "kept",
+     "homepage": "https://github.com/keptinventory/kept",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "tang1693/KIKUmap",
+     "entity_type": "repo",
+     "repo_id": 1436650356,
+     "name": "KIKUmap",
+     "homepage": "https://github.com/tang1693/KIKUmap",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "seanbabalala/SiftGate",
+     "entity_type": "repo",
+     "repo_id": 1225649919,
+     "name": "SiftGate",
+     "homepage": "https://github.com/seanbabalala/SiftGate",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "galleonlabs/hypergrok-trading-desk",
+     "entity_type": "repo",
+     "repo_id": 1335748354,
+     "name": "hypergrok-trading-desk",
+     "homepage": "https://github.com/galleonlabs/hypergrok-trading-desk",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "y5ez3g/facadecode",
+     "entity_type": "repo",
+     "repo_id": 1414536859,
+     "name": "facadecode",
+     "homepage": "https://github.com/y5ez3g/facadecode",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Muvon/octomind",
+     "entity_type": "repo",
+     "repo_id": 994166447,
+     "name": "octomind",
+     "homepage": "https://github.com/Muvon/octomind",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "FrigadeHQ/hob",
+     "entity_type": "repo",
+     "repo_id": 1419901875,
+     "name": "hob",
+     "homepage": "https://github.com/FrigadeHQ/hob",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "aibox22/readmeX",
+     "entity_type": "repo",
+     "repo_id": 1012469602,
+     "name": "readmeX",
+     "homepage": "https://github.com/aibox22/readmeX",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "pymc-devs/pytensor",
+     "entity_type": "repo",
+     "repo_id": 561311177,
+     "name": "pytensor",
+     "homepage": "https://github.com/pymc-devs/pytensor",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "xbox/cli",
+     "entity_type": "repo",
+     "repo_id": 1428752627,
+     "name": "cli",
+     "homepage": "https://github.com/xbox/cli",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "pugarte7/spanish-top-tech-companies",
+     "entity_type": "repo",
+     "repo_id": 1346634537,
+     "name": "spanish-top-tech-companies",
+     "homepage": "https://github.com/pugarte7/spanish-top-tech-companies",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "openvetta/open-vetta",
+     "entity_type": "repo",
+     "repo_id": 1321544757,
+     "name": "open-vetta",
+     "homepage": "https://github.com/openvetta/open-vetta",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "HazAT/ultimate",
+     "entity_type": "repo",
+     "repo_id": 1400757732,
+     "name": "ultimate",
+     "homepage": "https://github.com/HazAT/ultimate",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "snchimata/tokenfold",
+     "entity_type": "repo",
+     "repo_id": 1300914405,
+     "name": "tokenfold",
+     "homepage": "https://github.com/snchimata/tokenfold",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "abacusai/abacusai-bot",
+     "entity_type": "repo",
+     "repo_id": 1365523470,
+     "name": "abacusai-bot",
+     "homepage": "https://github.com/abacusai/abacusai-bot",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "muellerberndt/cadence",
+     "entity_type": "repo",
+     "repo_id": 1360078054,
+     "name": "cadence",
+     "homepage": "https://github.com/muellerberndt/cadence",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "firecrawl/yoji",
+     "entity_type": "repo",
+     "repo_id": 1474956978,
+     "name": "yoji",
+     "homepage": "https://github.com/firecrawl/yoji",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Graphicle-AI/graphicle",
+     "entity_type": "repo",
+     "repo_id": 1418870464,
+     "name": "graphicle",
+     "homepage": "https://github.com/Graphicle-AI/graphicle",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "eisenzopf/rvoip",
+     "entity_type": "repo",
+     "repo_id": 958300303,
+     "name": "rvoip",
+     "homepage": "https://github.com/eisenzopf/rvoip",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "nyosegawa/speech.cpp",
+     "entity_type": "repo",
+     "repo_id": 1394787558,
+     "name": "speech.cpp",
+     "homepage": "https://github.com/nyosegawa/speech.cpp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "KirtiRamchandani/memory.cpp",
+     "entity_type": "repo",
+     "repo_id": 1242274559,
+     "name": "memory.cpp",
+     "homepage": "https://github.com/KirtiRamchandani/memory.cpp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "johnsonhk88/AI-Bank-Statement-Document-Automation-By-LLM-And-Personal-Finanical-Analysis-Prediction",
+     "entity_type": "repo",
+     "repo_id": 823731928,
+     "name": "AI-Bank-Statement-Document-Automation-By-LLM-And-Personal-Finanical-Analysis-Prediction",
+     "homepage": "https://github.com/johnsonhk88/AI-Bank-Statement-Document-Automation-By-LLM-And-Personal-Finanical-Analysis-Prediction",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Shyboy0499/precondition-library",
+     "entity_type": "repo",
+     "repo_id": 1368259610,
+     "name": "precondition-library",
+     "homepage": "https://github.com/Shyboy0499/precondition-library",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Renakoni/VoiceBag",
+     "entity_type": "repo",
+     "repo_id": 1457805246,
+     "name": "VoiceBag",
+     "homepage": "https://github.com/Renakoni/VoiceBag",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "locuslab/open-unlearning",
+     "entity_type": "repo",
+     "repo_id": 741543947,
+     "name": "open-unlearning",
+     "homepage": "https://github.com/locuslab/open-unlearning",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ThinkFlowLab/OpenDirector",
+     "entity_type": "repo",
+     "repo_id": 1434365270,
+     "name": "OpenDirector",
+     "homepage": "https://github.com/ThinkFlowLab/OpenDirector",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Lakonik/LakonLab",
+     "entity_type": "repo",
+     "repo_id": 1077560986,
+     "name": "LakonLab",
+     "homepage": "https://github.com/Lakonik/LakonLab",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "SAOS-3624/dsh-video-storyboard",
+     "entity_type": "repo",
+     "repo_id": 1434973188,
+     "name": "dsh-video-storyboard",
+     "homepage": "https://github.com/SAOS-3624/dsh-video-storyboard",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "huggingface/hub-docs",
+     "entity_type": "repo",
+     "repo_id": 470594388,
+     "name": "hub-docs",
+     "homepage": "https://github.com/huggingface/hub-docs",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "eclipse-theia/theia-ide",
+     "entity_type": "repo",
+     "repo_id": 272428474,
+     "name": "theia-ide",
+     "homepage": "https://github.com/eclipse-theia/theia-ide",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "NaufalRizqullah/opensource-clipping",
+     "entity_type": "repo",
+     "repo_id": 1200943022,
+     "name": "opensource-clipping",
+     "homepage": "https://github.com/NaufalRizqullah/opensource-clipping",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "citizenhicks/mobius",
+     "entity_type": "repo",
+     "repo_id": 1310992934,
+     "name": "mobius",
+     "homepage": "https://github.com/citizenhicks/mobius",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ACAne0320/Tomoru",
+     "entity_type": "repo",
+     "repo_id": 1441036567,
+     "name": "Tomoru",
+     "homepage": "https://github.com/ACAne0320/Tomoru",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ggml-org/Llama-Windows",
+     "entity_type": "repo",
+     "repo_id": 1284148484,
+     "name": "Llama-Windows",
+     "homepage": "https://github.com/ggml-org/Llama-Windows",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Soodok/Deepseek-Harness-Local-Android",
+     "entity_type": "repo",
+     "repo_id": 1347366175,
+     "name": "Deepseek-Harness-Local-Android",
+     "homepage": "https://github.com/Soodok/Deepseek-Harness-Local-Android",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "omdsh-dev/dsh-ego-browser",
+     "entity_type": "repo",
+     "repo_id": 1326394141,
+     "name": "dsh-ego-browser",
+     "homepage": "https://github.com/omdsh-dev/dsh-ego-browser",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "jiabaobei/memory-bridge",
+     "entity_type": "repo",
+     "repo_id": 1350274410,
+     "name": "memory-bridge",
+     "homepage": "https://github.com/jiabaobei/memory-bridge",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "beluga-labs/beluga",
+     "entity_type": "repo",
+     "repo_id": 1422199582,
+     "name": "beluga",
+     "homepage": "https://github.com/beluga-labs/beluga",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "dllm-labs/mojo-dllm",
+     "entity_type": "repo",
+     "repo_id": 1403753337,
+     "name": "mojo-dllm",
+     "homepage": "https://github.com/dllm-labs/mojo-dllm",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "FeatherCMS/feather",
+     "entity_type": "repo",
+     "repo_id": 268070496,
+     "name": "feather",
+     "homepage": "https://github.com/FeatherCMS/feather",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "andrewngcanton-gif/MCP-SuperAssistant-G",
+     "entity_type": "repo",
+     "repo_id": 1471018789,
+     "name": "MCP-SuperAssistant-G",
+     "homepage": "https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Kai-Jungsthoefel/SOMA",
+     "entity_type": "repo",
+     "repo_id": 1413505972,
+     "name": "SOMA",
+     "homepage": "https://github.com/Kai-Jungsthoefel/SOMA",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "wquguru/shisei",
+     "entity_type": "repo",
+     "repo_id": 1437812726,
+     "name": "shisei",
+     "homepage": "https://github.com/wquguru/shisei",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "JiangNanGenius/floe-agent",
+     "entity_type": "repo",
+     "repo_id": 1332399543,
+     "name": "floe-agent",
+     "homepage": "https://github.com/JiangNanGenius/floe-agent",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Lilpez/LPZ-Framegen",
+     "entity_type": "repo",
+     "repo_id": 1476831209,
+     "name": "LPZ-Framegen",
+     "homepage": "https://github.com/Lilpez/LPZ-Framegen",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "EL4CTEO/shrink-anything",
+     "entity_type": "repo",
+     "repo_id": 1468977659,
+     "name": "shrink-anything",
+     "homepage": "https://github.com/EL4CTEO/shrink-anything",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Alos21750/UAV-Downloader",
+     "entity_type": "repo",
+     "repo_id": 1211339792,
+     "name": "UAV-Downloader",
+     "homepage": "https://github.com/Alos21750/UAV-Downloader",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "OmniJev/Flide",
+     "entity_type": "repo",
+     "repo_id": 1432164199,
+     "name": "Flide",
+     "homepage": "https://github.com/OmniJev/Flide",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "yicheng47/runner",
+     "entity_type": "repo",
+     "repo_id": 1216634387,
+     "name": "runner",
+     "homepage": "https://github.com/yicheng47/runner",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Indras-Mirror/Xolotl",
+     "entity_type": "repo",
+     "repo_id": 1407738188,
+     "name": "Xolotl",
+     "homepage": "https://github.com/Indras-Mirror/Xolotl",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "jackson-cmd/claude-multi-desktop",
+     "entity_type": "repo",
+     "repo_id": 1459535564,
+     "name": "claude-multi-desktop",
+     "homepage": "https://github.com/jackson-cmd/claude-multi-desktop",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Juneo-Lab/decision-forge",
+     "entity_type": "repo",
+     "repo_id": 1440042844,
+     "name": "decision-forge",
+     "homepage": "https://github.com/Juneo-Lab/decision-forge",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "fahniazz/claude-shorts-skills",
+     "entity_type": "repo",
+     "repo_id": 1462467008,
+     "name": "claude-shorts-skills",
+     "homepage": "https://github.com/fahniazz/claude-shorts-skills",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ErikBjare/are-copilots-local-yet",
+     "entity_type": "repo",
+     "repo_id": 668219074,
+     "name": "are-copilots-local-yet",
+     "homepage": "https://github.com/ErikBjare/are-copilots-local-yet",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "WeftCut/WeftCut",
+     "entity_type": "repo",
+     "repo_id": 1246738326,
+     "name": "WeftCut",
+     "homepage": "https://github.com/WeftCut/WeftCut",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "bitcloud-ai/Bittune",
+     "entity_type": "repo",
+     "repo_id": 1326396952,
+     "name": "Bittune",
+     "homepage": "https://github.com/bitcloud-ai/Bittune",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "DevCop95/bugbounty-lab101",
+     "entity_type": "repo",
+     "repo_id": 1289808621,
+     "name": "bugbounty-lab101",
+     "homepage": "https://github.com/DevCop95/bugbounty-lab101",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ruvnet/open-claude-code",
+     "entity_type": "repo",
+     "repo_id": 938364389,
+     "name": "open-claude-code",
+     "homepage": "https://github.com/ruvnet/open-claude-code",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "AbubakrChan/product-launch-motion",
+     "entity_type": "repo",
+     "repo_id": 1313498910,
+     "name": "product-launch-motion",
+     "homepage": "https://github.com/AbubakrChan/product-launch-motion",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "fasouto/termaid",
+     "entity_type": "repo",
+     "repo_id": 1167686439,
+     "name": "termaid",
+     "homepage": "https://github.com/fasouto/termaid",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "anteloc/ldraw-nova",
+     "entity_type": "repo",
+     "repo_id": 1383983311,
+     "name": "ldraw-nova",
+     "homepage": "https://github.com/anteloc/ldraw-nova",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "realZillionX/InspireSkill",
+     "entity_type": "repo",
+     "repo_id": 1216352422,
+     "name": "InspireSkill",
+     "homepage": "https://github.com/realZillionX/InspireSkill",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "mrbizarro/Phosphene",
+     "entity_type": "repo",
+     "repo_id": 1224559109,
+     "name": "Phosphene",
+     "homepage": "https://github.com/mrbizarro/Phosphene",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "rsi-gear/gear",
+     "entity_type": "repo",
+     "repo_id": 1338013911,
+     "name": "gear",
+     "homepage": "https://github.com/rsi-gear/gear",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "berkantay/gpucanvas",
+     "entity_type": "repo",
+     "repo_id": 1455933518,
+     "name": "gpucanvas",
+     "homepage": "https://github.com/berkantay/gpucanvas",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "kacper-daftcode/vLLM-Moet",
+     "entity_type": "repo",
+     "repo_id": 1270576590,
+     "name": "vLLM-Moet",
+     "homepage": "https://github.com/kacper-daftcode/vLLM-Moet",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "WSL043/dsh-codex-subscription",
+     "entity_type": "repo",
+     "repo_id": 1333528857,
+     "name": "dsh-codex-subscription",
+     "homepage": "https://github.com/WSL043/dsh-codex-subscription",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "gogoymh/auto-ontology-mcp",
+     "entity_type": "repo",
+     "repo_id": 1448217653,
+     "name": "auto-ontology-mcp",
+     "homepage": "https://github.com/gogoymh/auto-ontology-mcp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "AISecurityConsortium/AIGoat",
+     "entity_type": "repo",
+     "repo_id": 1046712274,
+     "name": "AIGoat",
+     "homepage": "https://github.com/AISecurityConsortium/AIGoat",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "mutonby/agentring",
+     "entity_type": "repo",
+     "repo_id": 1431238440,
+     "name": "agentring",
+     "homepage": "https://github.com/mutonby/agentring",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "fendouai/ViralForge",
+     "entity_type": "repo",
+     "repo_id": 1453647570,
+     "name": "ViralForge",
+     "homepage": "https://github.com/fendouai/ViralForge",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "aimacode/aima-javascript",
+     "entity_type": "repo",
+     "repo_id": 53184308,
+     "name": "aima-javascript",
+     "homepage": "https://github.com/aimacode/aima-javascript",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "KnifeLemon/Droidline",
+     "entity_type": "repo",
+     "repo_id": 1408262325,
+     "name": "Droidline",
+     "homepage": "https://github.com/KnifeLemon/Droidline",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "sailry/sailry-harness",
+     "entity_type": "repo",
+     "repo_id": 1397583549,
+     "name": "sailry-harness",
+     "homepage": "https://github.com/sailry/sailry-harness",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "KenKaiii/Roamies",
+     "entity_type": "repo",
+     "repo_id": 1437539254,
+     "name": "Roamies",
+     "homepage": "https://github.com/KenKaiii/Roamies",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "0xS4N4TG/kinetograph",
+     "entity_type": "repo",
+     "repo_id": 1430606320,
+     "name": "kinetograph",
+     "homepage": "https://github.com/0xS4N4TG/kinetograph",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ziguishian/MxPage",
+     "entity_type": "repo",
+     "repo_id": 1133407153,
+     "name": "MxPage",
+     "homepage": "https://github.com/ziguishian/MxPage",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Lakonik/ComfyUI-piFlow",
+     "entity_type": "repo",
+     "repo_id": 1091598257,
+     "name": "ComfyUI-piFlow",
+     "homepage": "https://github.com/Lakonik/ComfyUI-piFlow",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "wuxiran/cc-pane",
+     "entity_type": "repo",
+     "repo_id": 1173077531,
+     "name": "cc-pane",
+     "homepage": "https://github.com/wuxiran/cc-pane",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "chaw1/datakeel",
+     "entity_type": "repo",
+     "repo_id": 1431154219,
+     "name": "datakeel",
+     "homepage": "https://github.com/chaw1/datakeel",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "gradium-ai/xn-ptts",
+     "entity_type": "repo",
+     "repo_id": 1227942455,
+     "name": "xn-ptts",
+     "homepage": "https://github.com/gradium-ai/xn-ptts",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "microsoft/bioemu2",
+     "entity_type": "repo",
+     "repo_id": 1345087843,
+     "name": "bioemu2",
+     "homepage": "https://github.com/microsoft/bioemu2",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "sitor-ai/frametell",
+     "entity_type": "repo",
+     "repo_id": 1413034949,
+     "name": "frametell",
+     "homepage": "https://github.com/sitor-ai/frametell",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "NVIDIA/structured-data-models",
+     "entity_type": "repo",
+     "repo_id": 1270387447,
+     "name": "structured-data-models",
+     "homepage": "https://github.com/NVIDIA/structured-data-models",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Cosmonapse/cosmonapse-core",
+     "entity_type": "repo",
+     "repo_id": 1250741117,
+     "name": "cosmonapse-core",
+     "homepage": "https://github.com/Cosmonapse/cosmonapse-core",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "xixihhhh/hotclip",
+     "entity_type": "repo",
+     "repo_id": 1289069066,
+     "name": "hotclip",
+     "homepage": "https://github.com/xixihhhh/hotclip",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "BinceQu/RoboHarness",
+     "entity_type": "repo",
+     "repo_id": 1408250760,
+     "name": "RoboHarness",
+     "homepage": "https://github.com/BinceQu/RoboHarness",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Vigil-SOC/vigil",
+     "entity_type": "repo",
+     "repo_id": 1181171430,
+     "name": "vigil",
+     "homepage": "https://github.com/Vigil-SOC/vigil",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "opennookorg/betterwispr",
+     "entity_type": "repo",
+     "repo_id": 1409305885,
+     "name": "betterwispr",
+     "homepage": "https://github.com/opennookorg/betterwispr",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "datamllab/OpenEBFM",
+     "entity_type": "repo",
+     "repo_id": 1378955235,
+     "name": "OpenEBFM",
+     "homepage": "https://github.com/datamllab/OpenEBFM",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "me2resh/apexyard",
+     "entity_type": "repo",
+     "repo_id": 1202072609,
+     "name": "apexyard",
+     "homepage": "https://github.com/me2resh/apexyard",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "floci-io/floci-ui",
+     "entity_type": "repo",
+     "repo_id": 1228383845,
+     "name": "floci-ui",
+     "homepage": "https://github.com/floci-io/floci-ui",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "dondai44423/bladebro",
+     "entity_type": "repo",
+     "repo_id": 1315148422,
+     "name": "bladebro",
+     "homepage": "https://github.com/dondai44423/bladebro",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "lingyuanli/MultiGen",
+     "entity_type": "repo",
+     "repo_id": 1131565769,
+     "name": "MultiGen",
+     "homepage": "https://github.com/lingyuanli/MultiGen",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "radareorg/r2ai",
+     "entity_type": "repo",
+     "repo_id": 705649405,
+     "name": "r2ai",
+     "homepage": "https://github.com/radareorg/r2ai",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "gfydfhcf/wechat-ilink-muse-bridge",
+     "entity_type": "repo",
+     "repo_id": 1426626101,
+     "name": "wechat-ilink-muse-bridge",
+     "homepage": "https://github.com/gfydfhcf/wechat-ilink-muse-bridge",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "InfiniTensor/ninetoothed",
+     "entity_type": "repo",
+     "repo_id": 833483612,
+     "name": "ninetoothed",
+     "homepage": "https://github.com/InfiniTensor/ninetoothed",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "LLM-Coding/Semantic-Anchors",
+     "entity_type": "repo",
+     "repo_id": 1093789255,
+     "name": "Semantic-Anchors",
+     "homepage": "https://github.com/LLM-Coding/Semantic-Anchors",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "briiirussell/cybersecurity-skills",
+     "entity_type": "repo",
+     "repo_id": 1180509657,
+     "name": "cybersecurity-skills",
+     "homepage": "https://github.com/briiirussell/cybersecurity-skills",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ShuaiMXu/happyhands",
+     "entity_type": "repo",
+     "repo_id": 1433266950,
+     "name": "happyhands",
+     "homepage": "https://github.com/ShuaiMXu/happyhands",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "fancyboi999/goofish-cli",
+     "entity_type": "repo",
+     "repo_id": 1217098957,
+     "name": "goofish-cli",
+     "homepage": "https://github.com/fancyboi999/goofish-cli",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "jackson-cmd/risk-aware-trading-agents",
+     "entity_type": "repo",
+     "repo_id": 1454737824,
+     "name": "risk-aware-trading-agents",
+     "homepage": "https://github.com/jackson-cmd/risk-aware-trading-agents",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "hamzafer/claude-code-mods",
+     "entity_type": "repo",
+     "repo_id": 1401760850,
+     "name": "claude-code-mods",
+     "homepage": "https://github.com/hamzafer/claude-code-mods",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Windshiftapp/windshift",
+     "entity_type": "repo",
+     "repo_id": 1116890888,
+     "name": "windshift",
+     "homepage": "https://github.com/Windshiftapp/windshift",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "agi-inc/agisdk",
+     "entity_type": "repo",
+     "repo_id": 965400943,
+     "name": "agisdk",
+     "homepage": "https://github.com/agi-inc/agisdk",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "liliang-cn/cortexdb",
+     "entity_type": "repo",
+     "repo_id": 1033618518,
+     "name": "cortexdb",
+     "homepage": "https://github.com/liliang-cn/cortexdb",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "blotato/contentskills",
+     "entity_type": "repo",
+     "repo_id": 1466778426,
+     "name": "contentskills",
+     "homepage": "https://github.com/blotato/contentskills",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "WizisCool/oh-my-cpa",
+     "entity_type": "repo",
+     "repo_id": 1367189462,
+     "name": "oh-my-cpa",
+     "homepage": "https://github.com/WizisCool/oh-my-cpa",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ysunyang4/Nexus",
+     "entity_type": "repo",
+     "repo_id": 1456652206,
+     "name": "Nexus",
+     "homepage": "https://github.com/ysunyang4/Nexus",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "mozarkai/optics-framework",
+     "entity_type": "repo",
+     "repo_id": 957803471,
+     "name": "optics-framework",
+     "homepage": "https://github.com/mozarkai/optics-framework",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "antflydb/antfly",
+     "entity_type": "repo",
+     "repo_id": 1182753977,
+     "name": "antfly",
+     "homepage": "https://github.com/antflydb/antfly",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "data-goblin/claude-code-filetree",
+     "entity_type": "repo",
+     "repo_id": 1401239862,
+     "name": "claude-code-filetree",
+     "homepage": "https://github.com/data-goblin/claude-code-filetree",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "GabrieleLozupone/kokon",
+     "entity_type": "repo",
+     "repo_id": 1410924984,
+     "name": "kokon",
+     "homepage": "https://github.com/GabrieleLozupone/kokon",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "HuangAntimony/Hoshi-Reader-Android",
+     "entity_type": "repo",
+     "repo_id": 1223703779,
+     "name": "Hoshi-Reader-Android",
+     "homepage": "https://github.com/HuangAntimony/Hoshi-Reader-Android",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Aseiel/VideoHighlighter",
+     "entity_type": "repo",
+     "repo_id": 1060352690,
+     "name": "VideoHighlighter",
+     "homepage": "https://github.com/Aseiel/VideoHighlighter",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "aerovato/operator-memory",
+     "entity_type": "repo",
+     "repo_id": 1335771179,
+     "name": "operator-memory",
+     "homepage": "https://github.com/aerovato/operator-memory",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "mobile-next/mobilewright",
+     "entity_type": "repo",
+     "repo_id": 1190481444,
+     "name": "mobilewright",
+     "homepage": "https://github.com/mobile-next/mobilewright",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Rimagination/h3lite",
+     "entity_type": "repo",
+     "repo_id": 1332799087,
+     "name": "h3lite",
+     "homepage": "https://github.com/Rimagination/h3lite",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "vercel/board",
+     "entity_type": "repo",
+     "repo_id": 1400369843,
+     "name": "board",
+     "homepage": "https://github.com/vercel/board",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "NPC-Worldwide/incognide",
+     "entity_type": "repo",
+     "repo_id": 939657163,
+     "name": "incognide",
+     "homepage": "https://github.com/NPC-Worldwide/incognide",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ahpxex/read-aware",
+     "entity_type": "repo",
+     "repo_id": 1131034396,
+     "name": "read-aware",
+     "homepage": "https://github.com/ahpxex/read-aware",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "bayshier/voicestudio-zh",
+     "entity_type": "repo",
+     "repo_id": 1351958639,
+     "name": "voicestudio-zh",
+     "homepage": "https://github.com/bayshier/voicestudio-zh",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "superserve-ai/superserve",
+     "entity_type": "repo",
+     "repo_id": 1073348308,
+     "name": "superserve",
+     "homepage": "https://github.com/superserve-ai/superserve",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "managedcode/dotnet-skills",
+     "entity_type": "repo",
+     "repo_id": 1182308005,
+     "name": "dotnet-skills",
+     "homepage": "https://github.com/managedcode/dotnet-skills",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "dineshsoudagar/local-llms-on-android",
+     "entity_type": "repo",
+     "repo_id": 977593093,
+     "name": "local-llms-on-android",
+     "homepage": "https://github.com/dineshsoudagar/local-llms-on-android",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "sidharthrajaram/walle",
+     "entity_type": "repo",
+     "repo_id": 1479882595,
+     "name": "walle",
+     "homepage": "https://github.com/sidharthrajaram/walle",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "text2future/flowix",
+     "entity_type": "repo",
+     "repo_id": 1248774202,
+     "name": "flowix",
+     "homepage": "https://github.com/text2future/flowix",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "akira-init1/ChannelTerm",
+     "entity_type": "repo",
+     "repo_id": 1342505642,
+     "name": "ChannelTerm",
+     "homepage": "https://github.com/akira-init1/ChannelTerm",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "amd/skills",
+     "entity_type": "repo",
+     "repo_id": 1204992108,
+     "name": "skills",
+     "homepage": "https://github.com/amd/skills",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "obendidi/trackflow",
+     "entity_type": "repo",
+     "repo_id": 98413813,
+     "name": "trackflow",
+     "homepage": "https://github.com/obendidi/trackflow",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "microsoft/win-dev-skills",
+     "entity_type": "repo",
+     "repo_id": 1171873526,
+     "name": "win-dev-skills",
+     "homepage": "https://github.com/microsoft/win-dev-skills",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ZeroTang05/cyber-doctor",
+     "entity_type": "repo",
+     "repo_id": 871201734,
+     "name": "cyber-doctor",
+     "homepage": "https://github.com/ZeroTang05/cyber-doctor",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "viveknaskar/everything-ai-ml",
+     "entity_type": "repo",
+     "repo_id": 896173731,
+     "name": "everything-ai-ml",
+     "homepage": "https://github.com/viveknaskar/everything-ai-ml",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Wing900/ManimCat",
+     "entity_type": "repo",
+     "repo_id": 1140286872,
+     "name": "ManimCat",
+     "homepage": "https://github.com/Wing900/ManimCat",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "jswysnemc/mark-shot",
+     "entity_type": "repo",
+     "repo_id": 1226957387,
+     "name": "mark-shot",
+     "homepage": "https://github.com/jswysnemc/mark-shot",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "crosswk/SayIt",
+     "entity_type": "repo",
+     "repo_id": 1233656840,
+     "name": "SayIt",
+     "homepage": "https://github.com/crosswk/SayIt",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "GeminiLight/SocialCoach",
+     "entity_type": "repo",
+     "repo_id": 1355710693,
+     "name": "SocialCoach",
+     "homepage": "https://github.com/GeminiLight/SocialCoach",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "eduwxyz/tucano",
+     "entity_type": "repo",
+     "repo_id": 1436596754,
+     "name": "tucano",
+     "homepage": "https://github.com/eduwxyz/tucano",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "tianjiangqiji/nova-image-studio",
+     "entity_type": "repo",
+     "repo_id": 1275718468,
+     "name": "nova-image-studio",
+     "homepage": "https://github.com/tianjiangqiji/nova-image-studio",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "AGIHunt/blurt",
+     "entity_type": "repo",
+     "repo_id": 1387233296,
+     "name": "blurt",
+     "homepage": "https://github.com/AGIHunt/blurt",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "mariagorskikh/open-instinct",
+     "entity_type": "repo",
+     "repo_id": 1403597414,
+     "name": "open-instinct",
+     "homepage": "https://github.com/mariagorskikh/open-instinct",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "leancodepl/marionette_mcp",
+     "entity_type": "repo",
+     "repo_id": 1130967478,
+     "name": "marionette_mcp",
+     "homepage": "https://github.com/leancodepl/marionette_mcp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "social-media-skills/skills",
+     "entity_type": "repo",
+     "repo_id": 1302867266,
+     "name": "skills",
+     "homepage": "https://github.com/social-media-skills/skills",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "volcano-sh/kthena",
+     "entity_type": "repo",
+     "repo_id": 979885343,
+     "name": "kthena",
+     "homepage": "https://github.com/volcano-sh/kthena",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "microsoft/conductor",
+     "entity_type": "repo",
+     "repo_id": 1148058880,
+     "name": "conductor",
+     "homepage": "https://github.com/microsoft/conductor",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "babarot/oksskolten",
+     "entity_type": "repo",
+     "repo_id": 1177564412,
+     "name": "oksskolten",
+     "homepage": "https://github.com/babarot/oksskolten",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "sysprog21/zhtw-mcp",
+     "entity_type": "repo",
+     "repo_id": 1177368329,
+     "name": "zhtw-mcp",
+     "homepage": "https://github.com/sysprog21/zhtw-mcp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "smixs/agent-second-brain",
+     "entity_type": "repo",
+     "repo_id": 1123208325,
+     "name": "agent-second-brain",
+     "homepage": "https://github.com/smixs/agent-second-brain",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ards-project/ard-spec",
+     "entity_type": "repo",
+     "repo_id": 1243739072,
+     "name": "ard-spec",
+     "homepage": "https://github.com/ards-project/ard-spec",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "agentsope/SkillAlchemy",
+     "entity_type": "repo",
+     "repo_id": 1244431440,
+     "name": "SkillAlchemy",
+     "homepage": "https://github.com/agentsope/SkillAlchemy",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "frenzymath/Danus",
+     "entity_type": "repo",
+     "repo_id": 1291688318,
+     "name": "Danus",
+     "homepage": "https://github.com/frenzymath/Danus",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "jason8745/llm-agent-trader",
+     "entity_type": "repo",
+     "repo_id": 1029874236,
+     "name": "llm-agent-trader",
+     "homepage": "https://github.com/jason8745/llm-agent-trader",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "cameronfreer/lean4-skills",
+     "entity_type": "repo",
+     "repo_id": 1078533201,
+     "name": "lean4-skills",
+     "homepage": "https://github.com/cameronfreer/lean4-skills",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "jacobaraujo7/remote_pi",
+     "entity_type": "repo",
+     "repo_id": 1246326761,
+     "name": "remote_pi",
+     "homepage": "https://github.com/jacobaraujo7/remote_pi",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "DashAISoftware/dashAI",
+     "entity_type": "repo",
+     "repo_id": 523113630,
+     "name": "dashAI",
+     "homepage": "https://github.com/DashAISoftware/dashAI",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "styler-ai/ProjectAtlas",
+     "entity_type": "repo",
+     "repo_id": 1126260775,
+     "name": "ProjectAtlas",
+     "homepage": "https://github.com/styler-ai/ProjectAtlas",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Interactive-Active-AI/NextTransformer",
+     "entity_type": "repo",
+     "repo_id": 1440630308,
+     "name": "NextTransformer",
+     "homepage": "https://github.com/Interactive-Active-AI/NextTransformer",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Sh0ckFR/Universal-Dear-ImGui-Hook",
+     "entity_type": "repo",
+     "repo_id": 233712297,
+     "name": "Universal-Dear-ImGui-Hook",
+     "homepage": "https://github.com/Sh0ckFR/Universal-Dear-ImGui-Hook",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "georghess/neurad-studio",
+     "entity_type": "repo",
+     "repo_id": 721186247,
+     "name": "neurad-studio",
+     "homepage": "https://github.com/georghess/neurad-studio",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "statelyai/agent",
+     "entity_type": "repo",
+     "repo_id": 734513626,
+     "name": "agent",
+     "homepage": "https://github.com/statelyai/agent",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "CPJKU/beat_this",
+     "entity_type": "repo",
+     "repo_id": 788455277,
+     "name": "beat_this",
+     "homepage": "https://github.com/CPJKU/beat_this",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "secondsky/sap-skills",
+     "entity_type": "repo",
+     "repo_id": 1101563390,
+     "name": "sap-skills",
+     "homepage": "https://github.com/secondsky/sap-skills",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "vllm-project/vime",
+     "entity_type": "repo",
+     "repo_id": 1235322661,
+     "name": "vime",
+     "homepage": "https://github.com/vllm-project/vime",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "simonlin1212/investment-news",
+     "entity_type": "repo",
+     "repo_id": 1282198847,
+     "name": "investment-news",
+     "homepage": "https://github.com/simonlin1212/investment-news",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "JakeATX/llamAmpere",
+     "entity_type": "repo",
+     "repo_id": 1360317755,
+     "name": "llamAmpere",
+     "homepage": "https://github.com/JakeATX/llamAmpere",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "google-ai-edge/litert-samples",
+     "entity_type": "repo",
+     "repo_id": 800245798,
+     "name": "litert-samples",
+     "homepage": "https://github.com/google-ai-edge/litert-samples",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ThunderAgent-org/ThunderAgent",
+     "entity_type": "repo",
+     "repo_id": 1045293214,
+     "name": "ThunderAgent",
+     "homepage": "https://github.com/ThunderAgent-org/ThunderAgent",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "agent-sh/agnix",
+     "entity_type": "repo",
+     "repo_id": 1146336156,
+     "name": "agnix",
+     "homepage": "https://github.com/agent-sh/agnix",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "lablup/mlxcel",
+     "entity_type": "repo",
+     "repo_id": 1146054317,
+     "name": "mlxcel",
+     "homepage": "https://github.com/lablup/mlxcel",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "NVlabs/AnyFlow",
+     "entity_type": "repo",
+     "repo_id": 1190721920,
+     "name": "AnyFlow",
+     "homepage": "https://github.com/NVlabs/AnyFlow",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "RealZST/HarnessKit",
+     "entity_type": "repo",
+     "repo_id": 1193798478,
+     "name": "HarnessKit",
+     "homepage": "https://github.com/RealZST/HarnessKit",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "thiagodmont/greeg",
+     "entity_type": "repo",
+     "repo_id": 1354138401,
+     "name": "greeg",
+     "homepage": "https://github.com/thiagodmont/greeg",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "martian56/redcell",
+     "entity_type": "repo",
+     "repo_id": 1320084226,
+     "name": "redcell",
+     "homepage": "https://github.com/martian56/redcell",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "localixai/localix-code",
+     "entity_type": "repo",
+     "repo_id": 645504035,
+     "name": "localix-code",
+     "homepage": "https://github.com/localixai/localix-code",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Merit-Systems/OpenInstinct",
+     "entity_type": "repo",
+     "repo_id": 1346252450,
+     "name": "OpenInstinct",
+     "homepage": "https://github.com/Merit-Systems/OpenInstinct",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "PapilotAI/papilot",
+     "entity_type": "repo",
+     "repo_id": 1434065609,
+     "name": "papilot",
+     "homepage": "https://github.com/PapilotAI/papilot",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "shadcn-labs/agentcn",
+     "entity_type": "repo",
+     "repo_id": 1272154998,
+     "name": "agentcn",
+     "homepage": "https://github.com/shadcn-labs/agentcn",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "cristicretu/diri",
+     "entity_type": "repo",
+     "repo_id": 1322798245,
+     "name": "diri",
+     "homepage": "https://github.com/cristicretu/diri",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "mille-okws/pestinha",
+     "entity_type": "repo",
+     "repo_id": 1442160513,
+     "name": "pestinha",
+     "homepage": "https://github.com/mille-okws/pestinha",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Windsander/ADI-Stable-Diffusion",
+     "entity_type": "repo",
+     "repo_id": 797531982,
+     "name": "ADI-Stable-Diffusion",
+     "homepage": "https://github.com/Windsander/ADI-Stable-Diffusion",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "KettuAI/Kettu",
+     "entity_type": "repo",
+     "repo_id": 1427352205,
+     "name": "Kettu",
+     "homepage": "https://github.com/KettuAI/Kettu",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "neurolib-dev/neurolib",
+     "entity_type": "repo",
+     "repo_id": 236208651,
+     "name": "neurolib",
+     "homepage": "https://github.com/neurolib-dev/neurolib",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "agent-next/polymarket-paper-trader",
+     "entity_type": "repo",
+     "repo_id": 1169648406,
+     "name": "polymarket-paper-trader",
+     "homepage": "https://github.com/agent-next/polymarket-paper-trader",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "alexturkey/voxcpm2-turkce-ses-tasarimi",
+     "entity_type": "repo",
+     "repo_id": 1430167077,
+     "name": "voxcpm2-turkce-ses-tasarimi",
+     "homepage": "https://github.com/alexturkey/voxcpm2-turkce-ses-tasarimi",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "eust-w/opengeniemaster",
+     "entity_type": "repo",
+     "repo_id": 1435635551,
+     "name": "opengeniemaster",
+     "homepage": "https://github.com/eust-w/opengeniemaster",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Aivis-Project/AivisSpeech",
+     "entity_type": "repo",
+     "repo_id": 766777821,
+     "name": "AivisSpeech",
+     "homepage": "https://github.com/Aivis-Project/AivisSpeech",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "microsoft/skills-for-copilot-studio",
+     "entity_type": "repo",
+     "repo_id": 1133715921,
+     "name": "skills-for-copilot-studio",
+     "homepage": "https://github.com/microsoft/skills-for-copilot-studio",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "microsoft/agent-host-protocol",
+     "entity_type": "repo",
+     "repo_id": 1180331571,
+     "name": "agent-host-protocol",
+     "homepage": "https://github.com/microsoft/agent-host-protocol",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "educlopez/ui-craft",
+     "entity_type": "repo",
+     "repo_id": 1186196755,
+     "name": "ui-craft",
+     "homepage": "https://github.com/educlopez/ui-craft",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "AEON-7/Qwen3.6-27B-AEON-Ultimate-Uncensored-DFlash",
+     "entity_type": "repo",
+     "repo_id": 1220690422,
+     "name": "Qwen3.6-27B-AEON-Ultimate-Uncensored-DFlash",
+     "homepage": "https://github.com/AEON-7/Qwen3.6-27B-AEON-Ultimate-Uncensored-DFlash",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "modelsphere/modelsphere",
+     "entity_type": "repo",
+     "repo_id": 1390977411,
+     "name": "modelsphere",
+     "homepage": "https://github.com/modelsphere/modelsphere",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "NVIDIA/tilus",
+     "entity_type": "repo",
+     "repo_id": 1030505915,
+     "name": "tilus",
+     "homepage": "https://github.com/NVIDIA/tilus",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "localai-org/vllm.cpp",
+     "entity_type": "repo",
+     "repo_id": 1287625631,
+     "name": "vllm.cpp",
+     "homepage": "https://github.com/localai-org/vllm.cpp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Burns1028/moa-plus",
+     "entity_type": "repo",
+     "repo_id": 1441940319,
+     "name": "moa-plus",
+     "homepage": "https://github.com/Burns1028/moa-plus",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "shanselman/sandbox-mcp",
+     "entity_type": "repo",
+     "repo_id": 1448640918,
+     "name": "sandbox-mcp",
+     "homepage": "https://github.com/shanselman/sandbox-mcp",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "llm-d/llm-d-router",
+     "entity_type": "repo",
+     "repo_id": 978078885,
+     "name": "llm-d-router",
+     "homepage": "https://github.com/llm-d/llm-d-router",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "alibaba/ROCK",
+     "entity_type": "repo",
+     "repo_id": 1091613479,
+     "name": "ROCK",
+     "homepage": "https://github.com/alibaba/ROCK",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "baby-llm/baby-agent",
+     "entity_type": "repo",
+     "repo_id": 1127587858,
+     "name": "baby-agent",
+     "homepage": "https://github.com/baby-llm/baby-agent",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "vercel-labs/screen-relay",
+     "entity_type": "repo",
+     "repo_id": 1436507514,
+     "name": "screen-relay",
+     "homepage": "https://github.com/vercel-labs/screen-relay",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Parskatt/DeDoDe",
+     "entity_type": "repo",
+     "repo_id": 668250129,
+     "name": "DeDoDe",
+     "homepage": "https://github.com/Parskatt/DeDoDe",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "bunkeriot/BunkerM",
+     "entity_type": "repo",
+     "repo_id": 932828594,
+     "name": "BunkerM",
+     "homepage": "https://github.com/bunkeriot/BunkerM",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "danjdewhurst/story-skills",
+     "entity_type": "repo",
+     "repo_id": 1156623863,
+     "name": "story-skills",
+     "homepage": "https://github.com/danjdewhurst/story-skills",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "RMA-MUN/RAGNotebook",
+     "entity_type": "repo",
+     "repo_id": 1174262723,
+     "name": "RAGNotebook",
+     "homepage": "https://github.com/RMA-MUN/RAGNotebook",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "MinaSaad1/pbi-cli",
+     "entity_type": "repo",
+     "repo_id": 1192620050,
+     "name": "pbi-cli",
+     "homepage": "https://github.com/MinaSaad1/pbi-cli",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "wenlan-app/wenlan",
+     "entity_type": "repo",
+     "repo_id": 1215417088,
+     "name": "wenlan",
+     "homepage": "https://github.com/wenlan-app/wenlan",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "corvo-technology/corvo-nfse",
+     "entity_type": "repo",
+     "repo_id": 1415765602,
+     "name": "corvo-nfse",
+     "homepage": "https://github.com/corvo-technology/corvo-nfse",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "robzolkos/LazyPi",
+     "entity_type": "repo",
+     "repo_id": 1214464768,
+     "name": "LazyPi",
+     "homepage": "https://github.com/robzolkos/LazyPi",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "getkern/kern",
+     "entity_type": "repo",
+     "repo_id": 1304895218,
+     "name": "kern",
+     "homepage": "https://github.com/getkern/kern",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Mars-Sea/dsh-commandcode-provider",
+     "entity_type": "repo",
+     "repo_id": 1334118559,
+     "name": "dsh-commandcode-provider",
+     "homepage": "https://github.com/Mars-Sea/dsh-commandcode-provider",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "mattabate/life-distributable",
+     "entity_type": "repo",
+     "repo_id": 1391654489,
+     "name": "life-distributable",
+     "homepage": "https://github.com/mattabate/life-distributable",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "akaraspt/deepsleepnet",
+     "entity_type": "repo",
+     "repo_id": 92662878,
+     "name": "deepsleepnet",
+     "homepage": "https://github.com/akaraspt/deepsleepnet",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "pengzhanbo/vuepress-theme-plume",
+     "entity_type": "repo",
+     "repo_id": 469211956,
+     "name": "vuepress-theme-plume",
+     "homepage": "https://github.com/pengzhanbo/vuepress-theme-plume",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "paulrobello/parllama",
+     "entity_type": "repo",
+     "repo_id": 818371268,
+     "name": "parllama",
+     "homepage": "https://github.com/paulrobello/parllama",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "apache/flink-agents",
+     "entity_type": "repo",
+     "repo_id": 998333654,
+     "name": "flink-agents",
+     "homepage": "https://github.com/apache/flink-agents",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "gobii-ai/gobii-platform",
+     "entity_type": "repo",
+     "repo_id": 1047462363,
+     "name": "gobii-platform",
+     "homepage": "https://github.com/gobii-ai/gobii-platform",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ahujasid/mcp-for-blender",
+     "entity_type": "repo",
+     "repo_id": 944414751,
+     "name": "mcp-for-blender",
+     "homepage": "https://github.com/ahujasid/mcp-for-blender",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Vincentwei1021/video-shotcraft",
+     "entity_type": "repo",
+     "repo_id": 1305663861,
+     "name": "video-shotcraft",
+     "homepage": "https://github.com/Vincentwei1021/video-shotcraft",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "raullenchai/Rapid-MLX",
+     "entity_type": "repo",
+     "repo_id": 1166182351,
+     "name": "Rapid-MLX",
+     "homepage": "https://github.com/raullenchai/Rapid-MLX",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "erupts/erupt",
+     "entity_type": "repo",
+     "repo_id": 295737485,
+     "name": "erupt",
+     "homepage": "https://github.com/erupts/erupt",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "JoasASantos/NeuroSploit",
+     "entity_type": "repo",
+     "repo_id": 1039350096,
+     "name": "NeuroSploit",
+     "homepage": "https://github.com/JoasASantos/NeuroSploit",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "xtreme1-io/xtreme1",
+     "entity_type": "repo",
+     "repo_id": 522563260,
+     "name": "xtreme1",
+     "homepage": "https://github.com/xtreme1-io/xtreme1",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "puppyone-ai/puppyone-cloud",
+     "entity_type": "repo",
+     "repo_id": 899663167,
+     "name": "puppyone-cloud",
+     "homepage": "https://github.com/puppyone-ai/puppyone-cloud",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "IBM/differential-privacy-library",
+     "entity_type": "repo",
+     "repo_id": 192547145,
+     "name": "differential-privacy-library",
+     "homepage": "https://github.com/IBM/differential-privacy-library",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "datagallery-ai/dataagent",
+     "entity_type": "repo",
+     "repo_id": 1273054934,
+     "name": "dataagent",
+     "homepage": "https://github.com/datagallery-ai/dataagent",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "ryanfrigo/kalshi-ai-trading-bot",
+     "entity_type": "repo",
+     "repo_id": 1026850533,
+     "name": "kalshi-ai-trading-bot",
+     "homepage": "https://github.com/ryanfrigo/kalshi-ai-trading-bot",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
+    },
+    {
+     "github_repo": "Saganaki22/ComfyUI-OmniVoice-TTS",
+     "entity_type": "repo",
+     "repo_id": 1199809660,
+     "name": "ComfyUI-OmniVoice-TTS",
+     "homepage": "https://github.com/Saganaki22/ComfyUI-OmniVoice-TTS",
+     "openalex_work_ids": [],
+     "note": "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
     }
    ]
   }

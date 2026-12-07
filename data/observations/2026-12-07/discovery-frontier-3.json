@@ -1,0 +1,3746 @@
+{
+  "v": "frontier_1",
+  "date": "2026-12-07",
+  "recorded_at": "2026-12-07T22:38:27Z",
+  "method": "AI-v1 monthly census -> weekly activation tranche (mechanical: max(10, 6% live), current stars desc)",
+  "sources": [
+    "github-search-api",
+    "github-graphql"
+  ],
+  "examined_estimate": 533,
+  "candidates_returned": 533,
+  "candidates": [
+    {
+      "repo": "garrytan/gstack",
+      "cohort": "unassigned-v1",
+      "stars": 142830,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ruvnet/RuView",
+      "cohort": "unassigned-v1",
+      "stars": 106422,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "JustVugg/colibri",
+      "cohort": "unassigned-v1",
+      "stars": 55261,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "gogs/gogs",
+      "cohort": "unassigned-v1",
+      "stars": 48036,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "alchaincyf/nuwa-skill",
+      "cohort": "unassigned-v1",
+      "stars": 39948,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "TheAlgorithms/C-Plus-Plus",
+      "cohort": "unassigned-v1",
+      "stars": 34953,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "davila7/claude-code-templates",
+      "cohort": "unassigned-v1",
+      "stars": 34889,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Fincept-Corporation/FinceptTerminal",
+      "cohort": "unassigned-v1",
+      "stars": 34594,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "BaaRai/ARTEX",
+      "cohort": "unassigned-v1",
+      "stars": 34135,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "atuinsh/atuin",
+      "cohort": "unassigned-v1",
+      "stars": 32944,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "feder-cr/Jobs_Applier_AI_Agent",
+      "cohort": "unassigned-v1",
+      "stars": 32764,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "vercel/turborepo",
+      "cohort": "unassigned-v1",
+      "stars": 31446,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "czlonkowski/n8n-mcp",
+      "cohort": "unassigned-v1",
+      "stars": 23354,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "eclipse-theia/theia",
+      "cohort": "unassigned-v1",
+      "stars": 21809,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "a2ui-project/a2ui",
+      "cohort": "unassigned-v1",
+      "stars": 19491,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "nexu-io/openmotion",
+      "cohort": "unassigned-v1",
+      "stars": 19084,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ParadevAI/Paradev",
+      "cohort": "unassigned-v1",
+      "stars": 17252,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "JuneYaooo/rea-video",
+      "cohort": "unassigned-v1",
+      "stars": 16991,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "spree/spree",
+      "cohort": "unassigned-v1",
+      "stars": 15880,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "tonhowtf/omniget",
+      "cohort": "unassigned-v1",
+      "stars": 14872,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "e2e-inc/e2e",
+      "cohort": "unassigned-v1",
+      "stars": 14866,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "OpenByteInc/QuantDinger",
+      "cohort": "unassigned-v1",
+      "stars": 14261,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "jacobgil/pytorch-grad-cam",
+      "cohort": "unassigned-v1",
+      "stars": 13025,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "max-sixty/worktrunk",
+      "cohort": "unassigned-v1",
+      "stars": 12968,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "encoredev/encore",
+      "cohort": "unassigned-v1",
+      "stars": 12785,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "GoogleChrome/modern-web-guidance-src",
+      "cohort": "unassigned-v1",
+      "stars": 12749,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "wrong-nebula/sculta",
+      "cohort": "unassigned-v1",
+      "stars": 12635,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Edge0-AI/Edge0",
+      "cohort": "unassigned-v1",
+      "stars": 11599,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "pymupdf/PyMuPDF",
+      "cohort": "unassigned-v1",
+      "stars": 11262,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "pixel-agents-hq/pixel-agents",
+      "cohort": "unassigned-v1",
+      "stars": 10604,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Lightricks/LTX-2",
+      "cohort": "unassigned-v1",
+      "stars": 10548,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "mutonby/openshorts",
+      "cohort": "unassigned-v1",
+      "stars": 10338,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "mdiri-ai/SoduWork",
+      "cohort": "unassigned-v1",
+      "stars": 10274,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "lollipopkit/flutter_server_box",
+      "cohort": "unassigned-v1",
+      "stars": 9156,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "cookieY/Yearning",
+      "cohort": "unassigned-v1",
+      "stars": 8984,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "aimacode/aima-python",
+      "cohort": "unassigned-v1",
+      "stars": 8901,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "gosom/google-maps-scraper",
+      "cohort": "unassigned-v1",
+      "stars": 8672,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "homeassistant-ai/ha-mcp",
+      "cohort": "unassigned-v1",
+      "stars": 8342,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "gepa-ai/gepa",
+      "cohort": "unassigned-v1",
+      "stars": 7729,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "mvdctop/Movie_Data_Capture",
+      "cohort": "unassigned-v1",
+      "stars": 7452,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "KKKKhazix/agent-autoloop",
+      "cohort": "unassigned-v1",
+      "stars": 7223,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "n8n-io/nod",
+      "cohort": "unassigned-v1",
+      "stars": 7097,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "EL4CTEO/fast-anything",
+      "cohort": "unassigned-v1",
+      "stars": 6950,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "outsourc-e/hermes-workspace",
+      "cohort": "unassigned-v1",
+      "stars": 6872,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "alesha-pro/llm.asm",
+      "cohort": "unassigned-v1",
+      "stars": 6566,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "WUBING2023/PaperSpine",
+      "cohort": "unassigned-v1",
+      "stars": 6520,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "rlaope/oh-my-hermes",
+      "cohort": "unassigned-v1",
+      "stars": 6461,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "mostlygeek/llama-swap",
+      "cohort": "unassigned-v1",
+      "stars": 6421,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Sylinko/Everywhere",
+      "cohort": "unassigned-v1",
+      "stars": 6392,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "backnotprop/pstack",
+      "cohort": "unassigned-v1",
+      "stars": 6339,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "vAPI-Network/vapi-network",
+      "cohort": "unassigned-v1",
+      "stars": 6286,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "apache/pinot",
+      "cohort": "unassigned-v1",
+      "stars": 6181,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "nexu-io/opengame",
+      "cohort": "unassigned-v1",
+      "stars": 6036,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "expo/exact",
+      "cohort": "unassigned-v1",
+      "stars": 6024,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "btraceio/btrace",
+      "cohort": "unassigned-v1",
+      "stars": 5995,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "microsoft/FreeHand",
+      "cohort": "unassigned-v1",
+      "stars": 5771,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "chrisleekr/binance-trading-bot",
+      "cohort": "unassigned-v1",
+      "stars": 5635,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "fallow-rs/fallow",
+      "cohort": "unassigned-v1",
+      "stars": 5471,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "DeadInternetStudios/100x-engineer-skill",
+      "cohort": "unassigned-v1",
+      "stars": 5245,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "XinaTian/MROffice",
+      "cohort": "unassigned-v1",
+      "stars": 5095,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "nickrunning/wechat-selkies",
+      "cohort": "unassigned-v1",
+      "stars": 4979,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "dimensionalOS/dimos",
+      "cohort": "unassigned-v1",
+      "stars": 4803,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "xxnuo/MTranServer",
+      "cohort": "unassigned-v1",
+      "stars": 4770,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "INK-Q/agy-fast",
+      "cohort": "unassigned-v1",
+      "stars": 4608,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "unum-cloud/USearch",
+      "cohort": "unassigned-v1",
+      "stars": 4419,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "wquguru/cicada",
+      "cohort": "unassigned-v1",
+      "stars": 4336,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "goodnight000/api-anything",
+      "cohort": "unassigned-v1",
+      "stars": 4317,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Paper2Poster/Paper2Poster",
+      "cohort": "unassigned-v1",
+      "stars": 4075,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "anymorph-ai/morph-code",
+      "cohort": "unassigned-v1",
+      "stars": 4054,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "shanselman/gputaskman",
+      "cohort": "unassigned-v1",
+      "stars": 4053,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "anywhere-labs/Agents-Anywhere",
+      "cohort": "unassigned-v1",
+      "stars": 3994,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "jesdga95/basalt",
+      "cohort": "unassigned-v1",
+      "stars": 3981,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "pierridotite/mobile-agent-testers",
+      "cohort": "unassigned-v1",
+      "stars": 3972,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "lixiaoxiao9888-create/manju-laoli-skill",
+      "cohort": "unassigned-v1",
+      "stars": 3700,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "GanymedeNil/document.ai",
+      "cohort": "unassigned-v1",
+      "stars": 3665,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ExplosiveCoderflome/AI-Novel-Writing-Assistant",
+      "cohort": "unassigned-v1",
+      "stars": 3641,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "opensetlabs/openset-llm",
+      "cohort": "unassigned-v1",
+      "stars": 3567,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "t8y2/motty",
+      "cohort": "unassigned-v1",
+      "stars": 3563,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Mangi-11/Eta",
+      "cohort": "unassigned-v1",
+      "stars": 3460,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "iamajmeena/neonclipping",
+      "cohort": "unassigned-v1",
+      "stars": 3395,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "haydenbleasel/ultracite",
+      "cohort": "unassigned-v1",
+      "stars": 3394,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "AlphaGBM/skills",
+      "cohort": "unassigned-v1",
+      "stars": 3357,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "signerlabs/ShipSwift",
+      "cohort": "unassigned-v1",
+      "stars": 3296,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "liyown/ai-trend-publish",
+      "cohort": "unassigned-v1",
+      "stars": 3280,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "dnote/dnote",
+      "cohort": "unassigned-v1",
+      "stars": 3105,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "openctp/openctp",
+      "cohort": "unassigned-v1",
+      "stars": 2999,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "beilunyang/moemail",
+      "cohort": "unassigned-v1",
+      "stars": 2849,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "beautifulrem/forge-neo-remi",
+      "cohort": "unassigned-v1",
+      "stars": 2768,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "3641397194-wq/gpt6-Astra",
+      "cohort": "unassigned-v1",
+      "stars": 2744,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "elviscjn-cjn/antigravity-context-viewer",
+      "cohort": "unassigned-v1",
+      "stars": 2720,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "atuizz/posewear",
+      "cohort": "unassigned-v1",
+      "stars": 2586,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "JosssphZhou/poki",
+      "cohort": "unassigned-v1",
+      "stars": 2494,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Nexting-ai/nexting",
+      "cohort": "unassigned-v1",
+      "stars": 2451,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Illyism/seo-skills",
+      "cohort": "unassigned-v1",
+      "stars": 2341,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "FANzR-arch/Numerologist_skills",
+      "cohort": "unassigned-v1",
+      "stars": 2304,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "HKUDS/TokenWise",
+      "cohort": "unassigned-v1",
+      "stars": 2294,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Goblinmine/homelab-diagram",
+      "cohort": "unassigned-v1",
+      "stars": 2283,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "HKUDS/Game-Anything",
+      "cohort": "unassigned-v1",
+      "stars": 2281,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "gitkb/meta",
+      "cohort": "unassigned-v1",
+      "stars": 2253,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "nihui/h3-ncnn-vulkan",
+      "cohort": "unassigned-v1",
+      "stars": 2249,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "nv-tlabs/vipe",
+      "cohort": "unassigned-v1",
+      "stars": 2238,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "agentes-chat/agentes-chat",
+      "cohort": "unassigned-v1",
+      "stars": 2237,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "rynfar/meridian",
+      "cohort": "unassigned-v1",
+      "stars": 2227,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "daveebbelaar/bama",
+      "cohort": "unassigned-v1",
+      "stars": 2195,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "tembo/voxl",
+      "cohort": "unassigned-v1",
+      "stars": 2169,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ozgrozer/ai-renamer",
+      "cohort": "unassigned-v1",
+      "stars": 2139,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "sol1560/Captae",
+      "cohort": "unassigned-v1",
+      "stars": 2138,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "rustrak/rustrak",
+      "cohort": "unassigned-v1",
+      "stars": 2124,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Remocn/remocn",
+      "cohort": "unassigned-v1",
+      "stars": 2120,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "clipy-recorder/clipy",
+      "cohort": "unassigned-v1",
+      "stars": 2111,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "converge-ai-labs/agent-foundation",
+      "cohort": "unassigned-v1",
+      "stars": 2039,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "tickmao/Novel",
+      "cohort": "unassigned-v1",
+      "stars": 2038,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "FareedKhan-dev/all-rl-algorithms",
+      "cohort": "unassigned-v1",
+      "stars": 2006,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ai-infra-curriculum/ai-infra-engineer-learning",
+      "cohort": "unassigned-v1",
+      "stars": 1948,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "TheSpaghettiDetective/obico-server",
+      "cohort": "unassigned-v1",
+      "stars": 1945,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "VaneAi888/vane-gpt-image-skills",
+      "cohort": "unassigned-v1",
+      "stars": 1940,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "john-rocky/CoreML-Models",
+      "cohort": "unassigned-v1",
+      "stars": 1904,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "omonkeyz/xbox-emulator",
+      "cohort": "unassigned-v1",
+      "stars": 1831,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "microsoft/Mage",
+      "cohort": "unassigned-v1",
+      "stars": 1813,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Zleap-AI/SAG-Wiki",
+      "cohort": "unassigned-v1",
+      "stars": 1802,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "0sec-labs/0security",
+      "cohort": "unassigned-v1",
+      "stars": 1777,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "libfann/fann",
+      "cohort": "unassigned-v1",
+      "stars": 1747,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "metadist/synaplan",
+      "cohort": "unassigned-v1",
+      "stars": 1730,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "datawhalechina/agentic-rl-lab",
+      "cohort": "unassigned-v1",
+      "stars": 1729,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "snap-stanford/memorilla",
+      "cohort": "unassigned-v1",
+      "stars": 1718,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Nimbleway/webrouter",
+      "cohort": "unassigned-v1",
+      "stars": 1713,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ffroliva/gflow-cli",
+      "cohort": "unassigned-v1",
+      "stars": 1681,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "haolpku/Omni-Edu",
+      "cohort": "unassigned-v1",
+      "stars": 1676,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Dpro-at/Girru",
+      "cohort": "unassigned-v1",
+      "stars": 1674,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ZFTurbo/Music-Source-Separation-Training",
+      "cohort": "unassigned-v1",
+      "stars": 1671,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "willmiao/ComfyUI-Lora-Manager",
+      "cohort": "unassigned-v1",
+      "stars": 1664,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "RunanywhereAI/trnrt",
+      "cohort": "unassigned-v1",
+      "stars": 1658,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "mohitagw15856/pm-claude-skills",
+      "cohort": "unassigned-v1",
+      "stars": 1651,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Neywa-Labs/nativ",
+      "cohort": "unassigned-v1",
+      "stars": 1629,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "aimacode/aima-java",
+      "cohort": "unassigned-v1",
+      "stars": 1622,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ant-research/4DAnyone",
+      "cohort": "unassigned-v1",
+      "stars": 1613,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "xalgorix/xalgorix",
+      "cohort": "unassigned-v1",
+      "stars": 1572,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "microsoft/waza",
+      "cohort": "unassigned-v1",
+      "stars": 1533,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "octotools/octotools",
+      "cohort": "unassigned-v1",
+      "stars": 1501,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "BoardUI/boardui",
+      "cohort": "unassigned-v1",
+      "stars": 1498,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "synchopate/llama-modchip",
+      "cohort": "unassigned-v1",
+      "stars": 1472,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "CallMeGuLab/dsh-purge-safe",
+      "cohort": "unassigned-v1",
+      "stars": 1472,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "datavane/tis",
+      "cohort": "unassigned-v1",
+      "stars": 1455,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "OpenSenseNova/SenseNova-RoboRSI",
+      "cohort": "unassigned-v1",
+      "stars": 1449,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ThreatDefence/agentic-attack-detections",
+      "cohort": "unassigned-v1",
+      "stars": 1432,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "open-gigaai/giga-world-policy",
+      "cohort": "unassigned-v1",
+      "stars": 1420,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "expo/eas-cli",
+      "cohort": "unassigned-v1",
+      "stars": 1403,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "simpsoka/zigzag",
+      "cohort": "unassigned-v1",
+      "stars": 1395,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "everyinfra/everyinfra-agent-plugins",
+      "cohort": "unassigned-v1",
+      "stars": 1388,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Softcatala/whisper-ctranslate2",
+      "cohort": "unassigned-v1",
+      "stars": 1379,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "CtrlSpice/otel-desktop-viewer",
+      "cohort": "unassigned-v1",
+      "stars": 1372,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Dodaios/ste80-humanizer",
+      "cohort": "unassigned-v1",
+      "stars": 1364,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "LiveBench/LiveBench",
+      "cohort": "unassigned-v1",
+      "stars": 1361,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "basementstudio/xmcp",
+      "cohort": "unassigned-v1",
+      "stars": 1358,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "reticlehq/reticle",
+      "cohort": "unassigned-v1",
+      "stars": 1351,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "heardlabs/heard",
+      "cohort": "unassigned-v1",
+      "stars": 1349,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "anomalyco/browse",
+      "cohort": "unassigned-v1",
+      "stars": 1341,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "onnx/onnx-tensorflow",
+      "cohort": "unassigned-v1",
+      "stars": 1328,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "huggingface/pybot",
+      "cohort": "unassigned-v1",
+      "stars": 1318,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "flyl1u/fly-island",
+      "cohort": "unassigned-v1",
+      "stars": 1317,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "seeARMS/keystone",
+      "cohort": "unassigned-v1",
+      "stars": 1312,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "respanai/respan-gateway",
+      "cohort": "unassigned-v1",
+      "stars": 1310,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "xiaomi-research/Xiaomi-OCR-0",
+      "cohort": "unassigned-v1",
+      "stars": 1310,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "cutetailbud/ff-ruyijs",
+      "cohort": "unassigned-v1",
+      "stars": 1306,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "mankidev/antialgorithm",
+      "cohort": "unassigned-v1",
+      "stars": 1300,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "garylab/MakeMoneyWithAI",
+      "cohort": "unassigned-v1",
+      "stars": 1296,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "mistralai/timestral",
+      "cohort": "unassigned-v1",
+      "stars": 1296,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Continuum-AI-Corp/OrcaReplay",
+      "cohort": "unassigned-v1",
+      "stars": 1287,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "sous-labs/songe",
+      "cohort": "unassigned-v1",
+      "stars": 1287,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "zinggAI/zingg",
+      "cohort": "unassigned-v1",
+      "stars": 1282,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "jazzenchen/agent-hud-open",
+      "cohort": "unassigned-v1",
+      "stars": 1274,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "alexeyw/lot-map",
+      "cohort": "unassigned-v1",
+      "stars": 1272,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "TechyCSR/OpenCluely",
+      "cohort": "unassigned-v1",
+      "stars": 1250,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "dreddnafious/thereisnospoon",
+      "cohort": "unassigned-v1",
+      "stars": 1249,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "hyperionaidev/smolmaxxing",
+      "cohort": "unassigned-v1",
+      "stars": 1226,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "xoofx/ultra",
+      "cohort": "unassigned-v1",
+      "stars": 1225,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Zefan-Cai/R-KV",
+      "cohort": "unassigned-v1",
+      "stars": 1223,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "wici-ai/inferssd",
+      "cohort": "unassigned-v1",
+      "stars": 1222,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "bex-co/beancount-io",
+      "cohort": "unassigned-v1",
+      "stars": 1217,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "chrishayuk/larql",
+      "cohort": "unassigned-v1",
+      "stars": 1200,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "flohoeller/affectui",
+      "cohort": "unassigned-v1",
+      "stars": 1171,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "everyinfra/seo-skills",
+      "cohort": "unassigned-v1",
+      "stars": 1162,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "WeWorker/WeWorker",
+      "cohort": "unassigned-v1",
+      "stars": 1159,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ccfos/huatuo",
+      "cohort": "unassigned-v1",
+      "stars": 1156,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "DannyMac180/fable-advisor",
+      "cohort": "unassigned-v1",
+      "stars": 1156,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "codepawl/crucible",
+      "cohort": "unassigned-v1",
+      "stars": 1153,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "INSANE0777/Awwwards-mcp",
+      "cohort": "unassigned-v1",
+      "stars": 1149,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ChatCut-Inc/agent-plugin",
+      "cohort": "unassigned-v1",
+      "stars": 1148,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "openartifactsai/open-artifacts",
+      "cohort": "unassigned-v1",
+      "stars": 1142,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "diivi/aseprite-mcp",
+      "cohort": "unassigned-v1",
+      "stars": 1136,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "herdrdev/herdr-core",
+      "cohort": "unassigned-v1",
+      "stars": 1132,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "NB-Corp/gpt-with-taste",
+      "cohort": "unassigned-v1",
+      "stars": 1125,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "whaleyxbt/claude-motion",
+      "cohort": "unassigned-v1",
+      "stars": 1124,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "CurvineIO/curvine",
+      "cohort": "unassigned-v1",
+      "stars": 1123,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "secfoo-com/secfoo",
+      "cohort": "unassigned-v1",
+      "stars": 1092,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "yuhuan-dev/antigravity-usage-monitor",
+      "cohort": "unassigned-v1",
+      "stars": 1092,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "buggregator/server",
+      "cohort": "unassigned-v1",
+      "stars": 1084,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "thegeekyb0y/learnpython",
+      "cohort": "unassigned-v1",
+      "stars": 1082,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "SonicloudTech/mouse-mcp",
+      "cohort": "unassigned-v1",
+      "stars": 1079,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "erkamyaman/safe-anything",
+      "cohort": "unassigned-v1",
+      "stars": 1060,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Zaneris/passenger",
+      "cohort": "unassigned-v1",
+      "stars": 1053,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "hrynko/vue-pdf-embed",
+      "cohort": "unassigned-v1",
+      "stars": 1047,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "flyhero/antumi",
+      "cohort": "unassigned-v1",
+      "stars": 1032,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "FareedKhan-dev/production-grade-agentic-system",
+      "cohort": "unassigned-v1",
+      "stars": 1029,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "fwdai/rowel",
+      "cohort": "unassigned-v1",
+      "stars": 1024,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "dapr/docs",
+      "cohort": "unassigned-v1",
+      "stars": 1015,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Cygnux-Labs/Tracekit",
+      "cohort": "unassigned-v1",
+      "stars": 1015,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "mdpsec/bug-bounty-hunting-prompts",
+      "cohort": "unassigned-v1",
+      "stars": 1015,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "SXP-Simon/Panache",
+      "cohort": "unassigned-v1",
+      "stars": 1012,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "n4ze3m/tiny-voca",
+      "cohort": "unassigned-v1",
+      "stars": 1004,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "open-net-worth-ai/open-net-worth",
+      "cohort": "unassigned-v1",
+      "stars": 994,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "beautifulrem/tower",
+      "cohort": "unassigned-v1",
+      "stars": 994,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Tejas-TA/predikit",
+      "cohort": "unassigned-v1",
+      "stars": 993,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "sherwinvishesh/SurrogateShield",
+      "cohort": "unassigned-v1",
+      "stars": 990,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "vstorm-co/agenticos",
+      "cohort": "unassigned-v1",
+      "stars": 988,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "fudan-generative-vision/Remory",
+      "cohort": "unassigned-v1",
+      "stars": 988,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "sherwinvishesh/clara",
+      "cohort": "unassigned-v1",
+      "stars": 988,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Johnson-Durui/Companion-Space",
+      "cohort": "unassigned-v1",
+      "stars": 987,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "phuryn/product-engineering",
+      "cohort": "unassigned-v1",
+      "stars": 982,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "awarexone/AXguard",
+      "cohort": "unassigned-v1",
+      "stars": 971,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "djlint/djLint",
+      "cohort": "unassigned-v1",
+      "stars": 970,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ByteAsk/cli",
+      "cohort": "unassigned-v1",
+      "stars": 967,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "unbrowse-ai/unbrowse",
+      "cohort": "unassigned-v1",
+      "stars": 965,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ai-timon/timon",
+      "cohort": "unassigned-v1",
+      "stars": 941,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Robbyant/lingbot-touch",
+      "cohort": "unassigned-v1",
+      "stars": 936,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "hehehai/VoxtMini",
+      "cohort": "unassigned-v1",
+      "stars": 932,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "tangency-labs/fieldcraft",
+      "cohort": "unassigned-v1",
+      "stars": 932,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "genex-games/genex-desktop",
+      "cohort": "unassigned-v1",
+      "stars": 931,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "since2006/shell-rs",
+      "cohort": "unassigned-v1",
+      "stars": 925,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "innovatorved/whisper.api",
+      "cohort": "unassigned-v1",
+      "stars": 916,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Zfinix/another",
+      "cohort": "unassigned-v1",
+      "stars": 911,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "instavm/coderunner",
+      "cohort": "unassigned-v1",
+      "stars": 903,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Junchao-cs/SolarWM",
+      "cohort": "unassigned-v1",
+      "stars": 902,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "PrismorSec/prismor",
+      "cohort": "unassigned-v1",
+      "stars": 886,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ythx-101/live-panel-skill",
+      "cohort": "unassigned-v1",
+      "stars": 886,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler",
+      "cohort": "unassigned-v1",
+      "stars": 884,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ahmadrosid/nakama",
+      "cohort": "unassigned-v1",
+      "stars": 881,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Vinay-Umrethe/heretic",
+      "cohort": "unassigned-v1",
+      "stars": 880,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "electricsheephq/lcm-x",
+      "cohort": "unassigned-v1",
+      "stars": 879,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "weavon/weavon",
+      "cohort": "unassigned-v1",
+      "stars": 876,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "caiyuanhao1998/Open-DiffusionGS",
+      "cohort": "unassigned-v1",
+      "stars": 875,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ngocanhnckh/renderlint",
+      "cohort": "unassigned-v1",
+      "stars": 874,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "devvmhq/devvm",
+      "cohort": "unassigned-v1",
+      "stars": 872,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "w01fb0ss/PiBot",
+      "cohort": "unassigned-v1",
+      "stars": 872,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "phone-harness/mcp",
+      "cohort": "unassigned-v1",
+      "stars": 864,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "DimitriFourny/vibeOS",
+      "cohort": "unassigned-v1",
+      "stars": 862,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "pullboard-dev/pullboard",
+      "cohort": "unassigned-v1",
+      "stars": 857,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "yuan278501381/Tools3000",
+      "cohort": "unassigned-v1",
+      "stars": 856,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Generated-Computers/Locals",
+      "cohort": "unassigned-v1",
+      "stars": 856,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "islandmed/SculptForge",
+      "cohort": "unassigned-v1",
+      "stars": 854,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "wangrongding/SuperHive",
+      "cohort": "unassigned-v1",
+      "stars": 851,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "SAOS-3624/dsh-see-now",
+      "cohort": "unassigned-v1",
+      "stars": 845,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "WSK-build/DSHBox",
+      "cohort": "unassigned-v1",
+      "stars": 840,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "SakanaAI/AI-Scientist-v3",
+      "cohort": "unassigned-v1",
+      "stars": 839,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "vercel/next-devtools-mcp",
+      "cohort": "unassigned-v1",
+      "stars": 836,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Playa-Cyrene/Cyrene-Agent",
+      "cohort": "unassigned-v1",
+      "stars": 828,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "infinitary-labs/infinitary-apps",
+      "cohort": "unassigned-v1",
+      "stars": 822,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "sarvarbekabdupattoyev/dictator-win",
+      "cohort": "unassigned-v1",
+      "stars": 819,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "mimo-x/Code-Review-GPT-Gitlab",
+      "cohort": "unassigned-v1",
+      "stars": 817,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "TauricResearch/Trading-R1",
+      "cohort": "unassigned-v1",
+      "stars": 815,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "openJiuwen-ai/agent-core",
+      "cohort": "unassigned-v1",
+      "stars": 815,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "datadog-labs/ephyra",
+      "cohort": "unassigned-v1",
+      "stars": 815,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "KoljaB/Linguflex",
+      "cohort": "unassigned-v1",
+      "stars": 812,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ShinMegamiBoson/lookatmyquant",
+      "cohort": "unassigned-v1",
+      "stars": 812,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "FareedKhan-dev/train-deepseek-r1",
+      "cohort": "unassigned-v1",
+      "stars": 811,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "zavora-ai/adk-rust",
+      "cohort": "unassigned-v1",
+      "stars": 793,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "chu0119/Pojun",
+      "cohort": "unassigned-v1",
+      "stars": 793,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "HRuiCcc/RuiC-oc-ferry",
+      "cohort": "unassigned-v1",
+      "stars": 785,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "SamuelZ12/research-sources",
+      "cohort": "unassigned-v1",
+      "stars": 778,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "gokayfem/shader-skills",
+      "cohort": "unassigned-v1",
+      "stars": 764,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "relatedb/relate",
+      "cohort": "unassigned-v1",
+      "stars": 760,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "DresdenGman/QuietFrame",
+      "cohort": "unassigned-v1",
+      "stars": 756,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "MrTangLuyao/sniplite",
+      "cohort": "unassigned-v1",
+      "stars": 752,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "pdovhomilja/nextcrm-app",
+      "cohort": "unassigned-v1",
+      "stars": 751,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Endokelp/Endoplexity",
+      "cohort": "unassigned-v1",
+      "stars": 751,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "strands-agents/box",
+      "cohort": "unassigned-v1",
+      "stars": 747,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "zenvyzenshiro/zenlink",
+      "cohort": "unassigned-v1",
+      "stars": 746,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "leggedrobotics/robotic_world_model",
+      "cohort": "unassigned-v1",
+      "stars": 745,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "uclanlp/OpenVLHarness",
+      "cohort": "unassigned-v1",
+      "stars": 745,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Root0ne/gguf-radar",
+      "cohort": "unassigned-v1",
+      "stars": 744,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "margrop/wrong-notebook",
+      "cohort": "unassigned-v1",
+      "stars": 740,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "100yenadmin/hermes-plan-mode",
+      "cohort": "unassigned-v1",
+      "stars": 738,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "kanaworksai-hue/audio-studio-mcp",
+      "cohort": "unassigned-v1",
+      "stars": 738,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "chekusu/wanman",
+      "cohort": "unassigned-v1",
+      "stars": 732,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "adventists-ai/sophon-realtime",
+      "cohort": "unassigned-v1",
+      "stars": 731,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Fanch-hui/agy-lab",
+      "cohort": "unassigned-v1",
+      "stars": 730,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "88lin/computer-repair-skill",
+      "cohort": "unassigned-v1",
+      "stars": 727,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Jeomon/Windows-Use",
+      "cohort": "unassigned-v1",
+      "stars": 723,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "cropflre/nowen-note",
+      "cohort": "unassigned-v1",
+      "stars": 721,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "jushengzhang/robot-weight-debugging",
+      "cohort": "unassigned-v1",
+      "stars": 720,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "MMFoundation/OhMyShot",
+      "cohort": "unassigned-v1",
+      "stars": 719,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ericrisco/rsc-harness",
+      "cohort": "unassigned-v1",
+      "stars": 718,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "hovocope135-tech/DSH-projects",
+      "cohort": "unassigned-v1",
+      "stars": 718,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+      "cohort": "unassigned-v1",
+      "stars": 715,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "patch-gg/anymove",
+      "cohort": "unassigned-v1",
+      "stars": 714,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "mocasus/unprompted",
+      "cohort": "unassigned-v1",
+      "stars": 711,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "alexsergivan/kwant",
+      "cohort": "unassigned-v1",
+      "stars": 710,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "orwa-mahmoud/nightshift",
+      "cohort": "unassigned-v1",
+      "stars": 703,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "EL4CTEO/rust-blender-mcp",
+      "cohort": "unassigned-v1",
+      "stars": 703,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ZhuLinsen/alphasift",
+      "cohort": "unassigned-v1",
+      "stars": 700,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Picovoice/speech-to-text-benchmark",
+      "cohort": "unassigned-v1",
+      "stars": 699,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Leonxlnx/tastecode",
+      "cohort": "unassigned-v1",
+      "stars": 699,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Developing-Gamer/agent-sim",
+      "cohort": "unassigned-v1",
+      "stars": 697,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "oss-invisible/playwright_mcp",
+      "cohort": "unassigned-v1",
+      "stars": 695,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "J3n5en/voicekey",
+      "cohort": "unassigned-v1",
+      "stars": 694,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "solongate/agent-security",
+      "cohort": "unassigned-v1",
+      "stars": 690,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "iskandaryv/meetingly-ai",
+      "cohort": "unassigned-v1",
+      "stars": 688,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "keptinventory/kept",
+      "cohort": "unassigned-v1",
+      "stars": 687,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "tang1693/KIKUmap",
+      "cohort": "unassigned-v1",
+      "stars": 687,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "seanbabalala/SiftGate",
+      "cohort": "unassigned-v1",
+      "stars": 679,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "galleonlabs/hypergrok-trading-desk",
+      "cohort": "unassigned-v1",
+      "stars": 678,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "y5ez3g/facadecode",
+      "cohort": "unassigned-v1",
+      "stars": 675,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Muvon/octomind",
+      "cohort": "unassigned-v1",
+      "stars": 664,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "FrigadeHQ/hob",
+      "cohort": "unassigned-v1",
+      "stars": 663,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "aibox22/readmeX",
+      "cohort": "unassigned-v1",
+      "stars": 660,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "pymc-devs/pytensor",
+      "cohort": "unassigned-v1",
+      "stars": 659,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "xbox/cli",
+      "cohort": "unassigned-v1",
+      "stars": 659,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "pugarte7/spanish-top-tech-companies",
+      "cohort": "unassigned-v1",
+      "stars": 657,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "openvetta/open-vetta",
+      "cohort": "unassigned-v1",
+      "stars": 656,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "HazAT/ultimate",
+      "cohort": "unassigned-v1",
+      "stars": 656,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "snchimata/tokenfold",
+      "cohort": "unassigned-v1",
+      "stars": 654,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "abacusai/abacusai-bot",
+      "cohort": "unassigned-v1",
+      "stars": 652,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "muellerberndt/cadence",
+      "cohort": "unassigned-v1",
+      "stars": 647,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "firecrawl/yoji",
+      "cohort": "unassigned-v1",
+      "stars": 646,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Graphicle-AI/graphicle",
+      "cohort": "unassigned-v1",
+      "stars": 645,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "eisenzopf/rvoip",
+      "cohort": "unassigned-v1",
+      "stars": 642,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "nyosegawa/speech.cpp",
+      "cohort": "unassigned-v1",
+      "stars": 642,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "KirtiRamchandani/memory.cpp",
+      "cohort": "unassigned-v1",
+      "stars": 641,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "johnsonhk88/AI-Bank-Statement-Document-Automation-By-LLM-And-Personal-Finanical-Analysis-Prediction",
+      "cohort": "unassigned-v1",
+      "stars": 639,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Shyboy0499/precondition-library",
+      "cohort": "unassigned-v1",
+      "stars": 639,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Renakoni/VoiceBag",
+      "cohort": "unassigned-v1",
+      "stars": 634,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "locuslab/open-unlearning",
+      "cohort": "unassigned-v1",
+      "stars": 633,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ThinkFlowLab/OpenDirector",
+      "cohort": "unassigned-v1",
+      "stars": 633,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Lakonik/LakonLab",
+      "cohort": "unassigned-v1",
+      "stars": 632,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "SAOS-3624/dsh-video-storyboard",
+      "cohort": "unassigned-v1",
+      "stars": 631,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "huggingface/hub-docs",
+      "cohort": "unassigned-v1",
+      "stars": 628,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "eclipse-theia/theia-ide",
+      "cohort": "unassigned-v1",
+      "stars": 621,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "NaufalRizqullah/opensource-clipping",
+      "cohort": "unassigned-v1",
+      "stars": 616,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "citizenhicks/mobius",
+      "cohort": "unassigned-v1",
+      "stars": 616,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ACAne0320/Tomoru",
+      "cohort": "unassigned-v1",
+      "stars": 616,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ggml-org/Llama-Windows",
+      "cohort": "unassigned-v1",
+      "stars": 615,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Soodok/Deepseek-Harness-Local-Android",
+      "cohort": "unassigned-v1",
+      "stars": 615,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "omdsh-dev/dsh-ego-browser",
+      "cohort": "unassigned-v1",
+      "stars": 614,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "jiabaobei/memory-bridge",
+      "cohort": "unassigned-v1",
+      "stars": 614,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "beluga-labs/beluga",
+      "cohort": "unassigned-v1",
+      "stars": 612,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "dllm-labs/mojo-dllm",
+      "cohort": "unassigned-v1",
+      "stars": 611,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "FeatherCMS/feather",
+      "cohort": "unassigned-v1",
+      "stars": 610,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "andrewngcanton-gif/MCP-SuperAssistant-G",
+      "cohort": "unassigned-v1",
+      "stars": 609,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Kai-Jungsthoefel/SOMA",
+      "cohort": "unassigned-v1",
+      "stars": 608,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "wquguru/shisei",
+      "cohort": "unassigned-v1",
+      "stars": 608,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "JiangNanGenius/floe-agent",
+      "cohort": "unassigned-v1",
+      "stars": 607,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Lilpez/LPZ-Framegen",
+      "cohort": "unassigned-v1",
+      "stars": 605,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "EL4CTEO/shrink-anything",
+      "cohort": "unassigned-v1",
+      "stars": 604,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Alos21750/UAV-Downloader",
+      "cohort": "unassigned-v1",
+      "stars": 603,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "OmniJev/Flide",
+      "cohort": "unassigned-v1",
+      "stars": 603,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "yicheng47/runner",
+      "cohort": "unassigned-v1",
+      "stars": 602,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Indras-Mirror/Xolotl",
+      "cohort": "unassigned-v1",
+      "stars": 601,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "jackson-cmd/claude-multi-desktop",
+      "cohort": "unassigned-v1",
+      "stars": 601,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Juneo-Lab/decision-forge",
+      "cohort": "unassigned-v1",
+      "stars": 598,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "fahniazz/claude-shorts-skills",
+      "cohort": "unassigned-v1",
+      "stars": 597,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ErikBjare/are-copilots-local-yet",
+      "cohort": "unassigned-v1",
+      "stars": 595,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "WeftCut/WeftCut",
+      "cohort": "unassigned-v1",
+      "stars": 595,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "bitcloud-ai/Bittune",
+      "cohort": "unassigned-v1",
+      "stars": 595,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "DevCop95/bugbounty-lab101",
+      "cohort": "unassigned-v1",
+      "stars": 591,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ruvnet/open-claude-code",
+      "cohort": "unassigned-v1",
+      "stars": 590,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "AbubakrChan/product-launch-motion",
+      "cohort": "unassigned-v1",
+      "stars": 590,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "fasouto/termaid",
+      "cohort": "unassigned-v1",
+      "stars": 589,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "anteloc/ldraw-nova",
+      "cohort": "unassigned-v1",
+      "stars": 589,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "realZillionX/InspireSkill",
+      "cohort": "unassigned-v1",
+      "stars": 588,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "mrbizarro/Phosphene",
+      "cohort": "unassigned-v1",
+      "stars": 585,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "rsi-gear/gear",
+      "cohort": "unassigned-v1",
+      "stars": 585,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "berkantay/gpucanvas",
+      "cohort": "unassigned-v1",
+      "stars": 585,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "kacper-daftcode/vLLM-Moet",
+      "cohort": "unassigned-v1",
+      "stars": 580,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "WSL043/dsh-codex-subscription",
+      "cohort": "unassigned-v1",
+      "stars": 580,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "gogoymh/auto-ontology-mcp",
+      "cohort": "unassigned-v1",
+      "stars": 580,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "AISecurityConsortium/AIGoat",
+      "cohort": "unassigned-v1",
+      "stars": 578,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "mutonby/agentring",
+      "cohort": "unassigned-v1",
+      "stars": 578,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "fendouai/ViralForge",
+      "cohort": "unassigned-v1",
+      "stars": 577,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "aimacode/aima-javascript",
+      "cohort": "unassigned-v1",
+      "stars": 576,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "KnifeLemon/Droidline",
+      "cohort": "unassigned-v1",
+      "stars": 576,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "sailry/sailry-harness",
+      "cohort": "unassigned-v1",
+      "stars": 572,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "KenKaiii/Roamies",
+      "cohort": "unassigned-v1",
+      "stars": 572,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "0xS4N4TG/kinetograph",
+      "cohort": "unassigned-v1",
+      "stars": 571,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ziguishian/MxPage",
+      "cohort": "unassigned-v1",
+      "stars": 569,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Lakonik/ComfyUI-piFlow",
+      "cohort": "unassigned-v1",
+      "stars": 568,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "wuxiran/cc-pane",
+      "cohort": "unassigned-v1",
+      "stars": 568,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "chaw1/datakeel",
+      "cohort": "unassigned-v1",
+      "stars": 568,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "gradium-ai/xn-ptts",
+      "cohort": "unassigned-v1",
+      "stars": 565,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "microsoft/bioemu2",
+      "cohort": "unassigned-v1",
+      "stars": 565,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "sitor-ai/frametell",
+      "cohort": "unassigned-v1",
+      "stars": 564,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "NVIDIA/structured-data-models",
+      "cohort": "unassigned-v1",
+      "stars": 563,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Cosmonapse/cosmonapse-core",
+      "cohort": "unassigned-v1",
+      "stars": 562,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "xixihhhh/hotclip",
+      "cohort": "unassigned-v1",
+      "stars": 560,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "BinceQu/RoboHarness",
+      "cohort": "unassigned-v1",
+      "stars": 560,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Vigil-SOC/vigil",
+      "cohort": "unassigned-v1",
+      "stars": 559,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "opennookorg/betterwispr",
+      "cohort": "unassigned-v1",
+      "stars": 559,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "datamllab/OpenEBFM",
+      "cohort": "unassigned-v1",
+      "stars": 558,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "me2resh/apexyard",
+      "cohort": "unassigned-v1",
+      "stars": 556,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "floci-io/floci-ui",
+      "cohort": "unassigned-v1",
+      "stars": 556,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "dondai44423/bladebro",
+      "cohort": "unassigned-v1",
+      "stars": 555,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "lingyuanli/MultiGen",
+      "cohort": "unassigned-v1",
+      "stars": 554,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "radareorg/r2ai",
+      "cohort": "unassigned-v1",
+      "stars": 552,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "gfydfhcf/wechat-ilink-muse-bridge",
+      "cohort": "unassigned-v1",
+      "stars": 552,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "InfiniTensor/ninetoothed",
+      "cohort": "unassigned-v1",
+      "stars": 550,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "LLM-Coding/Semantic-Anchors",
+      "cohort": "unassigned-v1",
+      "stars": 550,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "briiirussell/cybersecurity-skills",
+      "cohort": "unassigned-v1",
+      "stars": 548,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ShuaiMXu/happyhands",
+      "cohort": "unassigned-v1",
+      "stars": 547,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "fancyboi999/goofish-cli",
+      "cohort": "unassigned-v1",
+      "stars": 544,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "jackson-cmd/risk-aware-trading-agents",
+      "cohort": "unassigned-v1",
+      "stars": 543,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "hamzafer/claude-code-mods",
+      "cohort": "unassigned-v1",
+      "stars": 541,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Windshiftapp/windshift",
+      "cohort": "unassigned-v1",
+      "stars": 540,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "agi-inc/agisdk",
+      "cohort": "unassigned-v1",
+      "stars": 539,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "liliang-cn/cortexdb",
+      "cohort": "unassigned-v1",
+      "stars": 539,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "blotato/contentskills",
+      "cohort": "unassigned-v1",
+      "stars": 538,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "WizisCool/oh-my-cpa",
+      "cohort": "unassigned-v1",
+      "stars": 537,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ysunyang4/Nexus",
+      "cohort": "unassigned-v1",
+      "stars": 537,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "mozarkai/optics-framework",
+      "cohort": "unassigned-v1",
+      "stars": 536,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "antflydb/antfly",
+      "cohort": "unassigned-v1",
+      "stars": 536,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "data-goblin/claude-code-filetree",
+      "cohort": "unassigned-v1",
+      "stars": 536,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "GabrieleLozupone/kokon",
+      "cohort": "unassigned-v1",
+      "stars": 536,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "HuangAntimony/Hoshi-Reader-Android",
+      "cohort": "unassigned-v1",
+      "stars": 535,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Aseiel/VideoHighlighter",
+      "cohort": "unassigned-v1",
+      "stars": 534,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "aerovato/operator-memory",
+      "cohort": "unassigned-v1",
+      "stars": 534,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "mobile-next/mobilewright",
+      "cohort": "unassigned-v1",
+      "stars": 533,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Rimagination/h3lite",
+      "cohort": "unassigned-v1",
+      "stars": 533,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "vercel/board",
+      "cohort": "unassigned-v1",
+      "stars": 532,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "NPC-Worldwide/incognide",
+      "cohort": "unassigned-v1",
+      "stars": 531,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ahpxex/read-aware",
+      "cohort": "unassigned-v1",
+      "stars": 531,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "bayshier/voicestudio-zh",
+      "cohort": "unassigned-v1",
+      "stars": 531,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "superserve-ai/superserve",
+      "cohort": "unassigned-v1",
+      "stars": 530,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "managedcode/dotnet-skills",
+      "cohort": "unassigned-v1",
+      "stars": 530,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "dineshsoudagar/local-llms-on-android",
+      "cohort": "unassigned-v1",
+      "stars": 529,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "sidharthrajaram/walle",
+      "cohort": "unassigned-v1",
+      "stars": 529,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "text2future/flowix",
+      "cohort": "unassigned-v1",
+      "stars": 528,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "akira-init1/ChannelTerm",
+      "cohort": "unassigned-v1",
+      "stars": 528,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "amd/skills",
+      "cohort": "unassigned-v1",
+      "stars": 527,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "obendidi/trackflow",
+      "cohort": "unassigned-v1",
+      "stars": 526,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "microsoft/win-dev-skills",
+      "cohort": "unassigned-v1",
+      "stars": 526,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ZeroTang05/cyber-doctor",
+      "cohort": "unassigned-v1",
+      "stars": 525,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "viveknaskar/everything-ai-ml",
+      "cohort": "unassigned-v1",
+      "stars": 524,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Wing900/ManimCat",
+      "cohort": "unassigned-v1",
+      "stars": 524,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "jswysnemc/mark-shot",
+      "cohort": "unassigned-v1",
+      "stars": 524,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "crosswk/SayIt",
+      "cohort": "unassigned-v1",
+      "stars": 524,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "GeminiLight/SocialCoach",
+      "cohort": "unassigned-v1",
+      "stars": 524,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "eduwxyz/tucano",
+      "cohort": "unassigned-v1",
+      "stars": 524,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "tianjiangqiji/nova-image-studio",
+      "cohort": "unassigned-v1",
+      "stars": 523,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "AGIHunt/blurt",
+      "cohort": "unassigned-v1",
+      "stars": 522,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "mariagorskikh/open-instinct",
+      "cohort": "unassigned-v1",
+      "stars": 522,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "leancodepl/marionette_mcp",
+      "cohort": "unassigned-v1",
+      "stars": 521,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "social-media-skills/skills",
+      "cohort": "unassigned-v1",
+      "stars": 521,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "volcano-sh/kthena",
+      "cohort": "unassigned-v1",
+      "stars": 520,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "microsoft/conductor",
+      "cohort": "unassigned-v1",
+      "stars": 520,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "babarot/oksskolten",
+      "cohort": "unassigned-v1",
+      "stars": 520,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "sysprog21/zhtw-mcp",
+      "cohort": "unassigned-v1",
+      "stars": 519,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "smixs/agent-second-brain",
+      "cohort": "unassigned-v1",
+      "stars": 518,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ards-project/ard-spec",
+      "cohort": "unassigned-v1",
+      "stars": 518,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "agentsope/SkillAlchemy",
+      "cohort": "unassigned-v1",
+      "stars": 517,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "frenzymath/Danus",
+      "cohort": "unassigned-v1",
+      "stars": 517,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "jason8745/llm-agent-trader",
+      "cohort": "unassigned-v1",
+      "stars": 516,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "cameronfreer/lean4-skills",
+      "cohort": "unassigned-v1",
+      "stars": 516,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "jacobaraujo7/remote_pi",
+      "cohort": "unassigned-v1",
+      "stars": 516,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "DashAISoftware/dashAI",
+      "cohort": "unassigned-v1",
+      "stars": 515,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "styler-ai/ProjectAtlas",
+      "cohort": "unassigned-v1",
+      "stars": 515,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Interactive-Active-AI/NextTransformer",
+      "cohort": "unassigned-v1",
+      "stars": 515,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Sh0ckFR/Universal-Dear-ImGui-Hook",
+      "cohort": "unassigned-v1",
+      "stars": 514,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "georghess/neurad-studio",
+      "cohort": "unassigned-v1",
+      "stars": 514,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "statelyai/agent",
+      "cohort": "unassigned-v1",
+      "stars": 514,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "CPJKU/beat_this",
+      "cohort": "unassigned-v1",
+      "stars": 514,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "secondsky/sap-skills",
+      "cohort": "unassigned-v1",
+      "stars": 514,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "vllm-project/vime",
+      "cohort": "unassigned-v1",
+      "stars": 514,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "simonlin1212/investment-news",
+      "cohort": "unassigned-v1",
+      "stars": 514,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "JakeATX/llamAmpere",
+      "cohort": "unassigned-v1",
+      "stars": 514,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "google-ai-edge/litert-samples",
+      "cohort": "unassigned-v1",
+      "stars": 513,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ThunderAgent-org/ThunderAgent",
+      "cohort": "unassigned-v1",
+      "stars": 513,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "agent-sh/agnix",
+      "cohort": "unassigned-v1",
+      "stars": 513,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "lablup/mlxcel",
+      "cohort": "unassigned-v1",
+      "stars": 512,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "NVlabs/AnyFlow",
+      "cohort": "unassigned-v1",
+      "stars": 512,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "RealZST/HarnessKit",
+      "cohort": "unassigned-v1",
+      "stars": 512,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "thiagodmont/greeg",
+      "cohort": "unassigned-v1",
+      "stars": 512,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "martian56/redcell",
+      "cohort": "unassigned-v1",
+      "stars": 511,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "localixai/localix-code",
+      "cohort": "unassigned-v1",
+      "stars": 510,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Merit-Systems/OpenInstinct",
+      "cohort": "unassigned-v1",
+      "stars": 510,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "PapilotAI/papilot",
+      "cohort": "unassigned-v1",
+      "stars": 510,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "shadcn-labs/agentcn",
+      "cohort": "unassigned-v1",
+      "stars": 509,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "cristicretu/diri",
+      "cohort": "unassigned-v1",
+      "stars": 509,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "mille-okws/pestinha",
+      "cohort": "unassigned-v1",
+      "stars": 509,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Windsander/ADI-Stable-Diffusion",
+      "cohort": "unassigned-v1",
+      "stars": 508,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "KettuAI/Kettu",
+      "cohort": "unassigned-v1",
+      "stars": 508,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "neurolib-dev/neurolib",
+      "cohort": "unassigned-v1",
+      "stars": 507,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "agent-next/polymarket-paper-trader",
+      "cohort": "unassigned-v1",
+      "stars": 507,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "alexturkey/voxcpm2-turkce-ses-tasarimi",
+      "cohort": "unassigned-v1",
+      "stars": 507,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "eust-w/opengeniemaster",
+      "cohort": "unassigned-v1",
+      "stars": 507,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Aivis-Project/AivisSpeech",
+      "cohort": "unassigned-v1",
+      "stars": 506,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "microsoft/skills-for-copilot-studio",
+      "cohort": "unassigned-v1",
+      "stars": 506,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "microsoft/agent-host-protocol",
+      "cohort": "unassigned-v1",
+      "stars": 506,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "educlopez/ui-craft",
+      "cohort": "unassigned-v1",
+      "stars": 506,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "AEON-7/Qwen3.6-27B-AEON-Ultimate-Uncensored-DFlash",
+      "cohort": "unassigned-v1",
+      "stars": 506,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "modelsphere/modelsphere",
+      "cohort": "unassigned-v1",
+      "stars": 506,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "NVIDIA/tilus",
+      "cohort": "unassigned-v1",
+      "stars": 505,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "localai-org/vllm.cpp",
+      "cohort": "unassigned-v1",
+      "stars": 505,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Burns1028/moa-plus",
+      "cohort": "unassigned-v1",
+      "stars": 505,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "shanselman/sandbox-mcp",
+      "cohort": "unassigned-v1",
+      "stars": 505,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "llm-d/llm-d-router",
+      "cohort": "unassigned-v1",
+      "stars": 503,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "alibaba/ROCK",
+      "cohort": "unassigned-v1",
+      "stars": 503,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "baby-llm/baby-agent",
+      "cohort": "unassigned-v1",
+      "stars": 503,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "vercel-labs/screen-relay",
+      "cohort": "unassigned-v1",
+      "stars": 503,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Parskatt/DeDoDe",
+      "cohort": "unassigned-v1",
+      "stars": 502,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "bunkeriot/BunkerM",
+      "cohort": "unassigned-v1",
+      "stars": 502,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "danjdewhurst/story-skills",
+      "cohort": "unassigned-v1",
+      "stars": 502,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "RMA-MUN/RAGNotebook",
+      "cohort": "unassigned-v1",
+      "stars": 502,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "MinaSaad1/pbi-cli",
+      "cohort": "unassigned-v1",
+      "stars": 502,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "wenlan-app/wenlan",
+      "cohort": "unassigned-v1",
+      "stars": 502,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "corvo-technology/corvo-nfse",
+      "cohort": "unassigned-v1",
+      "stars": 502,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "robzolkos/LazyPi",
+      "cohort": "unassigned-v1",
+      "stars": 501,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "getkern/kern",
+      "cohort": "unassigned-v1",
+      "stars": 501,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Mars-Sea/dsh-commandcode-provider",
+      "cohort": "unassigned-v1",
+      "stars": 501,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "mattabate/life-distributable",
+      "cohort": "unassigned-v1",
+      "stars": 501,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "akaraspt/deepsleepnet",
+      "cohort": "unassigned-v1",
+      "stars": 500,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "pengzhanbo/vuepress-theme-plume",
+      "cohort": "unassigned-v1",
+      "stars": 500,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "paulrobello/parllama",
+      "cohort": "unassigned-v1",
+      "stars": 500,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "apache/flink-agents",
+      "cohort": "unassigned-v1",
+      "stars": 500,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "gobii-ai/gobii-platform",
+      "cohort": "unassigned-v1",
+      "stars": 500,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ahujasid/mcp-for-blender",
+      "cohort": "unassigned-v1",
+      "stars": 37754,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Vincentwei1021/video-shotcraft",
+      "cohort": "unassigned-v1",
+      "stars": 25617,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "raullenchai/Rapid-MLX",
+      "cohort": "unassigned-v1",
+      "stars": 4239,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "erupts/erupt",
+      "cohort": "unassigned-v1",
+      "stars": 4078,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "JoasASantos/NeuroSploit",
+      "cohort": "unassigned-v1",
+      "stars": 1623,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "xtreme1-io/xtreme1",
+      "cohort": "unassigned-v1",
+      "stars": 1403,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "puppyone-ai/puppyone-cloud",
+      "cohort": "unassigned-v1",
+      "stars": 1302,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "IBM/differential-privacy-library",
+      "cohort": "unassigned-v1",
+      "stars": 923,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "datagallery-ai/dataagent",
+      "cohort": "unassigned-v1",
+      "stars": 752,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "ryanfrigo/kalshi-ai-trading-bot",
+      "cohort": "unassigned-v1",
+      "stars": 673,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    },
+    {
+      "repo": "Saganaki22/ComfyUI-OmniVoice-TTS",
+      "cohort": "unassigned-v1",
+      "stars": 569,
+      "axes_observed": "github",
+      "note": "activated from pending manifest"
+    }
+  ],
+  "note": "Discovery-frontier denominator (un-backfillable). Candidates are systems CONSIDERED at scan time, not judgments; admission happens via a paired seeds.json change (CI enforces the pairing). Positive-only: no per-system negatives are recorded."
+}
