@@ -1,0 +1,13 @@
+{
+ "bar_lo": 500,
+ "bar_hi": 1000000,
+ "collected": 127259,
+ "requests": 564,
+ "bands_done": 185,
+ "universe_at_sweep_end": 127263,
+ "delta_vs_universe": -4,
+ "band_shortfall_total": 5,
+ "band_surplus_total": 5,
+ "note": "delta_vs_universe compares a multi-hour collection against a single-instant count; band_shortfall is the sum of per-band gaps against GitHub's own index estimate. Both are published rather than reconciled away - the coverage claim is 'these N repositories were observed', never 'nothing was missed'.",
+ "finished_at": "2026-12-07T22:13:44+00:00"
+}
