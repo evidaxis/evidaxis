@@ -872,3 +872,37 @@ EVALUATED, official cutoff **2026-11-16**, 48 voting / 7 rising, 1 unstable veto
 **`score_m3.py --verify`: PASS** — "files match recomputation".
 
 **Next tact:** Monday 2026-12-07, partition 2026-11-30; 2026-11-23 becomes eligible for CLEAN.
+
+## 2026-12-07 — tact: partition 2026-11-30, 6/6; score_m3 --verify PASS
+
+**Capture.** `t2_deps_v2h1_collect.py --snapshot 2026-11-30` — panel manifest `026eaa45377a…`
+(90 systems / 628 frozen packages + 12 canaries): **1207/2432 matched**
+(`bqjob_r68e35fc1501bd8e4_000001a24fbcc0da_1`, ~51 min). Manifest
+`deps_v2h1-2026-11-30-manifest.json`: `captured_at` 2026-12-07T09:52:55Z, `partition_day`
+2026-11-30, upstream SnapshotAt 2026-11-30 21:00:59, observations sha256 `358dd67bcc7e…`.
+Coverage 1207 → 1207. First tact run from the Mac mini with its own BigQuery login.
+
+**Sidecar** (`--sidecar 2026-11-30`): PV2P 1156 rows, Projects 4619 rows. Retention tripwire:
+earliest 20230410, latest 20261130, n 189.
+
+**Sanity gate** (calibration `sanity-calibration-3e51319d9817.json`, `--series v2h1`): 37 partitions
+checked; **2026-11-23 promoted CLEAN** (cov=1207); 2026-11-30 PROVISIONAL (cov=1207). KILL-BAR PASS,
+flagged exactly the two known-bad partitions. Artifact
+`data/quarantine/axis3-deps-v2/sanity-check-40287f4cca94.json`.
+
+**Evaluation** (`--as-of 2026-11-23 --label live`, evaluator `axis3_v2h1_eval_2`): status
+EVALUATED, official cutoff **2026-11-23**, 48 voting / 6 rising, 1 unstable vetoed
+(`e_J16JY8N155H`, same as 2026-11-16). **c1–c6 PASS — 6/6.** Artifact
+`data/quarantine/axis3-deps-v2/eval/v2h1-live-2026-11-23-4f2831398a08.json`.
+
+**Rising 7 → 6 is a lookup effect, not a change in the series.** `e_M5SCCQPBZ89` (Microsoft Agent
+Framework) left the set with slope 0.0908 (0.0911 a week earlier) and latest 71 (unchanged). Its cohort
+became `unknown` and its within-cohort z fell from 3.0 to 0.0, because the evaluator reads cohorts from
+the site snapshot and the entity is absent from the snapshots of 2026-11-21, 2026-11-28 and 2026-12-05.
+It is not listed in `dropped.json` for 2026-11-21. Between 2026-11-07 and 2026-12-05 twenty entities
+left the snapshot with no `dropped.json` record, among them onnxruntime, Olive and GPT-SoVITS. Cause not
+established in this tact; no data or code was changed for it.
+
+**`score_m3.py --verify`: PASS** — "files match recomputation".
+
+**Next tact:** Monday 2026-12-14, partition 2026-12-07; 2026-11-30 becomes eligible for CLEAN.

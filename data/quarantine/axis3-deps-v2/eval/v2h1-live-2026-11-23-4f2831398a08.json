@@ -1,0 +1,977 @@
+{
+  "as_of": "2026-11-23",
+  "axes_snapshot_used": "2026-11-21",
+  "canary": {
+    "agent-frameworks": {
+      "agreement": 0.938,
+      "hold": false,
+      "n": 16
+    },
+    "ai-drug-discovery": {
+      "agreement": 1.0,
+      "hold": false,
+      "n": 1
+    },
+    "coding-agents": {
+      "agreement": 1.0,
+      "hold": false,
+      "n": 12
+    },
+    "gui-agents": {
+      "agreement": 1.0,
+      "hold": false,
+      "n": 2
+    },
+    "inference-serving": {
+      "agreement": 1.0,
+      "hold": false,
+      "n": 5
+    },
+    "media-generation": {
+      "agreement": 1.0,
+      "hold": false,
+      "n": 2
+    },
+    "multimodal-foundation-models": {
+      "agreement": 1.0,
+      "hold": false,
+      "n": 1
+    },
+    "post-training-alignment": {
+      "agreement": 1.0,
+      "hold": false,
+      "n": 3
+    },
+    "robotics-embodied": {
+      "agreement": 1.0,
+      "hold": false,
+      "n": 5
+    },
+    "unknown": {
+      "agreement": 1.0,
+      "hold": false,
+      "n": 1
+    }
+  },
+  "criteria": {
+    "c1_coverage": {
+      "pass": true,
+      "threshold": 30,
+      "value": 47
+    },
+    "c2_independence": {
+      "pairs": 38,
+      "pass": true,
+      "threshold": 0.5,
+      "unevaluable": false,
+      "value": -0.0748
+    },
+    "c3_flip": {
+      "pass": true,
+      "transitions": [
+        {
+          "denom": 0,
+          "from": "2026-03-16",
+          "status": "UNEVALUABLE",
+          "to": "2026-03-23"
+        },
+        {
+          "denom": 0,
+          "from": "2026-03-23",
+          "status": "UNEVALUABLE",
+          "to": "2026-03-30"
+        },
+        {
+          "denom": 0,
+          "from": "2026-03-30",
+          "status": "UNEVALUABLE",
+          "to": "2026-04-06"
+        },
+        {
+          "denom": 0,
+          "from": "2026-04-06",
+          "status": "UNEVALUABLE",
+          "to": "2026-04-14"
+        },
+        {
+          "denom": 0,
+          "from": "2026-04-14",
+          "status": "UNEVALUABLE",
+          "to": "2026-04-20"
+        },
+        {
+          "denom": 0,
+          "from": "2026-04-20",
+          "status": "UNEVALUABLE",
+          "to": "2026-04-28"
+        },
+        {
+          "denom": 0,
+          "from": "2026-04-28",
+          "status": "UNEVALUABLE",
+          "to": "2026-05-05"
+        },
+        {
+          "denom": 0,
+          "from": "2026-05-05",
+          "status": "UNEVALUABLE",
+          "to": "2026-05-11"
+        },
+        {
+          "denom": 0,
+          "from": "2026-05-11",
+          "status": "UNEVALUABLE",
+          "to": "2026-05-18"
+        },
+        {
+          "denom": 0,
+          "from": "2026-05-18",
+          "status": "UNEVALUABLE",
+          "to": "2026-06-01"
+        },
+        {
+          "denom": 0,
+          "from": "2026-06-01",
+          "status": "UNEVALUABLE",
+          "to": "2026-06-23"
+        },
+        {
+          "denom": 0,
+          "from": "2026-06-23",
+          "status": "UNEVALUABLE",
+          "to": "2026-06-29"
+        },
+        {
+          "churn": 1.0,
+          "denom": 47,
+          "flip": 0.1064,
+          "from": "2026-06-29",
+          "pass": true,
+          "to": "2026-07-06"
+        },
+        {
+          "churn": 0.0208,
+          "denom": 48,
+          "flip": 0.0417,
+          "from": "2026-07-06",
+          "pass": true,
+          "to": "2026-07-13"
+        },
+        {
+          "churn": 0.0,
+          "denom": 48,
+          "flip": 0.0,
+          "from": "2026-07-13",
+          "pass": true,
+          "to": "2026-07-20"
+        },
+        {
+          "churn": 0.0,
+          "denom": 48,
+          "flip": 0.0625,
+          "from": "2026-07-20",
+          "pass": true,
+          "to": "2026-07-27"
+        },
+        {
+          "churn": 0.0,
+          "denom": 48,
+          "flip": 0.0417,
+          "from": "2026-07-27",
+          "pass": true,
+          "to": "2026-08-03"
+        },
+        {
+          "churn": 0.0,
+          "denom": 48,
+          "flip": 0.0,
+          "from": "2026-08-03",
+          "pass": true,
+          "to": "2026-08-10"
+        },
+        {
+          "churn": 0.0,
+          "denom": 48,
+          "flip": 0.0,
+          "from": "2026-08-10",
+          "pass": true,
+          "to": "2026-08-17"
+        },
+        {
+          "churn": 0.0208,
+          "denom": 48,
+          "flip": 0.0,
+          "from": "2026-08-17",
+          "pass": true,
+          "to": "2026-08-24"
+        },
+        {
+          "churn": 0.0,
+          "denom": 47,
+          "flip": 0.0213,
+          "from": "2026-08-24",
+          "pass": true,
+          "to": "2026-08-31"
+        },
+        {
+          "churn": 0.0,
+          "denom": 47,
+          "flip": 0.0,
+          "from": "2026-08-31",
+          "pass": true,
+          "to": "2026-09-07"
+        },
+        {
+          "churn": 0.0208,
+          "denom": 48,
+          "flip": 0.0208,
+          "from": "2026-09-07",
+          "pass": true,
+          "to": "2026-09-14"
+        },
+        {
+          "churn": 0.0,
+          "denom": 48,
+          "flip": 0.0208,
+          "from": "2026-09-14",
+          "pass": true,
+          "to": "2026-09-21"
+        },
+        {
+          "churn": 0.0,
+          "denom": 48,
+          "flip": 0.0417,
+          "from": "2026-09-21",
+          "pass": true,
+          "to": "2026-09-28"
+        },
+        {
+          "churn": 0.0,
+          "denom": 48,
+          "flip": 0.0208,
+          "from": "2026-09-28",
+          "pass": true,
+          "to": "2026-10-05"
+        },
+        {
+          "churn": 0.0208,
+          "denom": 48,
+          "flip": 0.0208,
+          "from": "2026-10-05",
+          "pass": true,
+          "to": "2026-10-12"
+        },
+        {
+          "churn": 0.0,
+          "denom": 47,
+          "flip": 0.0213,
+          "from": "2026-10-12",
+          "pass": true,
+          "to": "2026-10-19"
+        },
+        {
+          "churn": 0.0208,
+          "denom": 48,
+          "flip": 0.0625,
+          "from": "2026-10-19",
+          "pass": true,
+          "to": "2026-10-26"
+        },
+        {
+          "churn": 0.0,
+          "denom": 48,
+          "flip": 0.0208,
+          "from": "2026-10-26",
+          "pass": true,
+          "to": "2026-11-02"
+        },
+        {
+          "churn": 0.0,
+          "denom": 48,
+          "flip": 0.0,
+          "from": "2026-11-02",
+          "pass": true,
+          "to": "2026-11-09"
+        },
+        {
+          "churn": 0.0,
+          "denom": 48,
+          "flip": 0.0,
+          "from": "2026-11-09",
+          "pass": true,
+          "to": "2026-11-16"
+        },
+        {
+          "churn": 0.0,
+          "denom": 48,
+          "flip": 0.0,
+          "from": "2026-11-16",
+          "pass": true,
+          "to": "2026-11-23"
+        }
+      ]
+    },
+    "c4_nondegeneracy": {
+      "held_cohorts": [],
+      "panel_share": 0.125,
+      "pass": true,
+      "per_cohort_diagnostic": {
+        "agent-frameworks": {
+          "attainable": true,
+          "n": 16,
+          "share": 0.25
+        },
+        "ai-drug-discovery": {
+          "attainable": false,
+          "n": 1,
+          "share": 0.0
+        },
+        "coding-agents": {
+          "attainable": true,
+          "n": 12,
+          "share": 0.0
+        },
+        "gui-agents": {
+          "attainable": false,
+          "n": 2,
+          "share": 0.0
+        },
+        "inference-serving": {
+          "attainable": true,
+          "n": 5,
+          "share": 0.2
+        },
+        "media-generation": {
+          "attainable": false,
+          "n": 2,
+          "share": 0.0
+        },
+        "multimodal-foundation-models": {
+          "attainable": false,
+          "n": 1,
+          "share": 0.0
+        },
+        "post-training-alignment": {
+          "attainable": true,
+          "n": 3,
+          "share": 0.0
+        },
+        "robotics-embodied": {
+          "attainable": true,
+          "n": 5,
+          "share": 0.2
+        },
+        "unknown": {
+          "attainable": false,
+          "n": 1,
+          "share": 0.0
+        }
+      },
+      "record": "AXIS3-DEPS-V2H2-SUPERSESSION-2026-08-18.md",
+      "rising_cohorts": [
+        "agent-frameworks",
+        "inference-serving",
+        "robotics-embodied"
+      ]
+    },
+    "c5_floors": {
+      "note": ">= 14 clean points, >= 5 deps",
+      "pass": true
+    },
+    "c6_no_lookahead": {
+      "note": "as-of + gate-artifact pinned; clean prefix only",
+      "pass": true
+    }
+  },
+  "label": "live",
+  "per_entity": {
+    "e_03QFRGK7VQX": {
+      "cohort": "robotics-embodied",
+      "endpoint_up": true,
+      "latest": 254,
+      "points": 34,
+      "rising": true,
+      "slope": 0.020054,
+      "theil_sen": 0.020038,
+      "unstable": false,
+      "z": 1.327
+    },
+    "e_13NVVKJA2MM": {
+      "cohort": "agent-frameworks",
+      "endpoint_up": true,
+      "latest": 1897,
+      "points": 34,
+      "rising": false,
+      "slope": 0.020209,
+      "theil_sen": 0.019366,
+      "unstable": false,
+      "z": 0.246
+    },
+    "e_15264R968MN": {
+      "cohort": "agent-frameworks",
+      "endpoint_up": false,
+      "latest": 13,
+      "points": 27,
+      "rising": false,
+      "slope": 0.000543,
+      "theil_sen": 0.0,
+      "unstable": true,
+      "z": -1.07
+    },
+    "e_1GSH6ZQHW7B": {
+      "cohort": "gui-agents",
+      "endpoint_up": true,
+      "latest": 99,
+      "points": 34,
+      "rising": false,
+      "slope": 0.008541,
+      "theil_sen": 0.008556,
+      "unstable": false,
+      "z": 0.0
+    },
+    "e_2CS7SM2993J": {
+      "cohort": "agent-frameworks",
+      "endpoint_up": true,
+      "latest": 852,
+      "points": 34,
+      "rising": false,
+      "slope": 0.02306,
+      "theil_sen": 0.022904,
+      "unstable": false,
+      "z": 0.858
+    },
+    "e_3HZS2JPM2CR": {
+      "cohort": "agent-frameworks",
+      "endpoint_up": true,
+      "latest": 390,
+      "points": 34,
+      "rising": false,
+      "slope": 0.015183,
+      "theil_sen": 0.014464,
+      "unstable": false,
+      "z": 0.0
+    },
+    "e_3K17NV4B0JF": {
+      "cohort": "agent-frameworks",
+      "endpoint_up": true,
+      "latest": 242,
+      "points": 34,
+      "rising": true,
+      "slope": 0.029485,
+      "theil_sen": 0.029294,
+      "unstable": false,
+      "z": 2.085
+    },
+    "e_4A9TG2M8403": {
+      "cohort": "coding-agents",
+      "endpoint_up": true,
+      "latest": 72,
+      "points": 34,
+      "rising": false,
+      "slope": 0.007306,
+      "theil_sen": 0.005121,
+      "unstable": false,
+      "z": -0.251
+    },
+    "e_4P7EDPAWCY2": {
+      "cohort": "agent-frameworks",
+      "endpoint_up": true,
+      "latest": 103,
+      "points": 34,
+      "rising": false,
+      "slope": 0.007537,
+      "theil_sen": 0.007212,
+      "unstable": false,
+      "z": -0.674
+    },
+    "e_5WYRYN5H1XY": {
+      "cohort": "coding-agents",
+      "endpoint_up": false,
+      "latest": 7,
+      "points": 34,
+      "rising": false,
+      "slope": -0.104714,
+      "theil_sen": 0.01673,
+      "unstable": true,
+      "z": -1.998
+    },
+    "e_77AC6K7XEWB": {
+      "cohort": "inference-serving",
+      "endpoint_up": true,
+      "latest": 16,
+      "points": 34,
+      "rising": false,
+      "slope": 0.025005,
+      "theil_sen": 0.02279,
+      "unstable": false,
+      "z": 0.0
+    },
+    "e_8N97348DQ66": {
+      "cohort": "robotics-embodied",
+      "endpoint_up": true,
+      "latest": 983,
+      "points": 34,
+      "rising": false,
+      "slope": 0.008628,
+      "theil_sen": 0.008462,
+      "unstable": false,
+      "z": -0.009
+    },
+    "e_97SYW64PA3G": {
+      "cohort": "agent-frameworks",
+      "endpoint_up": true,
+      "latest": 35,
+      "points": 34,
+      "rising": true,
+      "slope": 0.034671,
+      "theil_sen": 0.028437,
+      "unstable": false,
+      "z": 3.0
+    },
+    "e_9VRK70WNP96": {
+      "cohort": "media-generation",
+      "endpoint_up": true,
+      "latest": 390,
+      "points": 34,
+      "rising": false,
+      "slope": 0.006848,
+      "theil_sen": 0.006585,
+      "unstable": false,
+      "z": -0.674
+    },
+    "e_A4CCB1NFPZB": {
+      "cohort": "gui-agents",
+      "endpoint_up": true,
+      "latest": 77,
+      "points": 34,
+      "rising": false,
+      "slope": 0.004196,
+      "theil_sen": 0.002632,
+      "unstable": false,
+      "z": -0.674
+    },
+    "e_ADT3TJHK8W8": {
+      "cohort": "agent-frameworks",
+      "endpoint_up": true,
+      "latest": 244,
+      "points": 34,
+      "rising": false,
+      "slope": 0.020918,
+      "theil_sen": 0.020002,
+      "unstable": false,
+      "z": 0.913
+    },
+    "e_B1Q69HZTTMA": {
+      "cohort": "post-training-alignment",
+      "endpoint_up": true,
+      "latest": 161,
+      "points": 34,
+      "rising": false,
+      "slope": 0.008127,
+      "theil_sen": 0.006431,
+      "unstable": false,
+      "z": 0.0
+    },
+    "e_BTT9Q5KW4YN": {
+      "cohort": "coding-agents",
+      "endpoint_up": true,
+      "latest": 2283,
+      "points": 34,
+      "rising": false,
+      "slope": 0.03687,
+      "theil_sen": 0.035213,
+      "unstable": false,
+      "z": 0.15
+    },
+    "e_DAFJYGYBDKF": {
+      "cohort": "coding-agents",
+      "endpoint_up": true,
+      "latest": 10,
+      "points": 34,
+      "rising": false,
+      "slope": 0.034903,
+      "theil_sen": 0.034768,
+      "unstable": false,
+      "z": 0.23
+    },
+    "e_EDX1R1KVT3X": {
+      "cohort": "agent-frameworks",
+      "endpoint_up": true,
+      "latest": 157,
+      "points": 34,
+      "rising": false,
+      "slope": 0.009393,
+      "theil_sen": 0.00822,
+      "unstable": false,
+      "z": -0.538
+    },
+    "e_EF7QKB37YJK": {
+      "cohort": "coding-agents",
+      "endpoint_up": true,
+      "latest": 8,
+      "points": 34,
+      "rising": false,
+      "slope": 0.020258,
+      "theil_sen": 0.019792,
+      "unstable": false,
+      "z": 0.0
+    },
+    "e_EY620A0EAK9": {
+      "cohort": "agent-frameworks",
+      "endpoint_up": true,
+      "latest": 122,
+      "points": 34,
+      "rising": false,
+      "slope": 0.012711,
+      "theil_sen": 0.012318,
+      "unstable": false,
+      "z": -0.015
+    },
+    "e_FJPV9XH9GPR": {
+      "cohort": "post-training-alignment",
+      "endpoint_up": false,
+      "latest": 5,
+      "points": 34,
+      "rising": false,
+      "slope": -0.003645,
+      "theil_sen": 0.0,
+      "unstable": false,
+      "z": -0.674
+    },
+    "e_H6PPP8CA9RR": {
+      "cohort": "robotics-embodied",
+      "endpoint_up": true,
+      "latest": 89,
+      "points": 34,
+      "rising": false,
+      "slope": 0.015227,
+      "theil_sen": 0.015025,
+      "unstable": false,
+      "z": 0.0
+    },
+    "e_HTQD84GES1K": {
+      "cohort": "agent-frameworks",
+      "endpoint_up": true,
+      "latest": 8,
+      "points": 34,
+      "rising": false,
+      "slope": 0.006145,
+      "theil_sen": 0.0,
+      "unstable": true,
+      "z": -0.182
+    },
+    "e_J16JY8N155H": {
+      "cohort": "post-training-alignment",
+      "endpoint_up": true,
+      "latest": 23,
+      "points": 34,
+      "rising": false,
+      "slope": 0.005053,
+      "theil_sen": 0.0,
+      "unstable": true,
+      "veto": "one-way fragility (LOO flip or robust-sign disagreement)",
+      "z": 3.0
+    },
+    "e_JA1TAYFFAHR": {
+      "cohort": "coding-agents",
+      "endpoint_up": true,
+      "latest": 22,
+      "points": 34,
+      "rising": false,
+      "slope": 0.063625,
+      "theil_sen": 0.058784,
+      "unstable": false,
+      "z": 0.674
+    },
+    "e_JBM5J6NVTF7": {
+      "cohort": "coding-agents",
+      "endpoint_up": true,
+      "latest": 657,
+      "points": 27,
+      "rising": false,
+      "slope": 0.071333,
+      "theil_sen": 0.069827,
+      "unstable": false,
+      "z": 0.727
+    },
+    "e_KRDEF79H7GD": {
+      "cohort": "coding-agents",
+      "endpoint_up": false,
+      "latest": 10,
+      "points": 34,
+      "rising": false,
+      "slope": -0.052191,
+      "theil_sen": 0.0,
+      "unstable": false,
+      "z": -1.164
+    },
+    "e_M5SCCQPBZ89": {
+      "cohort": "unknown",
+      "endpoint_up": true,
+      "latest": 71,
+      "points": 34,
+      "rising": false,
+      "slope": 0.090808,
+      "theil_sen": 0.088475,
+      "unstable": false,
+      "z": 0.0
+    },
+    "e_MB6DQ5PDDKH": {
+      "cohort": "media-generation",
+      "endpoint_up": true,
+      "latest": 146,
+      "points": 34,
+      "rising": false,
+      "slope": 0.03001,
+      "theil_sen": 0.026898,
+      "unstable": false,
+      "z": 0.0
+    },
+    "e_MX90J81EYDE": {
+      "cohort": "coding-agents",
+      "endpoint_up": false,
+      "latest": 728,
+      "points": 34,
+      "rising": false,
+      "slope": -0.14289,
+      "theil_sen": 0.006654,
+      "unstable": true,
+      "z": -2.704
+    },
+    "e_P4YGBAFMV94": {
+      "cohort": "coding-agents",
+      "endpoint_up": false,
+      "latest": 21,
+      "points": 34,
+      "rising": false,
+      "slope": -0.029497,
+      "theil_sen": 0.0,
+      "unstable": false,
+      "z": -0.815
+    },
+    "e_QTVWFV6FJ2V": {
+      "cohort": "agent-frameworks",
+      "endpoint_up": true,
+      "latest": 11,
+      "points": 27,
+      "rising": false,
+      "slope": 0.006876,
+      "theil_sen": 0.005438,
+      "unstable": false,
+      "z": -0.163
+    },
+    "e_R372CCSVG44": {
+      "cohort": "inference-serving",
+      "endpoint_up": true,
+      "latest": 155,
+      "points": 34,
+      "rising": false,
+      "slope": 0.004145,
+      "theil_sen": 0.004715,
+      "unstable": false,
+      "z": -2.723
+    },
+    "e_SV60T2QMXGE": {
+      "cohort": "agent-frameworks",
+      "endpoint_up": true,
+      "latest": 385,
+      "points": 34,
+      "rising": true,
+      "slope": 0.027216,
+      "theil_sen": 0.024625,
+      "unstable": false,
+      "z": 1.646
+    },
+    "e_TBARBJKAD2G": {
+      "cohort": "coding-agents",
+      "endpoint_up": true,
+      "latest": 19,
+      "points": 34,
+      "rising": false,
+      "slope": 0.007846,
+      "theil_sen": 0.006351,
+      "unstable": false,
+      "z": -0.215
+    },
+    "e_TRJN6D7V12H": {
+      "cohort": "inference-serving",
+      "endpoint_up": true,
+      "latest": 1134,
+      "points": 34,
+      "rising": false,
+      "slope": 0.009999,
+      "theil_sen": 0.009482,
+      "unstable": false,
+      "z": 0.229
+    },
+    "e_TV0JWZEFEAQ": {
+      "cohort": "agent-frameworks",
+      "endpoint_up": true,
+      "latest": 330,
+      "points": 34,
+      "rising": false,
+      "slope": 0.0112,
+      "theil_sen": 0.014363,
+      "unstable": false,
+      "z": -0.497
+    },
+    "e_VBBNJDDB0DA": {
+      "cohort": "agent-frameworks",
+      "endpoint_up": true,
+      "latest": 16,
+      "points": 34,
+      "rising": true,
+      "slope": 0.027174,
+      "theil_sen": 0.025144,
+      "unstable": false,
+      "z": 2.511
+    },
+    "e_VMQ8QRRDWVS": {
+      "cohort": "inference-serving",
+      "endpoint_up": true,
+      "latest": 16,
+      "points": 34,
+      "rising": false,
+      "slope": 0.021935,
+      "theil_sen": 0.021753,
+      "unstable": false,
+      "z": -0.674
+    },
+    "e_VVAJB7D0NQX": {
+      "cohort": "multimodal-foundation-models",
+      "endpoint_up": true,
+      "latest": 64,
+      "points": 27,
+      "rising": false,
+      "slope": 0.017047,
+      "theil_sen": 0.017303,
+      "unstable": false,
+      "z": 0.0
+    },
+    "e_X33782S1M13": {
+      "cohort": "coding-agents",
+      "endpoint_up": true,
+      "latest": 23,
+      "points": 34,
+      "rising": false,
+      "slope": 0.053528,
+      "theil_sen": 0.053319,
+      "unstable": false,
+      "z": 0.512
+    },
+    "e_X9JA7ZTD6TF": {
+      "cohort": "agent-frameworks",
+      "endpoint_up": true,
+      "latest": 177,
+      "points": 34,
+      "rising": false,
+      "slope": 0.01065,
+      "theil_sen": 0.00979,
+      "unstable": false,
+      "z": -0.399
+    },
+    "e_Y31RBTP1VWD": {
+      "cohort": "robotics-embodied",
+      "endpoint_up": true,
+      "latest": 86,
+      "points": 34,
+      "rising": false,
+      "slope": 0.008859,
+      "theil_sen": 0.008279,
+      "unstable": false,
+      "z": -1.117
+    },
+    "e_Y3HMWAG1BQZ": {
+      "cohort": "robotics-embodied",
+      "endpoint_up": true,
+      "latest": 17,
+      "points": 34,
+      "rising": false,
+      "slope": 0.023536,
+      "theil_sen": 0.021412,
+      "unstable": false,
+      "z": 0.674
+    },
+    "e_YTYXW2BB5AP": {
+      "cohort": "ai-drug-discovery",
+      "endpoint_up": true,
+      "latest": 8,
+      "points": 34,
+      "rising": false,
+      "slope": 0.002875,
+      "theil_sen": 0.0,
+      "unstable": true,
+      "z": 0.0
+    },
+    "e_Z7YDNC4F139": {
+      "cohort": "inference-serving",
+      "endpoint_up": true,
+      "latest": 83,
+      "points": 34,
+      "rising": true,
+      "slope": 0.024376,
+      "theil_sen": 0.0231,
+      "unstable": false,
+      "z": 1.203
+    }
+  },
+  "rising": [
+    "e_03QFRGK7VQX",
+    "e_3K17NV4B0JF",
+    "e_97SYW64PA3G",
+    "e_SV60T2QMXGE",
+    "e_VBBNJDDB0DA",
+    "e_Z7YDNC4F139"
+  ],
+  "state_machine": {
+    "confirmed_clean": [
+      "2026-03-16",
+      "2026-03-23",
+      "2026-03-30",
+      "2026-04-06",
+      "2026-04-14",
+      "2026-04-20",
+      "2026-04-28",
+      "2026-05-05",
+      "2026-05-11",
+      "2026-05-18",
+      "2026-06-01",
+      "2026-06-23",
+      "2026-06-29",
+      "2026-07-06",
+      "2026-07-13",
+      "2026-07-20",
+      "2026-07-27",
+      "2026-08-03",
+      "2026-08-10",
+      "2026-08-17",
+      "2026-08-24",
+      "2026-08-31",
+      "2026-09-07",
+      "2026-09-14",
+      "2026-09-21",
+      "2026-09-28",
+      "2026-10-05",
+      "2026-10-12",
+      "2026-10-19",
+      "2026-10-26",
+      "2026-11-02",
+      "2026-11-09",
+      "2026-11-16",
+      "2026-11-23"
+    ],
+    "excluded_partitions": [
+      "2026-06-11",
+      "2026-06-15"
+    ],
+    "gate_artifact": "sanity-check-40287f4cca94.json",
+    "official_cutoff": "2026-11-23",
+    "provisional": []
+  },
+  "status": "EVALUATED",
+  "unstable_vetoed": [
+    "e_J16JY8N155H"
+  ],
+  "v": "axis3_v2h1_eval_2",
+  "voting": 48
+}
