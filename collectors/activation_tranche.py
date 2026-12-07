@@ -308,9 +308,14 @@ def _row_key(repo_id: int, full_name: str, owners: dict, live_keys: set[str]) ->
     return full_name
 
 
-def _classify_tranche(selected: list[dict], seeds: dict, seeded: set[int],
+def _classify_tranche(ordered: list[dict], size: int, seeds: dict, seeded: set[int],
                       owners: dict) -> tuple[list[dict], list[tuple[dict, str]], list[int]]:
-    """Split a sized tranche into rows to keep, rows to add, and key conflicts.
+    """Fill a tranche of `size` from the ordered queue; return it, its new rows
+    and the key conflicts met on the way.
+
+    A conflict takes no slot: it stays pending with the same stars, so a slot
+    spent on it would be spent again by every later run and the members behind
+    it would never be reached.
 
     Kept rows are the ones that will be activated: already seeded, or added
     under a key no other seed uses. A conflict stays pending and is not a
@@ -324,7 +329,9 @@ def _classify_tranche(selected: list[dict], seeds: dict, seeded: set[int],
     kept: list[dict] = []
     additions: list[tuple[dict, str]] = []
     conflicts: list[int] = []
-    for member in selected:
+    for member in ordered:
+        if len(kept) == size:
+            break
         repo_id = member["repo_id"]
         if repo_id in known:
             kept.append(member)
@@ -416,7 +423,6 @@ def main() -> int:
 
     forward = sorted([m for m in refreshed if m.get("wave") == "forward"], key=key)
     backlog = sorted([m for m in refreshed if m.get("wave") != "forward"], key=key)
-    selected = (forward + backlog)[:size]
     # Conflicts are known before the record is written, dry-run included:
     # a key that would split an entity id, or collide with a live seed, must
     # not appear as a member the tranche claims to have published.
@@ -424,7 +430,7 @@ def main() -> int:
     seeded = seeded_repo_ids(seeds)
     owners = _owner_repos()
     tranche, additions, key_conflict = _classify_tranche(
-        selected, seeds, seeded, owners)
+        forward + backlog, size, seeds, seeded, owners)
     today = datetime.now(timezone.utc).date().isoformat()
     out_dir = month_dir / "tranches"
     out_dir.mkdir(parents=True, exist_ok=True)

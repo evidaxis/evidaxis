@@ -413,3 +413,28 @@ def test_activated_count_covers_only_rows_that_enter_and_a_dry_run_too(
     assert [member["repo_id"] for member in tranche["members"]] == [10, 20]
     frontier = json.loads(next((manifest_path.parent / "tranches").glob("*-frontier-input.json")).read_text())
     assert [candidate["repo"] for candidate in frontier["candidates"]] == ["group/kept", "group/new"]
+
+
+def test_a_key_conflict_takes_no_slot_in_a_sized_tranche(tmp_path, monkeypatch):
+    """A conflict stays pending with the same stars. If it took a slot, every
+    later run would pick it first again and the member behind it never enters."""
+    members = [
+        {"repo_id": 11, "full_name": "group/taken", "status": "pending", "wave": "forward"},
+        {"repo_id": 20, "full_name": "group/free", "status": "pending", "wave": "forward"},
+    ]
+    entities = [{"github_repo": "group/taken", "entity_type": "repo", "repo_id": 3,
+                 "name": "taken", "openalex_work_ids": []}]
+    manifest_path, seeds_path = _write_inputs(tmp_path, monkeypatch, members, entities)
+    monkeypatch.setattr(
+        sys, "argv", ["activation_tranche.py", "--month", "2026-09", "--apply", "--size", "1"])
+    monkeypatch.setattr(activation, "gh_repos_batch", lambda _names: {
+        "group/taken": _live(11, "group/taken", 1000),
+        "group/free": _live(20, "group/free", 100),
+    })
+
+    assert activation.main() == 0
+
+    status = {m["repo_id"]: m["status"] for m in json.loads(manifest_path.read_text())["members"]}
+    assert status == {11: "pending", 20: "activated"}
+    rows = json.loads(seeds_path.read_text())["verticals"]["unassigned-v1"]["entities"]
+    assert [row["repo_id"] for row in rows] == [20]
