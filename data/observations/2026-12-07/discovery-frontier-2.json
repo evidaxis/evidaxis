@@ -1,0 +1,132 @@
+{
+  "v": "frontier_1",
+  "date": "2026-12-07",
+  "recorded_at": "2026-12-07T18:07:26Z",
+  "method": "Return of retired seeds, second act: every departure recorded 2026-10-10 to 2026-11-07 was asked for again by its tracked repository id under the rule of governance/SEED-RETURNS-2026-12-07.md. No new system is admitted. Record: governance/SEED-RETURNS-2026-12-07-ADDENDUM.md",
+  "sources": [
+    "github-rest-repositories-by-id"
+  ],
+  "examined_estimate": 33,
+  "candidates_returned": 15,
+  "candidates": [
+    {
+      "repo": "gh:1221600219",
+      "entity_id": "e_2CG9V2BN7ES",
+      "cohort": "unassigned-v1",
+      "stars": 2840,
+      "axes_observed": "github",
+      "note": "returned seed"
+    },
+    {
+      "repo": "gh:1358948316",
+      "cohort": "unassigned-v1",
+      "stars": 1262,
+      "axes_observed": "github",
+      "note": "returned seed, retired before its first snapshot"
+    },
+    {
+      "repo": "gh:1216839348",
+      "entity_id": "e_RA0AAYSVFG7",
+      "cohort": "unassigned-v1",
+      "stars": 554,
+      "axes_observed": "github",
+      "note": "returned seed"
+    },
+    {
+      "repo": "gh:1022341500",
+      "entity_id": "e_63NV1FDAB7J",
+      "cohort": "unassigned-v1",
+      "stars": 491,
+      "axes_observed": "github",
+      "note": "returned seed"
+    },
+    {
+      "repo": "gh:1263497845",
+      "entity_id": "e_EP97FST97X3",
+      "cohort": "unassigned-v1",
+      "stars": 4834,
+      "axes_observed": "github",
+      "note": "returned seed"
+    },
+    {
+      "repo": "gh:1258496446",
+      "entity_id": "e_MFTMQ7J7NYV",
+      "cohort": "unassigned-v1",
+      "stars": 1117,
+      "axes_observed": "github",
+      "note": "returned seed"
+    },
+    {
+      "repo": "gh:1254554862",
+      "cohort": "unassigned-v1",
+      "stars": 614,
+      "axes_observed": "github",
+      "note": "returned seed, retired before its first snapshot"
+    },
+    {
+      "repo": "gh:645381450",
+      "entity_id": "e_TY5CH0WACAP",
+      "cohort": "unassigned-v1",
+      "stars": 7273,
+      "axes_observed": "github",
+      "note": "returned seed"
+    },
+    {
+      "repo": "gh:811339757",
+      "entity_id": "e_P66MAKQCXK6",
+      "cohort": "unassigned-v1",
+      "stars": 864,
+      "axes_observed": "github",
+      "note": "returned seed"
+    },
+    {
+      "repo": "gh:970157421",
+      "entity_id": "e_EWXSF8DYZDE",
+      "cohort": "unassigned-v1",
+      "stars": 657,
+      "axes_observed": "github",
+      "note": "returned seed"
+    },
+    {
+      "repo": "gh:1278926400",
+      "entity_id": "e_NRPPR2H93H1",
+      "cohort": "unassigned-v1",
+      "stars": 1442,
+      "axes_observed": "github",
+      "note": "returned seed"
+    },
+    {
+      "repo": "gh:954020209",
+      "entity_id": "e_J911KEXX0WM",
+      "cohort": "unassigned-v1",
+      "stars": 849,
+      "axes_observed": "github",
+      "note": "returned seed"
+    },
+    {
+      "repo": "gh:1157543432",
+      "entity_id": "e_V3VJDE3K0EA",
+      "cohort": "unassigned-v1",
+      "stars": 1038,
+      "axes_observed": "github",
+      "note": "returned seed"
+    },
+    {
+      "repo": "gh:1165361576",
+      "entity_id": "e_48G2MJYHBQN",
+      "cohort": "unassigned-v1",
+      "stars": 15182,
+      "axes_observed": "github",
+      "note": "returned seed"
+    },
+    {
+      "repo": "gh:1039062676",
+      "entity_id": "e_5Z1FAGVEP8N",
+      "cohort": "unassigned-v1",
+      "stars": 2817,
+      "axes_observed": "github",
+      "note": "returned seed"
+    }
+  ],
+  "note": "Discovery-frontier denominator (un-backfillable). Candidates are systems CONSIDERED at scan time, not judgments; admission happens via a paired seeds.json change (CI enforces the pairing). Positive-only: no per-system negatives are recorded."
+}
