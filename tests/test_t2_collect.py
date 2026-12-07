@@ -100,3 +100,37 @@ def test_healthy_capture_exits_zero_and_appends_history(tmp_path, monkeypatch):
     assert len(rows) == 2 and all(r["signals"]["watchers"]["value"] == 10 for r in rows)
     m = json.loads((day.parent / "manifest.json").read_text())
     assert m["degraded"] is False and m["error_rate"] == 0
+
+
+def _capture_one(tmp_path, monkeypatch, answers):
+    id_map = _seed_repo(tmp_path, ["old/tool"])
+    (tmp_path / "etl" / "owner_types.json").write_text(json.dumps({"repos": {
+        "old/tool": {"owner_type": "User", "repo_id": 555, "full_name": "old/tool"}}}))
+    urls = []
+
+    def fetch(url, token, **kw):
+        urls.append(url)
+        return answers[url]
+
+    monkeypatch.setattr(t2_collect, "REPO", tmp_path)
+    monkeypatch.setattr(t2_collect, "_fetch", fetch)
+    rc = t2_collect.capture()
+    rows = [json.loads(line) for p in (tmp_path / "data" / "observations").glob("*/observations.jsonl")
+            for line in p.read_text().splitlines()]
+    return rc, urls, rows, id_map["old/tool"]
+
+
+def test_tracked_repository_is_observed_by_id_never_by_a_reusable_name(tmp_path, monkeypatch):
+    """2026-11-23: a moved system's series fell from 64,189 stars to 3, the new namesake's count."""
+    by_id = "https://api.github.com/repositories/555"
+    rc, urls, (row,), eid = _capture_one(tmp_path, monkeypatch, {
+        by_id: (200, _gh_body(id=555, stargazers_count=64189))})
+    assert rc == 0 and urls == [by_id]
+    assert (row["entity_id"], row["endpoint"]) == (eid, by_id)
+    assert row["signals"]["stars_reference_not_scored"]["value"] == 64189
+
+
+def test_tracked_repository_gone_is_an_error_not_an_observation(tmp_path, monkeypatch):
+    rc, _urls, rows, _eid = _capture_one(tmp_path, monkeypatch, {
+        "https://api.github.com/repositories/555": (404, b"{}")})
+    assert rc == 1 and rows == []

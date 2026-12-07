@@ -182,6 +182,20 @@ def _meta_cache() -> dict:
     return _META["repos"]
 
 
+def _tracked(repo: str) -> tuple[dict | None, int | None]:
+    """(metadata node of the TRACKED repository or None, its repository id or None)."""
+    if "ids" not in _META:
+        _META["ids"] = gh_graphql.tracked_ids(collect.ROOT / "seeds.json", collect.ROOT / "owner_types.json")
+    node, repo_id = _meta_cache().get(repo.lower()), _META["ids"].get(repo.lower())
+    return (node if node and repo_id in (None, node["databaseId"]) else None), repo_id
+
+
+def _tracked_url(repo: str, url: str) -> str:
+    """The request by repository id: a moved repository's old name can be another project,
+    and a commit_activity body does not say whose it is."""
+    return gh_graphql.by_id_url(repo, _tracked(repo)[1], url)
+
+
 def _act_path(repo: str) -> Path:
     return gh_graphql.cache_dir() / "commit_activity" / (urllib.parse.quote(repo.lower(), safe="") + ".json")
 
@@ -263,7 +277,7 @@ def _screen_false_zero(repo, body, headers):
     probe decides. A refused body is returned as None, which the frozen collector
     treats like an unresolved 202: a declared gap that week, never a recorded zero."""
     def probe(probe_url):
-        kind, payload = _fetch(probe_url, headers, 1)
+        kind, payload = _fetch(_tracked_url(repo, probe_url), headers, 1)
         return payload if kind == "ok" else None
     run_date = os.environ.get("SNAPSHOT_DATE", "").strip() or date.today().isoformat()
     return cai.screen_commit_activity(repo, body, probe, run_date=run_date)
@@ -277,7 +291,7 @@ def _commit_activity(repo, url, headers, tries):
         _progress_tick()
         return cached
     backoff = () if mode == "warm" else BACKOFF_202
-    kind, body = _fetch(url, headers, tries, backoff)
+    kind, body = _fetch(_tracked_url(repo, url), headers, tries, backoff)
     _progress_tick()
     if kind == "ok":
         RUN["act_200"] += 1
@@ -301,12 +315,12 @@ def _commit_activity(repo, url, headers, tries):
 def _github_get(url, headers, tries):
     m = _META_RE.match(url)
     if m:
-        node = _meta_cache().get(m.group(1).lower())
+        node, _repo_id = _tracked(m.group(1))
         if node:
             RUN["meta_cache_hits"] += 1
             return gh_graphql.as_rest_meta(node)
         RUN["meta_rest"] += 1
-        kind, body = _fetch(url, headers, tries)
+        kind, body = _fetch(_tracked_url(m.group(1), url), headers, tries)
         return body if kind == "ok" else ("RATELIMIT" if kind == "ratelimit" else None)
     m = _ACT_RE.match(url)
     if m:

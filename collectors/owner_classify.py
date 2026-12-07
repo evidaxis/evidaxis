@@ -101,14 +101,20 @@ def classification_from_graphql(repo: str, node: dict[str, Any]) -> dict[str, An
     })
 
 
-def _rest_classification(repo: str) -> dict[str, Any]:
-    """REST fallback through the shared GitHub path (auth header, rate-limit waits)."""
+def _rest_classification(repo: str, repo_id: int | None = None) -> dict[str, Any]:
+    """REST fallback through the shared GitHub path (auth header, rate-limit waits).
+
+    By repository id when it is known: the old name of a moved repository can be
+    another project."""
+    import gh_graphql
     import gh_http
+
+    url = gh_graphql.by_id_url(repo, repo_id)
 
     last: int | str = 0
     for attempt in range(4):
         try:
-            status, _headers, body = gh_http.request(GITHUB_API.format(repo=repo), headers={
+            status, _headers, body = gh_http.request(url, headers={
                 "User-Agent": "evidaxis-owner-classifier", "X-GitHub-Api-Version": "2022-11-28"})
         except OSError as exc:  # URLError / timeout / reset: transient transport, retry
             last = type(exc).__name__
@@ -134,15 +140,16 @@ def graphql_fetcher(repos: list[str]) -> Callable[[str, str], dict[str, Any]]:
     missing = [repo for repo in repos if repo.lower() not in meta]
     if missing:
         meta.update(gh_graphql.prefetch(missing))
+    ids = gh_graphql.tracked_ids()
     stats = {"graphql": 0, "rest": 0}
 
     def fetch(repo: str, _token: str) -> dict[str, Any]:
-        node = meta.get(repo.lower())
-        if node:
+        node, repo_id = meta.get(repo.lower()), ids.get(repo.lower())
+        if node and repo_id in (None, node["databaseId"]):
             stats["graphql"] += 1
             return classification_from_graphql(repo, node)
         stats["rest"] += 1
-        return _rest_classification(repo)
+        return _rest_classification(repo, repo_id)
 
     fetch.stats = stats  # type: ignore[attr-defined]
     return fetch

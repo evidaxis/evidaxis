@@ -36,12 +36,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gh_graphql
 import gh_http  # shared GitHub path: App token (gh_auth), rate-limit waits, 401 refresh
 from field_policy import filter_provenance
 
 REPO = Path(__file__).resolve().parent.parent
 COLLECTOR_VERSION = "t2_m0"
-GITHUB_API = "https://api.github.com/repos/{repo}"
 MAX_ERROR_RATE = 0.20  # above this the capture is DEGRADED and the run fails loudly
 
 # (record_name, github_field, reconstructable, method) — the [K] adversarial verdict,
@@ -99,6 +99,7 @@ def _load_entities() -> list[dict]:
 def capture() -> int:
     id_map = json.loads((REPO / "etl/id_map.json").read_text())
     entities = _load_entities()
+    repo_ids = gh_graphql.tracked_ids(REPO / "etl/seeds.json", REPO / "etl/owner_types.json")
     token = os.environ.get("GITHUB_TOKEN")
 
     now = datetime.now(timezone.utc)
@@ -118,7 +119,9 @@ def capture() -> int:
     for entity in entities:
         repo = entity["github_repo"]
         entity_id = id_map.get(repo)
-        url = GITHUB_API.format(repo=repo)
+        # By repository id: a moved repository frees its old name and anyone can take it.
+        # From 2026-11-08, 11-23, 11-28 and 12-02 a namesake's counts entered four series.
+        url = gh_graphql.by_id_url(repo, repo_ids.get(repo.lower()))
         try:
             status, body = _fetch(url, token)
         except Exception as exc:  # capture-first: one bad repo must not abort the snapshot

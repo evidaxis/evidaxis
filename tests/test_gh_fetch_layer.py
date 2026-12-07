@@ -467,7 +467,7 @@ def test_owner_classify_from_graphql_payload_is_schema_compatible(tmp_path, monk
     })
     rest_calls = []
 
-    def rest(repo):
+    def rest(repo, repo_id=None):
         rest_calls.append(repo)
         return {"owner_type": "Organization", "repo_id": 13, "full_name": "moved/new"}
 
@@ -557,9 +557,9 @@ def test_dead_seeds_are_retired_with_a_declared_departure_and_the_run_continues(
     assert json.loads((Path(os.environ["EVX_GH_CACHE_DIR"]) / "dead-seeds.json").read_text()) == dead
 
 
-def test_seed_whose_name_now_points_at_another_repository_is_retired(monkeypatch, tmp_path):
+def test_seed_whose_name_was_reused_and_whose_id_is_gone_is_retired(monkeypatch, tmp_path):
     seeds = _preflight(monkeypatch, tmp_path, ["keep/a", "reused/b"],
-                       gql=lambda r: _gql_node(r, 1 if r == "keep/a" else 2), rest=[],
+                       gql=lambda r: _gql_node(r, 1 if r == "keep/a" else 2), rest=[(404, {}, {})],
                        owner_types={"keep/a": {"owner_type": "User", "repo_id": 1001, "full_name": "keep/a"},
                                     "reused/b": {"owner_type": "User", "repo_id": 555, "full_name": "reused/b"}})
     assert gh_graphql.main() == 0
@@ -587,3 +587,94 @@ def test_dry_run_only_warns_about_departures(monkeypatch, tmp_path):
     assert gh_graphql.main() == 0
     assert seeds.read_bytes() == before
     assert not (tmp_path / "observations").exists()
+
+
+# ---------------------------------------------------------------- follow the repository id
+# 2026-10-10 .. 12-05: seeds whose repository had only moved were retired, because the
+# preflight looked the repository up by NAME and the old name was free or reused.
+
+BY_ID = "https://api.github.com/repositories/555"
+MOVED = {"id": 555, "full_name": "neworg/tool", "stargazers_count": 900,
+         "created_at": "2024-01-14T00:00:00Z", "owner": {"type": "Organization"}}
+
+
+def _moved_seed(monkeypatch, tmp_path, rest, *, reused=True, classified=True):
+    """One seed, tracked id 555; its name resolves to repository 1002 (reused) or to nothing."""
+    seeds = _preflight(monkeypatch, tmp_path, ["old/tool"],
+                       gql=lambda r: _gql_node(r, 2) if reused else None, rest=rest,
+                       owner_types={"old/tool": {"owner_type": "User", "repo_id": 555, "full_name": "old/tool"}}
+                       if classified else None)
+    if not classified:
+        doc = json.loads(seeds.read_text())
+        doc["verticals"]["v"]["entities"][0]["repo_id"] = 555
+        seeds.write_text(json.dumps(doc))
+    monkeypatch.setattr(okf.collect, "ROOT", seeds.parent)
+    okf._reset_run()
+    return seeds
+
+
+@pytest.mark.parametrize("reused", [True, False])
+@pytest.mark.parametrize("classified", [True, False])
+def test_moved_repository_stays_seeded_and_is_read_by_id_end_to_end(monkeypatch, tmp_path, reused, classified):
+    zeros = [{"total": 0, "week": 1790000000 + i * 604800} for i in range(52)]
+    seeds = _moved_seed(monkeypatch, tmp_path, reused=reused, classified=classified, rest=[
+        (200, MOVED, {}), (200, MOVED, {}), (200, zeros, {}), (200, [], {}), (200, MOVED, {})])
+    before = seeds.read_bytes()
+    assert gh_graphql.main() == 0
+    assert seeds.read_bytes() == before and not (tmp_path / "observations").exists()
+    # the next steps of the same run read the cache this preflight wrote
+    meta = okf._get_json_keyed("https://api.github.com/repos/old/tool", {})
+    assert (meta["id"], meta["stargazers_count"]) == (555, 900)
+    assert okf._get_json_keyed("https://api.github.com/repos/old/tool/stats/commit_activity", {}) == zeros
+    assert owner_classify.graphql_fetcher(["old/tool"])("old/tool", "t") == {
+        "owner_type": "Organization", "repo_id": 555, "full_name": "neworg/tool"}
+    assert [r.full_url.split("?")[0] for r in urllib.request.urlopen.requests] == [
+        BY_ID, BY_ID, BY_ID + "/stats/commit_activity", BY_ID + "/commits", BY_ID]
+
+
+@pytest.mark.parametrize("answer", [(503, {}, {}), (403, {"message": "blocked"}, {})])
+def test_undecided_answer_never_retires_a_seed(monkeypatch, tmp_path, answer):
+    seeds = _moved_seed(monkeypatch, tmp_path, rest=[answer])
+    before = seeds.read_bytes()
+    assert gh_graphql.main() == 0
+    assert seeds.read_bytes() == before and not (tmp_path / "observations").exists()
+
+
+def test_rate_limited_preflight_keeps_confirmed_departures_and_hides_the_namesake(monkeypatch, tmp_path):
+    seeds = _preflight(monkeypatch, tmp_path, ["gone/r1", "old/tool"], gql=lambda r: _gql_node(r, 2), rest=[],
+                       owner_types={"gone/r1": {"owner_type": "User", "repo_id": 9, "full_name": "gone/r1"},
+                                    "old/tool": {"owner_type": "User", "repo_id": 555, "full_name": "old/tool"}})
+    monkeypatch.setattr(okf.collect, "ROOT", seeds.parent)
+    okf._reset_run()
+
+    def limited(url, **_kw):
+        if url.endswith("/9"):
+            return 404, {}, b"{}"
+        raise gh_http.RateLimited("x")
+
+    with monkeypatch.context() as m:
+        m.setattr(gh_http, "request", limited)
+        assert gh_graphql.main() == 0
+    assert _seed_names(seeds) == ["old/tool"]
+    assert gh_graphql.load_cache()["old/tool"]["databaseId"] == 1002      # the namesake's node is cached
+    monkeypatch.setattr(urllib.request, "urlopen", FakeNet([(200, MOVED, {})]))
+    assert okf._get_json_keyed("https://api.github.com/repos/old/tool", {})["id"] == 555
+
+
+def test_activity_is_requested_by_id_even_while_the_name_still_matches(monkeypatch, tmp_path):
+    # the name can be taken between the preflight and this request
+    _preflight(monkeypatch, tmp_path, ["keep/r1"], gql=lambda r: _gql_node(r, 1), rest=[(200, [{"total": 1}], {})],
+               owner_types={"keep/r1": {"owner_type": "User", "repo_id": 1001, "full_name": "keep/r1"}})
+    monkeypatch.setattr(okf.collect, "ROOT", tmp_path / "etl")
+    okf._reset_run()
+    assert gh_graphql.main() == 0
+    assert okf._get_json_keyed("https://api.github.com/repos/keep/r1/stats/commit_activity", {}) == [{"total": 1}]
+    assert [r.full_url for r in urllib.request.urlopen.requests] == [
+        "https://api.github.com/repositories/1001/stats/commit_activity"]
+
+
+def test_unreadable_identity_registry_is_loud(tmp_path):
+    (tmp_path / "seeds.json").write_text(json.dumps({"verticals": {}}))
+    (tmp_path / "owner_types.json").write_text("{broken")
+    with pytest.raises(ValueError):
+        gh_graphql.tracked_ids(tmp_path / "seeds.json", tmp_path / "owner_types.json")
