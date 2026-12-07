@@ -1,0 +1,32 @@
+{
+  "watchers_count": 904,
+  "open_issues_count": 7,
+  "disabled": false,
+  "network_count": 129,
+  "updated_at": "2026-12-06T00:05:49Z",
+  "subscribers_count": 2,
+  "pushed_at": "2026-06-28T06:40:10Z",
+  "stargazers_count": 904,
+  "name": "hermes-control-interface",
+  "language": "JavaScript",
+  "node_id": "R_kgDOR9T72g",
+  "size": 29958,
+  "created_at": "2026-04-08T17:13:25Z",
+  "id": 1205140442,
+  "forks_count": 129,
+  "description": "A self-hosted web dashboard for the Hermes AI agent stack. Provides a browser-based terminal, file explorer, session overview, cron management, system metrics, and an agent status panel — all behind a single password gate.",
+  "visibility": "public",
+  "private": false,
+  "homepage": "",
+  "fork": false,
+  "archived": false,
+  "default_branch": "main",
+  "topics": [
+    "ai-agents",
+    "hermes-agent"
+  ],
+  "full_name": "xaspx/hermes-control-interface",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

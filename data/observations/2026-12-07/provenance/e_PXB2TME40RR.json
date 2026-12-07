@@ -1,0 +1,33 @@
+{
+  "watchers_count": 7909,
+  "open_issues_count": 449,
+  "disabled": false,
+  "network_count": 789,
+  "updated_at": "2026-12-07T19:04:44Z",
+  "subscribers_count": 46,
+  "pushed_at": "2026-12-04T02:31:42Z",
+  "stargazers_count": 7909,
+  "name": "mistral.rs",
+  "language": "Rust",
+  "node_id": "R_kgDOLYZHzg",
+  "size": 245906,
+  "created_at": "2024-02-26T22:30:06Z",
+  "id": 763774926,
+  "forks_count": 789,
+  "description": "Fast, flexible LLM inference",
+  "visibility": "public",
+  "private": false,
+  "homepage": "",
+  "fork": false,
+  "archived": false,
+  "default_branch": "master",
+  "topics": [
+    "llm",
+    "rust",
+    "uqff"
+  ],
+  "full_name": "EricLBuehler/mistral.rs",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

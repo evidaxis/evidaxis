@@ -1,0 +1,33 @@
+{
+  "watchers_count": 1186,
+  "open_issues_count": 1,
+  "disabled": false,
+  "network_count": 102,
+  "updated_at": "2026-12-07T18:34:17Z",
+  "subscribers_count": 5,
+  "pushed_at": "2026-12-07T05:42:51Z",
+  "stargazers_count": 1186,
+  "name": "MiniCPM-OCR",
+  "language": "TypeScript",
+  "node_id": "R_kgDOVZP6Hg",
+  "size": 67376,
+  "created_at": "2026-10-27T13:22:00Z",
+  "id": 1435761182,
+  "forks_count": 102,
+  "description": "Fast, accurate OCR with correctness assessment.",
+  "visibility": "public",
+  "private": false,
+  "homepage": "",
+  "fork": false,
+  "archived": false,
+  "default_branch": "main",
+  "topics": [
+    "image2text",
+    "minicpm-v",
+    "ocr"
+  ],
+  "full_name": "OpenBMB/MiniCPM-OCR",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,33 @@
+{
+  "watchers_count": 643,
+  "open_issues_count": 12,
+  "disabled": false,
+  "network_count": 86,
+  "updated_at": "2026-11-17T01:24:38Z",
+  "subscribers_count": 10,
+  "pushed_at": "2026-09-02T03:20:17Z",
+  "stargazers_count": 643,
+  "name": "autoprompt",
+  "language": "Python",
+  "node_id": "MDEwOlJlcG9zaXRvcnkyNDQyMzQ1NDc=",
+  "size": 79928,
+  "created_at": "2020-03-01T22:35:04Z",
+  "id": 244234547,
+  "forks_count": 86,
+  "description": "AutoPrompt: Automatic Prompt Construction for Masked Language Models.",
+  "visibility": "public",
+  "private": false,
+  "homepage": "",
+  "fork": false,
+  "archived": false,
+  "default_branch": "master",
+  "topics": [
+    "evaluation",
+    "language-model",
+    "nlp"
+  ],
+  "full_name": "ucinlp/autoprompt",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
