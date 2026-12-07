@@ -25,10 +25,14 @@ Outputs: data/census/<month>/tranches/<date>-tranche.json  (what to activate)
          CI requires to pair with any seeds.json change.
 
 Stars are RE-READ LIVE at tranche time (the policy says "current stars"), so the
-order reflects the week of publication, not the census month. A member whose
-repo went missing/archived since the census is skipped and reported with the
-terminal status ``unavailable``: membership is never silently revoked, but an
-unavailable member cannot occupy the pending queue forever.
+order reflects the week of publication, not the census month. A member is
+skipped only when its own repository id is confirmed gone (HTTP 404/410/451),
+archived, or a fork, and that skip is recorded as ``unavailable``. A missing
+name, a name that now belongs to another repository, or any answer that decides
+nothing (failed batch, 5xx, rate limit, no connection) leaves the member
+pending: one lookup must not empty the queue, and ``unavailable`` is not a
+permanent census status. A later census that sees the repository live may
+admit it again.
 
 Usage:
   python3 collectors/activation_tranche.py --month 2026-08            # dry-run
@@ -43,8 +47,12 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import gh_http
+
 REPO = Path(__file__).resolve().parent.parent
 SEEDS = REPO / "etl" / "seeds.json"
+# Same three statuses the weekly preflight treats as "this repository is gone".
+_GONE = (404, 410, 451)
 
 
 def gh_repos_batch(names: list[str]) -> dict[str, dict]:
@@ -91,48 +99,249 @@ def gh_repos_batch(names: list[str]) -> dict[str, dict]:
     return out
 
 
+def gh_repo_by_id(repo_id: int) -> tuple[str, dict | None]:
+    """One repository addressed by the id it is tracked by.
+
+    ``gh_http.request`` is the weekly collector's REST path. It runs with an
+    App token, with GITHUB_TOKEN, or with no credentials at all, so this does
+    not need the Actions-only COLLECT_APP_* environment and does not shell out
+    to the ``gh`` CLI the name batch uses. A name batch that returns nothing
+    decides nothing about these ids. Only 404, 410 or 451 on the id itself is
+    gone; anything else leaves the caller undecided.
+    """
+    url = f"https://api.github.com/repositories/{repo_id}"
+    try:
+        status, _headers, body = gh_http.request(url)
+    except Exception:
+        # Rate limit that could not be waited out, or no connection: not a
+        # fact about the repository. The member stays pending.
+        return "undecided", None
+    if status in _GONE:
+        return "gone", None
+    if status != 200:
+        return "undecided", None
+    try:
+        node = json.loads(body.decode())
+    except (json.JSONDecodeError, UnicodeError, AttributeError):
+        return "undecided", None
+    info = _rest_info(node)
+    # A 200 that describes a different repository is not an observation of
+    # this id (the same rule as a by-name answer).
+    if info is None or info["id"] != repo_id:
+        return "undecided", None
+    return "live", info
+
+
+def _rest_info(node: object) -> dict | None:
+    """Map a REST repository object onto the keys ``gh_repos_batch`` returns."""
+    if not isinstance(node, dict):
+        return None
+    repo_id = _as_repo_id(node.get("id"))
+    full_name = node.get("full_name")
+    stars = node.get("stargazers_count")
+    if (repo_id is None or not isinstance(full_name, str) or "/" not in full_name
+            or isinstance(stars, bool) or not isinstance(stars, int)
+            or not isinstance(node.get("archived"), bool)
+            or not isinstance(node.get("fork"), bool)):
+        return None
+    return {"id": repo_id, "full_name": full_name, "stars": stars,
+            "archived": node["archived"], "fork": node["fork"]}
+
+
+def _as_repo_id(value: object) -> int | None:
+    # bool is a subclass of int; True must not become repository 1.
+    if isinstance(value, bool) or not isinstance(value, int):
+        return None
+    return value
+
+
 def live_card_count() -> int:
     seeds = json.loads(SEEDS.read_text())
     return sum(len(v["entities"]) for v in seeds["verticals"].values())
 
 
-def seeded_repo_ids(seeds: dict) -> set[int]:
-    """Resolve live-card identity without trusting a repository's mutable name.
+def _owner_repos() -> dict:
+    """Classified ids. The file also keeps retired keys; callers must not
+    treat those as live seeds. Absent is normal for a tree that has not
+    classified yet."""
+    path = REPO / "etl" / "owner_types.json"
+    if not path.exists():
+        return {}
+    repos = json.loads(path.read_text()).get("repos") or {}
+    return repos if isinstance(repos, dict) else {}
 
-    Legacy cards predate an inline ``repo_id``, so their numeric identities come
-    from registry_ids.json. Census-activated cards retain the id either inline
-    or in a published pending manifest. Names are used only to locate those
-    identity records; the returned ids are the sole membership dedup keys.
+
+def _owner_ids_by_key(owners: dict) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for key, entry in owners.items():
+        if not isinstance(key, str) or not isinstance(entry, dict):
+            continue
+        repo_id = _as_repo_id(entry.get("repo_id"))
+        # First spelling wins. GitHub's owner/name match is case-insensitive,
+        # and a second spelling of the same key must not change which id we track.
+        lowered = key.lower()
+        if repo_id is not None and lowered not in out:
+            out[lowered] = repo_id
+    return out
+
+
+def _registry_members() -> dict:
+    path = REPO / "data" / "registry_ids.json"
+    if not path.exists():
+        return {}
+    members = json.loads(path.read_text()).get("members") or {}
+    return members if isinstance(members, dict) else {}
+
+
+def _registry_id_for(name: str, members: dict) -> int | None:
+    """The registry id whose recorded name or canonical alias is this seed.
+
+    Same alias set as before (the recorded key plus ``canonical``). One seed
+    gets one id: the entry filed under the seed's own name wins over an entry
+    that merely lists the name as its canonical.
+    """
+    canonical_hit = None
+    for recorded, identity in members.items():
+        if not isinstance(identity, dict):
+            continue
+        repo_id = _as_repo_id(identity.get("repo_id"))
+        if repo_id is None:
+            continue
+        if isinstance(recorded, str) and recorded.lower() == name:
+            return repo_id
+        canonical = identity.get("canonical")
+        if (canonical_hit is None and isinstance(canonical, str)
+                and canonical.lower() == name):
+            canonical_hit = repo_id
+    return canonical_hit
+
+
+def _earliest_activated_ids() -> dict[str, int]:
+    """Name -> repo id from the earliest census where that name was activated.
+
+    A later manifest often holds the namesake that reused the name. Taking
+    every manifest, which is what this used to do, marked that namesake as
+    already seeded and the live system was never added.
+    """
+    found: dict[str, int] = {}
+    root = REPO / "data" / "census"
+    if not root.exists():
+        return found
+    for manifest_path in sorted(root.glob("*/pending-manifest.json")):
+        historic = json.loads(manifest_path.read_text())
+        for member in historic.get("members") or []:
+            if not isinstance(member, dict) or member.get("status") != "activated":
+                continue
+            full_name = member.get("full_name")
+            repo_id = _as_repo_id(member.get("repo_id"))
+            if not isinstance(full_name, str) or repo_id is None:
+                continue
+            found.setdefault(full_name.lower(), repo_id)
+    return found
+
+
+def seeded_repo_ids(seeds: dict) -> set[int]:
+    """The repository id each live seed is tracked by, one per seed.
+
+    A system is that id (governance/SEED-RETURNS-2026-12-07.md). The classified
+    id wins because owner_types.json is the id the series was measured on; the
+    inline id, then registry_ids.json, then the earliest activated census
+    member of the same name are fallbacks for cards that predate it. Names
+    only locate those records. Retired owner_types keys are not live seeds.
+    Paths follow REPO so a test can point them at a fixture tree.
     """
     entities = [
         entity
         for vertical in seeds["verticals"].values()
         for entity in vertical["entities"]
     ]
-    seed_names = {entity["github_repo"].lower() for entity in entities}
-    repo_ids = {
-        entity["repo_id"]
-        for entity in entities
-        if isinstance(entity.get("repo_id"), int)
+    classified = _owner_ids_by_key(_owner_repos())
+    registry: dict | None = None
+    earliest: dict[str, int] | None = None
+    repo_ids: set[int] = set()
+    for entity in entities:
+        name = entity.get("github_repo")
+        if not isinstance(name, str):
+            continue
+        key = name.lower()
+        repo_id = classified.get(key)
+        if repo_id is None:
+            repo_id = _as_repo_id(entity.get("repo_id"))
+        if repo_id is None:
+            if registry is None:
+                registry = _registry_members()
+            repo_id = _registry_id_for(key, registry)
+        if repo_id is None:
+            if earliest is None:
+                earliest = _earliest_activated_ids()
+            repo_id = earliest.get(key)
+        if repo_id is not None:
+            repo_ids.add(repo_id)
+    return repo_ids
+
+
+def _live_seed_keys(seeds: dict) -> set[str]:
+    return {
+        entity["github_repo"].lower()
+        for vertical in seeds["verticals"].values()
+        for entity in vertical["entities"]
+        if isinstance(entity.get("github_repo"), str)
     }
 
-    registry_path = REPO / "data" / "registry_ids.json"
-    if registry_path.exists():
-        registry = json.loads(registry_path.read_text()).get("members", {})
-        for recorded_name, identity in registry.items():
-            aliases = {recorded_name.lower()}
-            if identity.get("canonical"):
-                aliases.add(identity["canonical"].lower())
-            if aliases & seed_names:
-                repo_ids.add(identity["repo_id"])
 
-    for manifest_path in (REPO / "data" / "census").glob(
-            "*/pending-manifest.json"):
-        historic = json.loads(manifest_path.read_text())
-        for member in historic.get("members", []):
-            if member.get("full_name", "").lower() in seed_names:
-                repo_ids.add(member["repo_id"])
-    return repo_ids
+def _row_key(repo_id: int, full_name: str, owners: dict, live_keys: set[str]) -> str:
+    """The github_repo string a new row must use.
+
+    The frozen collector derives the entity id from this string. A retired
+    owner_types key with this repository id is the row the history already
+    hangs on, so a returning system continues that row instead of starting a
+    second one under the name it has today.
+    """
+    for key, entry in owners.items():
+        if not isinstance(key, str) or not isinstance(entry, dict):
+            continue
+        if _as_repo_id(entry.get("repo_id")) != repo_id:
+            continue
+        if key.lower() in live_keys:
+            continue
+        return key
+    return full_name
+
+
+def _classify_tranche(selected: list[dict], seeds: dict, seeded: set[int],
+                      owners: dict) -> tuple[list[dict], list[tuple[dict, str]], list[int]]:
+    """Split a sized tranche into rows to keep, rows to add, and key conflicts.
+
+    Kept rows are the ones that will be activated: already seeded, or added
+    under a key no other seed uses. A conflict stays pending and is not a
+    member of the tranche. Keys are compared case-insensitively, including
+    keys claimed earlier in this same tranche.
+    """
+    live_keys = _live_seed_keys(seeds)
+    used = set(live_keys)
+    known = set(seeded)
+    owner_ids = _owner_ids_by_key(owners)
+    kept: list[dict] = []
+    additions: list[tuple[dict, str]] = []
+    conflicts: list[int] = []
+    for member in selected:
+        repo_id = member["repo_id"]
+        if repo_id in known:
+            kept.append(member)
+            continue
+        key = _row_key(repo_id, member["full_name"], owners, live_keys)
+        lowered = key.lower()
+        owner_id = owner_ids.get(lowered)
+        # The chosen key, not the current name: a returning system may wear a
+        # name some other seed already uses, and still continue under its old key.
+        if lowered in used or (owner_id is not None and owner_id != repo_id):
+            conflicts.append(repo_id)
+            continue
+        used.add(lowered)
+        known.add(repo_id)
+        kept.append(member)
+        additions.append((member, key))
+    return kept, additions, conflicts
 
 
 def main() -> int:
@@ -167,19 +376,33 @@ def main() -> int:
         return 0
 
     # Re-read live stars for the whole pending queue (order is "current stars").
+    # A by-name answer is the member only when it carries the member's id.
+    # Otherwise the name belongs to someone else, or the batch failed, and the
+    # id itself has to be asked. Overwriting repo_id with the namesake's id
+    # is how a live system was skipped and then marked activated.
     print("re-reading live stars for the pending queue ...")
     live_info = gh_repos_batch([m["full_name"] for m in pending])
     refreshed, missing = [], []
-    unavailable_ids = set()
+    unavailable_ids: set[int] = set()
+    undecided_ids: list[int] = []
     for m in pending:
         info = live_info.get(m["full_name"])
-        if info is None or info["archived"] or info["fork"]:
+        if info is None or info["id"] != m["repo_id"]:
+            verdict, info = gh_repo_by_id(m["repo_id"])
+            if verdict == "undecided":
+                undecided_ids.append(m["repo_id"])
+                continue
+            if verdict != "live":
+                missing.append(m["full_name"])
+                unavailable_ids.add(m["repo_id"])
+                continue
+        if info["archived"] or info["fork"]:
             missing.append(m["full_name"])
             unavailable_ids.add(m["repo_id"])
-        else:
-            refreshed.append({**m, "stars": info["stars"],
-                              "repo_id": info["id"],
-                              "full_name": info["full_name"]})
+            continue
+        # repo_id stays the member's. full_name is the name the id has now,
+        # which is what the new row's name and homepage are taken from.
+        refreshed.append({**m, "stars": info["stars"], "full_name": info["full_name"]})
 
     # TWO queues, not one sorted list. The module header claimed this from the
     # start while the code sorted a single merged queue by stars - a docstring
@@ -193,7 +416,15 @@ def main() -> int:
 
     forward = sorted([m for m in refreshed if m.get("wave") == "forward"], key=key)
     backlog = sorted([m for m in refreshed if m.get("wave") != "forward"], key=key)
-    tranche = (forward + backlog)[:size]
+    selected = (forward + backlog)[:size]
+    # Conflicts are known before the record is written, dry-run included:
+    # a key that would split an entity id, or collide with a live seed, must
+    # not appear as a member the tranche claims to have published.
+    seeds = json.loads(SEEDS.read_text())
+    seeded = seeded_repo_ids(seeds)
+    owners = _owner_repos()
+    tranche, additions, key_conflict = _classify_tranche(
+        selected, seeds, seeded, owners)
     today = datetime.now(timezone.utc).date().isoformat()
     out_dir = month_dir / "tranches"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -210,6 +441,8 @@ def main() -> int:
                        "pending manifest; cards index after 4 weekly "
                        "observations."),
         "skipped_unavailable": missing,
+        "undecided": undecided_ids,
+        "key_conflict": key_conflict,
         "members": tranche,
     }
     out = out_dir / f"{today}-tranche.json"
@@ -218,31 +451,33 @@ def main() -> int:
         print(f"  {m['stars']:>7}★  {m['full_name']}")
     if missing:
         print(f"skipped (archived/fork/gone since census): {len(missing)}")
+    if undecided_ids:
+        print(f"undecided (left pending): {len(undecided_ids)}")
+    if key_conflict:
+        print(f"key conflict (left pending): {len(key_conflict)}")
     print(f"written: {out}")
 
     if not apply:
         print("\ndry-run. re-run with --apply to write seeds.json")
         return 0
 
-    seeds = json.loads(SEEDS.read_text())
     vert = seeds["verticals"].setdefault("unassigned-v1", {
         "label": "Unassigned (AI-v1 census)",
         "industry_slug": "ai", "subniche_slug": "unassigned",
         "entities": []})
-    have = seeded_repo_ids(seeds)
     added = 0
-    for m in tranche:
-        if m["repo_id"] in have:
-            continue
+    for m, github_repo in additions:
+        # name and homepage follow the current full_name; github_repo may be
+        # the retired key so the entity id stays the one history already uses.
+        current = m["full_name"]
         vert["entities"].append({
-            "github_repo": m["full_name"], "entity_type": "repo",
+            "github_repo": github_repo, "entity_type": "repo",
             "repo_id": m["repo_id"],
-            "name": m["full_name"].split("/")[-1],
-            "homepage": f"https://github.com/{m['full_name']}",
+            "name": current.split("/")[-1],
+            "homepage": f"https://github.com/{current}",
             "openalex_work_ids": [],
             "note": f"Admitted by AI-v1 census {month}; axis-2 unresolved.",
         })
-        have.add(m["repo_id"])
         added += 1
     seeds["meta"][f"census_{month}"] = (
         f"{today}: activation tranche of {added} members "
@@ -265,8 +500,8 @@ def main() -> int:
             member["unavailable_on"] = today
     manifest["queue_note"] = (
         "status transitions pending -> activated as weekly tranches publish, "
-        "or pending -> unavailable when a repository is gone, archived, or a "
-        "fork; "
+        "or pending -> unavailable when the repository id is gone, archived, "
+        "or a fork; a lookup that decides nothing leaves the member pending; "
         "the frozen admission record is census-run.json and the manifest hash "
         "recorded there at census time")
     mp.write_text(json.dumps(manifest, ensure_ascii=False, indent=1))

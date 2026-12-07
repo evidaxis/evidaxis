@@ -49,6 +49,7 @@ from pathlib import Path
 from types import MappingProxyType
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import activation_tranche
 from ai_scope import (
     BLOCK_NAME,
     BLOCK_STRONG,
@@ -791,7 +792,7 @@ def previous_qualification_dates(month_dir: Path) -> dict[int, str]:
     return dates
 
 
-def previous_activation(month_dir: Path) -> dict[int, dict]:
+def previous_activation(month_dir: Path, seeded: set[int] | None = None) -> dict[int, dict]:
     """Activation state already published, carried across every re-emit.
 
     emit() regenerates the manifest from the census, and on 2026-08-03 a re-emit
@@ -801,8 +802,12 @@ def previous_activation(month_dir: Path) -> dict[int, dict]:
     the backlog would never have drained - the very defect an adversarial review
     had already found by a different route.
 
-    Activation is published history. A census may recompute who QUALIFIES; it
-    may never un-publish what was already activated.
+    Manifests are still read in chronological order, and a later line still
+    replaces ``activated_on``. What is no longer carried: ``unavailable`` (a
+    later census that sees the repository live must admit it as pending again),
+    and ``activated`` for an id that is not a live seed when ``seeded`` is
+    given. ``seeded is None`` keeps every activated id, for a caller that has
+    no registry to test against.
     """
     state: dict[int, dict] = {}
     for manifest_path in sorted(month_dir.parent.glob("*/pending-manifest.json")):
@@ -812,7 +817,31 @@ def previous_activation(month_dir: Path) -> dict[int, dict]:
             if repo_id is not None and member.get("status") != "pending":
                 state[repo_id] = {"status": member["status"],
                                   "activated_on": member.get("activated_on")}
-    return state
+    carried: dict[int, dict] = {}
+    for repo_id, entry in state.items():
+        status = entry.get("status")
+        if status == "unavailable":
+            continue
+        if status == "activated" and seeded is not None and repo_id not in seeded:
+            continue
+        carried[repo_id] = entry
+    return carried
+
+
+def _live_seeded_ids() -> set[int]:
+    """Repository ids of the seeds that are live in this tree.
+
+    ``seeded_repo_ids`` resolves owner_types, the registry and old manifests
+    through ``activation_tranche.REPO``. Point that at this module's REPO for
+    the lookup so a caller that relocates the tree (tests do) is read once.
+    """
+    saved = activation_tranche.REPO
+    activation_tranche.REPO = REPO
+    try:
+        seeds = json.loads((REPO / "etl" / "seeds.json").read_text())
+        return activation_tranche.seeded_repo_ids(seeds)
+    finally:
+        activation_tranche.REPO = saved
 
 
 def previous_wave(month_dir: Path) -> dict[int, str]:
@@ -1050,7 +1079,10 @@ def emit(month_dir: Path) -> None:
     executor_hash = sha256(EXECUTOR_SRC)
 
     manifest_members = []
-    prior_activation = previous_activation(month_dir)
+    # Carry activation only while the id is still a live seed. An unavailable
+    # mark, or an activation whose seed was retired, must not keep a repository
+    # this census just admitted out of the pending queue.
+    prior_activation = previous_activation(month_dir, _live_seeded_ids())
     prior_wave = previous_wave(month_dir)
     # Derived from the archive (earliest census month = the stock enumeration),
     # not from a flag: see is_stock_census() and previous_wave().

@@ -417,3 +417,108 @@ def test_a_single_repository_that_never_answers_is_not_silently_dropped(
 
     with pytest.raises(RuntimeError):
         census.deep_fetch([{"id": 1, "full_name": "group/one"}])
+
+
+def test_previous_activation_drops_unavailable_and_unseeded(tmp_path):
+    """unavailable used to be copied into every later census, and activated
+    used to stick after the seed was retired. A caller with no registry still
+    receives every activated id; activated_on still follows the later manifest.
+    """
+    early = tmp_path / "2026-08"
+    early.mkdir()
+    (early / "pending-manifest.json").write_text(json.dumps({"members": [
+        {"repo_id": 1, "status": "activated", "activated_on": "2026-08-03"},
+        {"repo_id": 2, "status": "unavailable", "unavailable_on": "2026-08-03"},
+        {"repo_id": 3, "status": "activated", "activated_on": "2026-08-04"},
+        {"repo_id": 4, "status": "pending"},
+    ]}))
+    later = tmp_path / "2026-09"
+    later.mkdir()
+    (later / "pending-manifest.json").write_text(json.dumps({"members": [
+        {"repo_id": 1, "status": "activated", "activated_on": "2026-09-01"},
+        {"repo_id": 5, "status": "unavailable"},
+    ]}))
+    month_dir = tmp_path / "2026-10"
+    month_dir.mkdir()
+
+    carried = census.previous_activation(month_dir, {1})
+    assert set(carried) == {1}
+    assert carried[1]["status"] == "activated"
+    assert carried[1]["activated_on"] == "2026-09-01"
+
+    kept = census.previous_activation(month_dir)
+    assert set(kept) == {1, 3}
+    assert kept[3]["activated_on"] == "2026-08-04"
+
+
+def test_emit_admits_unseeded_and_previously_unavailable_as_pending(
+        tmp_path, monkeypatch):
+    """Twelve systems the November census admitted stayed out of the registry
+    because an old unavailable or activated mark was copied onto the new one.
+    """
+    monkeypatch.setattr(census, "REPO", tmp_path)
+    monkeypatch.setattr(census, "registry_ids", lambda: {})
+    # emit records the act's path relative to REPO. The fixture tree is not
+    # the checkout, so the act has to live inside it too.
+    act = tmp_path / "governance" / "CENSUS-AI-V1-PREDICATE-2026-08-03.md"
+    act.parent.mkdir(parents=True)
+    act.write_text("predicate\n")
+    monkeypatch.setattr(census, "ACT", act)
+    prior = tmp_path / "data" / "census" / "2026-10"
+    prior.mkdir(parents=True)
+    (prior / "pending-manifest.json").write_text(json.dumps({"members": [
+        {"repo_id": 10, "status": "activated", "activated_on": "2026-10-01",
+         "full_name": "group/live", "wave": "backlog"},
+        {"repo_id": 11, "status": "unavailable", "unavailable_on": "2026-10-01",
+         "full_name": "group/was-down", "wave": "forward"},
+        {"repo_id": 12, "status": "activated", "activated_on": "2026-10-02",
+         "full_name": "group/retired", "wave": "forward"},
+    ]}))
+    seeds_path = tmp_path / "etl" / "seeds.json"
+    seeds_path.parent.mkdir()
+    seeds_path.write_text(json.dumps({
+        "meta": {},
+        "verticals": {"existing": {
+            "label": "Existing", "industry_slug": "ai", "subniche_slug": "existing",
+            "entities": [{
+                "github_repo": "group/live", "entity_type": "repo", "repo_id": 10,
+                "name": "live", "openalex_work_ids": [],
+            }],
+        }},
+    }))
+    month_dir = tmp_path / "data" / "census" / "2026-11"
+    month_dir.mkdir()
+    description = "Inference server for model workloads"
+    rows = [
+        _raw_row(10, "live", description),
+        _raw_row(11, "was-down", description),
+        _raw_row(12, "retired", description),
+        _raw_row(13, "fresh", description),
+    ]
+    deep = [_deep_row(row) for row in rows]
+    (month_dir / "raw-500plus-complete.json").write_text(
+        json.dumps({"collected": len(rows)})
+    )
+    (month_dir / "raw-500plus.jsonl").write_text(
+        "".join(json.dumps(row) + "\n" for row in rows)
+    )
+    (month_dir / "deepcheck.jsonl").write_text(
+        "".join(json.dumps(row) + "\n" for row in deep)
+    )
+
+    census.emit(month_dir)
+
+    members = {
+        member["repo_id"]: member
+        for member in json.loads((month_dir / "pending-manifest.json").read_text())["members"]
+    }
+    assert set(members) == {10, 11, 12, 13}
+    assert members[10]["status"] == "activated"
+    assert members[10]["activated_on"] == "2026-10-01"
+    assert members[10]["wave"] == "backlog"
+    assert members[11]["status"] == "pending"
+    assert "unavailable_on" not in members[11]
+    assert members[11]["wave"] == "forward"
+    assert members[12]["status"] == "pending"
+    assert "activated_on" not in members[12]
+    assert members[13]["status"] == "pending"
