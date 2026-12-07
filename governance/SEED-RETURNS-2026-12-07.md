@@ -41,9 +41,10 @@ Fourteen others answer 404 both by name and by id. They stay retired.
 system's admission under another system's numbers. Repository 1396688303 can enter through a census.
 
 ## Decision
-1. A system is its repository id. The preflight and the daily collector ask for the tracked id before
-   a name is trusted. A repository that only moved is followed. A seed is retired only when its id does
-   not answer either, and the departure record then carries `tracked_id_status`.
+1. A system is its repository id: the classified id, else the id it was admitted with. The preflight,
+   the weekly fetch layer, the owner classification and the daily collector trust a name only while it
+   leads to that id, and otherwise read the repository by id. A seed is retired only when GitHub answers
+   404, 410 or 451 for the id. An answer that decides nothing (5xx, no connection) retires nothing.
 2. The five systems above return to their original rows in `etl/seeds.json` and `etl/id_map.json`, with
    the same keys, so their entity ids and histories continue. The paired manifest is
    `data/observations/2026-12-07/discovery-frontier.json`.
@@ -54,6 +55,8 @@ system's admission under another system's numbers. Repository 1396688303 can ent
 The five systems are collected from the next weekly snapshot. The weeks they missed stay missing; no
 snapshot is rewritten. Owners that changed from a personal account to an organization stay masked until
 the procedure of OWNER-TRANSFER-2026-10-03.md confirms them. Scoring, thresholds and axes are unchanged.
+The axis-3 evaluator reads cohorts from the site snapshot; the cohort of `e_M5SCCQPBZ89` resolves again
+once a snapshot contains it.
 
 ## Authorization
 `etl/` is frozen. The maintainer instructed on 2026-12-07 to return the live systems. This covers the
@@ -62,5 +65,7 @@ five restored rows in the two files named above, and nothing else under `etl/`.
 ## Known limits
 - A seed closed on GitHub on the day of the preflight is still retired after one check, and nothing
   asks for it again later. Departures before 2026-11-14 were not part of this review.
+- The daily package lookup (`collectors/t2_deps_collect.py`, not scored) matches a package by the link
+  to the seed name. A package of a namesake under a reused name would match too.
 - The namesake's daily observations named above are still in the append-only archive. They are not
   scored. They need retraction records (`t2_collect.py --retract`).

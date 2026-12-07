@@ -131,6 +131,14 @@ def test_reused_name_is_observed_through_the_tracked_repository_id(tmp_path, mon
     assert row["signals"]["stars_reference_not_scored"]["value"] == 64189
 
 
+@pytest.mark.parametrize("by_name", [(404, b"{}"), (451, b"{}"), (200, _gh_body(stargazers_count=3))])
+def test_name_that_does_not_prove_the_tracked_id_is_not_trusted(tmp_path, monkeypatch, by_name):
+    rc, _urls, (row,), _eid = _capture_one(tmp_path, monkeypatch, {
+        "https://api.github.com/repos/old/tool": by_name,
+        "https://api.github.com/repositories/555": (200, _gh_body(id=555, stargazers_count=64189))})
+    assert rc == 0 and row["signals"]["stars_reference_not_scored"]["value"] == 64189
+
+
 def test_reused_name_with_the_tracked_repository_gone_is_an_error_not_an_observation(tmp_path, monkeypatch):
     rc, _urls, rows, _eid = _capture_one(tmp_path, monkeypatch, {
         "https://api.github.com/repos/old/tool": (200, _gh_body(id=999, stargazers_count=3)),

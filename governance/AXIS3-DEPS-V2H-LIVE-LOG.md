@@ -906,10 +906,3 @@ established in this tact; no data or code was changed for it.
 **`score_m3.py --verify`: PASS** — "files match recomputation".
 
 **Next tact:** Monday 2026-12-14, partition 2026-12-07; 2026-11-30 becomes eligible for CLEAN.
-
-### 2026-12-07 — addendum: cause of the twenty absences
-
-The twenty departures are recorded in `data/observations/<date>/seed-departures.json`, not in
-`dropped.json`. Five of the systems, `e_M5SCCQPBZ89` among them, are live and return to collection from
-the next weekly snapshot; the cohort lookup for `e_M5SCCQPBZ89` resolves again once that snapshot
-exists. Cause, evidence and decision: `governance/SEED-RETURNS-2026-12-07.md`.

@@ -10,12 +10,11 @@ owner{__typename}. Written to a cache file outside the repo tree
 (env EVX_GH_CACHE_DIR, else $RUNNER_TEMP/evx-gh, else the system temp dir).
 A repository GraphQL answers null for (renamed, deleted, blocked) is cached as null
 and its consumers fall back to REST individually. A system is its repository id, not
-its name: when a seed's name is gone (GraphQL null and REST 404/410/451) or resolves to
-another repository id, the tracked id is asked for first, and a repository that only
-moved is followed (its cache node carries the current name). Only a seed whose id is
-gone too is retired from etl/seeds.json and recorded in
-data/observations/<date>/seed-departures.json; only an implausible number of
-departures stops the run. The query carries
+its name: a moved repository frees its old name and another project can take it. So a
+seed is retired from etl/seeds.json (recorded in
+data/observations/<date>/seed-departures.json) only when GitHub answers 404/410/451 for
+its tracked id; a repository that only moved stays, and every consumer reads it by id
+(tracked_ids). Only an implausible number of departures stops the run. The query carries
 rateLimit{cost remaining resetAt}; the fetcher sleeps until resetAt when the budget
 runs low. A batch that fails is halved (a heavy batch can overrun GitHub's
 server-side time budget), down to single repositories.
@@ -250,7 +249,12 @@ def prefetch(repos: list[str], path: Path | None = None, batch_size: int = BATCH
     """Fill the metadata cache for `repos` (resumable: fresh cached entries are kept)."""
     path = path or cache_dir() / META_FILE
     cache = load_cache(path)
-    created_at = _cache_created_at(path) if cache else time.time()
+    created_at = time.time()
+    if cache:
+        try:
+            created_at = float(json.loads(path.read_text()).get("created_at"))
+        except (OSError, ValueError, TypeError):
+            created_at = time.time()
     todo = [r for r in repos if r.lower() not in cache]
     started = time.time()
     print(f"[gh_graphql] {len(repos)} repositories: {len(repos) - len(todo)} cached, "
@@ -289,114 +293,65 @@ def report_budget() -> dict:
 GONE_STATUSES = (404, 410, 451)
 
 
-def dead_seeds(repos: list[str], cache: dict[str, dict | None]) -> list[str]:
-    """Seeds GraphQL could not resolve AND REST confirms gone (404/410/451).
-
-    The frozen collector puts every seed into etl/id_map.json, and owner_classify
-    must classify every id_map entry, so a dead seed fails the run AFTER hours of
-    collection. Found here it costs one REST call per GraphQL null.
-    """
-    dead = []
-    for repo in repos:
-        if cache.get(repo.lower()) is not None:
-            continue
-        try:
-            status, _h, _b = gh_http.request(f"https://api.github.com/repos/{repo}")
-        except gh_http.RateLimited:
-            raise
-        except Exception:
-            continue
-        if status in GONE_STATUSES:
-            dead.append(repo)
-    return dead
-
-
-def replaced_seeds(repos: list[str], cache: dict[str, dict | None],
-                   owner_types_path: Path | None = None) -> list[tuple[str, int, int]]:
-    """Seeds whose name now resolves to a DIFFERENT repository than the classified one.
-
-    (repo, cached repo_id, resolved databaseId). A transfer or rename keeps the
-    database id, so a new id means the name was reused; collecting it would put another
-    project's numbers under the old entity. The tracked repository itself may well be
-    alive under a new name: follow_moved() asks for it by id.
-    """
-    try:
-        known = json.loads((owner_types_path or OWNER_TYPES_PATH).read_text()).get("repos", {})
-    except (OSError, ValueError):
-        return []
-    by_lower = {k.lower(): v for k, v in known.items() if isinstance(v, dict)}
-    out = []
-    for repo in repos:
-        node = cache.get(repo.lower())
-        entry = known.get(repo) if isinstance(known.get(repo), dict) else by_lower.get(repo.lower())
-        if not node or not entry or not isinstance(entry.get("repo_id"), int):
-            continue
-        if node["databaseId"] != entry["repo_id"]:
-            out.append((repo, entry["repo_id"], node["databaseId"]))
-    return out
-
-
 def tracked_ids(seeds_path: Path | None = None, owner_types_path: Path | None = None) -> dict[str, int]:
-    """{repo_lower: repository id} - the classified id (the repository the series was
-    measured on), else the id the seed was admitted with."""
+    """{repo_lower: repository id}: the classified id (the repository the series was
+    measured on), else the id the seed was admitted with. An unreadable registry raises:
+    without it a reused name cannot be told from the tracked repository."""
     ids: dict[str, int] = {}
     seeds = json.loads((seeds_path or SEEDS_PATH).read_text())
     for vertical in seeds["verticals"].values():
         for ent in vertical["entities"]:
             if isinstance(ent.get("repo_id"), int):
                 ids[ent["github_repo"].lower()] = ent["repo_id"]
-    try:
-        known = json.loads((owner_types_path or OWNER_TYPES_PATH).read_text()).get("repos", {})
-    except (OSError, ValueError):
-        known = {}
-    for repo, entry in known.items():
-        if isinstance(entry, dict) and isinstance(entry.get("repo_id"), int):
+    owners = owner_types_path or OWNER_TYPES_PATH
+    if owners.exists():
+        for repo, entry in json.loads(owners.read_text())["repos"].items():
             ids[repo.lower()] = entry["repo_id"]
     return ids
 
 
-def follow_moved(repos: list[str], ids: dict[str, int]) -> tuple[dict[str, dict], dict[str, int]]:
-    """Ask GitHub for each repository by its tracked id -> ({repo_lower: node}, {repo_lower: status}).
+def by_id_url(repo: str, repo_id: int, url: str | None = None) -> str:
+    """The same GitHub request addressed to the repository id instead of the seed name."""
+    name_url = f"https://api.github.com/repos/{repo}"
+    return (url or name_url).replace(name_url, f"https://api.github.com/repositories/{repo_id}", 1)
 
-    A node is returned only for a live repository carrying exactly that id; its
-    "followed" mark tells the fetch layer to use nameWithOwner, because the seed name
-    no longer leads there. Every other answer is kept as a status for the departure
-    record (0 = no answer after the retries).
+
+def _rest_status(url: str) -> int:
+    """HTTP status, or 0 when GitHub gave no usable answer after the retries."""
+    for attempt in range(ATTEMPTS):
+        try:
+            status, _h, _b = gh_http.request(url)
+        except gh_http.RateLimited:
+            raise
+        except Exception:
+            status = 0
+        if 0 < status < 500:
+            return status
+        time.sleep(2 ** attempt)
+    return 0
+
+
+def departed_seeds(repos: list[str], cache: dict[str, dict | None], ids: dict[str, int]) -> list[dict]:
+    """Seeds whose repository is confirmed gone (404/410/451 for the tracked id, or for the
+    name when no id is known).
+
+    The frozen collector puts every seed into etl/id_map.json, and owner_classify must
+    classify every id_map entry, so a dead seed fails the run AFTER hours of collection.
+    Found here it costs one REST call per seed GraphQL did not confirm. An answer that
+    decides nothing (5xx, no connection) is not a departure: the week is a declared gap
+    at worst, a retirement is permanent.
     """
-    moved: dict[str, dict] = {}
-    statuses: dict[str, int] = {}
+    out = []
     for repo in repos:
-        key = repo.lower()
-        if key not in ids:
+        node, repo_id = cache.get(repo.lower()), ids.get(repo.lower())
+        if node and repo_id in (None, node["databaseId"]):
             continue
-        status, body = 0, b""
-        for attempt in range(ATTEMPTS):
-            try:
-                status, _h, body = gh_http.request(f"https://api.github.com/repositories/{ids[key]}")
-            except gh_http.RateLimited:
-                raise
-            except Exception:
-                status = 0
-            if 0 < status < 500:
-                break
-            time.sleep(2 ** (attempt + 1))
-        if status == 200:
-            raw = json.loads(body.decode())
-            node = _node({"nameWithOwner": raw.get("full_name"), "databaseId": raw.get("id"),
-                          "stargazerCount": raw.get("stargazers_count"), "createdAt": raw.get("created_at"),
-                          "owner": {"__typename": (raw.get("owner") or {}).get("type")}})
-            if node and node["databaseId"] == ids[key]:
-                moved[key] = {**node, "followed": True}
-                continue
-        statuses[key] = status
-    return moved, statuses
-
-
-def _cache_created_at(path: Path) -> float:
-    try:
-        return float(json.loads(path.read_text()).get("created_at"))
-    except (OSError, ValueError, TypeError, AttributeError):
-        return time.time()
+        url = by_id_url(repo, repo_id) if repo_id else f"https://api.github.com/repos/{repo}"
+        if _rest_status(url) not in GONE_STATUSES:
+            continue
+        out.append({"github_repo": repo, "reason": "repo_id_changed", "old_repo_id": repo_id,
+                    "new_repo_id": node["databaseId"]} if node else {"github_repo": repo, "reason": "gone"})
+    return out
 
 
 def departure_cap(n_seeds: int) -> int:
@@ -435,9 +390,8 @@ def retire_seeds(departures: list[dict], snapshot_date: str,
     have = {d["github_repo"].lower() for d in record.get("departures", [])}
     record.setdefault("departures", []).extend(d for d in departures if d["github_repo"].lower() not in have)
     record["departures"].sort(key=lambda d: d["github_repo"].lower())
-    record["note"] = ("Seeds retired by the weekly preflight (collectors/gh_graphql.py): the repository is gone "
-                      "on GitHub, or its name now resolves to a different repository id and the tracked id does "
-                      "not answer. Their history and "
+    record["note"] = ("Seeds retired by the weekly preflight (collectors/gh_graphql.py): the tracked "
+                      "repository id is gone on GitHub (repo_id_changed: its name now belongs to another one). Their history and "
                       "archived cards stay; they are no longer collected.")
     record_path.parent.mkdir(parents=True, exist_ok=True)
     record_path.write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n")
@@ -449,27 +403,14 @@ def main() -> int:
     budget = report_budget()
     try:
         cache = prefetch(repos)
-        dead = dead_seeds(repos, cache)
-        replaced = replaced_seeds(repos, cache)
-        moved, id_status = follow_moved(dead + [r for r, _old, _new in replaced], tracked_ids())
+        departures = departed_seeds(repos, cache, tracked_ids())
     except gh_http.RateLimited as exc:
         print(f"[gh_graphql] rate limit could not be waited out ({exc}); consumers fall back to REST")
         return 0
-    if moved:
-        cache.update(moved)
-        meta_path = cache_dir() / META_FILE
-        save_cache(cache, meta_path, _cache_created_at(meta_path))
-        dead = [r for r in dead if r.lower() not in moved]
-        replaced = [row for row in replaced if row[0].lower() not in moved]
-        print(f"[gh_graphql] {len(moved)} moved repositories followed by id: "
-              + ", ".join(f"gh:{node['databaseId']}" for node in moved.values()), flush=True)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    departures = [{"github_repo": r, "reason": "gone", "detected_at": now} for r in dead]
-    departures += [{"github_repo": r, "reason": "repo_id_changed", "old_repo_id": old, "new_repo_id": new,
-                    "detected_at": now} for r, old, new in replaced]
     for row in departures:
-        if row["github_repo"].lower() in id_status:
-            row["tracked_id_status"] = id_status[row["github_repo"].lower()]
+        row["detected_at"] = now
+    dead = [row["github_repo"] for row in departures if row["reason"] == "gone"]
     if dead:
         atomic_write_json(cache_dir() / "dead-seeds.json", dead)
     if departures:

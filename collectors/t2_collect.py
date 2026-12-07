@@ -43,7 +43,6 @@ from field_policy import filter_provenance
 REPO = Path(__file__).resolve().parent.parent
 COLLECTOR_VERSION = "t2_m0"
 GITHUB_API = "https://api.github.com/repos/{repo}"
-GITHUB_BY_ID = "https://api.github.com/repositories/{repo_id}"
 MAX_ERROR_RATE = 0.20  # above this the capture is DEGRADED and the run fails loudly
 
 # (record_name, github_field, reconstructable, method) — the [K] adversarial verdict,
@@ -102,15 +101,15 @@ def _observe(repo: str, repo_id: int | None, token: str | None) -> tuple[str, in
     """(endpoint, status, body) of the TRACKED repository.
 
     A moved repository frees its old name and anyone can take it; the namesake's
-    counts must never enter the series (2026-11-08, 11-23, 11-28, 12-02 they did).
+    counts must never enter the series (from 2026-11-08, 11-23, 11-28 and 12-02 they did).
     """
     url = GITHUB_API.format(repo=repo)
     status, body = _fetch(url, token)
-    if repo_id is None or status not in (200, 404):
+    if repo_id is None or status not in (200, *gh_graphql.GONE_STATUSES):
         return url, status, body
-    if status == 200 and json.loads(body).get("id") in (None, repo_id):
+    if status == 200 and json.loads(body).get("id") == repo_id:
         return url, status, body
-    url = GITHUB_BY_ID.format(repo_id=repo_id)
+    url = gh_graphql.by_id_url(repo, repo_id)
     return (url, *_fetch(url, token))
 
 
