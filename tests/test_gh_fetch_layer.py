@@ -587,3 +587,70 @@ def test_dry_run_only_warns_about_departures(monkeypatch, tmp_path):
     assert gh_graphql.main() == 0
     assert seeds.read_bytes() == before
     assert not (tmp_path / "observations").exists()
+
+
+# ---------------------------------------------------------------- follow the repository id
+# 2026-11-07 .. 12-05: seeds whose repository had only moved were retired, because the
+# preflight looked the repository up by NAME and the old name was free or reused.
+
+
+def _by_id(repo_id, full_name, owner_type="Organization", stars=900):
+    return (200, {"id": repo_id, "full_name": full_name, "stargazers_count": stars,
+                  "created_at": "2024-01-14T00:00:00Z", "owner": {"type": owner_type}}, {})
+
+
+def test_seed_whose_name_was_reused_is_followed_to_its_repository_id(monkeypatch, tmp_path):
+    seeds = _preflight(monkeypatch, tmp_path, ["keep/a", "old/tool"],
+                       gql=lambda r: _gql_node(r, 1 if r == "keep/a" else 2),
+                       rest=[_by_id(555, "neworg/tool")],
+                       owner_types={"keep/a": {"owner_type": "User", "repo_id": 1001, "full_name": "keep/a"},
+                                    "old/tool": {"owner_type": "User", "repo_id": 555, "full_name": "old/tool"}})
+    before = seeds.read_bytes()
+    assert gh_graphql.main() == 0
+    assert seeds.read_bytes() == before
+    assert not (tmp_path / "observations").exists()
+    assert urllib.request.urlopen.requests[0].full_url == "https://api.github.com/repositories/555"
+    node = gh_graphql.load_cache()["old/tool"]
+    assert (node["databaseId"], node["nameWithOwner"], node["stargazerCount"], node["owner_type"]) == (
+        555, "neworg/tool", 900, "Organization")
+    # a rerun inside the cache window keeps following and asks nothing new
+    assert gh_graphql.main() == 0
+    assert len(urllib.request.urlopen.requests) == 1 and seeds.read_bytes() == before
+
+
+def test_missing_name_is_followed_by_the_admission_id_when_unclassified(monkeypatch, tmp_path):
+    seeds = _preflight(monkeypatch, tmp_path, ["old/tool"], gql=lambda r: None,
+                       rest=[(404, {"message": "Not Found"}, {}), _by_id(77, "neworg/tool")])
+    doc = json.loads(seeds.read_text())
+    doc["verticals"]["v"]["entities"][0]["repo_id"] = 77
+    seeds.write_text(json.dumps(doc))
+    before = seeds.read_bytes()
+    assert gh_graphql.main() == 0
+    assert seeds.read_bytes() == before and gh_graphql.load_cache()["old/tool"]["databaseId"] == 77
+
+
+def test_repository_gone_under_its_id_too_is_still_retired(monkeypatch, tmp_path):
+    seeds = _preflight(monkeypatch, tmp_path, ["keep/a", "gone/b"],
+                       gql=lambda r: _gql_node(r, 1) if r == "keep/a" else None,
+                       rest=[(404, {}, {}), (404, {}, {})],
+                       owner_types={"gone/b": {"owner_type": "User", "repo_id": 9, "full_name": "gone/b"}})
+    assert gh_graphql.main() == 0
+    assert _seed_names(seeds) == ["keep/a"]
+    (dep,) = json.loads((tmp_path / "observations" / "2026-10-10" / "seed-departures.json").read_text())["departures"]
+    assert (dep["reason"], dep["tracked_id_status"]) == ("gone", 404)
+
+
+def test_followed_seed_reads_commit_activity_and_the_zero_probe_from_its_current_name(monkeypatch):
+    gh_graphql.save_cache({"old/tool": {"nameWithOwner": "neworg/tool", "databaseId": 555, "stargazerCount": 9,
+                                        "createdAt": "2024-01-14T00:00:00Z", "owner_type": "Organization",
+                                        "followed": True}})
+    okf._reset_run()
+    zeros = [{"total": 0, "week": 1790000000 + i * 604800} for i in range(52)]
+    net = FakeNet([(200, zeros, {}), (200, [], {})])
+    monkeypatch.setattr(urllib.request, "urlopen", net)
+    url = "https://api.github.com/repos/old/tool/stats/commit_activity"
+    assert okf._get_json_keyed(url, {}) == zeros
+    assert [r.full_url.split("?")[0] for r in net.requests] == [
+        "https://api.github.com/repos/neworg/tool/stats/commit_activity",
+        "https://api.github.com/repos/neworg/tool/commits"]
+    assert okf._act_cache_get("old/tool") == zeros      # cached under the seed key the collector asks for

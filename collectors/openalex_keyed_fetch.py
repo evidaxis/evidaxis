@@ -182,6 +182,15 @@ def _meta_cache() -> dict:
     return _META["repos"]
 
 
+def _current_url(repo: str, url: str) -> str:
+    """The same request under the repository's current name, for a seed the preflight
+    followed by id (gh_graphql.follow_moved): its old name is gone or is another project."""
+    node = _meta_cache().get(repo.lower())
+    if not node or not node.get("followed"):
+        return url
+    return url.replace(f"{GITHUB_API}repos/{repo}/", f"{GITHUB_API}repos/{node['nameWithOwner']}/", 1)
+
+
 def _act_path(repo: str) -> Path:
     return gh_graphql.cache_dir() / "commit_activity" / (urllib.parse.quote(repo.lower(), safe="") + ".json")
 
@@ -263,7 +272,7 @@ def _screen_false_zero(repo, body, headers):
     probe decides. A refused body is returned as None, which the frozen collector
     treats like an unresolved 202: a declared gap that week, never a recorded zero."""
     def probe(probe_url):
-        kind, payload = _fetch(probe_url, headers, 1)
+        kind, payload = _fetch(_current_url(repo, probe_url), headers, 1)
         return payload if kind == "ok" else None
     run_date = os.environ.get("SNAPSHOT_DATE", "").strip() or date.today().isoformat()
     return cai.screen_commit_activity(repo, body, probe, run_date=run_date)
@@ -277,7 +286,7 @@ def _commit_activity(repo, url, headers, tries):
         _progress_tick()
         return cached
     backoff = () if mode == "warm" else BACKOFF_202
-    kind, body = _fetch(url, headers, tries, backoff)
+    kind, body = _fetch(_current_url(repo, url), headers, tries, backoff)
     _progress_tick()
     if kind == "ok":
         RUN["act_200"] += 1

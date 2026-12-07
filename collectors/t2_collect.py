@@ -36,12 +36,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import gh_graphql
 import gh_http  # shared GitHub path: App token (gh_auth), rate-limit waits, 401 refresh
 from field_policy import filter_provenance
 
 REPO = Path(__file__).resolve().parent.parent
 COLLECTOR_VERSION = "t2_m0"
 GITHUB_API = "https://api.github.com/repos/{repo}"
+GITHUB_BY_ID = "https://api.github.com/repositories/{repo_id}"
 MAX_ERROR_RATE = 0.20  # above this the capture is DEGRADED and the run fails loudly
 
 # (record_name, github_field, reconstructable, method) — the [K] adversarial verdict,
@@ -96,9 +98,26 @@ def _load_entities() -> list[dict]:
     return entities
 
 
+def _observe(repo: str, repo_id: int | None, token: str | None) -> tuple[str, int, bytes]:
+    """(endpoint, status, body) of the TRACKED repository.
+
+    A moved repository frees its old name and anyone can take it; the namesake's
+    counts must never enter the series (2026-11-08, 11-23, 11-28, 12-02 they did).
+    """
+    url = GITHUB_API.format(repo=repo)
+    status, body = _fetch(url, token)
+    if repo_id is None or status not in (200, 404):
+        return url, status, body
+    if status == 200 and json.loads(body).get("id") in (None, repo_id):
+        return url, status, body
+    url = GITHUB_BY_ID.format(repo_id=repo_id)
+    return (url, *_fetch(url, token))
+
+
 def capture() -> int:
     id_map = json.loads((REPO / "etl/id_map.json").read_text())
     entities = _load_entities()
+    repo_ids = gh_graphql.tracked_ids(REPO / "etl/seeds.json", REPO / "etl/owner_types.json")
     token = os.environ.get("GITHUB_TOKEN")
 
     now = datetime.now(timezone.utc)
@@ -118,9 +137,8 @@ def capture() -> int:
     for entity in entities:
         repo = entity["github_repo"]
         entity_id = id_map.get(repo)
-        url = GITHUB_API.format(repo=repo)
         try:
-            status, body = _fetch(url, token)
+            url, status, body = _observe(repo, repo_ids.get(repo.lower()), token)
         except Exception as exc:  # capture-first: one bad repo must not abort the snapshot
             errors.append({"repo": repo, "error": str(exc)})
             continue
