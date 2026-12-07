@@ -1,0 +1,29 @@
+{
+  "v": "frontier_1",
+  "date": "2026-12-07",
+  "recorded_at": "2026-12-07T22:38:28Z",
+  "method": "Return of retired seeds, third act: every system that once had a seed and has none was asked for again by its tracked repository id under the rule of governance/SEED-RETURNS-2026-12-07.md. No new system is admitted. Record: governance/SEED-RETURNS-2026-12-07-ADDENDUM-2.md",
+  "sources": [
+    "github-rest-repositories-by-id"
+  ],
+  "examined_estimate": 33,
+  "candidates_returned": 2,
+  "candidates": [
+    {
+      "repo": "gh:156939672",
+      "entity_id": "e_RH3RSA118WD",
+      "cohort": "unassigned-v1",
+      "stars": 22,
+      "axes_observed": "github",
+      "note": "returned seed"
+    },
+    {
+      "repo": "gh:1141100288",
+      "cohort": "unassigned-v1",
+      "stars": 12,
+      "axes_observed": "github",
+      "note": "returned seed, retired before its first snapshot"
+    }
+  ],
+  "note": "Discovery-frontier denominator (un-backfillable). Candidates are systems CONSIDERED at scan time, not judgments; admission happens via a paired seeds.json change (CI enforces the pairing). Positive-only: no per-system negatives are recorded."
+}
