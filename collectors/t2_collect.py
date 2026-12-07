@@ -42,7 +42,6 @@ from field_policy import filter_provenance
 
 REPO = Path(__file__).resolve().parent.parent
 COLLECTOR_VERSION = "t2_m0"
-GITHUB_API = "https://api.github.com/repos/{repo}"
 MAX_ERROR_RATE = 0.20  # above this the capture is DEGRADED and the run fails loudly
 
 # (record_name, github_field, reconstructable, method) — the [K] adversarial verdict,
@@ -97,22 +96,6 @@ def _load_entities() -> list[dict]:
     return entities
 
 
-def _observe(repo: str, repo_id: int | None, token: str | None) -> tuple[str, int, bytes]:
-    """(endpoint, status, body) of the TRACKED repository.
-
-    A moved repository frees its old name and anyone can take it; the namesake's
-    counts must never enter the series (from 2026-11-08, 11-23, 11-28 and 12-02 they did).
-    """
-    url = GITHUB_API.format(repo=repo)
-    status, body = _fetch(url, token)
-    if repo_id is None or status not in (200, *gh_graphql.GONE_STATUSES):
-        return url, status, body
-    if status == 200 and json.loads(body).get("id") == repo_id:
-        return url, status, body
-    url = gh_graphql.by_id_url(repo, repo_id)
-    return (url, *_fetch(url, token))
-
-
 def capture() -> int:
     id_map = json.loads((REPO / "etl/id_map.json").read_text())
     entities = _load_entities()
@@ -136,8 +119,11 @@ def capture() -> int:
     for entity in entities:
         repo = entity["github_repo"]
         entity_id = id_map.get(repo)
+        # By repository id: a moved repository frees its old name and anyone can take it.
+        # From 2026-11-08, 11-23, 11-28 and 12-02 a namesake's counts entered four series.
+        url = gh_graphql.by_id_url(repo, repo_ids.get(repo.lower()))
         try:
-            url, status, body = _observe(repo, repo_ids.get(repo.lower()), token)
+            status, body = _fetch(url, token)
         except Exception as exc:  # capture-first: one bad repo must not abort the snapshot
             errors.append({"repo": repo, "error": str(exc)})
             continue

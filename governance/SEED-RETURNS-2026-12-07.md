@@ -42,9 +42,10 @@ system's admission under another system's numbers. Repository 1396688303 can ent
 
 ## Decision
 1. A system is its repository id: the classified id, else the id it was admitted with. The preflight,
-   the weekly fetch layer, the owner classification and the daily collector trust a name only while it
-   leads to that id, and otherwise read the repository by id. A seed is retired only when GitHub answers
+   the weekly fetch layer, the owner classification and the daily collector ask GitHub by that id. A
+   metadata answer by name is used only if it carries the id. A seed is retired only when GitHub answers
    404, 410 or 451 for the id. An answer that decides nothing (5xx, no connection) retires nothing.
+   The `endpoint` field of new daily observations therefore names the id, not the seed name.
 2. The five systems above return to their original rows in `etl/seeds.json` and `etl/id_map.json`, with
    the same keys, so their entity ids and histories continue. The paired manifest is
    `data/observations/2026-12-07/discovery-frontier.json`.

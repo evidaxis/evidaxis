@@ -109,7 +109,7 @@ def _rest_classification(repo: str, repo_id: int | None = None) -> dict[str, Any
     import gh_graphql
     import gh_http
 
-    url = gh_graphql.by_id_url(repo, repo_id) if repo_id else GITHUB_API.format(repo=repo)
+    url = gh_graphql.by_id_url(repo, repo_id)
 
     last: int | str = 0
     for attempt in range(4):

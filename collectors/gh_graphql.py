@@ -310,25 +310,12 @@ def tracked_ids(seeds_path: Path | None = None, owner_types_path: Path | None = 
     return ids
 
 
-def by_id_url(repo: str, repo_id: int, url: str | None = None) -> str:
-    """The same GitHub request addressed to the repository id instead of the seed name."""
+def by_id_url(repo: str, repo_id: int | None, url: str | None = None) -> str:
+    """The GitHub request (default: repository metadata) addressed to the repository id
+    instead of the seed name; by name only when no id is known."""
     name_url = f"https://api.github.com/repos/{repo}"
-    return (url or name_url).replace(name_url, f"https://api.github.com/repositories/{repo_id}", 1)
-
-
-def _rest_status(url: str) -> int:
-    """HTTP status, or 0 when GitHub gave no usable answer after the retries."""
-    for attempt in range(ATTEMPTS):
-        try:
-            status, _h, _b = gh_http.request(url)
-        except gh_http.RateLimited:
-            raise
-        except Exception:
-            status = 0
-        if 0 < status < 500:
-            return status
-        time.sleep(2 ** attempt)
-    return 0
+    url = url or name_url
+    return url.replace(name_url, f"https://api.github.com/repositories/{repo_id}", 1) if repo_id else url
 
 
 def departed_seeds(repos: list[str], cache: dict[str, dict | None], ids: dict[str, int]) -> list[dict]:
@@ -346,8 +333,14 @@ def departed_seeds(repos: list[str], cache: dict[str, dict | None], ids: dict[st
         node, repo_id = cache.get(repo.lower()), ids.get(repo.lower())
         if node and repo_id in (None, node["databaseId"]):
             continue
-        url = by_id_url(repo, repo_id) if repo_id else f"https://api.github.com/repos/{repo}"
-        if _rest_status(url) not in GONE_STATUSES:
+        try:
+            status, _h, _b = gh_http.request(by_id_url(repo, repo_id))
+        except gh_http.RateLimited as exc:
+            print(f"[gh_graphql] rate limit could not be waited out ({exc}); the remaining seeds stay", flush=True)
+            break
+        except Exception:
+            continue
+        if status not in GONE_STATUSES:
             continue
         out.append({"github_repo": repo, "reason": "repo_id_changed", "old_repo_id": repo_id,
                     "new_repo_id": node["databaseId"]} if node else {"github_repo": repo, "reason": "gone"})

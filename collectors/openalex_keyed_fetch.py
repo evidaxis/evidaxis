@@ -191,12 +191,9 @@ def _tracked(repo: str) -> tuple[dict | None, int | None]:
 
 
 def _tracked_url(repo: str, url: str) -> str:
-    """The request by repository id unless GitHub confirmed that the seed name still leads
-    to the tracked repository: a moved repository's old name can be another project."""
-    node, repo_id = _tracked(repo)
-    if repo_id is None or (node and node["nameWithOwner"].lower() == repo.lower()):
-        return url
-    return gh_graphql.by_id_url(repo, repo_id, url)
+    """The request by repository id: a moved repository's old name can be another project,
+    and a commit_activity body does not say whose it is."""
+    return gh_graphql.by_id_url(repo, _tracked(repo)[1], url)
 
 
 def _act_path(repo: str) -> Path:

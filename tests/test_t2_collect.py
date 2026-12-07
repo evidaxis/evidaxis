@@ -120,27 +120,17 @@ def _capture_one(tmp_path, monkeypatch, answers):
     return rc, urls, rows, id_map["old/tool"]
 
 
-def test_reused_name_is_observed_through_the_tracked_repository_id(tmp_path, monkeypatch):
+def test_tracked_repository_is_observed_by_id_never_by_a_reusable_name(tmp_path, monkeypatch):
     """2026-11-23: a moved system's series fell from 64,189 stars to 3, the new namesake's count."""
     by_id = "https://api.github.com/repositories/555"
     rc, urls, (row,), eid = _capture_one(tmp_path, monkeypatch, {
-        "https://api.github.com/repos/old/tool": (200, _gh_body(id=999, stargazers_count=3)),
         by_id: (200, _gh_body(id=555, stargazers_count=64189))})
-    assert rc == 0 and urls[-1] == by_id
+    assert rc == 0 and urls == [by_id]
     assert (row["entity_id"], row["endpoint"]) == (eid, by_id)
     assert row["signals"]["stars_reference_not_scored"]["value"] == 64189
 
 
-@pytest.mark.parametrize("by_name", [(404, b"{}"), (451, b"{}"), (200, _gh_body(stargazers_count=3))])
-def test_name_that_does_not_prove_the_tracked_id_is_not_trusted(tmp_path, monkeypatch, by_name):
-    rc, _urls, (row,), _eid = _capture_one(tmp_path, monkeypatch, {
-        "https://api.github.com/repos/old/tool": by_name,
-        "https://api.github.com/repositories/555": (200, _gh_body(id=555, stargazers_count=64189))})
-    assert rc == 0 and row["signals"]["stars_reference_not_scored"]["value"] == 64189
-
-
-def test_reused_name_with_the_tracked_repository_gone_is_an_error_not_an_observation(tmp_path, monkeypatch):
+def test_tracked_repository_gone_is_an_error_not_an_observation(tmp_path, monkeypatch):
     rc, _urls, rows, _eid = _capture_one(tmp_path, monkeypatch, {
-        "https://api.github.com/repos/old/tool": (200, _gh_body(id=999, stargazers_count=3)),
         "https://api.github.com/repositories/555": (404, b"{}")})
     assert rc == 1 and rows == []

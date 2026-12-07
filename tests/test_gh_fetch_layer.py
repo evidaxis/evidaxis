@@ -634,33 +634,43 @@ def test_moved_repository_stays_seeded_and_is_read_by_id_end_to_end(monkeypatch,
 
 @pytest.mark.parametrize("answer", [(503, {}, {}), (403, {"message": "blocked"}, {})])
 def test_undecided_answer_never_retires_a_seed(monkeypatch, tmp_path, answer):
-    seeds = _moved_seed(monkeypatch, tmp_path, rest=[answer] * gh_graphql.ATTEMPTS)
+    seeds = _moved_seed(monkeypatch, tmp_path, rest=[answer])
     before = seeds.read_bytes()
     assert gh_graphql.main() == 0
     assert seeds.read_bytes() == before and not (tmp_path / "observations").exists()
 
 
-def test_rate_limited_preflight_does_not_hand_the_namesake_to_the_collector(monkeypatch, tmp_path):
-    _moved_seed(monkeypatch, tmp_path, rest=[(200, MOVED, {})])
+def test_rate_limited_preflight_keeps_confirmed_departures_and_hides_the_namesake(monkeypatch, tmp_path):
+    seeds = _preflight(monkeypatch, tmp_path, ["gone/r1", "old/tool"], gql=lambda r: _gql_node(r, 2), rest=[],
+                       owner_types={"gone/r1": {"owner_type": "User", "repo_id": 9, "full_name": "gone/r1"},
+                                    "old/tool": {"owner_type": "User", "repo_id": 555, "full_name": "old/tool"}})
+    monkeypatch.setattr(okf.collect, "ROOT", seeds.parent)
+    okf._reset_run()
 
-    def limited(*_a):
+    def limited(url, **_kw):
+        if url.endswith("/9"):
+            return 404, {}, b"{}"
         raise gh_http.RateLimited("x")
 
-    monkeypatch.setattr(gh_graphql, "_rest_status", limited)
-    assert gh_graphql.main() == 0
+    with monkeypatch.context() as m:
+        m.setattr(gh_http, "request", limited)
+        assert gh_graphql.main() == 0
+    assert _seed_names(seeds) == ["old/tool"]
     assert gh_graphql.load_cache()["old/tool"]["databaseId"] == 1002      # the namesake's node is cached
+    monkeypatch.setattr(urllib.request, "urlopen", FakeNet([(200, MOVED, {})]))
     assert okf._get_json_keyed("https://api.github.com/repos/old/tool", {})["id"] == 555
 
 
-def test_confirmed_name_is_still_requested_by_name(monkeypatch, tmp_path):
+def test_activity_is_requested_by_id_even_while_the_name_still_matches(monkeypatch, tmp_path):
+    # the name can be taken between the preflight and this request
     _preflight(monkeypatch, tmp_path, ["keep/r1"], gql=lambda r: _gql_node(r, 1), rest=[(200, [{"total": 1}], {})],
                owner_types={"keep/r1": {"owner_type": "User", "repo_id": 1001, "full_name": "keep/r1"}})
     monkeypatch.setattr(okf.collect, "ROOT", tmp_path / "etl")
     okf._reset_run()
     assert gh_graphql.main() == 0
-    url = "https://api.github.com/repos/keep/r1/stats/commit_activity"
-    assert okf._get_json_keyed(url, {}) == [{"total": 1}]
-    assert [r.full_url for r in urllib.request.urlopen.requests] == [url]
+    assert okf._get_json_keyed("https://api.github.com/repos/keep/r1/stats/commit_activity", {}) == [{"total": 1}]
+    assert [r.full_url for r in urllib.request.urlopen.requests] == [
+        "https://api.github.com/repositories/1001/stats/commit_activity"]
 
 
 def test_unreadable_identity_registry_is_loud(tmp_path):
