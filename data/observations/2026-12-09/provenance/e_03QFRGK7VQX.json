@@ -1,0 +1,33 @@
+{
+  "forks_count": 2274,
+  "subscribers_count": 144,
+  "node_id": "MDEwOlJlcG9zaXRvcnk0MDA1MDExMzY=",
+  "topics": [
+    "mujoco",
+    "physics",
+    "robotics"
+  ],
+  "open_issues_count": 500,
+  "archived": false,
+  "default_branch": "main",
+  "created_at": "2021-08-27T12:25:48Z",
+  "full_name": "google-deepmind/mujoco",
+  "disabled": false,
+  "visibility": "public",
+  "id": 400501136,
+  "stargazers_count": 18858,
+  "watchers_count": 18858,
+  "fork": false,
+  "network_count": 2274,
+  "homepage": "https://mujoco.org",
+  "pushed_at": "2026-12-09T19:12:40Z",
+  "private": false,
+  "language": "C++",
+  "name": "mujoco",
+  "size": 161885,
+  "description": "Multi-Joint dynamics with Contact. A general purpose physics simulator.",
+  "updated_at": "2026-12-09T21:19:41Z",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

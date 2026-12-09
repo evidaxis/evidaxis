@@ -1,0 +1,33 @@
+{
+  "forks_count": 228,
+  "subscribers_count": 26,
+  "node_id": "R_kgDOG7c0JA",
+  "topics": [
+    "jax",
+    "monte-carlo-tree-search",
+    "reinforcement-learning"
+  ],
+  "open_issues_count": 23,
+  "archived": false,
+  "default_branch": "main",
+  "created_at": "2022-03-01T17:26:43Z",
+  "full_name": "google-deepmind/mctx",
+  "disabled": false,
+  "visibility": "public",
+  "id": 464991268,
+  "stargazers_count": 2691,
+  "watchers_count": 2691,
+  "fork": false,
+  "network_count": 228,
+  "homepage": "",
+  "pushed_at": "2026-10-05T22:08:14Z",
+  "private": false,
+  "language": "Python",
+  "name": "mctx",
+  "size": 510,
+  "description": "Monte Carlo tree search in JAX",
+  "updated_at": "2026-12-09T18:48:24Z",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

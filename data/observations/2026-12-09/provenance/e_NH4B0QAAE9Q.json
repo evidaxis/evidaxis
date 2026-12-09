@@ -1,0 +1,33 @@
+{
+  "forks_count": 238,
+  "subscribers_count": 13,
+  "node_id": "MDEwOlJlcG9zaXRvcnkyMTc4ODE3OTk=",
+  "topics": [
+    "boxes",
+    "ensemble-prediction",
+    "object-detection"
+  ],
+  "open_issues_count": 38,
+  "archived": false,
+  "default_branch": "master",
+  "created_at": "2019-10-27T16:17:58Z",
+  "full_name": "ZFTurbo/Weighted-Boxes-Fusion",
+  "disabled": false,
+  "visibility": "public",
+  "id": 217881799,
+  "stargazers_count": 1833,
+  "watchers_count": 1833,
+  "fork": false,
+  "network_count": 238,
+  "homepage": "",
+  "pushed_at": "2026-11-15T11:20:00Z",
+  "private": false,
+  "language": "Python",
+  "name": "Weighted-Boxes-Fusion",
+  "size": 15399,
+  "description": "Set of methods to ensemble boxes from different object detection models, including implementation of \"Weighted boxes fusion (WBF)\" method.",
+  "updated_at": "2026-11-10T09:05:10Z",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,31 @@
+{
+  "forks_count": 26920,
+  "subscribers_count": 905,
+  "node_id": "R_kgDOJH_K4A",
+  "topics": [
+    "ggml"
+  ],
+  "open_issues_count": 2974,
+  "archived": false,
+  "default_branch": "master",
+  "created_at": "2023-03-10T18:58:00Z",
+  "full_name": "ggml-org/llama.cpp",
+  "disabled": false,
+  "visibility": "public",
+  "id": 612354784,
+  "stargazers_count": 138412,
+  "watchers_count": 138412,
+  "fork": false,
+  "network_count": 26920,
+  "homepage": "https://llama.app",
+  "pushed_at": "2026-12-09T21:11:42Z",
+  "private": false,
+  "language": "C++",
+  "name": "llama.cpp",
+  "size": 546550,
+  "description": "LLM inference in C/C++",
+  "updated_at": "2026-12-09T21:18:50Z",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

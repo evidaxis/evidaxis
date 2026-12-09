@@ -1,0 +1,32 @@
+{
+  "forks_count": 77,
+  "subscribers_count": 22,
+  "node_id": "R_kgDOK0vVqQ",
+  "topics": [
+    "llm",
+    "llm-inference"
+  ],
+  "open_issues_count": 11,
+  "archived": false,
+  "default_branch": "master",
+  "created_at": "2023-12-02T08:48:18Z",
+  "full_name": "foldl/chatllm.cpp",
+  "disabled": false,
+  "visibility": "public",
+  "id": 726390185,
+  "stargazers_count": 945,
+  "watchers_count": 945,
+  "fork": false,
+  "network_count": 77,
+  "homepage": "",
+  "pushed_at": "2026-11-29T05:02:46Z",
+  "private": false,
+  "language": "C++",
+  "name": "chatllm.cpp",
+  "size": 10408,
+  "description": "Pure C++ implementation of several models for real-time chatting on your computer (CPU & GPU)",
+  "updated_at": "2026-12-03T02:48:41Z",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

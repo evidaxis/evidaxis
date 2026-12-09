@@ -1,0 +1,33 @@
+{
+  "forks_count": 165,
+  "subscribers_count": 13,
+  "node_id": "MDEwOlJlcG9zaXRvcnkyMjMzNzg2NzY=",
+  "topics": [
+    "metamodel",
+    "timeseries",
+    "transformer"
+  ],
+  "open_issues_count": 6,
+  "archived": false,
+  "default_branch": "master",
+  "created_at": "2019-11-22T10:19:35Z",
+  "full_name": "maxjcohen/transformer",
+  "disabled": false,
+  "visibility": "public",
+  "id": 223378676,
+  "stargazers_count": 902,
+  "watchers_count": 902,
+  "fork": false,
+  "network_count": 165,
+  "homepage": "https://timeseriestransformer.readthedocs.io/en/latest/",
+  "pushed_at": "2026-04-08T07:24:11Z",
+  "private": false,
+  "language": "Jupyter Notebook",
+  "name": "transformer",
+  "size": 68332,
+  "description": "Implementation of Transformer model (originally from Attention is All You Need) applied to Time Series.",
+  "updated_at": "2026-11-25T02:27:28Z",
+  "owner_type": "User",
+  "license_spdx_id": "GPL-3.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
