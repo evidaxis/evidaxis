@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "archived": false,
+  "fork": false,
+  "updated_at": "2026-12-06T23:21:56Z",
+  "watchers_count": 1273,
+  "name": "dlpack",
+  "homepage": "https://dmlc.github.io/dlpack/latest",
+  "disabled": false,
+  "id": 83063526,
+  "stargazers_count": 1273,
+  "open_issues_count": 25,
+  "created_at": "2017-02-24T16:56:47Z",
+  "network_count": 172,
+  "subscribers_count": 46,
+  "pushed_at": "2026-11-04T15:51:54Z",
+  "full_name": "dmlc/dlpack",
+  "topics": [
+    "deep-learning",
+    "operator",
+    "tensor"
+  ],
+  "node_id": "MDEwOlJlcG9zaXRvcnk4MzA2MzUyNg==",
+  "forks_count": 172,
+  "language": "C++",
+  "description": "common in-memory tensor structure ",
+  "visibility": "public",
+  "default_branch": "main",
+  "size": 3141,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

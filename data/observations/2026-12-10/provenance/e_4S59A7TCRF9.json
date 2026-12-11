@@ -1,0 +1,31 @@
+{
+  "private": false,
+  "archived": false,
+  "fork": false,
+  "updated_at": "2026-12-03T09:53:44Z",
+  "watchers_count": 882,
+  "name": "dmlc-core",
+  "homepage": "",
+  "disabled": false,
+  "id": 32356864,
+  "stargazers_count": 882,
+  "open_issues_count": 33,
+  "created_at": "2015-03-16T22:30:15Z",
+  "network_count": 526,
+  "subscribers_count": 116,
+  "pushed_at": "2026-12-07T22:10:17Z",
+  "full_name": "dmlc/dmlc-core",
+  "topics": [
+    "dmlc"
+  ],
+  "node_id": "MDEwOlJlcG9zaXRvcnkzMjM1Njg2NA==",
+  "forks_count": 526,
+  "language": "C++",
+  "description": "A common bricks library  for building scalable and portable distributed machine learning.",
+  "visibility": "public",
+  "default_branch": "main",
+  "size": 1997,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

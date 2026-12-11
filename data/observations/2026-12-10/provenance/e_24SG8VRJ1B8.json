@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "archived": false,
+  "fork": false,
+  "updated_at": "2026-12-01T23:17:37Z",
+  "watchers_count": 1319,
+  "name": "armnn",
+  "homepage": "https://developer.arm.com/products/processors/machine-learning/arm-nn",
+  "disabled": false,
+  "id": 124536178,
+  "stargazers_count": 1319,
+  "open_issues_count": 1,
+  "created_at": "2018-03-09T12:11:48Z",
+  "network_count": 330,
+  "subscribers_count": 87,
+  "pushed_at": "2026-12-04T16:00:58Z",
+  "full_name": "ARM-software/armnn",
+  "topics": [
+    "machine-learning",
+    "neural-network",
+    "neural-networks"
+  ],
+  "node_id": "MDEwOlJlcG9zaXRvcnkxMjQ1MzYxNzg=",
+  "forks_count": 330,
+  "language": "C++",
+  "description": "Arm NN ML Software.",
+  "visibility": "public",
+  "default_branch": "main",
+  "size": 631107,
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

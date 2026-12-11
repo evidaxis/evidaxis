@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "archived": false,
+  "fork": false,
+  "updated_at": "2026-11-17T08:19:59Z",
+  "watchers_count": 617,
+  "name": "informers",
+  "homepage": "",
+  "disabled": false,
+  "id": 300489205,
+  "stargazers_count": 617,
+  "open_issues_count": 1,
+  "created_at": "2020-10-02T03:20:32Z",
+  "network_count": 17,
+  "subscribers_count": 10,
+  "pushed_at": "2026-12-09T09:29:59Z",
+  "full_name": "ankane/informers",
+  "topics": [
+    "named-entity-recognition",
+    "question-answering",
+    "sentiment-analysis"
+  ],
+  "node_id": "MDEwOlJlcG9zaXRvcnkzMDA0ODkyMDU=",
+  "forks_count": 17,
+  "language": "Ruby",
+  "description": "Fast transformer inference for Ruby",
+  "visibility": "public",
+  "default_branch": "master",
+  "size": 2580,
+  "owner_type": "User",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

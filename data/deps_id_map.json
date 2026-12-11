@@ -153,6 +153,11 @@
       "package": "safelabs-eval",
       "pinned_at": "2026-11-07T14:28:53Z"
     },
+    "AgileRL/AgileRL": {
+      "system": "pypi",
+      "package": "agilerl",
+      "pinned_at": "2026-12-11T00:22:11Z"
+    },
     "AgnostiqHQ/covalent": {
       "system": "pypi",
       "package": "covalent",
@@ -283,6 +288,11 @@
       "package": "m2cgen",
       "pinned_at": "2026-09-27T13:18:03Z"
     },
+    "BinarCode/laravel-restify": {
+      "system": "cargo",
+      "package": "laravel-restify",
+      "pinned_at": "2026-12-11T00:22:11Z"
+    },
     "BindsNET/bindsnet": {
       "system": "pypi",
       "package": "bindsnet",
@@ -307,6 +317,11 @@
       "system": "pypi",
       "package": "mlx-vlm",
       "pinned_at": "2026-09-27T13:18:03Z"
+    },
+    "BlockRunAI/ClawRouter": {
+      "system": "npm",
+      "package": "clawrouter",
+      "pinned_at": "2026-12-11T00:22:11Z"
     },
     "BloodAxe/pytorch-toolbelt": {
       "system": "pypi",
@@ -793,6 +808,11 @@
       "system": "pypi",
       "package": "raganything",
       "pinned_at": "2026-09-27T13:18:03Z"
+    },
+    "HKUDS/ViMax": {
+      "system": "pypi",
+      "package": "vimax",
+      "pinned_at": "2026-12-11T00:22:11Z"
     },
     "HUANGCHIHHUNGLeo/claude-real-video": {
       "system": "pypi",
@@ -1320,6 +1340,11 @@
       "package": "skillevaluator",
       "pinned_at": "2026-11-02T17:27:43Z"
     },
+    "NVIDIA/SkillSpector": {
+      "system": "pypi",
+      "package": "skillspector",
+      "pinned_at": "2026-12-11T00:22:11Z"
+    },
     "NVIDIA/TensorRT": {
       "system": "pypi",
       "package": "tensorrt",
@@ -1345,6 +1370,11 @@
       "system": "pypi",
       "package": "earth2studio",
       "pinned_at": "2026-09-27T13:18:03Z"
+    },
+    "NVIDIA/garak": {
+      "system": "pypi",
+      "package": "garak",
+      "pinned_at": "2026-12-11T00:22:11Z"
     },
     "NVIDIA/physicsnemo": {
       "system": "pypi",
@@ -2014,6 +2044,11 @@
       "package": "rtmlib",
       "pinned_at": "2026-09-27T13:18:03Z"
     },
+    "TauricResearch/TradingAgents": {
+      "system": "npm",
+      "package": "tradingagents",
+      "pinned_at": "2026-12-11T00:22:11Z"
+    },
     "Teichlab/celltypist": {
       "system": "pypi",
       "package": "celltypist",
@@ -2621,6 +2656,11 @@
       "package": "pyclustering",
       "pinned_at": "2026-09-27T13:18:03Z"
     },
+    "anomalyco/opencode": {
+      "system": "cargo",
+      "package": "opencode",
+      "pinned_at": "2026-12-11T00:22:11Z"
+    },
     "anoopkunchukuttan/indic_nlp_library": {
       "system": "pypi",
       "package": "indic_nlp_library",
@@ -2731,6 +2771,11 @@
       "system": "npm",
       "package": "ship-safe",
       "pinned_at": "2026-09-27T13:18:03Z"
+    },
+    "asavinov/intelligent-trading-bot": {
+      "system": "pypi",
+      "package": "intelligent-trading-bot",
+      "pinned_at": "2026-12-11T00:22:11Z"
     },
     "asg017/sqlite-vec": {
       "system": "npm",
@@ -5365,6 +5410,11 @@
       "package": "hippo-memory",
       "pinned_at": "2026-10-02T13:57:03Z"
     },
+    "kividbio/kividb": {
+      "system": "cargo",
+      "package": "kividb",
+      "pinned_at": "2026-12-11T00:22:11Z"
+    },
     "kmkurn/pytorch-crf": {
       "system": "pypi",
       "package": "pytorch-crf",
@@ -5596,6 +5646,11 @@
       "system": "pypi",
       "package": "geotorch",
       "pinned_at": "2026-09-27T13:18:03Z"
+    },
+    "lhotse-speech/lhotse": {
+      "system": "pypi",
+      "package": "lhotse",
+      "pinned_at": "2026-12-11T00:22:11Z"
     },
     "li-plus/chatglm.cpp": {
       "system": "pypi",
@@ -6235,6 +6290,11 @@
       "system": "pypi",
       "package": "mflux",
       "pinned_at": "2026-10-10T13:57:29Z"
+    },
+    "microclaw/microclaw": {
+      "system": "cargo",
+      "package": "microclaw",
+      "pinned_at": "2026-12-11T00:22:11Z"
     },
     "microsoft/DeBERTa": {
       "system": "pypi",
@@ -8564,6 +8624,11 @@
       "package": "tensortrade",
       "pinned_at": "2026-09-27T13:18:03Z"
     },
+    "test-zeus-ai/testzeus-hercules": {
+      "system": "pypi",
+      "package": "testzeus-hercules",
+      "pinned_at": "2026-12-11T00:22:11Z"
+    },
     "textlint/textlint": {
       "system": "npm",
       "package": "textlint",
@@ -8990,6 +9055,11 @@
       "package": "verl",
       "pinned_at": "2026-07-02T16:30:00Z",
       "linkage": "verified"
+    },
+    "vibeeval/vibecosystem": {
+      "system": "npm",
+      "package": "vibecosystem",
+      "pinned_at": "2026-12-11T00:22:11Z"
     },
     "vibrantlabsai/ragas": {
       "system": "pypi",
@@ -9512,6 +9582,11 @@
       "system": "pypi",
       "package": "deepsearcher",
       "pinned_at": "2026-09-27T13:18:03Z"
+    },
+    "zinja-coder/jadx-mcp-server": {
+      "system": "pypi",
+      "package": "jadx-mcp-server",
+      "pinned_at": "2026-12-11T00:22:11Z"
     },
     "zjunlp/DeepKE": {
       "system": "pypi",

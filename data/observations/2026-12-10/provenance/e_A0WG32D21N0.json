@@ -1,0 +1,32 @@
+{
+  "private": false,
+  "archived": false,
+  "fork": false,
+  "updated_at": "2026-12-08T11:30:08Z",
+  "watchers_count": 522,
+  "name": "NeMo-text-processing",
+  "homepage": "https://docs.nvidia.com/deeplearning/nemo/user-guide/docs/en/stable/nlp/text_normalization/wfst/wfst_text_normalization.html",
+  "disabled": false,
+  "id": 561932404,
+  "stargazers_count": 522,
+  "open_issues_count": 25,
+  "created_at": "2022-11-04T20:38:24Z",
+  "network_count": 203,
+  "subscribers_count": 13,
+  "pushed_at": "2026-12-07T21:32:04Z",
+  "full_name": "NVIDIA/NeMo-text-processing",
+  "topics": [
+    "inverse-text-n",
+    "text-normalization"
+  ],
+  "node_id": "R_kgDOIX5odA",
+  "forks_count": 203,
+  "language": "Python",
+  "description": "NeMo text processing for ASR and TTS",
+  "visibility": "public",
+  "default_branch": "main",
+  "size": 28415,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
