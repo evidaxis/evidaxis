@@ -1,0 +1,32 @@
+{
+  "topics": [
+    "benchmark",
+    "machine-learning"
+  ],
+  "forks_count": 648,
+  "fork": false,
+  "watchers_count": 1668,
+  "stargazers_count": 1668,
+  "language": "Python",
+  "disabled": false,
+  "id": 148566613,
+  "network_count": 648,
+  "name": "inference",
+  "description": "Reference implementations of MLPerf® inference benchmarks",
+  "node_id": "MDEwOlJlcG9zaXRvcnkxNDg1NjY2MTM=",
+  "size": 770321,
+  "archived": false,
+  "default_branch": "master",
+  "private": false,
+  "open_issues_count": 205,
+  "visibility": "public",
+  "homepage": "https://mlcommons.org/en/groups/inference",
+  "full_name": "mlcommons/inference",
+  "subscribers_count": 55,
+  "created_at": "2018-09-13T01:53:57Z",
+  "updated_at": "2026-12-10T17:32:16Z",
+  "pushed_at": "2026-12-08T17:22:40Z",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

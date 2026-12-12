@@ -1,0 +1,33 @@
+{
+  "topics": [
+    "clip",
+    "text-to-image",
+    "text-to-video"
+  ],
+  "forks_count": 102,
+  "fork": false,
+  "watchers_count": 787,
+  "stargazers_count": 787,
+  "language": "Python",
+  "disabled": false,
+  "id": 343009832,
+  "network_count": 102,
+  "name": "aphantasia",
+  "description": "CLIP + FFT/DWT/RGB = text to image/video",
+  "node_id": "MDEwOlJlcG9zaXRvcnkzNDMwMDk4MzI=",
+  "size": 36962,
+  "archived": false,
+  "default_branch": "master",
+  "private": false,
+  "open_issues_count": 0,
+  "visibility": "public",
+  "homepage": "",
+  "full_name": "eps696/aphantasia",
+  "subscribers_count": 21,
+  "created_at": "2021-02-28T03:12:55Z",
+  "updated_at": "2026-11-28T23:36:49Z",
+  "pushed_at": "2025-02-13T17:46:34Z",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

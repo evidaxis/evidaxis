@@ -1049,6 +1049,11 @@
       "package": "claurst",
       "pinned_at": "2026-09-27T13:18:03Z"
     },
+    "LAION-AI/CLIP_benchmark": {
+      "system": "pypi",
+      "package": "clip_benchmark",
+      "pinned_at": "2026-12-12T01:00:07Z"
+    },
     "LMCache/LMCache": {
       "system": "pypi",
       "package": "lmcache",
@@ -1109,6 +1114,11 @@
       "system": "cargo",
       "package": "llamaedge",
       "pinned_at": "2026-09-27T13:18:03Z"
+    },
+    "LodyAI/Lody": {
+      "system": "npm",
+      "package": "lody",
+      "pinned_at": "2026-12-12T01:00:07Z"
     },
     "LucasAlegre/morl-baselines": {
       "system": "pypi",
@@ -1204,6 +1214,11 @@
       "system": "pypi",
       "package": "yolox",
       "pinned_at": "2026-09-27T13:18:03Z"
+    },
+    "MemMachine/MemMachine": {
+      "system": "pypi",
+      "package": "memmachine",
+      "pinned_at": "2026-12-12T01:00:07Z"
     },
     "MemPalace/mempalace": {
       "system": "pypi",

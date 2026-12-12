@@ -1,0 +1,33 @@
+{
+  "topics": [
+    "automl",
+    "nas",
+    "neural-architecture-search"
+  ],
+  "forks_count": 134,
+  "fork": false,
+  "watchers_count": 597,
+  "stargazers_count": 597,
+  "language": "Python",
+  "disabled": false,
+  "id": 185628775,
+  "network_count": 134,
+  "name": "NASLib",
+  "description": " NASLib is a Neural Architecture Search (NAS) library for facilitating NAS research for the community by providing interfaces to several state-of-the-art NAS search spaces and optimizers.",
+  "node_id": "MDEwOlJlcG9zaXRvcnkxODU2Mjg3NzU=",
+  "size": 544419,
+  "archived": false,
+  "default_branch": "Develop",
+  "private": false,
+  "open_issues_count": 33,
+  "visibility": "public",
+  "homepage": "",
+  "full_name": "automl/NASLib",
+  "subscribers_count": 16,
+  "created_at": "2019-05-08T15:03:37Z",
+  "updated_at": "2026-11-23T19:24:58Z",
+  "pushed_at": "2024-11-11T15:56:07Z",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

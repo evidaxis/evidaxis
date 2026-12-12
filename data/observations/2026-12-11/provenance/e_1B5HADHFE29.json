@@ -1,0 +1,33 @@
+{
+  "topics": [
+    "foundational-models",
+    "video-generation",
+    "world-models"
+  ],
+  "forks_count": 202,
+  "fork": false,
+  "watchers_count": 1408,
+  "stargazers_count": 1408,
+  "language": "Python",
+  "disabled": false,
+  "id": 1064218929,
+  "network_count": 202,
+  "name": "cosmos-predict2.5",
+  "description": "Cosmos-Predict2.5, the latest version of the Cosmos World Foundation Models (WFMs) family, specialized for simulating and predicting the future state of the world in the form of video.",
+  "node_id": "R_kgDOP26xMQ",
+  "size": 155433,
+  "archived": false,
+  "default_branch": "main",
+  "private": false,
+  "open_issues_count": 36,
+  "visibility": "public",
+  "homepage": "https://research.nvidia.com/labs/dir/cosmos-predict2.5",
+  "full_name": "nvidia-cosmos/cosmos-predict2.5",
+  "subscribers_count": 5,
+  "created_at": "2025-09-25T17:58:52Z",
+  "updated_at": "2026-12-10T08:41:45Z",
+  "pushed_at": "2026-12-10T15:43:00Z",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
