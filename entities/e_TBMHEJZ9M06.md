@@ -14,18 +14,18 @@ classification:
   sub_niche: unassigned
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 3407fedb0f00
-  captured_at: 2026-12-05T03:45:58+00:00
-  period: 2026-w49
-  momentum: 73.1
-  percentile: 81
+  snapshot_id: 1369d5074de2
+  captured_at: 2026-12-12T03:41:23+00:00
+  period: 2026-w50
+  momentum: 64.3
+  percentile: 75
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: []
   rising: false
   status: single-axis
   axes:
-    github_commit_velocity: {"slope": 0.02615294665224955, "cohort_z": 1.846, "recent_weekly_commits": 3.2, "stars_not_scored": 874}
+    github_commit_velocity: {"slope": 0.018539526779976744, "cohort_z": 1.143, "recent_weekly_commits": 3.3, "stars_not_scored": 873}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
@@ -33,4 +33,4 @@ note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
 
 # ai-commits-intellij-plugin
 
-Evidaxis measures **ai-commits-intellij-plugin** on methodology m5. Momentum 73.1/100; 1 axes present, 0 axes converging.
+Evidaxis measures **ai-commits-intellij-plugin** on methodology m5. Momentum 64.3/100; 1 axes present, 0 axes converging.

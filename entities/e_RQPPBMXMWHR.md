@@ -14,18 +14,18 @@ classification:
   sub_niche: unassigned
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 3407fedb0f00
-  captured_at: 2026-12-05T03:45:58+00:00
-  period: 2026-w49
-  momentum: 87.8
-  percentile: 94
+  snapshot_id: 1369d5074de2
+  captured_at: 2026-12-12T03:41:23+00:00
+  period: 2026-w50
+  momentum: 87.0
+  percentile: 91
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: ["github_commit_velocity"]
   rising: false
   status: watch
   axes:
-    github_commit_velocity: {"slope": 0.05920415813998542, "cohort_z": 3.027, "recent_weekly_commits": 94.5, "stars_not_scored": 1559}
+    github_commit_velocity: {"slope": 0.05121350112579469, "cohort_z": 2.957, "recent_weekly_commits": 86.2, "stars_not_scored": 1602}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
     deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": 0, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
@@ -33,4 +33,4 @@ note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
 
 # sashiko
 
-Evidaxis measures **sashiko** on methodology m5. Momentum 87.8/100; 1 axes present, 1 axes converging.
+Evidaxis measures **sashiko** on methodology m5. Momentum 87.0/100; 1 axes present, 1 axes converging.

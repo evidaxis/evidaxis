@@ -14,11 +14,11 @@ classification:
   sub_niche: unassigned
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 3407fedb0f00
-  captured_at: 2026-12-05T03:45:58+00:00
-  period: 2026-w49
+  snapshot_id: 1369d5074de2
+  captured_at: 2026-12-12T03:41:23+00:00
+  period: 2026-w50
   momentum: 49.9
-  percentile: 41
+  percentile: 39
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: []

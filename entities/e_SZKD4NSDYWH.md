@@ -14,18 +14,18 @@ classification:
   sub_niche: unassigned
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 3407fedb0f00
-  captured_at: 2026-12-05T03:45:58+00:00
-  period: 2026-w49
-  momentum: 52.5
-  percentile: 67
+  snapshot_id: 1369d5074de2
+  captured_at: 2026-12-12T03:41:23+00:00
+  period: 2026-w50
+  momentum: 45.6
+  percentile: 25
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: []
   rising: false
   status: single-axis
   axes:
-    github_commit_velocity: {"slope": 0.0042852676301254776, "cohort_z": 0.199, "recent_weekly_commits": 1.7, "stars_not_scored": 3734}
+    github_commit_velocity: {"slope": -0.004836663296926936, "cohort_z": -0.35, "recent_weekly_commits": 1.6, "stars_not_scored": 3752}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
@@ -33,4 +33,4 @@ note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
 
 # rgthree-comfy
 
-Evidaxis measures **rgthree-comfy** on methodology m5. Momentum 52.5/100; 1 axes present, 0 axes converging.
+Evidaxis measures **rgthree-comfy** on methodology m5. Momentum 45.6/100; 1 axes present, 0 axes converging.

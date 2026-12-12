@@ -14,22 +14,22 @@ classification:
   sub_niche: diffusion-media-gen
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 3407fedb0f00
-  captured_at: 2026-12-05T03:45:58+00:00
-  period: 2026-w49
-  momentum: 14.6
-  percentile: 0
+  snapshot_id: 1369d5074de2
+  captured_at: 2026-12-12T03:41:23+00:00
+  period: 2026-w50
+  momentum: 69.1
+  percentile: 71
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: []
   rising: false
   status: single-axis
   axes:
-    github_commit_velocity: {"slope": -0.006094002900415962, "cohort_z": -2.83, "recent_weekly_commits": 1.9, "stars_not_scored": 9957}
-    openalex_citation_momentum: {"status": "insufficient", "slope": null, "cohort_z": null, "total_citations": 429, "by_year": {"2026": 269, "2025": 155, "2024": 5}, "proxy": null}
+    github_commit_velocity: {"slope": 0.0014604616336415244, "cohort_z": 1.531, "recent_weekly_commits": 2.1, "stars_not_scored": 10023}
+    openalex_citation_momentum: {"status": "insufficient", "slope": null, "cohort_z": null, "total_citations": 443, "by_year": {"2026": 284, "2025": 154, "2024": 5}, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 ---
 
 # Sana
 
-Evidaxis measures **Sana** on methodology m5. Momentum 14.6/100; 1 axes present, 0 axes converging.
+Evidaxis measures **Sana** on methodology m5. Momentum 69.1/100; 1 axes present, 0 axes converging.

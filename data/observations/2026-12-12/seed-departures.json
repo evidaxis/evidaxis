@@ -1,0 +1,38 @@
+{
+ "snapshot_date": "2026-12-12",
+ "departures": [
+  {
+   "github_repo": "alibaba/ROLL",
+   "reason": "repo_id_changed",
+   "old_repo_id": 991939049,
+   "new_repo_id": 1492630306,
+   "detected_at": "2026-12-12T02:25:08Z"
+  },
+  {
+   "github_repo": "alibaba/rtp-llm",
+   "reason": "gone",
+   "detected_at": "2026-12-12T02:25:08Z"
+  },
+  {
+   "github_repo": "AlibabaResearch/SparkDiffusion",
+   "reason": "gone",
+   "detected_at": "2026-12-12T02:25:08Z"
+  },
+  {
+   "github_repo": "openartifactsai/open-artifacts",
+   "reason": "gone",
+   "detected_at": "2026-12-12T02:25:08Z"
+  },
+  {
+   "github_repo": "pocketpaw/pocketpaw",
+   "reason": "gone",
+   "detected_at": "2026-12-12T02:25:08Z"
+  },
+  {
+   "github_repo": "predibase/lorax",
+   "reason": "gone",
+   "detected_at": "2026-12-12T02:25:08Z"
+  }
+ ],
+ "note": "Seeds retired by the weekly preflight (collectors/gh_graphql.py): the tracked repository id is gone on GitHub (repo_id_changed: its name now belongs to another one). Their history and archived cards stay; they are no longer collected."
+}

@@ -14,9 +14,9 @@ classification:
   sub_niche: drug-discovery
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 3407fedb0f00
-  captured_at: 2026-12-05T03:45:58+00:00
-  period: 2026-w49
+  snapshot_id: 1369d5074de2
+  captured_at: 2026-12-12T03:41:23+00:00
+  period: 2026-w50
   momentum: 50.2
   percentile: 50
   confidence: medium
@@ -26,8 +26,8 @@ score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   status: calibration
   axes:
     github_commit_velocity: {"slope": 0.0, "cohort_z": -0.19, "recent_weekly_commits": 0.0, "stars_not_scored": 4174}
-    openalex_citation_momentum: {"status": "present", "slope": 1.4269375052098088, "cohort_z": 0.219, "total_citations": 15586, "by_year": {"2026": 7426, "2025": 4342, "2024": 2704, "2023": 1060, "2022": 50, "2012": 4}, "proxy": null}
-    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 65, "points": 5, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
+    openalex_citation_momentum: {"status": "present", "slope": 1.4627910539209115, "cohort_z": 0.226, "total_citations": 15674, "by_year": {"2026": 7680, "2025": 4336, "2024": 2584, "2023": 1026, "2022": 44, "2012": 4}, "proxy": null}
+    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 65, "points": 6, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "Mature incumbent — cohort calibration; measured but not badge-eligible. Science pub + bioRxiv preprint summed by year."
 ---
 
