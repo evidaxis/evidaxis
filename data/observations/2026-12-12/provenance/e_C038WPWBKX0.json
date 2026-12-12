@@ -1,0 +1,32 @@
+{
+  "visibility": "public",
+  "fork": false,
+  "full_name": "cloudflare/moltworker",
+  "description": "Run OpenClaw, (formerly Moltbot, formerly Clawdbot) on Cloudflare Workers",
+  "id": 1143261428,
+  "open_issues_count": 95,
+  "forks_count": 1689,
+  "stargazers_count": 9943,
+  "homepage": "https://blog.cloudflare.com/moltworker-self-hosted-ai-agent/",
+  "disabled": false,
+  "default_branch": "main",
+  "topics": [
+    "ai-agents",
+    "cloudflare-workers"
+  ],
+  "archived": false,
+  "language": "TypeScript",
+  "updated_at": "2026-12-12T18:50:19Z",
+  "watchers_count": 9943,
+  "pushed_at": "2026-05-09T02:37:13Z",
+  "node_id": "R_kgDORCTI9A",
+  "private": false,
+  "created_at": "2026-01-27T11:09:39Z",
+  "network_count": 1689,
+  "name": "moltworker",
+  "size": 610229,
+  "subscribers_count": 45,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,33 @@
+{
+  "visibility": "public",
+  "fork": false,
+  "full_name": "JoshuaC215/agent-service-toolkit",
+  "description": "Full toolkit for running an AI agent service built with LangGraph, FastAPI and Streamlit",
+  "id": 838093526,
+  "open_issues_count": 8,
+  "forks_count": 822,
+  "stargazers_count": 4609,
+  "homepage": "https://agent-service-toolkit.streamlit.app",
+  "disabled": false,
+  "default_branch": "main",
+  "topics": [
+    "agents",
+    "langgraph",
+    "streamlit"
+  ],
+  "archived": false,
+  "language": "Python",
+  "updated_at": "2026-12-11T08:06:14Z",
+  "watchers_count": 4609,
+  "pushed_at": "2026-12-06T21:06:37Z",
+  "node_id": "R_kgDOMfRK1g",
+  "private": false,
+  "created_at": "2024-08-04T23:13:44Z",
+  "network_count": 822,
+  "name": "agent-service-toolkit",
+  "size": 3967,
+  "subscribers_count": 35,
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,33 @@
+{
+  "visibility": "public",
+  "fork": false,
+  "full_name": "kmkurn/pytorch-crf",
+  "description": "(Linear-chain) Conditional random field in PyTorch.",
+  "id": 111978012,
+  "open_issues_count": 1,
+  "forks_count": 154,
+  "stargazers_count": 978,
+  "homepage": "https://pytorch-crf.readthedocs.io",
+  "disabled": false,
+  "default_branch": "master",
+  "topics": [
+    "conditional-random-fields",
+    "neural-networks",
+    "pytorch"
+  ],
+  "archived": false,
+  "language": "Python",
+  "updated_at": "2026-11-10T08:09:43Z",
+  "watchers_count": 978,
+  "pushed_at": "2024-06-09T12:30:21Z",
+  "node_id": "MDEwOlJlcG9zaXRvcnkxMTE5NzgwMTI=",
+  "private": false,
+  "created_at": "2017-11-25T05:03:44Z",
+  "network_count": 154,
+  "name": "pytorch-crf",
+  "size": 103,
+  "subscribers_count": 7,
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

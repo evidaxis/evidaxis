@@ -1,0 +1,33 @@
+{
+  "visibility": "public",
+  "fork": false,
+  "full_name": "PaddlePaddle/PARL",
+  "description": "A high-performance distributed training framework for Reinforcement Learning ",
+  "id": 131044128,
+  "open_issues_count": 134,
+  "forks_count": 807,
+  "stargazers_count": 3454,
+  "homepage": "https://parl.readthedocs.io/",
+  "disabled": false,
+  "default_branch": "develop",
+  "topics": [
+    "large-scale",
+    "parallelization",
+    "reinforcement-learning"
+  ],
+  "archived": false,
+  "language": "Python",
+  "updated_at": "2026-12-12T03:55:53Z",
+  "watchers_count": 3454,
+  "pushed_at": "2026-11-02T03:09:36Z",
+  "node_id": "MDEwOlJlcG9zaXRvcnkxMzEwNDQxMjg=",
+  "private": false,
+  "created_at": "2018-04-25T17:54:22Z",
+  "network_count": 807,
+  "name": "PARL",
+  "size": 48483,
+  "subscribers_count": 59,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

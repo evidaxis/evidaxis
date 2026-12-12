@@ -1,0 +1,33 @@
+{
+  "visibility": "public",
+  "fork": false,
+  "full_name": "tensorflow/tfx",
+  "description": " TFX is an end-to-end platform for deploying production ML pipelines",
+  "id": 169116405,
+  "open_issues_count": 259,
+  "forks_count": 730,
+  "stargazers_count": 2189,
+  "homepage": "https://tensorflow.github.io/tfx/",
+  "disabled": false,
+  "default_branch": "master",
+  "topics": [
+    "apache-beam",
+    "machine-learning",
+    "tensorflow"
+  ],
+  "archived": false,
+  "language": "Python",
+  "updated_at": "2026-12-06T22:49:50Z",
+  "watchers_count": 2189,
+  "pushed_at": "2026-12-07T00:40:32Z",
+  "node_id": "MDEwOlJlcG9zaXRvcnkxNjkxMTY0MDU=",
+  "private": false,
+  "created_at": "2019-02-04T17:14:36Z",
+  "network_count": 730,
+  "name": "tfx",
+  "size": 247187,
+  "subscribers_count": 83,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

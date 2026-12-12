@@ -1,0 +1,31 @@
+{
+  "visibility": "public",
+  "fork": false,
+  "full_name": "dmlc/decord",
+  "description": "An efficient video loader for deep learning with smart shuffling that's super easy to digest",
+  "id": 166483718,
+  "open_issues_count": 220,
+  "forks_count": 228,
+  "stargazers_count": 2533,
+  "homepage": "",
+  "disabled": false,
+  "default_branch": "master",
+  "topics": [
+    "video-loader"
+  ],
+  "archived": false,
+  "language": "C++",
+  "updated_at": "2026-12-10T07:25:35Z",
+  "watchers_count": 2533,
+  "pushed_at": "2024-07-17T04:18:40Z",
+  "node_id": "MDEwOlJlcG9zaXRvcnkxNjY0ODM3MTg=",
+  "private": false,
+  "created_at": "2019-01-18T23:07:31Z",
+  "network_count": 228,
+  "name": "decord",
+  "size": 20424,
+  "subscribers_count": 28,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

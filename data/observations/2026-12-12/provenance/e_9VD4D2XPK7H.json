@@ -1,0 +1,33 @@
+{
+  "visibility": "public",
+  "fork": false,
+  "full_name": "jwohlwend/boltz",
+  "description": "Official repository for the Boltz biomolecular interaction models",
+  "id": 889915078,
+  "open_issues_count": 165,
+  "forks_count": 938,
+  "stargazers_count": 4373,
+  "homepage": "",
+  "disabled": false,
+  "default_branch": "main",
+  "topics": [
+    "binding-prediction",
+    "drug-discovery",
+    "protein-structure"
+  ],
+  "archived": false,
+  "language": "Python",
+  "updated_at": "2026-12-11T12:45:47Z",
+  "watchers_count": 4373,
+  "pushed_at": "2026-05-29T08:20:25Z",
+  "node_id": "R_kgDONQsGxg",
+  "private": false,
+  "created_at": "2024-11-17T15:10:01Z",
+  "network_count": 938,
+  "name": "boltz",
+  "size": 15200,
+  "subscribers_count": 66,
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

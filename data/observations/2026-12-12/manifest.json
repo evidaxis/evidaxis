@@ -1,0 +1,64 @@
+{
+  "collector_version": "t2_m0",
+  "captured_at": "2026-12-12T22:31:29Z",
+  "date": "2026-12-12",
+  "period": "2026-w50",
+  "entity_count": 7240,
+  "error_count": 3,
+  "error_rate": 0.0004,
+  "max_error_rate": 0.2,
+  "degraded": false,
+  "errors": [
+    {
+      "repo": "winfunc/deepreasoning",
+      "error": "Remote end closed connection without response"
+    },
+    {
+      "repo": "opengeos/segment-geospatial",
+      "error": "Remote end closed connection without response"
+    },
+    {
+      "repo": "leviarista/github-profile-header-generator",
+      "error": "Remote end closed connection without response"
+    }
+  ],
+  "observations_sha256": "fab1e9838cfdd6ef4b0fcf80381b9eb7a0b353cc3023c97d38f403c103c16632",
+  "signal_spec": [
+    {
+      "name": "watchers",
+      "github_field": "subscribers_count",
+      "reconstructable": "false"
+    },
+    {
+      "name": "open_issues",
+      "github_field": "open_issues_count",
+      "reconstructable": "partial"
+    },
+    {
+      "name": "forks",
+      "github_field": "forks_count",
+      "reconstructable": "partial"
+    },
+    {
+      "name": "network",
+      "github_field": "network_count",
+      "reconstructable": "partial"
+    },
+    {
+      "name": "stars_reference_not_scored",
+      "github_field": "stargazers_count",
+      "reconstructable": "partial"
+    },
+    {
+      "name": "size_kb",
+      "github_field": "size",
+      "reconstructable": "true"
+    },
+    {
+      "name": "pushed_at",
+      "github_field": "pushed_at",
+      "reconstructable": "true"
+    }
+  ],
+  "note": "Type-2 (non-reconstructable) point-in-time capture; NOT scored; additive to frozen etl/."
+}

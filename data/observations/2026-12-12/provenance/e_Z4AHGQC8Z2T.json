@@ -1,0 +1,33 @@
+{
+  "visibility": "public",
+  "fork": false,
+  "full_name": "michaelfeil/infinity",
+  "description": "Infinity is a high-throughput, low-latency serving engine for text-embeddings, reranking models, clip, clap and colpali",
+  "id": 703686617,
+  "open_issues_count": 183,
+  "forks_count": 228,
+  "stargazers_count": 3001,
+  "homepage": "https://michaelfeil.github.io/infinity/",
+  "disabled": false,
+  "default_branch": "main",
+  "topics": [
+    "bert-embeddings",
+    "llm",
+    "text-embeddings"
+  ],
+  "archived": false,
+  "language": "C++",
+  "updated_at": "2026-12-11T12:15:26Z",
+  "watchers_count": 3001,
+  "pushed_at": "2026-12-09T03:08:51Z",
+  "node_id": "R_kgDOKfFn2Q",
+  "private": false,
+  "created_at": "2023-10-11T17:53:38Z",
+  "network_count": 228,
+  "name": "infinity",
+  "size": 252058,
+  "subscribers_count": 20,
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

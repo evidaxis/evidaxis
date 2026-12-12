@@ -1,0 +1,33 @@
+{
+  "visibility": "public",
+  "fork": false,
+  "full_name": "ethz-asl/maplab",
+  "description": "A Modular and Multi-Modal Mapping Framework",
+  "id": 112253403,
+  "open_issues_count": 123,
+  "forks_count": 752,
+  "stargazers_count": 2897,
+  "homepage": "https://maplab.asl.ethz.ch",
+  "disabled": false,
+  "default_branch": "master",
+  "topics": [
+    "mapping",
+    "not-matlab",
+    "slam"
+  ],
+  "archived": false,
+  "language": "C++",
+  "updated_at": "2026-12-11T17:52:48Z",
+  "watchers_count": 2897,
+  "pushed_at": "2024-05-31T08:49:33Z",
+  "node_id": "MDEwOlJlcG9zaXRvcnkxMTIyNTM0MDM=",
+  "private": false,
+  "created_at": "2017-11-27T21:58:23Z",
+  "network_count": 752,
+  "name": "maplab",
+  "size": 76671,
+  "subscribers_count": 142,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

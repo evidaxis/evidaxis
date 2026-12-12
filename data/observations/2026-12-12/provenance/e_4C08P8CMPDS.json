@@ -1,0 +1,31 @@
+{
+  "visibility": "public",
+  "fork": false,
+  "full_name": "google/flax",
+  "description": "Flax is a neural network library for JAX that is designed for flexibility.",
+  "id": 233016299,
+  "open_issues_count": 560,
+  "forks_count": 863,
+  "stargazers_count": 7384,
+  "homepage": "https://flax.readthedocs.io",
+  "disabled": false,
+  "default_branch": "main",
+  "topics": [
+    "jax"
+  ],
+  "archived": false,
+  "language": "Jupyter Notebook",
+  "updated_at": "2026-12-12T15:46:48Z",
+  "watchers_count": 7384,
+  "pushed_at": "2026-12-10T07:50:56Z",
+  "node_id": "MDEwOlJlcG9zaXRvcnkyMzMwMTYyOTk=",
+  "private": false,
+  "created_at": "2020-01-10T09:48:37Z",
+  "network_count": 863,
+  "name": "flax",
+  "size": 46041,
+  "subscribers_count": 82,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

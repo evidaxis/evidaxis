@@ -1,0 +1,33 @@
+{
+  "visibility": "public",
+  "fork": false,
+  "full_name": "snap-stanford/Biomni",
+  "description": "Biomni: a general-purpose biomedical AI agent",
+  "id": 951543275,
+  "open_issues_count": 148,
+  "forks_count": 755,
+  "stargazers_count": 4149,
+  "homepage": "https://biomni.stanford.edu",
+  "disabled": false,
+  "default_branch": "main",
+  "topics": [
+    "agent",
+    "ai",
+    "biomedicine"
+  ],
+  "archived": false,
+  "language": "Python",
+  "updated_at": "2026-12-12T20:45:04Z",
+  "watchers_count": 4149,
+  "pushed_at": "2026-12-07T19:44:28Z",
+  "node_id": "R_kgDOOLdl6w",
+  "private": false,
+  "created_at": "2025-03-19T21:06:53Z",
+  "network_count": 755,
+  "name": "Biomni",
+  "size": 5499,
+  "subscribers_count": 37,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,32 @@
+{
+  "visibility": "public",
+  "fork": false,
+  "full_name": "pytorch/vision",
+  "description": "Datasets, Transforms and Models specific to Computer Vision",
+  "id": 73328905,
+  "open_issues_count": 1273,
+  "forks_count": 7312,
+  "stargazers_count": 18069,
+  "homepage": "https://pytorch.org/vision",
+  "disabled": false,
+  "default_branch": "main",
+  "topics": [
+    "computer-vision",
+    "machine-learning"
+  ],
+  "archived": false,
+  "language": "Python",
+  "updated_at": "2026-12-12T22:08:54Z",
+  "watchers_count": 18069,
+  "pushed_at": "2026-12-12T11:36:31Z",
+  "node_id": "MDEwOlJlcG9zaXRvcnk3MzMyODkwNQ==",
+  "private": false,
+  "created_at": "2016-11-09T23:11:43Z",
+  "network_count": 7312,
+  "name": "vision",
+  "size": 1317534,
+  "subscribers_count": 434,
+  "owner_type": "Organization",
+  "license_spdx_id": "BSD-3-Clause",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

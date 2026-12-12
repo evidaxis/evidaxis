@@ -1,0 +1,31 @@
+{
+  "visibility": "public",
+  "fork": false,
+  "full_name": "strands-agents/agent-sop",
+  "description": "Natural language workflows that enable AI agents to perform complex, multi-step tasks with consistency and reliability.",
+  "id": 1089883859,
+  "open_issues_count": 10,
+  "forks_count": 141,
+  "stargazers_count": 1254,
+  "homepage": "https://aws.amazon.com/blogs/opensource/introducing-strands-agent-sops-natural-language-workflows-for-ai-agents/",
+  "disabled": false,
+  "default_branch": "main",
+  "topics": [
+    "strands-agents"
+  ],
+  "archived": false,
+  "language": "Python",
+  "updated_at": "2026-12-12T21:16:59Z",
+  "watchers_count": 1254,
+  "pushed_at": "2026-10-25T00:41:59Z",
+  "node_id": "R_kgDOQPZO0w",
+  "private": false,
+  "created_at": "2025-11-05T00:12:10Z",
+  "network_count": 141,
+  "name": "agent-sop",
+  "size": 430,
+  "subscribers_count": 14,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,32 @@
+{
+  "visibility": "public",
+  "fork": false,
+  "full_name": "pharmapsychotic/clip-interrogator",
+  "description": "Image to prompt with BLIP and CLIP",
+  "id": 522750006,
+  "open_issues_count": 60,
+  "forks_count": 438,
+  "stargazers_count": 2993,
+  "homepage": "",
+  "disabled": false,
+  "default_branch": "main",
+  "topics": [
+    "clip",
+    "pytorch"
+  ],
+  "archived": false,
+  "language": "Python",
+  "updated_at": "2026-12-09T06:04:03Z",
+  "watchers_count": 2993,
+  "pushed_at": "2024-05-15T13:32:52Z",
+  "node_id": "R_kgDOHyiINg",
+  "private": false,
+  "created_at": "2022-08-09T00:31:16Z",
+  "network_count": 438,
+  "name": "clip-interrogator",
+  "size": 403,
+  "subscribers_count": 30,
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
