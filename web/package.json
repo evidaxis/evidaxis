@@ -19,11 +19,11 @@
     "test:probation": "vitest run --config vitest.probation.config.ts"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
-    "@fontsource/familjen-grotesk": "^5.3.0",
-    "@fontsource/ibm-plex-mono": "^5.3.0",
-    "@fontsource/ibm-plex-sans": "^5.3.0",
-    "@fontsource/spectral": "^5.3.0",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/familjen-grotesk": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/spectral": "^5.3.1",
     "@sentry/astro": "^10.63.0",
     "astro": "^5.6.1",
     "badge-maker": "6.0.0"
