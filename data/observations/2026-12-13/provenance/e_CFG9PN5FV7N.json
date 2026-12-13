@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "size": 25931,
+  "language": "TypeScript",
+  "visibility": "public",
+  "pushed_at": "2026-12-13T17:51:03Z",
+  "node_id": "R_kgDOTBhgGw",
+  "private": false,
+  "network_count": 826,
+  "subscribers_count": 28,
+  "full_name": "Tencent/BrowserSkill",
+  "updated_at": "2026-12-13T20:30:38Z",
+  "disabled": false,
+  "homepage": "",
+  "fork": false,
+  "description": "Let AI agents use your real, logged-in browser without interrupting your work. CLI + extension for browser automation across any shell-capable AI agent.",
+  "created_at": "2026-06-22T07:24:40Z",
+  "name": "BrowserSkill",
+  "stargazers_count": 11070,
+  "default_branch": "main",
+  "forks_count": 826,
+  "topics": [
+    "agent",
+    "browser-use",
+    "dsh-plugin"
+  ],
+  "id": 1276665883,
+  "watchers_count": 11070,
+  "open_issues_count": 142,
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

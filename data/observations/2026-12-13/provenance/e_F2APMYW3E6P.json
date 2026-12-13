@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "size": 24350,
+  "language": "C++",
+  "visibility": "public",
+  "pushed_at": "2026-09-02T02:15:36Z",
+  "node_id": "R_kgDOL4lfTg",
+  "private": false,
+  "network_count": 80,
+  "subscribers_count": 57,
+  "full_name": "Windsander/ADI-Stable-Diffusion",
+  "updated_at": "2026-12-13T06:08:13Z",
+  "disabled": false,
+  "homepage": "https://adi.cyberfederal.io/",
+  "fork": false,
+  "description": "Accelerate your Stable Diffusion inference with the library's universal C/C++ framework design, powered by ONNXRuntime & across platforms.",
+  "created_at": "2024-05-08T02:52:20Z",
+  "name": "ADI-Stable-Diffusion",
+  "stargazers_count": 511,
+  "default_branch": "main",
+  "forks_count": 80,
+  "topics": [
+    "diffusers",
+    "library",
+    "stable-diffusion"
+  ],
+  "id": 797531982,
+  "watchers_count": 511,
+  "open_issues_count": 1,
+  "owner_type": "User",
+  "license_spdx_id": "GPL-3.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

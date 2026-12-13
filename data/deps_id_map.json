@@ -879,6 +879,11 @@
       "package": "harnessrouter",
       "pinned_at": "2026-09-27T13:18:03Z"
     },
+    "HazAT/ultimate": {
+      "system": "npm",
+      "package": "ultimate",
+      "pinned_at": "2026-12-13T23:12:42Z"
+    },
     "Helicone/helicone": {
       "system": "pypi",
       "package": "helicone",
@@ -938,6 +943,11 @@
       "system": "pypi",
       "package": "hyperparameter_hunter",
       "pinned_at": "2026-09-27T13:18:03Z"
+    },
+    "HyperGAN/HyperGAN": {
+      "system": "pypi",
+      "package": "hypergan",
+      "pinned_at": "2026-12-13T23:12:42Z"
     },
     "IBM/aihwkit": {
       "system": "pypi",
@@ -1359,6 +1369,11 @@
       "system": "cargo",
       "package": "octocode",
       "pinned_at": "2026-11-07T14:28:53Z"
+    },
+    "Muvon/octomind": {
+      "system": "cargo",
+      "package": "octomind",
+      "pinned_at": "2026-12-13T23:12:42Z"
     },
     "MycroftAI/mycroft-precise": {
       "system": "pypi",
@@ -1806,6 +1821,11 @@
       "package": "tabpfn",
       "pinned_at": "2026-10-14T13:16:34Z"
     },
+    "PrismorSec/prismor": {
+      "system": "pypi",
+      "package": "prismor",
+      "pinned_at": "2026-12-13T23:12:42Z"
+    },
     "PrithivirajDamodaran/FlashRank": {
       "system": "pypi",
       "package": "flashrank",
@@ -1939,6 +1959,11 @@
       "system": "pypi",
       "package": "gymnax",
       "pinned_at": "2026-09-27T13:18:03Z"
+    },
+    "Root0ne/gguf-radar": {
+      "system": "pypi",
+      "package": "gguf-radar",
+      "pinned_at": "2026-12-13T23:12:42Z"
     },
     "RosettaCommons/RFD4-Proteina": {
       "system": "pypi",
@@ -2379,6 +2404,11 @@
       "package": "videocaptioner",
       "pinned_at": "2026-09-27T13:18:03Z"
     },
+    "WSL043/dsh-codex-subscription": {
+      "system": "npm",
+      "package": "dsh-codex-subscription",
+      "pinned_at": "2026-12-13T23:12:42Z"
+    },
     "WassimTenachi/PhySO": {
       "system": "pypi",
       "package": "physo",
@@ -2428,6 +2458,11 @@
       "system": "pypi",
       "package": "meetily",
       "pinned_at": "2026-10-22T13:14:27Z"
+    },
+    "ZaxbyHub/opencode-swarm": {
+      "system": "npm",
+      "package": "opencode-swarm",
+      "pinned_at": "2026-12-13T23:12:42Z"
     },
     "ZhuLinsen/alphasift": {
       "system": "pypi",
@@ -3002,6 +3037,11 @@
       "package": "llm-wiki-compiler",
       "pinned_at": "2026-09-27T13:18:03Z"
     },
+    "atuinsh/atuin": {
+      "system": "cargo",
+      "package": "atuin",
+      "pinned_at": "2026-12-13T23:12:42Z"
+    },
     "augmentedstartups/AS-One": {
       "system": "pypi",
       "package": "asone",
@@ -3182,6 +3222,11 @@
       "system": "npm",
       "package": "openllm",
       "pinned_at": "2026-09-27T13:18:03Z"
+    },
+    "berkantay/gpucanvas": {
+      "system": "npm",
+      "package": "gpucanvas",
+      "pinned_at": "2026-12-13T23:12:42Z"
     },
     "berniwal/swin-transformer-pytorch": {
       "system": "pypi",
@@ -3801,6 +3846,11 @@
       "package": "reverse-engineering-assistant",
       "pinned_at": "2026-09-27T13:18:03Z"
     },
+    "czlonkowski/n8n-mcp": {
+      "system": "npm",
+      "package": "n8n-mcp",
+      "pinned_at": "2026-12-13T23:12:42Z"
+    },
     "daavoo/pyntcloud": {
       "system": "pypi",
       "package": "pyntcloud",
@@ -3825,6 +3875,11 @@
       "system": "pypi",
       "package": "spektral",
       "pinned_at": "2026-09-27T13:18:03Z"
+    },
+    "danjdewhurst/story-skills": {
+      "system": "npm",
+      "package": "story-skills",
+      "pinned_at": "2026-12-13T23:12:42Z"
     },
     "dannote/figma-use": {
       "system": "npm",
@@ -4018,6 +4073,11 @@
       "package": "whisperflow",
       "pinned_at": "2026-09-27T13:18:03Z"
     },
+    "dimensionalOS/dimos": {
+      "system": "pypi",
+      "package": "dimos",
+      "pinned_at": "2026-12-13T23:12:42Z"
+    },
     "djlint/djLint": {
       "system": "pypi",
       "package": "djlint",
@@ -4172,6 +4232,11 @@
       "system": "npm",
       "package": "bunqueue",
       "pinned_at": "2026-09-27T13:18:03Z"
+    },
+    "eisenzopf/rvoip": {
+      "system": "cargo",
+      "package": "rvoip",
+      "pinned_at": "2026-12-13T23:12:42Z"
     },
     "ekzhu/SetSimilaritySearch": {
       "system": "pypi",
@@ -4352,6 +4417,11 @@
       "system": "pypi",
       "package": "thinc",
       "pinned_at": "2026-09-27T13:18:03Z"
+    },
+    "expo/eas-cli": {
+      "system": "npm",
+      "package": "eas-cli",
+      "pinned_at": "2026-12-13T23:12:42Z"
     },
     "extropic-ai/thrml": {
       "system": "pypi",
@@ -6759,6 +6829,11 @@
       "package": "mup",
       "pinned_at": "2026-09-27T13:18:03Z"
     },
+    "microsoft/nvx": {
+      "system": "cargo",
+      "package": "nvx",
+      "pinned_at": "2026-12-13T23:12:42Z"
+    },
     "microsoft/onnxruntime": {
       "system": "npm",
       "package": "onnxruntime",
@@ -7430,6 +7505,11 @@
       "package": "ollama",
       "pinned_at": "2026-07-02T16:30:00Z",
       "linkage": "verified"
+    },
+    "omdsh-dev/dsh-ego-browser": {
+      "system": "npm",
+      "package": "dsh-ego-browser",
+      "pinned_at": "2026-12-13T23:12:42Z"
     },
     "omdsh-dev/dsh-mnemon": {
       "system": "npm",
@@ -8150,6 +8230,11 @@
       "package": "keras-vis",
       "pinned_at": "2026-09-27T13:18:03Z"
     },
+    "raullenchai/Rapid-MLX": {
+      "system": "pypi",
+      "package": "rapid-mlx",
+      "pinned_at": "2026-12-13T23:12:42Z"
+    },
     "ravitemer/mcp-hub": {
       "system": "npm",
       "package": "mcp-hub",
@@ -8385,6 +8470,11 @@
       "package": "metaharness",
       "pinned_at": "2026-10-29T14:29:15Z"
     },
+    "ruvnet/ruflo": {
+      "system": "npm",
+      "package": "ruflo",
+      "pinned_at": "2026-12-13T23:12:42Z"
+    },
     "s3prl/s3prl": {
       "system": "pypi",
       "package": "s3prl",
@@ -8572,6 +8662,11 @@
       "system": "pypi",
       "package": "lazypredict",
       "pinned_at": "2026-09-27T13:18:03Z"
+    },
+    "shanselman/gputaskman": {
+      "system": "pypi",
+      "package": "gputaskman",
+      "pinned_at": "2026-12-13T23:12:42Z"
     },
     "shap/shap": {
       "system": "pypi",
@@ -9628,6 +9723,11 @@
       "package": "wandb",
       "pinned_at": "2026-09-27T13:18:03Z"
     },
+    "wangrongding/SuperHive": {
+      "system": "npm",
+      "package": "superhive",
+      "pinned_at": "2026-12-13T23:12:42Z"
+    },
     "wangrongding/wechat-bot": {
       "system": "npm",
       "package": "wechat-bot",
@@ -9687,6 +9787,11 @@
       "system": "pypi",
       "package": "weld",
       "pinned_at": "2026-09-27T13:18:03Z"
+    },
+    "wenlan-app/wenlan": {
+      "system": "npm",
+      "package": "wenlan",
+      "pinned_at": "2026-12-13T23:12:42Z"
     },
     "whchien/ai-trader": {
       "system": "pypi",
