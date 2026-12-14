@@ -906,3 +906,29 @@ established in this tact; no data or code was changed for it.
 **`score_m3.py --verify`: PASS** — "files match recomputation".
 
 **Next tact:** Monday 2026-12-14, partition 2026-12-07; 2026-11-30 becomes eligible for CLEAN.
+
+## 2026-12-14 — tact: partition 2026-12-07, 6/6; score_m3 --verify PASS
+
+**Capture.** `t2_deps_v2h1_collect.py --snapshot 2026-12-07` — panel manifest `026eaa45377a…`
+(90 systems / 628 frozen packages + 12 canaries): **1207/2432 matched**
+(`bqjob_rdb4dd108a318ab4_000001a273d405e1_1`, ~40 min, Mac mini). Manifest
+`data/observations/2026-12-14/deps_v2h1-2026-12-07-manifest.json`: `captured_at` 2026-12-14T09:52:57Z,
+`partition_day` 2026-12-07, upstream SnapshotAt 2026-12-07 21:01:04, observations sha256 `52d46d8866fe…`.
+Coverage 1207 → 1207.
+
+**Sidecar** (`--sidecar 2026-12-07`): PV2P 1157 rows, Projects 4819 rows. Retention tripwire:
+earliest 20230410, latest 20261207, n 190.
+
+**Sanity gate** (calibration `sanity-calibration-3e51319d9817.json`, `--series v2h1`): 38 partitions
+checked; **2026-11-30 promoted CLEAN** (cov=1207); 2026-12-07 PROVISIONAL (cov=1207). KILL-BAR PASS,
+flagged exactly the two known-bad partitions. Artifact
+`data/quarantine/axis3-deps-v2/sanity-check-e03a34909ff9.json`.
+
+**Evaluation** (`--as-of 2026-11-30 --label live`): status EVALUATED, official cutoff **2026-11-30**,
+48 voting / 6 rising (`e_03QFRGK7VQX`, `e_3K17NV4B0JF`, `e_97SYW64PA3G`, `e_SV60T2QMXGE`,
+`e_VBBNJDDB0DA`, `e_Z7YDNC4F139`). **c1–c6 PASS — 6/6.** Artifact
+`data/quarantine/axis3-deps-v2/eval/v2h1-live-2026-11-30-668bf643e7a0.json`.
+
+**`score_m3.py --verify`: PASS** — "files match recomputation".
+
+**Next tact:** Monday 2026-12-21, partition 2026-12-14; 2026-12-07 becomes eligible for CLEAN.
