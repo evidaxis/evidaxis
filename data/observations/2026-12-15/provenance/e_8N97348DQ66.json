@@ -1,0 +1,33 @@
+{
+  "default_branch": "main",
+  "size": 460392,
+  "visibility": "public",
+  "language": "Python",
+  "stargazers_count": 12919,
+  "node_id": "R_kgDOH9RfVQ",
+  "open_issues_count": 130,
+  "created_at": "2022-09-08T01:58:05Z",
+  "forks_count": 1574,
+  "pushed_at": "2026-12-08T20:01:49Z",
+  "full_name": "Farama-Foundation/Gymnasium",
+  "id": 534011733,
+  "network_count": 1574,
+  "homepage": "https://gymnasium.farama.org",
+  "updated_at": "2026-12-14T13:04:33Z",
+  "subscribers_count": 67,
+  "private": false,
+  "archived": false,
+  "description": "A standard API for single-agent reinforcement learning environments, with popular reference environments and related utilities (formerly Gym)",
+  "name": "Gymnasium",
+  "topics": [
+    "api",
+    "gym",
+    "reinforcement-learning"
+  ],
+  "watchers_count": 12919,
+  "fork": false,
+  "disabled": false,
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

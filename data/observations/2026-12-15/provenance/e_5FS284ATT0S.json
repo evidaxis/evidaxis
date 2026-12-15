@@ -1,0 +1,32 @@
+{
+  "default_branch": "main",
+  "size": 5825,
+  "visibility": "public",
+  "language": "Python",
+  "stargazers_count": 2358,
+  "node_id": "R_kgDOUb8ytw",
+  "open_issues_count": 14,
+  "created_at": "2026-09-15T13:03:42Z",
+  "forks_count": 79,
+  "pushed_at": "2026-12-02T06:08:15Z",
+  "full_name": "bilibili/Index-Translate",
+  "id": 1371484855,
+  "network_count": 79,
+  "homepage": "https://index-translate.bilibili.com",
+  "updated_at": "2026-12-14T23:30:46Z",
+  "subscribers_count": 5,
+  "private": false,
+  "archived": false,
+  "description": "A Multilingual, Multimodal Translation Model Family",
+  "name": "Index-Translate",
+  "topics": [
+    "llm",
+    "machine-translation"
+  ],
+  "watchers_count": 2358,
+  "fork": false,
+  "disabled": false,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

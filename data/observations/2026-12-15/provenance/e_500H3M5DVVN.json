@@ -1,0 +1,33 @@
+{
+  "default_branch": "main",
+  "size": 55880,
+  "visibility": "public",
+  "language": "C++",
+  "stargazers_count": 11931,
+  "node_id": "R_kgDOUSXqYA",
+  "open_issues_count": 15,
+  "created_at": "2026-09-08T13:41:47Z",
+  "forks_count": 1865,
+  "pushed_at": "2026-12-01T06:42:40Z",
+  "full_name": "Edge0-AI/Edge0",
+  "id": 1361439328,
+  "network_count": 1865,
+  "homepage": "https://edge0.ai/",
+  "updated_at": "2026-12-15T02:36:27Z",
+  "subscribers_count": 866,
+  "private": false,
+  "archived": false,
+  "description": "Device-native foundation models: 145B on a laptop, 35B on a phone. Latent MoE, SSD-streamed weights, a router that predicts loads a step ahead. Mac, iPhone, Android, Windows.",
+  "name": "Edge0",
+  "topics": [
+    "edge-ai",
+    "foundation-model",
+    "on-device-ai"
+  ],
+  "watchers_count": 11931,
+  "fork": false,
+  "disabled": false,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

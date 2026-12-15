@@ -1,0 +1,33 @@
+{
+  "default_branch": "main",
+  "size": 6832,
+  "visibility": "public",
+  "language": "Python",
+  "stargazers_count": 684,
+  "node_id": "MDEwOlJlcG9zaXRvcnkzMzE3MDY3NTQ=",
+  "open_issues_count": 21,
+  "created_at": "2021-01-21T17:44:51Z",
+  "forks_count": 94,
+  "pushed_at": "2026-12-10T13:57:31Z",
+  "full_name": "trailofbits/fickling",
+  "id": 331706754,
+  "network_count": 94,
+  "homepage": "",
+  "updated_at": "2026-12-13T14:58:19Z",
+  "subscribers_count": 30,
+  "private": false,
+  "archived": false,
+  "description": "A Python pickling decompiler and static analyzer",
+  "name": "fickling",
+  "topics": [
+    "machine-learning",
+    "python",
+    "security"
+  ],
+  "watchers_count": 684,
+  "fork": false,
+  "disabled": false,
+  "owner_type": "Organization",
+  "license_spdx_id": "LGPL-3.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

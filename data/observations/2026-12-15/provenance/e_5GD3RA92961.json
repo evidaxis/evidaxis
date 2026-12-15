@@ -1,0 +1,33 @@
+{
+  "default_branch": "main",
+  "size": 2691,
+  "visibility": "public",
+  "language": "Python",
+  "stargazers_count": 10654,
+  "node_id": "R_kgDOQzA71Q",
+  "open_issues_count": 28,
+  "created_at": "2026-01-03T13:16:29Z",
+  "forks_count": 1717,
+  "pushed_at": "2026-11-24T17:23:51Z",
+  "full_name": "Lightricks/LTX-2",
+  "id": 1127234517,
+  "network_count": 1717,
+  "homepage": "https://ltx.io",
+  "updated_at": "2026-12-15T02:40:26Z",
+  "subscribers_count": 102,
+  "private": false,
+  "archived": false,
+  "description": "Official Python inference and LoRA trainer package for the LTX-2 audio–video generative model.",
+  "name": "LTX-2",
+  "topics": [
+    "generative-ai",
+    "ltx",
+    "ltx-2"
+  ],
+  "watchers_count": 10654,
+  "fork": false,
+  "disabled": false,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

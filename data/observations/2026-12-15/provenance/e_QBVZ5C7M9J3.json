@@ -1,0 +1,32 @@
+{
+  "default_branch": "master",
+  "size": 248,
+  "visibility": "public",
+  "language": "TypeScript",
+  "stargazers_count": 1418,
+  "node_id": "R_kgDOQSfb7A",
+  "open_issues_count": 11,
+  "created_at": "2025-11-10T00:16:19Z",
+  "forks_count": 59,
+  "pushed_at": "2026-06-21T14:23:53Z",
+  "full_name": "f/git-rewrite-commits",
+  "id": 1093131244,
+  "network_count": 59,
+  "homepage": "https://blog.fka.dev/git-rewrite-commits/",
+  "updated_at": "2026-12-12T22:04:58Z",
+  "subscribers_count": 6,
+  "private": false,
+  "archived": false,
+  "description": "AI-powered git commit message rewriter using Ollama or GPT",
+  "name": "git-rewrite-commits",
+  "topics": [
+    "git",
+    "pre-commit-hook"
+  ],
+  "watchers_count": 1418,
+  "fork": false,
+  "disabled": false,
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

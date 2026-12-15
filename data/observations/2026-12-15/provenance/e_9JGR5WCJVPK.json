@@ -1,0 +1,31 @@
+{
+  "default_branch": "master",
+  "size": 46778,
+  "visibility": "public",
+  "language": "C++",
+  "stargazers_count": 17658,
+  "node_id": "MDEwOlJlcG9zaXRvcnkxMDIzNDM3OTQ=",
+  "open_issues_count": 481,
+  "created_at": "2017-09-04T09:28:47Z",
+  "forks_count": 4154,
+  "pushed_at": "2026-12-13T13:22:57Z",
+  "full_name": "apache/brpc",
+  "id": 102343794,
+  "network_count": 4154,
+  "homepage": "https://brpc.apache.org",
+  "updated_at": "2026-12-14T11:44:27Z",
+  "subscribers_count": 772,
+  "private": false,
+  "archived": false,
+  "description": "brpc is an Industrial-grade RPC framework using C++ Language, which is often used in high performance system such as Search, Storage, Machine learning, Advertisement, Recommendation etc. \"brpc\" means \"better RPC\".",
+  "name": "brpc",
+  "topics": [
+    "rpc"
+  ],
+  "watchers_count": 17658,
+  "fork": false,
+  "disabled": false,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

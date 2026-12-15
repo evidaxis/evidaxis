@@ -1,0 +1,33 @@
+{
+  "default_branch": "main",
+  "size": 1920424,
+  "visibility": "public",
+  "language": "Jupyter Notebook",
+  "stargazers_count": 2883,
+  "node_id": "R_kgDOHlZMGw",
+  "open_issues_count": 173,
+  "created_at": "2022-06-30T07:10:15Z",
+  "forks_count": 280,
+  "pushed_at": "2026-11-17T20:25:01Z",
+  "full_name": "huggingface/setfit",
+  "id": 508972059,
+  "network_count": 280,
+  "homepage": "https://hf.co/docs/setfit",
+  "updated_at": "2026-12-14T07:47:27Z",
+  "subscribers_count": 19,
+  "private": false,
+  "archived": false,
+  "description": "Efficient few-shot learning with Sentence Transformers",
+  "name": "setfit",
+  "topics": [
+    "few-shot-learning",
+    "nlp",
+    "sentence-transformers"
+  ],
+  "watchers_count": 2883,
+  "fork": false,
+  "disabled": false,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,32 @@
+{
+  "default_branch": "main",
+  "size": 1306,
+  "visibility": "public",
+  "language": "C",
+  "stargazers_count": 8300,
+  "node_id": "R_kgDOLw9mzQ",
+  "open_issues_count": 265,
+  "created_at": "2024-04-20T20:43:01Z",
+  "forks_count": 376,
+  "pushed_at": "2026-05-18T06:50:45Z",
+  "full_name": "asg017/sqlite-vec",
+  "id": 789538509,
+  "network_count": 376,
+  "homepage": "",
+  "updated_at": "2026-12-14T11:08:22Z",
+  "subscribers_count": 63,
+  "private": false,
+  "archived": false,
+  "description": "A vector search SQLite extension that runs anywhere!",
+  "name": "sqlite-vec",
+  "topics": [
+    "sqlite",
+    "sqlite-extension"
+  ],
+  "watchers_count": 8300,
+  "fork": false,
+  "disabled": false,
+  "owner_type": "User",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
