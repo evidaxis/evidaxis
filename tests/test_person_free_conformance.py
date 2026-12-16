@@ -41,7 +41,88 @@ def test_conformance(case):
         assert pf.public_package_label(probe["system"], probe["package"], index) == expected
     if p := case.get("projection"):
         assert pf.safe_homepage(p["homepage"], p["repo"], case["registry"][p["repo"]], c, index) == p["expectedHomepage"]
+    for probe in case.get("identityProbes", []):
+        assert pf.reveals_identity(probe["text"], probe["repo"], case["registry"], index, c) == probe["revealed"], probe["text"]
+    if "registryIdentities" in case:
+        assert pf.registry_identities(case["registry"], index, c) == case["registryIdentities"]
+    for probe in case.get("identityText", []):
+        name = probe["repo"].split("/")[1]
+        entity = {"entity_id": "e_DRILL", "name": name, "slug": name, "github_repo": probe["repo"]}
+        identities = pf.private_identities(entity, case["registry"], index, c)
+        assert bool(pf.identity_hits(probe["text"], identities)) == probe["redacted"], probe["text"]
+    for probe in case.get("canonicalPaths", []):
+        assert pf.publishes_canonical_path(probe["repo"], case["registry"], index, c) == probe["public"], probe["repo"]
+    for probe in case.get("ownPackages", []):
+        assert pf.reveals_package(probe["system"], probe["package"], index, c,
+                                  probe["repo"], case["registry"]) == probe["hidden"], probe["package"]
     assert json.dumps(case) == original
+
+
+@pytest.mark.parametrize("case,probe", [(c, p) for c in VECTORS for p in c.get("canonicalPaths", [])],
+                         ids=lambda value: value.get("repo", value.get("id")))
+def test_hf_publishes_canonical_path_only_without_personal_owner(case, probe, tmp_path, monkeypatch):
+    """Second review pass, P1 a: the HF mirror follows publicEntity."""
+    write_registry(tmp_path, case)
+    monkeypatch.setattr(hf, "REPO", tmp_path)
+    entry = case["registry"][probe["repo"]]
+    entity = {"entity_id": "e_DRILL", "name": "Neutral label", "slug": "neutral-label",
+              "github_repo": probe["repo"], "homepage": f"https://github.com/{probe['repo']}"}
+    projected = hf.project_person_free({"entities": [entity]})["entities"][0]
+    stage = tmp_path / "stage"
+    stage.mkdir()
+    if probe["public"]:
+        assert projected["github_repo"] == entry["full_name"]
+    else:
+        assert "github_repo" not in projected and "homepage" not in projected
+        assert projected["repository"]["repo_name"] is None
+        assert entry["full_name"].split("/")[1] not in json.dumps(projected)
+        (stage / "snapshot.json").write_text(json.dumps({"entities": [projected]}))
+        assert hf._person_free_hits(stage) == []
+        # The guard reads github_repo too: a restored canonical path is rejected.
+        (stage / "snapshot.json").write_text(json.dumps({"entities": [{**projected, "github_repo": entry["full_name"]}]}))
+        findings = hf._person_free_hits(stage)
+        assert findings and all(re.fullmatch(r"snapshot.json: rule=[fdi] hash=[0-9a-f]{8}", line) for line in findings)
+
+
+@pytest.mark.parametrize("case,probe", [(c, p) for c in VECTORS for p in c.get("ownPackages", [])],
+                         ids=lambda value: value.get("package", value.get("id")))
+def test_hf_hides_a_package_named_after_its_own_personal_owner(case, probe, tmp_path, monkeypatch):
+    """Second review pass, P1 c: short and numeric owners included."""
+    write_registry(tmp_path, case)
+    monkeypatch.setattr(hf, "REPO", tmp_path)
+    package = probe["package"]
+    entity = {"entity_id": "e_DRILL", "github_repo": probe["repo"],
+              "deps": {"system": probe["system"], "package": package, "nested": [package]}}
+    projected = hf.project_person_free({"entities": [entity]})["entities"][0]
+    expected = "package not shown" if probe["hidden"] else package
+    assert projected["deps"] == {"system": probe["system"], "package": expected, "nested": [expected]}
+
+
+@pytest.mark.parametrize("case,probe", [(c, p) for c in VECTORS for p in c.get("identityProbes", [])],
+                         ids=lambda value: value.get("text", value.get("id")))
+def test_hf_projects_own_compound_identity(case, probe, tmp_path, monkeypatch):
+    """The HF mirror follows the site: name, slug, repository name and repeats."""
+    write_registry(tmp_path, case)
+    monkeypatch.setattr(hf, "REPO", tmp_path)
+    text = probe["text"]
+    entity = {"entity_id": "e_DRILL", "name": text, "slug": text.lower(), "github_repo": probe["repo"],
+              "note": f"{text} keeps a note", "axes": {"openalex_citation_momentum": {"proxy": f"{text} proxy"}}}
+    projected = hf.project_person_free({"entities": [entity]})["entities"][0]
+    assert projected["name"] == ("System e_DRILL" if probe["revealed"] else text)
+    assert projected["slug"] == ("e_drill" if probe["revealed"] else text.lower())
+    assert ("note" in projected) == (not probe["revealed"])
+    assert projected["axes"]["openalex_citation_momentum"]["proxy"] == (None if probe["revealed"] else f"{text} proxy")
+    stage = tmp_path / "stage"
+    stage.mkdir()
+    (stage / "snapshot.json").write_text(json.dumps({"entities": [projected]}))
+    assert hf._person_free_hits(stage) == []
+    # The guard reads the published bytes, not the projection's own verdict:
+    # restore the original name in an otherwise projected record.
+    restored = {**projected, "name": text, "slug": text.lower()}
+    (stage / "snapshot.json").write_text(json.dumps({"entities": [restored]}))
+    findings = hf._person_free_hits(stage)
+    assert bool(findings) == probe["revealed"]
+    assert all(re.fullmatch(r"snapshot.json: rule=[fdi] hash=[0-9a-f]{8}", line) for line in findings)
 
 
 @pytest.mark.parametrize("case,probe", [(c, p) for c in VECTORS for p in c.get("packages", [])],

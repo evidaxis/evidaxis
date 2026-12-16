@@ -1,7 +1,6 @@
 import type { APIRoute } from 'astro';
 import { snapshot } from '../../../lib/data';
-import { snapshots } from '../../../lib/archive';
-import { entityUniverse } from '../../../lib/archive';
+import { archivedName, snapshots, entityUniverse } from '../../../lib/archive';
 import { measurementStateFor } from '../../../lib/measurement';
 
 export function getStaticPaths() {
@@ -25,13 +24,14 @@ export function getStaticPaths() {
 export const GET: APIRoute = ({ props }) => {
   const e = (props as any).e;
   const recordSnapshot = (props as any).recordSnapshot;
+  const name = archivedName(recordSnapshot.snapshot_id, e);
   const state = measurementStateFor(e, recordSnapshot);
   const published = state.positive_signal.state === 'published';
   const accent = published ? '#0c6e63' : '#756d5f';
   const label = published ? 'RISING' : 'WEEKLY MEASUREMENT';
   const score = e.momentum != null ? e.momentum.toFixed(1) : '-';
   const W = 244, H = 56;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evidaxis ${label}, ${e.name}">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evidaxis ${label}, ${name}">
   <style>text{font-family:'IBM Plex Mono',ui-monospace,monospace}</style>
   <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="5" fill="#fcfbf7" stroke="#cdc2ab"/>
   <rect x="0.5" y="0.5" width="5" height="${H - 1}" rx="2.5" fill="${accent}"/>
@@ -41,7 +41,7 @@ export const GET: APIRoute = ({ props }) => {
     <circle cx="12" cy="12" r="2.4" fill="#1b1813"/>
   </g>
   <text x="52" y="22" font-size="11" letter-spacing="1.5" fill="#756d5f">EVIDAXIS</text>
-  <text x="52" y="40" font-size="14" font-weight="500" fill="#1b1813">${escapeXml(e.name)}</text>
+  <text x="52" y="40" font-size="14" font-weight="500" fill="#1b1813">${escapeXml(name)}</text>
   <text x="${W - 14}" y="24" font-size="18" font-weight="500" text-anchor="end" fill="${accent}">${score}</text>
   <text x="${W - 14}" y="40" font-size="8" letter-spacing="0.4" text-anchor="end" fill="#756d5f">${label} · ${recordSnapshot.period}</text>
 </svg>`;

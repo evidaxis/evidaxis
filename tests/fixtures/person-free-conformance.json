@@ -187,6 +187,66 @@
         {"text": "&#1114112; &#64;zz&#45;drill&#45;person", "decoded": "\u0000 @zz-drill-person", "hits": ["zz-drill-person"]},
         {"text": "&#9007199254740993;", "decoded": "\u0000", "hits": []}
       ]
+    },
+    {
+      "id": "own-owner-compound-identity",
+      "registry": {
+        "zz-drill-owner/widget-zz-drill-owner": {"owner_type": "User", "repo_id": 31, "full_name": "zz-drill-owner/widget-zz-drill-owner"},
+        "zq/zq-lab": {"owner_type": "User", "repo_id": 32, "full_name": "zq/zq-lab"},
+        "4242/tool-4242": {"owner_type": "User", "repo_id": 33, "full_name": "4242/tool-4242"},
+        "zz-drill-moved/zz-drill-moved-kit": {"owner_type": "Organization", "repo_id": 34, "full_name": "zz-drill-guild/zz-drill-moved-kit"},
+        "zz-drill-guild/guild-tool": {"owner_type": "Organization", "repo_id": 35, "full_name": "zz-drill-guild/guild-tool"},
+        "zz-drill-other/zq-notes": {"owner_type": "User", "repo_id": 36, "full_name": "zz-drill-other/zq-notes"},
+        "zz-drill-proj/zz-drill-proj-app": {"owner_type": "User", "repo_id": 37, "full_name": "zz-drill-proj/zz-drill-proj-app"}
+      },
+      "accounts": {"zz-drill-proj": {"repo": "zz-drill-proj/zz-drill-proj-app"}},
+      "floor": [],
+      "expected": {
+        "handles": ["4242", "zq", "zz-drill-moved", "zz-drill-other", "zz-drill-owner"],
+        "stalePaths": ["zz-drill-moved/zz-drill-moved-kit"],
+        "publicRepos": ["zz-drill-guild/guild-tool", "zz-drill-moved/zz-drill-moved-kit", "zz-drill-proj/zz-drill-proj-app"]
+      },
+      "registryIdentities": ["widget-zz-drill-owner", "zz-drill-moved-kit"],
+      "canonicalPaths": [
+        {"repo": "zz-drill-guild/guild-tool", "public": true},
+        {"repo": "zz-drill-proj/zz-drill-proj-app", "public": true},
+        {"repo": "zz-drill-moved/zz-drill-moved-kit", "public": false},
+        {"repo": "zq/zq-lab", "public": false}
+      ],
+      "ownPackages": [
+        {"repo": "zq/zq-lab", "system": "npm", "package": "zq-lab", "hidden": true},
+        {"repo": "zq/zq-lab", "system": "npm", "package": "ZQ_Lab", "hidden": true},
+        {"repo": "4242/tool-4242", "system": "pypi", "package": "tool-4242", "hidden": true},
+        {"repo": "zz-drill-moved/zz-drill-moved-kit", "system": "pypi", "package": "zz-drill-moved-kit", "hidden": true},
+        {"repo": "zq/zq-lab", "system": "npm", "package": "zqx-lab", "hidden": false},
+        {"repo": "zz-drill-other/zq-notes", "system": "npm", "package": "zq-notes", "hidden": false},
+        {"repo": "zz-drill-guild/guild-tool", "system": "npm", "package": "guild-tool", "hidden": false}
+      ],
+      "identityProbes": [
+        {"repo": "zz-drill-owner/widget-zz-drill-owner", "text": "widget-zz-drill-owner", "revealed": true},
+        {"repo": "zz-drill-owner/widget-zz-drill-owner", "text": "Widget ZZ-Drill-Owner", "revealed": true},
+        {"repo": "zz-drill-owner/widget-zz-drill-owner", "text": "widget-zz-drill-ownership", "revealed": false},
+        {"repo": "zq/zq-lab", "text": "zq-lab", "revealed": true},
+        {"repo": "zq/zq-lab", "text": "ZQ_Lab", "revealed": true},
+        {"repo": "zq/zq-lab", "text": "zqx-lab", "revealed": false},
+        {"repo": "4242/tool-4242", "text": "tool-4242", "revealed": true},
+        {"repo": "4242/tool-4242", "text": "tool-42420", "revealed": false},
+        {"repo": "zz-drill-moved/zz-drill-moved-kit", "text": "zz-drill-moved-kit", "revealed": true},
+        {"repo": "zz-drill-moved/zz-drill-moved-kit", "text": "Guild Kit", "revealed": false},
+        {"repo": "zz-drill-other/zq-notes", "text": "zq-notes", "revealed": false},
+        {"repo": "zz-drill-proj/zz-drill-proj-app", "text": "zz-drill-proj-app", "revealed": false},
+        {"repo": "zz-drill-guild/guild-tool", "text": "guild-tool", "revealed": false}
+      ],
+      "identityText": [
+        {"repo": "zz-drill-owner/widget-zz-drill-owner", "text": "widget-zz-drill-owner: a fast widget", "redacted": true},
+        {"repo": "zz-drill-owner/widget-zz-drill-owner", "text": "Widget&#45;zz&#45;drill&#45;owner, v2", "redacted": true},
+        {"repo": "zz-drill-owner/widget-zz-drill-owner", "text": "a widget for drill owners", "redacted": false},
+        {"repo": "zq/zq-lab", "text": "the zq-lab toolkit", "redacted": true},
+        {"repo": "zq/zq-lab", "text": "the xzq-labs toolkit", "redacted": false},
+        {"repo": "zz-drill-moved/zz-drill-moved-kit", "text": "zz-drill-moved-kit, now maintained elsewhere", "redacted": true},
+        {"repo": "zz-drill-moved/zz-drill-moved-kit", "text": "see https://github.com/zz-drill-guild/zz-drill-moved-kit", "redacted": true},
+        {"repo": "zz-drill-other/zq-notes", "text": "zq-notes for teams", "redacted": false}
+      ]
     }
   ]
 }

@@ -1,9 +1,11 @@
 #!/usr/bin/env node
-import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { buildHandleIndex, classifyRegistry, FLOOR_HANDLES, needsNameMask, neutralName } from '../src/lib/personFree.mjs';
+import masks from '../src/data/archive-name-masks.json' with { type: 'json' };
+import { acceptedTemplates, replaceName, sha256, templateHash } from './badge-template.mjs';
 
 const dist = resolve(process.env.EVIDAXIS_DIST ?? fileURLToPath(new URL('../dist/', import.meta.url)));
 const baseline = JSON.parse(readFileSync(new URL('./dated-badge-hashes.json', import.meta.url), 'utf8'));
@@ -13,17 +15,37 @@ const sitemap = readdirSync(dist).filter(file => /^sitemap.*\.xml$/.test(file))
   .map(file => readFileSync(join(dist, file), 'utf8')).join('');
 const archive = fileURLToPath(new URL('../../data/snapshots/', import.meta.url));
 const pins = JSON.parse(readFileSync(new URL('../../data/deps_id_map.json', import.meta.url), 'utf8')).pins;
-const ids = [...new Set(readdirSync(archive).filter(name => /^\d{4}-\d{2}-\d{2}$/.test(name))
-  .flatMap(date => JSON.parse(readFileSync(join(archive, date, 'snapshot.json'), 'utf8')).entities.map(entity => entity.entity_id)))].sort();
+const { repos } = JSON.parse(readFileSync(new URL('../../etl/owner_types.json', import.meta.url), 'utf8'));
+const { accounts } = JSON.parse(readFileSync(new URL('../../etl/project_accounts.json', import.meta.url), 'utf8'));
+const classified = classifyRegistry(repos, accounts, FLOOR_HANDLES);
+const index = buildHandleIndex(classified.handles);
+const dated = new Map();
 const repoById = new Map();
 for (const date of readdirSync(archive).filter(name => /^\d{4}-\d{2}-\d{2}$/.test(name)).sort()) {
-  for (const entity of JSON.parse(readFileSync(join(archive, date, 'snapshot.json'), 'utf8')).entities) repoById.set(entity.entity_id, entity.github_repo);
+  const { period, snapshot_id, entities } = JSON.parse(readFileSync(join(archive, date, 'snapshot.json'), 'utf8'));
+  for (const entity of entities) {
+    const { entity_id: id, name, momentum, rising } = entity;
+    repoById.set(id, entity.github_repo);
+    const masked = masks[snapshot_id]?.includes(id);
+    check(masked || !needsNameMask(entity, repos, index, classified),
+      `${id}: missing archive name correction, run node scripts/archive-name-masks.mjs --write`);
+    dated.set(`badge/${id}/${period}.svg`, { period, momentum, rising, name: masked ? neutralName(id) : name, original: name });
+  }
 }
+const ids = [...repoById.keys()].sort();
+
 check(new Set(Object.keys(baseline).map(path => path.split('/')[1])).size === Object.keys(baseline).length, 'dated badge fixture contains duplicate entities');
-for (const [path, hash] of Object.entries(baseline)) {
+for (const path of Object.keys(baseline)) check(dated.has(path), `${path}: dated badge record missing`);
+for (const [path, { period, momentum, rising, name, original }] of dated) {
   const file = join(dist, path);
   check(existsSync(file), `${path}: dated badge missing`);
-  if (existsSync(file)) check(createHash('sha256').update(readFileSync(file)).digest('hex') === hash, `${path}: dated badge changed`);
+  if (!existsSync(file)) continue;
+  const svg = readFileSync(file, 'utf8');
+  // The route decides RISING by the published state, not the raw flag alone.
+  check(acceptedTemplates(rising).includes(templateHash(svg, name, momentum, period)), `${path}: dated badge changed`);
+  // Keep the original pins even after a mandatory correction. Reconstitute
+  // only the two name slots in memory and require the exact original digest.
+  if (baseline[path]) check(sha256(replaceName(svg, name, original)) === baseline[path], `${path}: dated badge hash changed`);
 }
 for (const id of ids) {
   const dir = join(dist, 'badge', id);
@@ -85,6 +107,6 @@ for (const id of ids) {
 // Python's standard XML parser checks every emitted badge without adding a web dependency.
 const parsed = spawnSync('python3', ['-c', 'from pathlib import Path\nimport sys, xml.etree.ElementTree as ET\nfiles=list(Path(sys.argv[1]).glob("badge/e_*/*.svg"))\nfor path in files:\n ET.parse(path)\n assert "\\u2014" not in path.read_text(), path\nprint(f"{len(files)} SVG files parsed as XML")', dist], { encoding: 'utf8' });
 check(parsed.status === 0, `SVG XML parse failed: ${parsed.stderr.trim()}`);
-console.log(`Badge dist: ${ids.length} builders, ${Object.keys(baseline).length} dated hashes, ${parsed.stdout.trim()}, ${fail.length} discrepancies`);
+console.log(`Badge dist: ${ids.length} builders, ${dated.size} dated badges, ${Object.keys(baseline).length} dated hashes, ${parsed.stdout.trim()}, ${fail.length} discrepancies`);
 for (const message of fail) console.error(message);
 if (fail.length) process.exitCode = 1;

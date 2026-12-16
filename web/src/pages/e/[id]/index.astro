@@ -192,7 +192,7 @@ const cardDescription = card?.nicheAssigned
           <div class="ad-row">
             <DepsSparkline series={dSeries} label={`${e.name} dependents over time`} />
             <p class="ad-cap mono">
-              Downstream packages depending on <b>{publicPackageLabel(dep.system, dep.package)}</b> (deps.dev), captured point-in-time each snapshot.
+              Downstream packages depending on <b>{publicPackageLabel(e, dep.system, dep.package)}</b> (deps.dev), captured point-in-time each snapshot.
               This daily series is unscored. The <a href={axis3Permalink(snapshot.methodology_version)}>{`scored axis in ${axis3Version(snapshot.methodology_version)} uses weekly partitions`}</a>.
             </p>
           </div>

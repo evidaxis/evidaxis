@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { expect, it } from 'vitest';
-import { classifyRegistry, buildHandleIndex, handleHitsDecoded, dependencyHandleHits, dependencyFieldHits, privacyDiagnostic, applyProjectAccounts, revealsHandleText, decimalEntitiesDecoded } from './personFree.mjs';
-import { publicEntity, publicFields, publicHomepage, publicPackageLabel, publicName, publicRepoLabel, publicRepoUrl, revealsHandle, registryClassification } from './person_free';
+import { classifyRegistry, buildHandleIndex, handleHitsDecoded, dependencyHandleHits, dependencyFieldHits, privacyDiagnostic, applyProjectAccounts, revealsHandleText, decimalEntitiesDecoded, revealsIdentity, privateIdentities, identityHits, registryIdentities, publishesCanonicalPath, revealsPackage } from './personFree.mjs';
+import { publicEntity, publicFields, publicHomepage, publicPackageLabel, publicName, publicRepoLabel, publicRepoUrl, revealsHandle, registryClassification, maskIdentity } from './person_free';
 import { publicDropped } from './public_dropped';
 import { fixtureAnonymizer } from '../../scripts/fixture-privacy.mjs';
 import { enumerateSnapshots } from './archive';
@@ -33,8 +33,65 @@ it.each(vectors)('shared rules: $id', (c) => {
     expect(publicPackageLabel(probe.system, probe.package, registryFor(c)))
       .toBe(probe.masked || probe.systemMasked ? 'package not shown' : `${probe.system}/${probe.package}`);
   }
+  for (const probe of c.identityProbes ?? []) {
+    expect(revealsIdentity(probe.text, probe.repo, c.registry, index, classified), probe.text).toBe(probe.revealed);
+  }
+  if (c.registryIdentities) expect(registryIdentities(c.registry, index, classified)).toEqual(c.registryIdentities);
+  for (const probe of c.identityText ?? []) {
+    const entity = { entity_id: 'e_DRILL', name: probe.repo.split('/')[1], slug: probe.repo.split('/')[1], github_repo: probe.repo };
+    const identities = privateIdentities(entity, c.registry, index, classified);
+    expect(identityHits(probe.text, identities).length > 0, probe.text).toBe(probe.redacted);
+  }
+  for (const probe of c.canonicalPaths ?? []) {
+    expect(publishesCanonicalPath(probe.repo, c.registry, index, classified), probe.repo).toBe(probe.public);
+  }
+  for (const probe of c.ownPackages ?? []) {
+    expect(revealsPackage(probe.system, probe.package, index, classified, probe.repo, c.registry), probe.package).toBe(probe.hidden);
+  }
   expect(JSON.stringify(c)).toBe(before);
 });
+
+// Review 2026-12-16 (second pass), P1 a: an organization path whose repository
+// name repeats a former personal owner is not published, nor its GitHub URL.
+it.each(vectors.flatMap((c: any) => (c.canonicalPaths ?? []).map((p: any) => ({ c, ...p }))))(
+  'canonical organization path published only without a personal owner: $repo', (probe) => {
+    const registry = registryFor(probe.c);
+    const entry = probe.c.registry[probe.repo];
+    const e = { entity_id: 'e_DRILL', name: 'Neutral label', slug: 'neutral-label', github_repo: probe.repo, homepage: `https://github.com/${probe.repo}` };
+    const projected = publicEntity(e, registry) as any;
+    const label = publicRepoLabel(e, registry);
+    if (probe.public) {
+      expect(label).toBe(entry.full_name);
+      expect(projected.github_repo).toBe(entry.full_name);
+      expect(publicRepoUrl(e, registry)).toBe(`https://github.com/${entry.full_name}`);
+    } else {
+      expect(label).toBe('repository not shown');
+      expect(projected).not.toHaveProperty('github_repo');
+      expect(projected.repository).toMatchObject({ repo_name: null, repo_ref: `gh:${entry.repo_id}` });
+      expect(projected.homepage).toBeNull();
+      expect(publicRepoUrl(e, registry)).toBeNull();
+      expect(JSON.stringify(projected)).not.toContain(entry.full_name.split('/')[1]);
+    }
+  },
+);
+
+// Name, slug, repository name and repeating free text follow one projection.
+it.each(vectors.flatMap((c: any) => (c.identityProbes ?? []).map((p: any) => ({ c, ...p }))))(
+  'own compound identity on every surface: $repo $text', (probe) => {
+    const registry = registryFor(probe.c);
+    const e = { entity_id: 'e_DRILL', name: probe.text, slug: probe.text.toLowerCase(), github_repo: probe.repo,
+      note: `${probe.text} keeps a note`, axes: { openalex_citation_momentum: { proxy: `${probe.text} proxy` } } };
+    const neutral = probe.revealed ? 'System e_DRILL' : probe.text;
+    expect(publicName(e, registry)).toBe(neutral);
+    for (const projected of [publicEntity(e, registry), maskIdentity(e, registry)] as any[]) {
+      expect(projected.name).toBe(neutral);
+      expect(projected.slug).toBe(probe.revealed ? 'e_drill' : probe.text.toLowerCase());
+      expect('note' in projected).toBe(!probe.revealed);
+      expect(projected.axes.openalex_citation_momentum.proxy).toBe(probe.revealed ? null : `${probe.text} proxy`);
+    }
+    expect(maskIdentity(e, registry, true).name).toBe('System e_DRILL');
+  },
+);
 
 it.each(vectors.flatMap((c: any) => (c.packages ?? []).map((p: any) => ({ c, ...p }))))(
   'dependency token projection: $package', (probe) => {
@@ -173,6 +230,8 @@ it('uses template words only in GitHub contexts in the mask', () => {
 
 it('diagnostics omit the identifier and change salt between processes', () => {
   const index = buildHandleIndex(['zz-drill-secret']);
+  const csv = privacyDiagnostic('pkg-zz-drill-secret-plugin.csv', 'g', 'zz-drill-secret', index);
+  expect(csv).toMatch(/^\[path:[0-9a-f]{8}\]: rule=g hash=[0-9a-f]{8}$/);
   const line = privacyDiagnostic('zz-drill-secret/page.json', 'f', 'zz-drill-secret', index);
   expect(line).toMatch(/^\[path:[0-9a-f]{8}\]: rule=f hash=[0-9a-f]{8}$/);
   expect(line).not.toContain('zz-drill-secret');

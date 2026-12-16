@@ -98,14 +98,18 @@ export function handleHits(text, index) {
   return [...hits];
 }
 
-// Only dependency values split hyphenated words; prose and repository paths do not.
+// Match compound tokens only in dependency fields or against the system's own owner.
 export function dependencyHandleHits(text, index) {
-  const hits = new Set(handleHitsDecoded(text, index));
+  const hits = new Set();
   // Decoding can erase a raw token boundary (handle%61 becomes handlea).
-  for (const value of new Set([String(text).toLowerCase(), lenientDecoded(text).toLowerCase()])) {
-    const exact = value.trim();
+  const raw = String(text);
+  const decoded = decimalEntitiesDecoded(raw);
+  for (const value of new Set([raw, decoded, lenientDecoded(raw), lenientDecoded(decoded)])) {
+    for (const hit of handleHits(value, index)) hits.add(hit);
+    const lower = value.toLowerCase();
+    const exact = lower.trim();
     if (index.all.has(exact) && !index.contextOnly.has(exact)) hits.add(exact);
-    for (const m of value.matchAll(DEPENDENCY_WORD)) {
+    for (const m of lower.matchAll(DEPENDENCY_WORD)) {
       const parts = m[0].split('-');
       for (let start = 0; start < parts.length; start++) {
         let token = '';
@@ -122,7 +126,7 @@ export function dependencyHandleHits(text, index) {
 
 // The byte guards parse JSON before selecting deps, never infer context from prose.
 export function dependencyFieldHits(value, index, dependency = false) {
-  if (typeof value === 'string') return dependency ? dependencyHandleHits(decimalEntitiesDecoded(value), index) : [];
+  if (typeof value === 'string') return dependency ? dependencyHandleHits(value, index) : [];
   if (Array.isArray(value)) return [...new Set(value.flatMap(child => dependencyFieldHits(child, index, dependency)))];
   if (!value || typeof value !== 'object') return [];
   return [...new Set(Object.entries(value).flatMap(([key, child]) =>
@@ -137,13 +141,12 @@ export function handleHitsDecoded(text, index) {
 // A canonical Organization path may contain an old slug. Exempt only the occurrence
 // at its exact offset, so a separate stale path (including after a JSON escape) fails.
 export function staleSlugHits(text, staleSlugs, canonicalPaths) {
-  const paths = [...canonicalPaths];
   const hits = new Set();
   for (const slug of staleSlugs) {
     let position = text.indexOf(slug);
     if (position < 0) continue;
     const exemptions = [];
-    for (const path of paths) {
+    for (const path of canonicalPaths) {
       for (let offset = path.indexOf(slug); offset >= 0; offset = path.indexOf(slug, offset + 1)) {
         exemptions.push({ path, offset });
       }
@@ -201,12 +204,202 @@ export function revealsHandleText(text, index) {
   return (index.all.has(exact) && !index.contextOnly?.has(exact)) || handleHitsDecoded(text, index).length > 0;
 }
 
+// Every contiguous run of hyphen-separated components, in raw and decoded forms.
+// Split on single hyphens as dependencyHandleHits does: "a--b" is not the login "a-b".
+// A GitHub login never exceeds 39 characters, so longer runs cannot equal one.
+export function compoundTokens(text) {
+  const raw = String(text);
+  const decoded = decimalEntitiesDecoded(raw);
+  const tokens = new Set();
+  for (const value of new Set([raw, decoded, lenientDecoded(raw), lenientDecoded(decoded)])) {
+    for (const m of value.toLowerCase().matchAll(DEPENDENCY_WORD)) {
+      const parts = m[0].split('-');
+      for (let start = 0; start < parts.length; start++) {
+        let token = '';
+        for (let end = start; end < parts.length; end++) {
+          token += (end === start ? '' : '-') + parts[end];
+          if (token.length > 39) break;
+          if (token) tokens.add(token);
+        }
+      }
+    }
+  }
+  return tokens;
+}
+
+// The personal accounts that own or owned this repository. A transfer to an
+// organization keeps the former personal owner: its login stays in old names.
+export function personalOwners(stored, repos, classified) {
+  const entry = repos?.[stored];
+  const paths = [stored, entry?.full_name].filter(path => typeof path === 'string' && path.includes('/'));
+  return [...new Set(paths.map(path => path.split('/')[0].toLowerCase()))].filter(owner => classified.handles.has(owner));
+}
+
+// A compound project name can repeat its own owner, whatever the login's length.
+// Only the system's own personal owners are compared component by component, so
+// unrelated hyphenated words and other people's short logins stay ordinary text.
+export function revealsIdentity(text, stored, repos, index, classified) {
+  if (!text) return false;
+  if (revealsHandleText(text, index)
+      || staleSlugHits(lenientDecoded(text).toLowerCase(), classified.stalePaths, classified.canonicalPaths).length) return true;
+  const owners = personalOwners(stored, repos, classified);
+  if (!owners.length) return false;
+  const tokens = compoundTokens(text);
+  return owners.some(owner => tokens.has(owner));
+}
+
+export function needsNameMask(entity, repos, index, classified) {
+  return [entity.name, entity.slug].some(text => typeof text === 'string'
+    && revealsIdentity(text, entity.github_repo, repos, index, classified));
+}
+
+// The established private identity of one system: its own name, slug and
+// repository names that reveal a personal owner. A recorded correction keeps
+// the name and slug private even after the owner becomes an organization.
+export function privateIdentities(entity, repos, index, classified, recorded = false) {
+  const stored = entity.github_repo;
+  const entry = repos?.[stored];
+  const repoNames = [stored, entry?.full_name].filter(path => typeof path === 'string' && path.includes('/'))
+    .map(path => path.split('/')[1]);
+  const candidates = [entity.name, entity.slug, ...repoNames].filter(text => typeof text === 'string' && text.trim());
+  const identities = new Set();
+  for (const text of candidates) {
+    if ((recorded && (text === entity.name || text === entity.slug))
+        || revealsIdentity(text, stored, repos, index, classified)) identities.add(text.trim().toLowerCase());
+  }
+  return [...identities];
+}
+
+// One compiled scan for known private identities in lower-cased text. Matching is
+// exact and bounded by non-alphanumerics; prose is never split into components.
+// No path is exempt: a canonical organization path that repeats a personal owner
+// is not published either (publishesCanonicalPath).
+export function identityMatcher(identities) {
+  const list = [...new Set(identities)].filter(Boolean).sort((a, b) => b.length - a.length || a.localeCompare(b));
+  if (!list.length) return () => [];
+  const escape = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // A plain literal alternation keeps the scan fast on large builds; boundaries
+  // are checked for every identity that starts at a match.
+  const pattern = new RegExp(list.map(escape).join('|'), 'g');
+  const alnum = char => char !== undefined && /[a-z0-9]/.test(char);
+  return lower => {
+    const hits = new Set();
+    pattern.lastIndex = 0;
+    for (let m = pattern.exec(lower); m; m = pattern.exec(lower)) {
+      const position = m.index;
+      for (const identity of list) {
+        if (hits.has(identity) || !lower.startsWith(identity, position)) continue;
+        if (!alnum(lower[position - 1]) && !alnum(lower[position + identity.length])) hits.add(identity);
+      }
+      pattern.lastIndex = position + 1;
+    }
+    return [...hits];
+  };
+}
+
+// Repeats of a known private identity in published text, raw and decoded.
+export function identityHits(text, identities) {
+  if (!identities.length || typeof text !== 'string' || !text) return [];
+  const decoded = decimalEntitiesDecoded(text);
+  const match = identityMatcher(identities);
+  const hits = new Set();
+  for (const value of new Set([text, decoded, lenientDecoded(text), lenientDecoded(decoded)])) {
+    for (const hit of match(value.toLowerCase())) hits.add(hit);
+  }
+  return [...hits];
+}
+
+// Repository names that embed a distinctive personal owner as one component. Byte
+// guards reject them anywhere; a short owner's compound name is checked per
+// entity instead, so it cannot fail on ordinary prose elsewhere.
+export function registryIdentities(repos, index, classified) {
+  const identities = new Set();
+  for (const [stored, entry] of Object.entries(repos ?? {})) {
+    if (!entry || typeof entry !== 'object') continue;
+    const owners = personalOwners(stored, repos, classified).filter(owner => index.words.has(owner));
+    if (!owners.length) continue;
+    for (const path of [stored, entry.full_name]) {
+      if (typeof path !== 'string' || !path.includes('/')) continue;
+      const name = path.split('/')[1].trim().toLowerCase();
+      const tokens = compoundTokens(name);
+      if (!owners.includes(name) && owners.some(owner => tokens.has(owner))) identities.add(name);
+    }
+  }
+  return [...identities].sort();
+}
+
+const FREE_TEXT = new Set(['note', 'proxy', 'description', 'summary']);
+// Withhold free text that repeats the private identity: `note` is dropped,
+// the other free-text fields become null, as for a revealed handle.
+export function redactIdentityText(value, identities) {
+  if (!identities.length) return value;
+  if (Array.isArray(value)) return value.map(child => redactIdentityText(child, identities));
+  if (!value || typeof value !== 'object') return value;
+  const out = {};
+  for (const [key, child] of Object.entries(value)) {
+    if (FREE_TEXT.has(key) && typeof child === 'string' && identityHits(child, identities).length) {
+      if (key !== 'note') out[key] = null;
+      continue;
+    }
+    out[key] = redactIdentityText(child, identities);
+  }
+  return out;
+}
+
+// An organization's canonical path is published unless it reveals a handle or its
+// repository name repeats a personal owner: a transfer keeps the former owner's
+// login in the name, and the path and its GitHub URL would publish it.
+export function publishesCanonicalPath(stored, repos, index, classified) {
+  const entry = repos?.[stored];
+  if (!entry || typeof entry.full_name !== 'string' || !classified.publicRepos.has(stored)) return false;
+  const path = entry.full_name;
+  if (revealsHandleText(path, index)
+      || staleSlugHits(lenientDecoded(path).toLowerCase(), classified.stalePaths, classified.canonicalPaths).length) return false;
+  return !revealsIdentity(path.split('/')[1], stored, repos, index, classified);
+}
+
+// The repository's own personal owners that a dependency value contains as a
+// component, whatever the login's length (short and all-digit logins included).
+export function ownerComponentHits(text, owners) {
+  if (!owners.length || typeof text !== 'string' || !text) return [];
+  const tokens = compoundTokens(text);
+  return owners.filter(owner => tokens.has(owner));
+}
+
+// Dependency values (under `deps`) that repeat the repository's own personal owner.
+// Prose and other fields are not split, as for every dependency token rule.
+export function redactOwnPackages(value, owners, dependency = false) {
+  if (!owners.length) return value;
+  if (typeof value === 'string') return dependency && ownerComponentHits(value, owners).length ? 'package not shown' : value;
+  if (Array.isArray(value)) return value.map(child => redactOwnPackages(child, owners, dependency));
+  if (!value || typeof value !== 'object') return value;
+  return Object.fromEntries(Object.entries(value).map(([key, child]) => [key, redactOwnPackages(child, owners, dependency || key === 'deps')]));
+}
+
+export const neutralName = entityId => `System ${entityId}`;
+
+export const depsPackageUrl = (system, pkg) =>
+  `https://api.deps.dev/v3alpha/systems/${encodeURIComponent(system)}/packages/${encodeURIComponent(pkg)}`;
+
+// The daily package label and its deps.dev link (dependent-readings.ts). Check
+// components separately too: joining them hides exact short handles.
+// With `stored`, a package that repeats its own repository's personal owner is
+// hidden too, including a short or all-digit login.
+export function revealsPackage(system, pkg, index, classified, stored = null, repos = {}) {
+  const owners = stored ? personalOwners(stored, repos, classified) : [];
+  const reveals = text => revealsHandleText(text, index) || dependencyHandleHits(text, index).length > 0
+    || staleSlugHits(lenientDecoded(text).toLowerCase(), classified.stalePaths, classified.canonicalPaths).length > 0
+    || ownerComponentHits(text, owners).length > 0;
+  return reveals(system) || reveals(pkg) || dependencyHandleHits(depsPackageUrl(system, pkg), index).length > 0;
+}
+
 const diagnosticSalt = randomBytes(32);
 export function privacyDiagnostic(path, rule, value, index, classified) {
   const digest = text => createHash('sha256').update(diagnosticSalt).update('\0').update(text.toLowerCase()).digest('hex').slice(0, 8);
   const privatePath = (index && revealsHandleText(path, index))
+    || (rule === 'g' && index && dependencyHandleHits(path, index).includes(value))
     || (classified && staleSlugHits(lenientDecoded(path).toLowerCase(), classified.stalePaths, classified.canonicalPaths).length > 0)
-    || (rule === 'd' && lenientDecoded(path).toLowerCase().includes(value.toLowerCase()));
+    || (['d', 'i'].includes(rule) && lenientDecoded(path).toLowerCase().includes(value.toLowerCase()));
   const safePath = privatePath ? `[path:${digest(path)}]` : path;
   return `${safePath}: rule=${rule} hash=${digest(value)}`;
 }

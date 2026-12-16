@@ -2,25 +2,14 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseCSV } from './csv.mjs';
 import { parseHTML, elements, cardArticle, hasClass, plainText } from './card-b-html.mjs';
 
 const dist = resolve(process.env.EVIDAXIS_DIST ?? fileURLToPath(new URL('../dist/', import.meta.url)));
 const failures = [];
 const fail = (id, message) => failures.push(`${id}: ${message}`);
 function csvRows(body) {
-  const rows = []; let row = [], field = '', quoted = false;
-  for (let i = 0; i < body.length; i++) {
-    const c = body[i];
-    if (c === '"' && quoted && body[i + 1] === '"') { field += '"'; i++; }
-    else if (c === '"') quoted = !quoted;
-    else if (c === ',' && !quoted) { row.push(field); field = ''; }
-    else if ((c === '\n' || c === '\r') && !quoted) {
-      if (c === '\r' && body[i + 1] === '\n') i++;
-      row.push(field); if (row.some(Boolean)) rows.push(row); row = []; field = '';
-    } else field += c;
-  }
-  if (field || row.length) { row.push(field); rows.push(row); }
-  const [head, ...data] = rows;
+  const [head, ...data] = parseCSV(body);
   if (!head?.length || !head.includes('metric') && !head.includes('snapshot_date') || !data.length) return [];
   return data.map(values => Object.fromEntries(head.map((key, i) => [key, values[i] ?? ''])));
 }

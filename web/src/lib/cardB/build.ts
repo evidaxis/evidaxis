@@ -6,7 +6,7 @@ import { claimUrnForEntity } from '../claim_urn';
 import { TEMPLATE_VERSION } from './config';
 import { axis3OwnPackages } from '../methodology';
 import { dependentReadings } from '../dependent-readings';
-import { assertPublicText, copy, facet, revealsBannedDependency, selectClasses } from './facets';
+import { assertPublicText, copy, facet, handleIndex, selectClasses } from './facets';
 
 export const numeric = (n: unknown): n is number => typeof n === 'number' && Number.isFinite(n);
 export const fmt = (n: number | null): string => n === null ? 'no reading' : Number(n.toFixed(3)).toLocaleString('en-US', { maximumFractionDigits: 3 });
@@ -55,6 +55,8 @@ export type Context = {
   history: HistoryPoint[]; daily: DepsSignal | null; dailySeries: { period: string; value: number }[];
   backfill: { period: string; value: number }[]; repoLabel: string; repoUrl: string | null;
   repoApi: string | null; homepage: string | null; bannedOwners: string[];
+  // Recorded package corrections by release; defaults to web/src/data/archive-package-masks.json.
+  packageMasks?: Record<string, string[]>;
   cohortSummary?: ReturnType<typeof summarizeCohort>; registryMedian?: number | null;
   cohortPeers?: ReturnType<typeof summarizeCohort>['peers'];
   paperWorks?: { id: string; title: string | null }[];
@@ -108,11 +110,8 @@ export function buildCardB(record: ArchivedEntity, ctx: Context) {
     .map(peer => metrics(peer).citations).filter(numeric));
   const ruler = commitRuler(ctx.commits, snap.captured_at);
   const oa = e.axes?.openalex_citation_momentum, dd = e.axes?.deps_direct_dependents_momentum;
-  const dependents = dependentReadings(e, snap, ctx.daily);
-  if (dependents.daily.package_scope && revealsBannedDependency(dependents.daily.package_scope, ctx.bannedOwners)) {
-    dependents.daily.package_scope = 'package not shown';
-    dependents.daily.source = '';
-  }
+  const index = handleIndex(ctx.bannedOwners);
+  const dependents = dependentReadings(e, snap, ctx.daily, index, ctx.packageMasks);
   const years = Object.entries(oa?.by_year ?? {}).map(([year, value]) => ({ year: +year, value }))
     .filter(row => row.year < +date.slice(0, 4)).sort((a, b) => a.year - b.year);
   const paper = paperRef(e.note);
@@ -179,6 +178,9 @@ export function buildCardB(record: ArchivedEntity, ctx: Context) {
   assertPublicText(answer, name, ctx.bannedOwners);
 
   const history = ctx.history.filter(p => p.snapshot.snapshot_date <= date).sort((a, b) => a.snapshot.snapshot_date.localeCompare(b.snapshot.snapshot_date));
+  // Match the card's policy without caching a second projection for each prefix of history.
+  // Each release keeps its own recorded package decision.
+  const historyDependents = (p: HistoryPoint) => dependentReadings(p.entity, p.snapshot, p.daily, index, ctx.packageMasks);
   const previous = history.filter(p => p.snapshot.snapshot_date < date).at(-1) ?? null;
   const historical = (key: MetricKey, weeks: number) => history.find(p => p.snapshot.snapshot_date === dateAgo(date, weeks));
   const priorValue = (key: MetricKey, weeks: number) => { const p = historical(key, weeks); return p ? metrics(p.entity)[key] : null; };
@@ -187,13 +189,11 @@ export function buildCardB(record: ArchivedEntity, ctx: Context) {
     return end >= 12 ? roundedAverage(ctx.commits.slice(end - 12, end)) : null;
   };
   const averages = ctx.commits.slice(11).map((_, i) => roundedAverage(ctx.commits.slice(i, i + 12)));
-  const dailyUrl = ctx.daily ? `https://api.deps.dev/v3alpha/systems/${encodeURIComponent(ctx.daily.system)}/packages/${encodeURIComponent(ctx.daily.package)}` : '';
-  // No source link rather than one that names a person (empty is the existing no-API case).
-  const dailySource = dailyUrl && !revealsBannedDependency(dailyUrl, ctx.bannedOwners) ? dailyUrl : '';
   const source = (key: string) => key === 'citations' || key === 'citation_series'
     ? `https://api.openalex.org/works?filter=openalex:${e.openalex_work_ids.join('|')}`
     : key === 'dependents' || key === 'dependents_series' ? `https://evidaxis.org/snapshots/${date}/snapshot.json`
-    : key === 'daily' && ctx.daily ? dailySource
+    // A missing daily reading has no source: GitHub statistics never supply it.
+    : key === 'daily' ? (ctx.daily ? dependents.daily.source : '')
     : ctx.repoApi ? `${ctx.repoApi}${key === 'stars' ? '' : '/stats/commit_activity'}` : '';
   const definitions = {
     commits: 'GitHub averaged commits per week over the trailing window (12 weeks); deltas compare trailing averages, range spans rolling averages within 52 weeks.',
@@ -253,7 +253,7 @@ export function buildCardB(record: ArchivedEntity, ctx: Context) {
     availability: recordAvailability(record),
     cohortLabel, cohortN: cohort.length, nicheAssigned, peers, medians, ruler, years, commitBand, missing, paper,
     repoLabel: ctx.repoLabel, repoUrl: ctx.repoUrl, homepage: ctx.homepage, workIds: e.openalex_work_ids,
-    history, dailySeries: ctx.dailySeries, backfill: ctx.backfill, daily: ctx.daily,
+    history, historyDependents, dailySeries: ctx.dailySeries, backfill: ctx.backfill, daily: ctx.daily,
     deps: dd ?? null, dependents, state, phrases, valuesUrl: `${path}values-${release}.csv`, historyUrl: `${path}history-${release}.csv`,
     nicheCsv: `/ai/cohorts/${e.sub_niche}/values-${release}.csv`, feedUrl: `${path}feed.atom`, jsonUrl: `/e/${e.entity_id}.json`,
   };
