@@ -292,7 +292,7 @@ describe('reproducible artifacts and optional event sinks', () => {
     const duplicate = { ...p, snapshot: { ...p.snapshot, snapshot_date: '2099-01-01', snapshot_id: 'duplicate', captured_at: '2099-01-01T00:00:00Z' } };
     const changed = structuredClone(duplicate); changed.snapshot.snapshot_date = '2099-01-02'; changed.snapshot.captured_at = '2099-01-02T00:00:00Z'; changed.snapshot.snapshot_id = 'changed'; changed.entity.axes.github_commit_velocity.stars_not_scored! += 1;
     const feed = systemFeed({ ...m, history: [p, duplicate, changed] });
-    expect(feed.items).toHaveLength(2); expect(feed.items[0].id).toContain('changed-b1');
+    expect(feed.items).toHaveLength(2); expect(feed.items[0].id).toContain('2099-01-02-changed-b2');
     expect(systemAtom({ ...m, history: [p] })).toContain('<author><name>Evidaxis</name></author>');
   });
   it('keeps the interaction payload under 1 KB and reports both available sinks', async () => {
@@ -324,7 +324,7 @@ describe('reproducible artifacts and optional event sinks', () => {
     const rule = vercel.redirects.find((r: any) => r.source.startsWith('/e/'));
     const pattern = new RegExp('^' + rule.source.replace(':entity_id', '[^/]+').replace(':slug', '') + '$');
     expect(pattern.test('/e/e_00000000000/old-name')).toBe(true);
-    for (const file of ['feed.atom', 'feed.json', 'values-fcfd3a7ccdcb-b1.csv', 'history-fcfd3a7ccdcb-b1.csv']) expect(pattern.test(`/e/e_00000000000/${file}`)).toBe(false);
+    for (const file of ['feed.atom', 'feed.json', 'values-fcfd3a7ccdcb-b1.csv', 'history-fcfd3a7ccdcb-b1.csv', 'values-2026-07-03-f1f2495d518d-b2.csv', 'history-2026-07-04-f1f2495d518d-b2.csv']) expect(pattern.test(`/e/e_00000000000/${file}`)).toBe(false);
     expect(vercel.headers[0].headers).toContainEqual({ key: 'X-Robots-Tag', value: 'noindex' });
   });
 });

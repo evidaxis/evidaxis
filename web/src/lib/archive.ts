@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { REPO_ROOT, dataPath, repoDataPath, repoEtlPath, assertUnitPath } from './data-path';
 import type { Entity, Snapshot } from './data';
 import { applyProjectAccounts } from './personFree.mjs';
+import { ambiguousSnapshotIds as findAmbiguousIds } from './snapshot-ids.mjs';
 import { neutralName, maskIdentity, publicFields, type OwnerTypes } from './person_free';
 import recordedMasks from '../data/archive-name-masks.json';
 
@@ -63,7 +64,7 @@ export function observationStatus(entity: Entity, lastMeasured: string | null, l
   return 'absence_unexplained';
 }
 
-export function recordAvailability(record: ArchivedEntity) {
+export function recordAvailability(record: Pick<ArchivedEntity, 'lastSeenSnapshot' | 'latestSnapshot' | 'recordStatus'>) {
   const date = record.lastSeenSnapshot;
   const message = record.recordStatus === 'measured' ? `Measured in snapshot ${date}.`
     : record.recordStatus === 'observation_skipped'
@@ -160,6 +161,11 @@ export function buildEntityUniverse(allSnapshots: Snapshot[], latestDate: string
     record.recordStatus = observationStatus(record.entity, record.lastSeenSnapshot, latestDate, evidence);
   }
   return [...byId.values()].sort((a, b) => a.entity.entity_id.localeCompare(b.entity.entity_id));
+}
+
+/** snapshot_id values published on more than one date. The known pair is 2026-07-03 and 2026-07-04. */
+export function ambiguousSnapshotIds(all: Snapshot[] = snapshots): Map<string, string[]> {
+  return findAmbiguousIds(all);
 }
 
 export const snapshots = enumerateSnapshots();

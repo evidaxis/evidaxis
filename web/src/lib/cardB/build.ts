@@ -3,7 +3,7 @@ import { recordAvailability, type ArchivedEntity } from '../archive';
 import type { MeasurementState } from '../measurement';
 import { measurementPhrases } from '../measurement';
 import { claimUrnForEntity } from '../claim_urn';
-import { TEMPLATE_VERSION } from './config';
+import { TEMPLATE_VERSION, presentationReleaseId, legacyReleaseId } from './config';
 import { axis3OwnPackages } from '../methodology';
 import { dependentReadings } from '../dependent-readings';
 import { assertPublicText, copy, facet, handleIndex, selectClasses } from './facets';
@@ -92,9 +92,10 @@ export function commitRuler(values: number[], capture: string) {
     delta26: difference(last, values.at(-27) ?? null), range: span(values) };
 }
 
-export function buildCardB(record: ArchivedEntity, ctx: Context) {
+export function buildCardB(record: ArchivedEntity, ctx: Context, version: 'b1' | 'b2' = TEMPLATE_VERSION) {
   const e = record.entity, snap = record.snapshot, state = ctx.state, name = e.name;
-  const date = snap.snapshot_date, release = `${snap.snapshot_id}-${TEMPLATE_VERSION}`;
+  const date = snap.snapshot_date, release = version === TEMPLATE_VERSION
+    ? legacyReleaseId(snap.snapshot_id) : presentationReleaseId(date, snap.snapshot_id, e.entity_id);
   const path = `/e/${e.entity_id}/`, url = `https://evidaxis.org${path}`;
   const urn = claimUrnForEntity(e, snap), own = metrics(e);
   const nicheAssigned = e.cohort !== 'unassigned-v1';
@@ -249,7 +250,7 @@ export function buildCardB(record: ArchivedEntity, ctx: Context) {
     gate_eta: text('gate_eta'), detail: text('detail'), reconstructed: text('reconstructed'),
   };
   const result = { display, facets, readings, changes, texts, entity: { id: e.entity_id, name, type: e.entity_type },
-    release, path, url, urn, date, snapshot_id: snap.snapshot_id, methodology: snap.methodology_version,
+    release, version, path, url, urn, date, snapshot_id: snap.snapshot_id, methodology: snap.methodology_version,
     availability: recordAvailability(record),
     cohortLabel, cohortN: cohort.length, nicheAssigned, peers, medians, ruler, years, commitBand, missing, paper,
     repoLabel: ctx.repoLabel, repoUrl: ctx.repoUrl, homepage: ctx.homepage, workIds: e.openalex_work_ids,

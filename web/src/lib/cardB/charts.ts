@@ -3,6 +3,8 @@ import { fmt, numeric, metrics, type CardBModel } from './build';
 import { xml } from './exports';
 import { CHART_COPY } from './chart-copy';
 import { assertPublicText, interpolate } from './facets';
+import { TEMPLATE_VERSION } from './config';
+import { publishedChart } from './published.mjs';
 
 export type Chart = { block: string; title: string; description: string; alt: string; source: string; date: string; claim: string; svg: string; url: string };
 export function chartsFor(m: CardBModel): Record<string, Chart> {
@@ -109,5 +111,10 @@ export function chartsFor(m: CardBModel): Record<string, Chart> {
       const row = 30 + i * 36;
       return text(24, row, p.label) + text(230, row, fmt(p.previous)) + `<path d="M310 ${row - 4}H440l-8 -4m8 4l-8 4" fill="none" stroke="#0c6e63"/>` + text(470, row, fmt(p.current));
     }).join('') : text(40, 100, previous ? `No numeric change since ${previous}` : `First observation ${m.date}`));
+  // A legacy release keeps exactly the charts it published. A block that became
+  // eligible later gets neither a b1 file nor a link; dated releases show it.
+  if (m.version === TEMPLATE_VERSION) {
+    for (const [block, chart] of Object.entries(charts)) if (!publishedChart(chart.url.slice(1))) delete charts[block];
+  }
   return charts;
 }
