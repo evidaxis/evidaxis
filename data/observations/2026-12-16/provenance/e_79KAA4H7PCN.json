@@ -1,0 +1,33 @@
+{
+  "updated_at": "2026-12-16T03:02:11Z",
+  "open_issues_count": 22,
+  "disabled": false,
+  "private": false,
+  "pushed_at": "2026-12-13T23:31:06Z",
+  "id": 738044381,
+  "homepage": "",
+  "language": "Rust",
+  "network_count": 96,
+  "archived": false,
+  "created_at": "2024-01-02T09:32:23Z",
+  "watchers_count": 1935,
+  "stargazers_count": 1935,
+  "default_branch": "main",
+  "subscribers_count": 11,
+  "name": "ocrs",
+  "topics": [
+    "computer-vision",
+    "machine-learning",
+    "ocr"
+  ],
+  "fork": false,
+  "description": "Rust library and CLI tool for OCR (extracting text from images)",
+  "visibility": "public",
+  "full_name": "robertknight/ocrs",
+  "size": 1217,
+  "node_id": "R_kgDOK_2p3Q",
+  "forks_count": 96,
+  "owner_type": "User",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

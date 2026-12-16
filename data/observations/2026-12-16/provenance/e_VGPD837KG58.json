@@ -1,0 +1,33 @@
+{
+  "updated_at": "2026-12-15T15:02:23Z",
+  "open_issues_count": 1970,
+  "disabled": false,
+  "private": false,
+  "pushed_at": "2026-12-16T05:10:02Z",
+  "id": 775232941,
+  "homepage": "",
+  "language": "Python",
+  "network_count": 695,
+  "archived": false,
+  "created_at": "2024-03-21T02:04:53Z",
+  "watchers_count": 1199,
+  "stargazers_count": 1199,
+  "default_branch": "master",
+  "subscribers_count": 13,
+  "name": "FlagGems",
+  "topics": [
+    "pytorch",
+    "triton",
+    "triton-kernels"
+  ],
+  "fork": false,
+  "description": "FlagGems is an operator library for large language models implemented in the Triton Language.",
+  "visibility": "public",
+  "full_name": "flagos-ai/FlagGems",
+  "size": 437576,
+  "node_id": "R_kgDOLjUdrQ",
+  "forks_count": 695,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
