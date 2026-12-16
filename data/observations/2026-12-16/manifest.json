@@ -1,6 +1,6 @@
 {
   "collector_version": "t2_m0",
-  "captured_at": "2026-12-16T05:12:57Z",
+  "captured_at": "2026-12-16T17:27:18Z",
   "date": "2026-12-16",
   "period": "2026-w51",
   "entity_count": 7241,
@@ -18,7 +18,7 @@
       "http_status": 404
     }
   ],
-  "observations_sha256": "88e8c9f281226889dd957694fd36d301508c851b403793e6c886a2a046dfc47e",
+  "observations_sha256": "7c0e60a6d22e2c7a71d5a28c8a09602af1ab5c642651f95ddc08faf7e94cda6d",
   "signal_spec": [
     {
       "name": "watchers",
