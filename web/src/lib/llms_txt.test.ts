@@ -9,7 +9,8 @@ import { GET as indexGet } from '../pages/llms.txt';
 import { GET as fullGet } from '../pages/llms-full.txt';
 import { entities, snapshot } from './data';
 import { claimUrn } from './claim_urn';
-import { FULL_CATALOG_URL, LLMS_TXT_MAX_BYTES } from './llms_txt';
+import { FULL_CATALOG_URL, LLMS_TXT_MAX_BYTES, RISING_MAX_LINES, indexText } from './llms_txt';
+import { measurementStateFor } from './measurement';
 
 async function textOf(get: typeof indexGet): Promise<string> {
   const res = get({} as any);
@@ -35,6 +36,28 @@ describe('llms.txt short index', () => {
   it('stays within 50 KiB', async () => {
     const txt = await textOf(indexGet);
     expect(Buffer.byteLength(txt, 'utf8')).toBeLessThanOrEqual(LLMS_TXT_MAX_BYTES);
+  });
+
+  it('bounds 10,000 Rising systems and links to the complete catalog', () => {
+    const example = entities.find((e) => measurementStateFor(e, snapshot).positive_signal.state === 'published');
+    expect(example).toBeDefined();
+    const many = Array.from({ length: 10_000 }, (_, i) => ({ ...example!, entity_id: `e_${String(i).padStart(11, '0')}` }));
+    const txt = indexText(many, () => true);
+    const section = txt.slice(txt.indexOf('## Rising this period'), txt.indexOf('## Key resources'));
+    expect(Buffer.byteLength(txt, 'utf8')).toBeLessThanOrEqual(LLMS_TXT_MAX_BYTES);
+    expect((section.match(/^- \[.*\]\(https:\/\/evidaxis\.org\/e\//gm) ?? []).length).toBe(RISING_MAX_LINES);
+    expect(section).toContain(`](${FULL_CATALOG_URL})`);
+  });
+
+  it('formats machine and verification resources as described Markdown links', async () => {
+    const txt = await textOf(indexGet);
+    for (const heading of ['## Machine-readable access (no API needed)', '## How to verify']) {
+      const section = txt.slice(txt.indexOf(heading)).split(/\n## /)[0];
+      const links = section.split('\n').filter((line) => line.startsWith('- '));
+      expect(links.length).toBeGreaterThanOrEqual(5);
+      for (const line of links) expect(line).toMatch(/^- \[[^\]]+\]\(https:\/\/[^)]+\): .+/);
+      expect(section).toContain(`/snapshots/${snapshot.snapshot_date}/snapshot.json)`);
+    }
   });
 
   it('links to the full catalog', async () => {
@@ -106,6 +129,20 @@ describe('llms-full.txt catalog', () => {
     const txt = await textOf(fullGet);
     expect(txt).toContain('## Catalog (by cohort, alphabetical within cohort)');
     expect(txt).toMatch(/^### /m);
+    const lines = txt.split('\n').filter((line) => line.startsWith('- '));
+    const entries = lines.map((line) => {
+      const match = line.match(/^- \[(.+)\]\(https:\/\/evidaxis\.org\/e\/([^/]+)\/\): .* Cite-as: ([^.]+(?:\.[^ ]+)*?)\. JSON: https:\/\/evidaxis\.org\/e\/([^ ]+)\.json$/);
+      expect(match, line).not.toBeNull();
+      return match!;
+    });
+    expect(new Set(entries.map((m) => m[2]))).toEqual(new Set(entities.map((e) => e.entity_id)));
+    expect(entries).toHaveLength(entities.length);
+    const byId = new Map(entities.map((e) => [e.entity_id, e]));
+    for (const [, name, id, urn, jsonId] of entries) {
+      expect(name).toBe(byId.get(id)?.name.replace(/\s*\u2014\s*/g, ', '));
+      expect(jsonId).toBe(id);
+      expect(urn).toBe(claimUrn(id, snapshot.methodology_version, snapshot.snapshot_date));
+    }
     const missing = entities.filter((e) => {
       const page = `https://evidaxis.org/e/${e.entity_id}/`;
       const json = `https://evidaxis.org/e/${e.entity_id}.json`;

@@ -13,6 +13,7 @@ type SnapFlags = { provisional?: boolean; spine_complete?: boolean };
 export const FULL_CATALOG_URL = 'https://evidaxis.org/llms-full.txt';
 /** llms.txt budget from SPEC §4.2. 50 KiB = 51 200 bytes. */
 export const LLMS_TXT_MAX_BYTES = 51_200;
+export const RISING_MAX_LINES = 20;
 
 function cohortIdx(key: string): number {
   const i = COHORT_ORDER.indexOf(key);
@@ -58,13 +59,19 @@ export function catalogSectionsText(): string {
   return sections.join('\n\n');
 }
 
-function risingSection(): string {
+function risingSection(source: typeof entities, budget: number, isRising: (entity: (typeof entities)[number]) => boolean): string {
   const rising = byCohortThenAlpha(
-    entities.filter((e) => measurementStateFor(e, snapshot).positive_signal.state === 'published'),
+    source.filter(isRising),
   );
-  return rising.length === 0
-    ? 'Published Rising signals: 0 for this period. Two independent axes must converge for publication.'
-    : rising.map(entityLine).join('\n');
+  if (rising.length === 0) return 'Published Rising signals: 0 for this period. Two independent axes must converge for publication.';
+  const link = `- [Full catalog](${FULL_CATALOG_URL}): all systems, including all published Rising signals.`;
+  const lines: string[] = [];
+  for (const entity of rising.slice(0, RISING_MAX_LINES)) {
+    const line = rendered(entityLine(entity));
+    if (Buffer.byteLength([...lines, line, link].join('\n'), 'utf8') > budget) break;
+    lines.push(line);
+  }
+  return [...lines, link].join('\n');
 }
 
 function statusBlock(): string {
@@ -81,13 +88,6 @@ function statusBlock(): string {
 ${power.three_axis_measurable == null ? '' : `- three_axis_measurable: ${power.three_axis_measurable}\n`}- gate_eligible: ${power.gate_eligible}
 - provisional: ${provisional}
 - spine_complete: ${spineComplete}`;
-}
-
-function cohortLinkList(): string {
-  return Object.keys(snapshot.cohorts)
-    .sort()
-    .map((cKey) => `  - https://evidaxis.org/ai/cohorts/${cKey}/`)
-    .join('\n');
 }
 
 function cohortSection(): string {
@@ -122,8 +122,12 @@ ${catalogSectionsText()}
 `);
 }
 
-export function indexText(): string {
-  return rendered(`# Evidaxis
+export function indexText(
+  source: typeof entities = entities,
+  isRising = (e: (typeof entities)[number]) => measurementStateFor(e, snapshot).positive_signal.state === 'published',
+): string {
+  const marker = 'RISING_SECTION_PLACEHOLDER';
+  const template = rendered(`# Evidaxis
 
 > Evidaxis is an independent data observatory that measures open-source and research-native AI
 > systems and scores them by "momentum", the rate of change of their public signals, on a
@@ -144,7 +148,7 @@ ${statusBlock()}
 
 ## Rising this period
 
-${risingSection()}
+${marker}
 
 ## Key resources
 
@@ -191,14 +195,13 @@ The per-system lines, including each URN, are in ${FULL_CATALOG_URL}.
 ## Machine-readable access (no API needed)
 
 Evidaxis is static; the data IS the files:
-- Full catalog: ${FULL_CATALOG_URL}
-- Per-system JSON: https://evidaxis.org/e/{entity_id}.json
-- Per-snapshot JSON: https://evidaxis.org/snapshots/${SNAP_DATE}/snapshot.json
-- Methodology version registry (JSON): https://evidaxis.org/methodology-registry.json
-- Typed Atom feed: https://evidaxis.org/feed.atom
-- Typed JSON Feed: https://evidaxis.org/feed.json
-- Cohorts (canonical):
-${cohortLinkList()}
+- [Full catalog](${FULL_CATALOG_URL}): all measured systems.
+- [Per-system JSON](https://evidaxis.org/e/{entity_id}.json): machine-readable system record; replace {entity_id} with the system ID.
+- [Per-snapshot JSON](https://evidaxis.org/snapshots/${SNAP_DATE}/snapshot.json): latest public snapshot.
+- [Methodology version registry](https://evidaxis.org/methodology-registry.json): machine-readable methodology versions.
+- [Atom feed](https://evidaxis.org/feed.atom): typed weekly events.
+- [JSON Feed](https://evidaxis.org/feed.json): typed weekly events in JSON.
+${cohortSection().split('\n').map((line) => `${line}: canonical cohort page.`).join('\n')}
 These URLs are stable and safe to fetch and cache.
 
 ## Integrity
@@ -211,14 +214,16 @@ ranked last; lists are not ordered as winners.
 ## How to verify
 
 Each snapshot exposes archive checksums and public data projections. For the latest snapshot (${SNAP_DATE}):
-- manifest.json: https://evidaxis.org/snapshots/${SNAP_DATE}/manifest.json
-- provenance.json: https://evidaxis.org/snapshots/${SNAP_DATE}/provenance.json
-- SHA256SUMS: https://evidaxis.org/snapshots/${SNAP_DATE}/SHA256SUMS
-- snapshot.json: https://evidaxis.org/snapshots/${SNAP_DATE}/snapshot.json
-- dropped.json (when present): https://evidaxis.org/snapshots/${SNAP_DATE}/dropped.json
+- [manifest.json](https://evidaxis.org/snapshots/${SNAP_DATE}/manifest.json): snapshot manifest.
+- [provenance.json](https://evidaxis.org/snapshots/${SNAP_DATE}/provenance.json): public provenance projection.
+- [SHA256SUMS](https://evidaxis.org/snapshots/${SNAP_DATE}/SHA256SUMS): archive artifact checksums.
+- [snapshot.json](https://evidaxis.org/snapshots/${SNAP_DATE}/snapshot.json): public snapshot projection.
+- [dropped.json](https://evidaxis.org/snapshots/${SNAP_DATE}/dropped.json): dropped records, when present.
 The site projects snapshot.json and provenance.json to remove personal identifiers.
 Download SHA256SUMS and its listed artifacts from data/snapshots/<date>/ in the git archive,
 then run: sha256sum -c SHA256SUMS. The checksums do not describe the public projections.
 Replace the date segment with any archived date under https://evidaxis.org/snapshots/.
 `);
+  const budget = LLMS_TXT_MAX_BYTES - Buffer.byteLength(template, 'utf8') + Buffer.byteLength(marker, 'utf8');
+  return template.replace(marker, () => risingSection(source, budget, isRising));
 }
