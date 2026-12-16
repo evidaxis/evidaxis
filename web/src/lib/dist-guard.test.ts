@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, it } from 'vitest';
 import handles from '../data/person-free-handles.json';
+import masks from '../data/archive-name-masks.json';
 import { FLOOR_HANDLES } from './personFree.mjs';
 import { registryClassification } from './person_free';
 import { publicDropped } from './public_dropped';
@@ -13,6 +14,147 @@ const bannedHandle = (handles as string[])[0];
 const [userRepo] = Object.entries(guardRegistry.repos).find(([, entry]) => entry.owner_type === 'User')!;
 const userLogin = userRepo.split('/')[0];
 const stalePaths = [...registryClassification(guardRegistry).stalePaths];
+
+it('rejects a restored name in a corrected cohort or snapshot even after a transfer', () => {
+  const root = mkdtempSync(join(tmpdir(), 'evx-archive-privacy-'));
+  try {
+    const { dist, data, etl } = writeGuardDirs(root, '2026-10-03');
+    const [snapshot_id, [entity_id]] = Object.entries(masks)[0];
+    const header = 'entity_id,name,snapshot_id\n';
+    writeFileSync(join(dist, 'cohort.csv'), header + `${entity_id},Restored label,${snapshot_id}\n`);
+    writeFileSync(join(dist, 'current.csv'), header + `${entity_id},Restored label,new-release\n`);
+    writeFileSync(join(dist, 'snapshot.json'), JSON.stringify({ snapshot_id, entities: [{ entity_id, name: 'Restored label' }] }));
+    const { stderr } = runCheckDist(dist, data, etl);
+    for (const file of ['cohort.csv', 'snapshot.json']) expect(stderr).toContain(`${file}: archive name correction missing`);
+    expect(stderr).not.toContain('current.csv:');
+    expect(stderr).not.toContain('Restored label');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+// Review 2026-12-16, P2 6: a compound name that repeats its own personal owner
+// is private on every text surface, outside its canonical organization path.
+it('rejects a private compound name in HTML, Atom, SVG, text, search JSON and snapshot records', () => {
+  const root = mkdtempSync(join(tmpdir(), 'evx-compound-privacy-'));
+  try {
+    const { dist, data, etl } = writeGuardDirs(root, '2026-10-03');
+    const compound = `widget-${userLogin}-core`, moved = `moved-${userLogin}-kit`;
+    const repos = { ...guardRegistry.repos,
+      [`${userLogin}/${compound}`]: { owner_type: 'User', repo_id: 105, full_name: `${userLogin}/${compound}` },
+      [`${userLogin}/${moved}`]: { owner_type: 'Organization', repo_id: 106, full_name: `acme-labs/${moved}` },
+      'zq/zq-lab': { owner_type: 'User', repo_id: 107, full_name: 'zq/zq-lab' } };
+    writeFileSync(join(etl, 'owner_types.json'), JSON.stringify({ schema_version: 'owner_types_1', repos }));
+    writeFileSync(join(etl, 'id_map.json'), JSON.stringify(Object.fromEntries(Object.keys(repos).map(repo => [repo, repo]))));
+    writeFileSync(join(dist, 'page.html'), `<p>${compound}</p>`);
+    writeFileSync(join(dist, 'feed.atom'), `<title>${compound.toUpperCase()}: readings</title>`);
+    writeFileSync(join(dist, 'badge.svg'), `<svg aria-label="Evidaxis, ${compound}"></svg>`);
+    writeFileSync(join(dist, 'llms.txt'), `- ${compound.replaceAll('-', '%2D')}`);
+    writeFileSync(join(dist, 'search.json'), JSON.stringify({ items: [{ t: compound }] }));
+    // Neutral name, restored slug and repository name, including a short owner.
+    writeFileSync(join(dist, 'snapshot.json'), JSON.stringify({ snapshot_id: 'fixture', entities: [
+      { entity_id: 'e_X', name: 'System e_X', slug: 'e_x', repository: { repo_name: 'zq-lab', repo_ref: 'gh:107' } },
+    ] }));
+    // Second review pass: no canonical path is exempt, and one bare "%" must not
+    // disable decoding of a double-encoded name.
+    writeFileSync(join(dist, 'canonical.html'), `<a href="https://github.com/acme-labs/${moved}">kit</a>`);
+    writeFileSync(join(dist, 'encoded.html'), `<p>100% of ${compound.replaceAll('-', '%252D')}</p>`);
+    writeFileSync(join(dist, 'safe.html'), `${compound}x zq-lab acme-labs/widget 100%`);
+    const { stderr } = runCheckDist(dist, data, etl);
+    for (const file of ['page.html', 'feed.atom', 'badge.svg', 'llms.txt', 'search.json', 'snapshot.json', 'canonical.html', 'encoded.html']) {
+      expect(stderr).toContain(`${file}: rule=i hash=`);
+    }
+    expect(stderr).not.toContain('safe.html: rule=');
+    expect(stderr.toLowerCase()).not.toContain(userLogin.toLowerCase());
+    expect(stderr).not.toContain('zq-lab');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+// Review 2026-12-16 (second pass), P1 c: rule g also hides a package that repeats
+// the row's own personal owner when that login is short or all digits.
+it('rejects a package cell that repeats the row\'s own short or numeric owner', () => {
+  const root = mkdtempSync(join(tmpdir(), 'evx-own-package-'));
+  try {
+    const { dist, data, etl } = writeGuardDirs(root, '2026-10-03');
+    const repos = { ...guardRegistry.repos,
+      'zq/zq-lab': { owner_type: 'User', repo_id: 108, full_name: 'zq/zq-lab' },
+      '4242/tool-4242': { owner_type: 'User', repo_id: 109, full_name: '4242/tool-4242' } };
+    writeFileSync(join(etl, 'owner_types.json'), JSON.stringify({ schema_version: 'owner_types_1', repos }));
+    writeFileSync(join(etl, 'id_map.json'), JSON.stringify({ ...Object.fromEntries(Object.keys(guardRegistry.repos).map(repo => [repo, repo])),
+      'zq/zq-lab': 'e_ZQLAB', '4242/tool-4242': 'e_DIGIT' }));
+    const header = 'entity_id,metric,package_scope,source\r\n';
+    writeFileSync(join(dist, 'values-zq.csv'), header + 'e_ZQLAB,daily,npm/zq-lab,\r\n');
+    writeFileSync(join(dist, 'values-digit.csv'), header + 'e_DIGIT,daily,pypi/tool-4242,https://api.deps.dev/v3alpha/systems/pypi/packages/tool%2D4242\r\n');
+    // The same package on another owner's row is ordinary text, and a numeric
+    // owner is not matched against the date in a snapshot source address.
+    writeFileSync(join(dist, 'values-other.csv'), header + 'e_DIGIT,daily,npm/zq-lab,\r\n'
+      + 'e_DIGIT,dependents,,https://evidaxis.org/snapshots/4242-10-03/snapshot.json\r\n');
+    const { stderr } = runCheckDist(dist, data, etl);
+    for (const kind of ['zq', 'digit']) expect(stderr).toContain(`values-${kind}.csv: rule=g hash=`);
+    expect(stderr).not.toContain('values-other.csv: rule=');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+// Review 2026-12-16 (third pass), P1: a package label hidden by its own owner's
+// rule must not reach the rendered HTML of that entity, nor any page when every
+// entity that pins it hides it.
+it('rejects a hidden package label on rendered HTML pages', () => {
+  const root = mkdtempSync(join(tmpdir(), 'evx-html-package-'));
+  try {
+    const { dist, data, etl } = writeGuardDirs(root, '2026-10-03');
+    const repos = { ...guardRegistry.repos,
+      'zq/zq-lab': { owner_type: 'User', repo_id: 110, full_name: 'zq/zq-lab' },
+      '4242/tool-4242': { owner_type: 'User', repo_id: 111, full_name: '4242/tool-4242' },
+      'zz-other/kit': { owner_type: 'User', repo_id: 112, full_name: 'zz-other/kit' } };
+    writeFileSync(join(etl, 'owner_types.json'), JSON.stringify({ schema_version: 'owner_types_1', repos }));
+    writeFileSync(join(etl, 'id_map.json'), JSON.stringify({ ...Object.fromEntries(Object.keys(guardRegistry.repos).map(repo => [repo, repo])),
+      'zq/zq-lab': 'e_ZQPKG', '4242/tool-4242': 'e_DIGPKG', 'zz-other/kit': 'e_OTHER' }));
+    writeFileSync(join(data, 'deps_id_map.json'), JSON.stringify({ pins: {
+      'zq/zq-lab': { system: 'npm', package: 'zq-lab' }, '4242/tool-4242': { system: 'pypi', package: 'tool-4242' },
+      // The same package pinned by another owner's system is public there.
+      'zz-other/kit': { system: 'npm', package: 'zq-lab' } } }));
+    const page = (path: string, body: string) => {
+      mkdirSync(join(dist, path, '..'), { recursive: true });
+      writeFileSync(join(dist, path), `<!doctype html><html><head><title>t</title></head><body>${body}</body></html>`);
+    };
+    page('e/e_ZQPKG/index.html', '<span>5 direct · npm/zq-lab · deps.dev</span>');
+    page('e/e_DIGPKG/index.html', 'Downstream packages depending on <b>pypi/tool-4242</b> (deps.dev)');
+    page('ai/cohorts/x/index.html', '<td title="3 direct (deps.dev pypi/tool%2D4242); daily unscored count">3</td>');
+    page('e/e_OTHER/index.html', '<span>5 direct · npm/zq-lab · deps.dev</span>');
+    page('ai/cohorts/y/index.html', '<td title="5 direct (deps.dev npm/zq-lab); daily unscored count">5</td>');
+    const { stderr } = runCheckDist(dist, data, etl);
+    for (const path of ['e/e_ZQPKG/index.html', 'e/e_DIGPKG/index.html', 'ai/cohorts/x/index.html']) {
+      expect(stderr).toContain(`${path}: rule=g hash=`);
+    }
+    for (const path of ['e/e_OTHER/index.html', 'ai/cohorts/y/index.html']) expect(stderr).not.toContain(`${path}: rule=`);
+    expect(stderr).not.toContain('zq-lab');
+    expect(stderr).not.toContain('tool-4242');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it('checks package cells and source URLs in both CSV formats without splitting unrelated text', () => {
+  const root = mkdtempSync(join(tmpdir(), 'evx-csv-privacy-'));
+  try {
+    const { dist, data, etl } = writeGuardDirs(root, '2026-10-03');
+    const pkg = `widget-${userLogin.toUpperCase()}-plugin`;
+    writeFileSync(join(dist, 'values.csv'), `metric,definition,package_scope,source\r\ndaily,"a,b\n""c""",npm/${pkg},\r\n`);
+    writeFileSync(join(dist, 'history.csv'), `daily_package_scope,daily_dependents_source\n,https://api.deps.dev/v3alpha/systems/npm/packages/widget%252D${userLogin}-plugin\n`);
+    writeFileSync(join(dist, 'safe.csv'), `metric,definition,source\ncommits,${pkg},https://github.com/example/${pkg}\n`);
+    writeFileSync(join(dist, 'encoded.csv'), `metric,package_scope\ndaily,npm/widget-${userLogin}&#97;\n`);
+    const { stderr } = runCheckDist(dist, data, etl);
+    for (const kind of ['values', 'history', 'encoded']) expect(stderr).toContain(`${kind}.csv: rule=g hash=`);
+    expect(stderr).not.toContain('safe.csv:');
+    expect(stderr.toLowerCase()).not.toContain(userLogin.toLowerCase());
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
 
 function provenanceRaw() {
   return Buffer.from(JSON.stringify({

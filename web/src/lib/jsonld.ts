@@ -162,6 +162,9 @@ export function entityGraph(e: Entity, snap: Snapshot, urn?: string, depsSig?: D
   const paperId = e.openalex_work_ids?.[0];
   const ownerType = publicOwnerType(e);
   const repoUrl = publicRepoUrl(e);
+  // An organization path that repeats a personal owner is withheld; its homepage
+  // fallback is not a code repository.
+  const sourceRepo = ownerType === 'Organization' && repoUrl?.startsWith('https://github.com/') ? repoUrl : null;
   const homepage = publicHomepage(e);
   const publicUrls = [...new Set([repoUrl, homepage].filter((url): url is string => !!url))];
   const recordUrl = `${SITE}/e/${e.entity_id}/`;
@@ -186,7 +189,7 @@ export function entityGraph(e: Entity, snap: Snapshot, urn?: string, depsSig?: D
   // codeRepository belongs on SoftwareSourceCode (schema.org), not on Organization /
   // SoftwareApplication. When the measured repo is publishable (org-owned; person_free
   // withholds github URLs for user-owned repos), emit a linked SoftwareSourceCode node.
-  if (ownerType === 'Organization' && repoUrl) {
+  if (sourceRepo) {
     entityNode.isBasedOn = { '@id': sourceId };
   }
 
@@ -232,12 +235,12 @@ export function entityGraph(e: Entity, snap: Snapshot, urn?: string, depsSig?: D
     entityNode,
   ];
 
-  if (ownerType === 'Organization' && repoUrl) {
+  if (sourceRepo) {
     graph.push({
       '@type': 'SoftwareSourceCode',
       '@id': sourceId,
       name: `${e.name} source repository`,
-      codeRepository: repoUrl,
+      codeRepository: sourceRepo,
       url: repoUrl,
       about: { '@id': entityId },
     });

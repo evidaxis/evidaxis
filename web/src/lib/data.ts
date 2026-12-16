@@ -18,6 +18,7 @@ import {
   publicRepoLabel as projectPublicRepoLabel,
   publicPackageLabel as projectPublicPackageLabel,
   publicRepoUrl as projectPublicRepoUrl,
+  publicRepoApi as projectPublicRepoApi,
   publicSnapshot as projectPublicSnapshot,
   type OwnerTypes,
 } from './person_free';
@@ -142,9 +143,15 @@ export const ownerTypes = readJson('etl/owner_types.json') as OwnerTypes;
 ownerTypes.projectAccounts = projectAccountMap();
 applyProjectAccounts(ownerTypes.repos, ownerTypes.projectAccounts);
 export const publicRepoLabel = (e: Entity) => projectPublicRepoLabel(e, ownerTypes);
-export const publicPackageLabel = (system: string, pkg: string) => projectPublicPackageLabel(system, pkg, ownerTypes);
+// Pages label a package of one system: its own owner decides privacy, so a call
+// without the entity fails the build rather than publishing a short login.
+export const publicPackageLabel = (e: Pick<Entity, 'github_repo'>, system: string, pkg: string) => {
+  if (typeof e?.github_repo !== 'string') throw new Error('publicPackageLabel needs the entity whose package it labels');
+  return projectPublicPackageLabel(system, pkg, ownerTypes, e.github_repo);
+};
 export const publicOwnerType = (e: Entity) => projectPublicOwnerType(e, ownerTypes);
 export const publicRepoUrl = (e: Entity) => projectPublicRepoUrl(e, ownerTypes);
+export const publicRepoApi = (e: Entity) => projectPublicRepoApi(e, ownerTypes);
 export const publicHomepage = (e: Entity) => projectPublicHomepage(e, ownerTypes);
 export const publicEntity = (e: Entity) => projectPublicEntity(e, ownerTypes);
 export const publicSnapshot = (s: Snapshot) => projectPublicSnapshot(s, ownerTypes);

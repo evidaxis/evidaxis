@@ -198,6 +198,87 @@ describe('twelve forced B fixtures and content indexability', () => {
 });
 
 describe('reproducible artifacts and optional event sinks', () => {
+  it('retains a neutral historical reading when a later release has a public name', () => {
+    const m = render(ids[0]);
+    const p = m.history[0], neutral = `System ${m.entity.id}`;
+    const updated = { ...m, entity: { ...m.entity, name: 'Later public label' },
+      history: [{ ...p, entity: { ...p.entity, name: neutral } }] };
+    const item = systemFeed(updated).items.find(i => i.id.includes('#reading-'))!;
+    expect(item.title).toContain(neutral);
+    expect(item.content_text).toContain(neutral);
+    expect(systemAtom(updated)).toContain(`<title>${neutral}: published readings`);
+  });
+
+  it.each(['widget-ZZ-drill-person-plugin', 'widget-zz-drill-person%61', 'zz'])(
+    'masks both package and link throughout history for %s', pkg => {
+      const record = archiveEntityById.get(ids[0])!, base = contextFor(record);
+      const daily = { system: 'pypi', package: pkg, value: 37, direct: 37, indirect: 0 };
+      const history = base.history.map(p => ({ ...p, daily }));
+      const m = buildCardB(record, { ...base, daily, history, bannedOwners: [...base.bannedOwners, 'zz-drill-person', 'zz'] });
+      for (const body of [historyCSV(m), valuesCSV(m), JSON.stringify(systemFeed(m)), systemAtom(m)]) {
+        expect(body.includes('package not shown')).toBe(true);
+        expect(body.includes('api.deps.dev')).toBe(false);
+        expect(body.includes(pkg)).toBe(false);
+        expect(body).toContain('37');
+      }
+      expect(m.dependents.daily).toMatchObject({ source: '', package_scope: 'package not shown', value: 37 });
+      expect(daily.package).toBe(pkg);
+    });
+  // Review 2026-12-16, P1 4: Organization -> User -> Organization. The fictional
+  // owner is no longer banned, but each release keeps its recorded decision.
+  it('keeps a recorded historical package mask after the owner becomes public again', () => {
+    const record = archiveEntityById.get(ids[0])!, base = contextFor(record);
+    const pkg = 'widget-zz-drill-cycle-plugin';
+    const daily = { system: 'pypi', package: pkg, value: 37, direct: 37, indirect: 0 };
+    const history = base.history.map(p => ({ ...p, daily }));
+    const recorded = Object.fromEntries(history.map(p => [p.snapshot.snapshot_id, [record.entity.entity_id]]));
+    const exports = (m: ReturnType<typeof buildCardB>) => [historyCSV(m), valuesCSV(m), JSON.stringify(systemFeed(m)), systemAtom(m)];
+    // Control: without the record, the unchanged history publishes the package.
+    for (const body of exports(buildCardB(record, { ...base, daily, history, packageMasks: {} }))) expect(body).toContain(pkg);
+    const m = buildCardB(record, { ...base, daily, history, packageMasks: recorded });
+    for (const body of exports(m)) {
+      expect(body.includes('package not shown')).toBe(true);
+      expect(body.includes(pkg)).toBe(false);
+      expect(body.includes('api.deps.dev')).toBe(false);
+      expect(body).toContain('37');
+    }
+    expect(m.dependents.daily).toMatchObject({ source: '', package_scope: 'package not shown', value: 37 });
+    // The record is per release: a later release without it is decided afresh.
+    const latest = history.at(-1)!.snapshot.snapshot_id;
+    const partial = buildCardB(record, { ...base, daily, history, packageMasks: { [latest]: [record.entity.entity_id] } });
+    expect(partial.dependents.daily.package_scope).toBe('package not shown');
+    if (history.length > 1) expect(historyCSV(partial)).toContain(pkg);
+  });
+  // Review 2026-12-16, P2 8: a missing daily reading has no source. A GitHub
+  // statistics URL is not a dependency source and must not trip the CSV guard.
+  it('leaves the source of a missing daily reading empty', async () => {
+    const { dependencyCSVHits, parseCSV } = await import('../../../scripts/csv.mjs');
+    const { buildHandleIndex } = await import('../personFree.mjs');
+    const record = archiveEntityById.get(ids[0])!, base = contextFor(record);
+    const repoApi = 'https://api.github.com/repos/zz-drill-lab/widget-zzdrillfern-plugin';
+    const m = buildCardB(record, { ...base, daily: null, history: base.history.map(p => ({ ...p, daily: null })), repoApi });
+    expect(m.readings.find(r => r.key === 'daily')!.source).toBe('');
+    expect(m.readings.find(r => r.key === 'commits')!.source).toBe(`${repoApi}/stats/commit_activity`);
+    expect(dependencyCSVHits(parseCSV(valuesCSV(m)), buildHandleIndex(['zzdrillfern'], new Set()))).toEqual([]);
+  });
+  // Review 2026-12-16 (second pass), P1 c: the daily package and its deps.dev link
+  // are hidden when a component is the repository's own short or numeric owner.
+  it.each([['zq', 'zq-lab'], ['4242', 'tool-4242']])('hides a daily package that repeats its own owner %s', async (owner, pkg) => {
+    const { dependentReadings } = await import('../dependent-readings');
+    const { buildHandleIndex } = await import('../personFree.mjs');
+    const record = archiveEntityById.get(ids[0])!;
+    const github_repo = `${owner}/${pkg}`;
+    const registry = { schema_version: 'owner_types_1', repos: { [github_repo]: { owner_type: 'User', full_name: github_repo, repo_id: 501 } } } as any;
+    const entity = { ...record.entity, github_repo };
+    const daily = { system: 'npm', package: pkg, value: 5, direct: 5, indirect: 0 };
+    const index = buildHandleIndex([owner], new Set());
+    const hidden = dependentReadings(entity, record.snapshot, daily, index, {}, registry);
+    expect(hidden.daily).toMatchObject({ package_scope: 'package not shown', source: '', value: 5 });
+    // Another owner's repository publishes the same package.
+    const other = { ...registry, repos: { 'zz-other/kit': { owner_type: 'User', full_name: 'zz-other/kit', repo_id: 502 } } };
+    const shown = dependentReadings({ ...entity, github_repo: 'zz-other/kit' }, record.snapshot, daily, buildHandleIndex(['zz-other'], new Set()), {}, other);
+    expect(shown.daily.source).toContain('api.deps.dev');
+  });
   it('keeps archive output at or before the requested snapshot and names releases immutably', () => {
     const m = render(ids[0]);
     expect(historyCSV(m)).toContain('captured_at'); expect(valuesCSV(m)).toContain(m.release);

@@ -43,8 +43,17 @@ from scripts.person_free import (
     handle_hits,
     lenient_decoded,
     load_owner_types,
+    identity_hits,
+    needs_name_mask,
     neutral_name,
+    owner_component_hits,
+    personal_owners,
+    private_identities,
+    publishes_canonical_path,
+    redact_identity_text,
+    registry_identities,
     reveals_handle,
+    reveals_identity,
 )
 
 REPO = _REPO_ROOT
@@ -82,9 +91,12 @@ def _redact_free_text(node, index, stats: dict, classified) -> None:
             _redact_free_text(item, index, stats, classified)
 
 
-def _redact_packages(node, index, stats: dict, classified, dependency=False):
-    # Every string in deps reaches snapshot bytes, including nested metadata.
-    if dependency and isinstance(node, str) and (dependency_handle_hits(node, index) or reveals_handle(node, index, classified)):
+def _redact_packages(node, index, stats: dict, classified, dependency=False, owners=()):
+    # Every string in deps reaches snapshot bytes, including nested metadata. A deps
+    # value that repeats the repository's own personal owner is private whatever its
+    # length; outside deps only a whole value that reveals a handle is replaced.
+    if dependency and isinstance(node, str) and (dependency_handle_hits(node, index) or reveals_handle(node, index, classified)
+                                                 or owner_component_hits(node, owners)):
         stats["fields_redacted"] += 1
         return "package not shown"
     if isinstance(node, dict):
@@ -93,17 +105,23 @@ def _redact_packages(node, index, stats: dict, classified, dependency=False):
                 node[key] = "package not shown"
                 stats["fields_redacted"] += 1
             else:
-                node[key] = _redact_packages(value, index, stats, classified, dependency or key == "deps")
+                node[key] = _redact_packages(value, index, stats, classified, dependency or key == "deps", owners)
     elif isinstance(node, list):
         for pos, item in enumerate(node):
-            node[pos] = _redact_packages(item, index, stats, classified, dependency)
+            node[pos] = _redact_packages(item, index, stats, classified, dependency, owners)
     return node
 
 
-def _project_entity(entity: dict, registry: dict, index, stats: dict, classified) -> None:
-    name = entity.get("name") if isinstance(entity.get("name"), str) else None
-    slug = entity.get("slug") if isinstance(entity.get("slug"), str) else None
-    if (name and reveals_handle(name, index, classified)) or (slug and reveals_handle(slug, index, classified)):
+def _project_entity(entity: dict, registry: dict, index, stats: dict, classified, recorded=False) -> None:
+    # Same rule as the site (person_free.ts maskIdentity): a compound name that
+    # repeats its own personal owner, or a recorded archive correction.
+    identities = private_identities(entity, registry, index, classified, recorded)
+    owners = personal_owners(entity.get("github_repo"), registry, classified)
+    if identities:
+        redacted = redact_identity_text(entity, identities, stats)
+        entity.clear()
+        entity.update(redacted)
+    if recorded or needs_name_mask(entity, registry, index, classified):
         entity_id = entity.get("entity_id")
         if isinstance(entity_id, str) and entity_id:
             entity["name"] = neutral_name(entity_id)
@@ -119,11 +137,13 @@ def _project_entity(entity: dict, registry: dict, index, stats: dict, classified
         entry = classification_for(github_repo, registry)
         canonical = entry["full_name"]
         repo_name = canonical.split("/", 1)[1]
-        if github_repo not in classified.public_repos or reveals_handle(canonical, index, classified):
-            hidden = reveals_handle(repo_name, index, classified)
+        # An organization path whose repository name repeats a personal owner is
+        # published like a personal one: by reference, without the name.
+        if not publishes_canonical_path(github_repo, registry, index, classified):
+            hidden = reveals_identity(repo_name, github_repo, registry, index, classified)
             entity["repository"] = {
                 "repo_name": None if hidden else repo_name,
-                "owner_type": "user",
+                "owner_type": "organization" if github_repo in classified.public_repos else "user",
                 "repo_ref": f"gh:{entry['repo_id']}",
             }
             if hidden:
@@ -140,7 +160,7 @@ def _project_entity(entity: dict, registry: dict, index, stats: dict, classified
             entity["homepage"] = safe
 
     _redact_free_text(entity, index, stats, classified)
-    _redact_packages(entity, index, stats, classified)
+    _redact_packages(entity, index, stats, classified, owners=owners)
 
 
 def project_person_free(snap: dict, *, project_accounts: bool = True) -> dict:
@@ -149,21 +169,82 @@ def project_person_free(snap: dict, *, project_accounts: bool = True) -> dict:
 
     User-owned repositories drop ``github_repo`` and any homepage that is a GitHub
     URL or carries that owner's handle. A repository name that is itself a handle
-    is omitted. Organization repositories keep the canonical ``full_name``, and a
+    is omitted. Organization repositories keep the canonical ``full_name`` unless its
+    repository name repeats a personal owner (then they publish like a User row), and a
     GitHub homepage is rewritten to that name. A name or slug that reveals a
     handle becomes ``System <entity_id>``. A deps.dev package name that reveals a
     handle becomes ``package not shown``. Free text that reveals a handle is dropped.
+    A compound name or slug that repeats its own personal owner (also a former owner
+    after a transfer, and a short or numeric login) is neutralized with its repeats in
+    free text, and so is every system the site's archive corrections record.
     """
     classified = load_classification(REPO, project_accounts=project_accounts)
     index = build_handle_index(classified.handles)
     registry = load_owner_types(REPO, project_accounts=project_accounts)
+    recorded = set(recorded_name_masks().get(snap.get("snapshot_id"), ()))
     out = json.loads(json.dumps(snap))
     stats = {"entities": 0, "names_neutralized": 0, "fields_redacted": 0}
     for entity in out.get("entities", []):
         stats["entities"] += 1
-        _project_entity(entity, registry, index, stats, classified)
+        _project_entity(entity, registry, index, stats, classified, entity.get("entity_id") in recorded)
     project_person_free.last_stats = stats
     return out
+
+
+def recorded_name_masks() -> dict:
+    """Archive corrections by snapshot id (web/scripts/archive-name-masks.mjs). Public
+    coordinates only: a later registry cannot reopen a name the site already masked."""
+    path = REPO / "web" / "src" / "data" / "archive-name-masks.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+
+def _entity_identity_hits(document, registry, index, classified, by_repo_id, entity_repos) -> list[str]:
+    """Each published entity, checked against its own private compound identity:
+    name, slug and repository name, and every string field repeating it."""
+    hits: list[str] = []
+    if isinstance(document, list):
+        for child in document:
+            hits += _entity_identity_hits(child, registry, index, classified, by_repo_id, entity_repos)
+        return hits
+    if not isinstance(document, dict):
+        return hits
+    stored = None
+    repository = document.get("repository") if isinstance(document.get("repository"), dict) else {}
+    ref = repository.get("repo_ref")
+    if isinstance(ref, str) and ref.startswith("gh:") and ref[3:].isdigit():
+        stored = by_repo_id.get(int(ref[3:]))
+    elif isinstance(document.get("github_repo"), str):
+        # A public repository is published under its canonical name.
+        github_repo = document["github_repo"]
+        stored = github_repo if github_repo in registry else by_repo_id.get(github_repo.lower())
+    if isinstance(document.get("entity_id"), str) and stored:
+        entity_repos[document["entity_id"]] = stored
+        probe = {"name": document.get("name"), "slug": document.get("slug"), "github_repo": stored}
+        identities = private_identities(probe, registry, index, classified)
+        for key in ("name", "slug"):
+            if reveals_identity(document.get(key), stored, registry, index, classified):
+                hits.append(str(document[key]))
+        if reveals_identity(repository.get("repo_name"), stored, registry, index, classified):
+            hits.append(str(repository["repo_name"]))
+        # github_repo included: no canonical path is exempt from a compound name.
+        for key, value in _strings(document):
+            if key not in ("name", "slug"):
+                hits += identity_hits(value, identities)
+        return hits
+    for child in document.values():
+        hits += _entity_identity_hits(child, registry, index, classified, by_repo_id, entity_repos)
+    return hits
+
+
+def _strings(node, key=None):
+    if isinstance(node, str):
+        yield key, node
+    elif isinstance(node, list):
+        for child in node:
+            yield from _strings(child, key)
+    elif isinstance(node, dict):
+        for child_key, child in node.items():
+            yield from _strings(child, child_key)
 
 
 def entities_csv(snap: dict, path: Path) -> None:
@@ -191,8 +272,21 @@ def _person_free_hits(folder: Path, *, project_accounts: bool = True) -> list[st
     ``owner/repo`` path."""
     classified = load_classification(REPO, project_accounts=project_accounts)
     index = build_handle_index(classified.handles)
+    registry = load_owner_types(REPO, project_accounts=project_accounts)
+    # Published entities name their repository by gh:<repo_id> or canonical name.
+    by_repo_id: dict = {}
+    for stored, entry in registry.items():
+        if isinstance(entry, dict) and isinstance(entry.get("repo_id"), int):
+            by_repo_id[entry["repo_id"]] = stored
+            if isinstance(entry.get("full_name"), str):
+                by_repo_id[entry["full_name"].lower()] = stored
+    compound = registry_identities(registry, index, classified)
+    entity_repos: dict[str, str] = {}
     hits: list[str] = []
-    for path in sorted(folder.rglob("*")):
+    files = sorted(path for path in folder.rglob("*") if path.is_file())
+    # JSON first: CSV rows are checked against the systems the JSON publishes.
+    files.sort(key=lambda path: path.suffix != ".json")
+    for path in files:
         if not path.is_file():
             continue
         relative = path.relative_to(folder).as_posix()
@@ -211,6 +305,17 @@ def _person_free_hits(folder: Path, *, project_accounts: bool = True) -> list[st
                 document = None  # Non-JSON bytes still receive the general scan above.
             for handle in dependency_field_hits(document, index):
                 hits.append(diagnostic(relative, "g", handle, index, classified))
+            for identity in sorted(set(_entity_identity_hits(document, registry, index, classified,
+                                                             by_repo_id, entity_repos))):
+                hits.append(diagnostic(relative, "i", identity, index, classified))
+        if path.suffix == '.csv':
+            for row in csv.DictReader(raw.splitlines()):
+                stored = entity_repos.get(row.get("entity_id") or "")
+                for key in ("name", "slug"):
+                    if stored and reveals_identity(row.get(key), stored, registry, index, classified):
+                        hits.append(diagnostic(relative, "i", row[key], index, classified))
+        for identity in sorted(set(identity_hits(body, compound))):
+            hits.append(diagnostic(relative, "i", identity, index, classified))
         for stale in sorted(stale_slug_hits(body, classified.stale_paths, classified.canonical_paths)):
             hits.append(diagnostic(relative, "d", stale, index, classified))
     return hits

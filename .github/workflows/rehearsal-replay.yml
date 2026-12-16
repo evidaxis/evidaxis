@@ -136,6 +136,8 @@ jobs:
           DRILL: ${{ matrix.drill }}
         run: |
           cd web
+          # Replay replaces only data/ and etl/. Project the candidate as the weekly producer does.
+          node scripts/archive-name-masks.mjs --write
           if (npm ci && npm run verify) > "$RUNNER_TEMP/replay-verify.log" 2>&1; then
             echo 'outcome=success' >> "$GITHUB_OUTPUT"
           else

@@ -1,6 +1,6 @@
 import { metrics, type CardBModel } from './build';
-import { dependentReadings } from '../dependent-readings';
 import { entityFeedEntries } from '../feed';
+import { neutralName } from '../person_free';
 
 const csvCell = (v: unknown) => {
   const text = v === null || v === undefined ? '' : String(v);
@@ -24,7 +24,7 @@ export function valuesCSV(m: CardBModel) {
 export function historyCSV(m: CardBModel) {
   return csv([['entity_id', 'snapshot_id', 'snapshot_date', 'captured_at', 'commits_per_week', 'citing_works', 'direct_dependents', 'dependents_partition', 'daily_dependents_unscored', 'stars',
     'weekly_dependents_source', 'weekly_dependents_role', 'weekly_package_scope', 'weekly_verification', 'daily_dependents_date', 'daily_dependents_source', 'daily_dependents_role', 'daily_package_scope', 'daily_verification', 'record_status', 'latest_snapshot', 'last_measured'],
-    ...m.history.map(p => { const v = metrics(p.entity), d = dependentReadings(p.entity, p.snapshot, p.daily); return [m.entity.id, p.snapshot.snapshot_id, p.snapshot.snapshot_date, p.snapshot.captured_at,
+    ...m.history.map(p => { const v = metrics(p.entity), d = m.historyDependents(p); return [m.entity.id, p.snapshot.snapshot_id, p.snapshot.snapshot_date, p.snapshot.captured_at,
       v.commits, v.citations, v.dependents, p.entity.axes.deps_direct_dependents_momentum?.as_of_partition ?? null, p.daily?.value ?? null, v.stars,
       d.weekly.source, d.weekly.role, d.weekly.package_scope, d.weekly.verification, d.daily.date, d.daily.source, d.daily.role, d.daily.package_scope, d.daily.verification,
       m.availability.state, m.availability.latest_snapshot, m.availability.last_measured]; }),
@@ -45,10 +45,12 @@ export function systemFeed(m: CardBModel) {
     if (signature === previous) continue;
     previous = signature;
     const release = `${p.snapshot.snapshot_id}-b1`;
-    const dependents = dependentReadings(p.entity, p.snapshot, p.daily);
+    const dependents = m.historyDependents(p);
+    // Either release can supply the stricter privacy decision.
+    const name = p.entity.name === neutralName(m.entity.id) ? p.entity.name : m.entity.name;
     items.push({ id: `${m.url}#reading-${release}`, url: `${m.url}values-${release}.csv`,
-      title: `${m.entity.name}: published readings, ${p.snapshot.snapshot_date}`, date_published: p.snapshot.captured_at,
-      content_text: `${m.entity.name}, snapshot ${p.snapshot.snapshot_date}: ${Object.entries(metrics(p.entity)).filter(([k, v]) => k !== 'dependents' && v !== null).map(([k, v]) => `${k} ${v}`).join('; ')}. `
+      title: `${name}: published readings, ${p.snapshot.snapshot_date}`, date_published: p.snapshot.captured_at,
+      content_text: `${name}, snapshot ${p.snapshot.snapshot_date}: ${Object.entries(metrics(p.entity)).filter(([k, v]) => k !== 'dependents' && v !== null).map(([k, v]) => `${k} ${v}`).join('; ')}. `
         + `${dependents.weekly.label}: ${dependents.weekly.value ?? 'no reading'}; partition ${dependents.weekly.date ?? 'not captured'}; weekly axis input; source ${dependents.weekly.source}. ${dependents.weekly.definition} `
         + `${dependents.daily.label}: ${dependents.daily.value ?? 'no reading'}; captured ${dependents.daily.date ?? 'not captured'}; package ${dependents.daily.package_scope ?? 'not captured'}; source ${dependents.daily.source || 'not linked'}. ${dependents.daily.definition}`,
       _evidaxis: { entity_id: m.entity.id, release_id: release, values,

@@ -1,5 +1,7 @@
 """Publication regressions for confirmed personal-to-organization transfers."""
+import csv
 import json
+import re
 import pytest
 
 from scripts import hf_upload_snapshot as hf
@@ -369,3 +371,135 @@ def test_publication_marker_distinguishes_pre_upload_and_readback_failures(publi
         assert output.read_text() == "published=true\n"
     else:
         assert not output.exists()
+
+
+# Saturday release (review 2026-12-16, P1 1): the staged HF publication must not
+# carry a personal login inside a compound system name in any field. Synthetic
+# owners: one distinctive, one short and one numeric login.
+_COMPOUND_LOGINS = ("zz-drill-owner", "zq", "4242")
+
+
+def _compound_publication(tmp_path, monkeypatch, owner_type="User", masks=None):
+    repo = _tiny_repo(tmp_path, {
+        "zz-drill-owner/widget-zz-drill-owner": {
+            "owner_type": owner_type, "repo_id": 41, "full_name": "zz-drill-owner/widget-zz-drill-owner"},
+        "zq/zq-lab": {"owner_type": "User", "repo_id": 42, "full_name": "zq/zq-lab"},
+        "4242/tool-4242": {"owner_type": "User", "repo_id": 43, "full_name": "4242/tool-4242"},
+        "example-org/widget": {"owner_type": "Organization", "repo_id": 44, "full_name": "example-org/widget"},
+    })
+    if masks is not None:
+        (repo / "web/src/data/archive-name-masks.json").write_text(json.dumps(masks))
+    date = "2026-12-19"
+    snapshots = repo / "data/snapshots"
+    (snapshots / date).mkdir(parents=True)
+    axes = lambda text: {"github_commit_velocity": {"cohort_z": 0.4},
+                         "openalex_citation_momentum": {"cohort_z": None, "proxy": f"{text} preprint proxy"}}
+    entity = lambda entity_id, name, repo_path, **extra: {
+        "entity_id": entity_id, "name": name, "slug": name.lower(), "github_repo": repo_path,
+        "cohort": "fixture-cohort", "status": "measured", "momentum": 0.5, "axes": axes(name),
+        "note": f"{name}: maintained weekly", **extra}
+    (snapshots / date / "snapshot.json").write_text(json.dumps({
+        "snapshot_id": "fixture-w51", "snapshot_date": date, "methodology_version": "m3",
+        "entities": [
+            entity("e_DRILLOWNER1", "Widget-ZZ-Drill-Owner", "zz-drill-owner/widget-zz-drill-owner",
+                   homepage="https://widget-zz-drill-owner.example.test", description="Widget ZZ-Drill-Owner docs"),
+            entity("e_DRILLSHORT1", "zq-lab", "zq/zq-lab"),
+            entity("e_DRILLDIGIT1", "Tool-4242", "4242/tool-4242", homepage="https://tool.example.test"),
+            entity("e_DRILLORGAN1", "Widget", "example-org/widget", homepage="https://example.org"),
+        ],
+    }))
+    monkeypatch.setattr(hf, "REPO", repo)
+    monkeypatch.setattr(hf, "SNAPSHOTS", snapshots)
+    stage = tmp_path / "stage"
+    assert hf.main(["--date", date, "--dry-run", "--stage-dir", str(stage)]) == 0
+    return stage, date
+
+
+def _published_strings(stage):
+    for path in sorted(p for p in stage.rglob("*") if p.is_file()):
+        raw = path.read_text(encoding="utf-8")
+        yield path.name, path.name
+        if path.suffix == ".json":
+            stack = [json.loads(raw)]
+            while stack:
+                node = stack.pop()
+                if isinstance(node, dict):
+                    stack += list(node.keys()) + list(node.values())
+                elif isinstance(node, list):
+                    stack += node
+                elif isinstance(node, str):
+                    yield path.name, node
+        elif path.suffix == ".csv":
+            for row in csv.reader(raw.splitlines()):
+                for cell in row:
+                    yield path.name, cell
+        else:
+            yield path.name, raw
+
+
+def _components(text):
+    # Independent of the code under test: every run of hyphen-joined components.
+    runs = set()
+    for word in re.findall(r"[a-z0-9]+(?:-+[a-z0-9]+)*", text.lower()):
+        parts = re.split(r"-+", word)
+        runs.update("-".join(parts[i:j]) for i in range(len(parts)) for j in range(i + 1, len(parts) + 1))
+    return runs
+
+
+def test_weekly_hf_publication_has_no_login_inside_a_compound_name(tmp_path, monkeypatch):
+    stage, date = _compound_publication(tmp_path, monkeypatch)
+    assert sorted(p.name for p in stage.rglob("*") if p.is_file()) == ["README.md", "entities.csv", "snapshot.json"]
+    leaks = [(name, n) for name, value in _published_strings(stage)
+             for n, login in enumerate(_COMPOUND_LOGINS) if login in _components(value)]
+    # Report the file and the fixture owner's position, never a login.
+    assert leaks == []
+    assert "zz-drill-owner" not in "".join(p.read_text().lower() for p in stage.rglob("*") if p.is_file())
+    snapshot = json.loads((stage / date / "snapshot.json").read_text())
+    by_id = {e["entity_id"]: e for e in snapshot["entities"]}
+    for entity_id in ("e_DRILLOWNER1", "e_DRILLSHORT1", "e_DRILLDIGIT1"):
+        assert by_id[entity_id]["name"] == f"System {entity_id}"
+        assert by_id[entity_id]["slug"] == entity_id.lower()
+        assert by_id[entity_id]["repository"]["repo_name"] is None
+        assert "note" not in by_id[entity_id]
+        assert by_id[entity_id]["axes"]["openalex_citation_momentum"]["proxy"] is None
+    assert by_id["e_DRILLOWNER1"]["description"] is None
+    assert "homepage" not in by_id["e_DRILLOWNER1"]
+    assert by_id["e_DRILLDIGIT1"]["homepage"] == "https://tool.example.test"
+    # Organization records and ordinary prose are unchanged.
+    assert by_id["e_DRILLORGAN1"]["name"] == "Widget"
+    assert by_id["e_DRILLORGAN1"]["note"] == "Widget: maintained weekly"
+    assert by_id["e_DRILLORGAN1"]["github_repo"] == "example-org/widget"
+    rows = {row["entity_id"]: row for row in csv.DictReader((stage / date / "entities.csv").read_text().splitlines())}
+    assert rows["e_DRILLSHORT1"]["name"] == "System e_DRILLSHORT1"
+    assert rows["e_DRILLORGAN1"]["name"] == "Widget"
+
+
+def test_hf_publication_keeps_a_recorded_archive_correction_after_transfer(tmp_path, monkeypatch):
+    # The owner became an organization after the site masked this release.
+    stage, date = _compound_publication(tmp_path, monkeypatch, owner_type="Organization",
+                                        masks={"fixture-w51": ["e_DRILLOWNER1"]})
+    snapshot = json.loads((stage / date / "snapshot.json").read_text())
+    entity = next(e for e in snapshot["entities"] if e["entity_id"] == "e_DRILLOWNER1")
+    assert entity["name"] == "System e_DRILLOWNER1"
+    assert entity["slug"] == "e_drillowner1"
+    assert "note" not in entity
+    assert "Widget-ZZ-Drill-Owner" not in (stage / date / "entities.csv").read_text()
+
+
+def test_hf_guard_rejects_a_compound_name_in_published_csv_and_json(tmp_path, monkeypatch):
+    stage, date = _compound_publication(tmp_path, monkeypatch)
+    folder = stage / date
+    snapshot = json.loads((folder / "snapshot.json").read_text())
+    pristine = (folder / "entities.csv").read_text()
+    # A projection regression restores one short-owner name in the CSV only.
+    (folder / "entities.csv").write_text(pristine.replace("System e_DRILLSHORT1", "zq-lab"))
+    findings = hf._person_free_hits(stage)
+    assert len(findings) == 1 and re.fullmatch(r"2026-12-19/entities.csv: rule=i hash=[0-9a-f]{8}", findings[0])
+    (folder / "entities.csv").write_text(pristine)
+    for entity in snapshot["entities"]:
+        if entity["entity_id"] == "e_DRILLOWNER1":
+            entity["repository"]["repo_name"] = "widget-zz-drill-owner"
+    (folder / "snapshot.json").write_text(json.dumps(snapshot))
+    findings = hf._person_free_hits(stage)
+    assert findings and all(re.fullmatch(r"2026-12-19/snapshot.json: rule=i hash=[0-9a-f]{8}", line) for line in findings)
+    assert not any("zz-drill-owner" in line for line in findings)

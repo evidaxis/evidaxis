@@ -3,7 +3,8 @@ import { join } from 'node:path';
 import { REPO_ROOT, dataPath, repoDataPath, repoEtlPath, assertUnitPath } from './data-path';
 import type { Entity, Snapshot } from './data';
 import { applyProjectAccounts } from './personFree.mjs';
-import { neutralName, revealsHandle, publicFields, type OwnerTypes } from './person_free';
+import { neutralName, maskIdentity, publicFields, type OwnerTypes } from './person_free';
+import recordedMasks from '../data/archive-name-masks.json';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -109,9 +110,16 @@ function projectAccountMap(repoRoot: string): Record<string, unknown> {
   return accounts;
 }
 
+const masksBySnapshot: Record<string, string[]> = recordedMasks;
+export function archivedName(snapshotId: string, e: Pick<Entity, 'entity_id' | 'name'>) {
+  return masksBySnapshot[snapshotId]?.includes(e.entity_id) ? neutralName(e.entity_id) : e.name;
+}
+
 /** Enumerate immutable snapshot payloads. Exported with a root argument for tests. */
 export function enumerateSnapshots(repoRoot = REPO_ROOT): Snapshot[] {
   const snapshotsDir = repoDataPath(repoRoot, 'snapshots');
+  const maskFile = join(repoRoot, 'web/src/data/archive-name-masks.json');
+  const masks = repoRoot === REPO_ROOT ? masksBySnapshot : existsSync(maskFile) ? readJson(maskFile) : {};
   const registry = readJson(repoEtlPath(repoRoot, 'owner_types.json')) as OwnerTypes;
   registry.projectAccounts = projectAccountMap(repoRoot);
   applyProjectAccounts(registry.repos, registry.projectAccounts);
@@ -124,8 +132,9 @@ export function enumerateSnapshots(repoRoot = REPO_ROOT): Snapshot[] {
       }
       // Public projection at load: a name or slug that is a person's GitHub handle never
       // reaches a page, feed, badge or JSON twin (person_free.ts). Archive files stay canonical.
-      snap.entities = snap.entities.map(e => publicFields(e, registry)).map((e) => revealsHandle(e.name, registry) || revealsHandle(e.slug, registry)
-        ? { ...e, name: neutralName(e.entity_id), slug: e.entity_id.toLowerCase() } : e);
+      // Free text that repeats a private compound name is withheld with it.
+      snap.entities = snap.entities.map(e => maskIdentity(publicFields(e, registry), registry,
+        masks[snap.snapshot_id]?.includes(e.entity_id) ?? false));
       return snap;
     })
     .sort((a, b) => a.snapshot_date.localeCompare(b.snapshot_date));

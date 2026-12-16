@@ -48,19 +48,24 @@ def test_load_owner_types_marks_each_project_account():
         assert set(raw[repo]) == {"owner_type", "repo_id", "full_name"}
 
 
-def test_projection_keeps_project_account_names_and_neutralizes_twelve():
+def test_projection_keeps_project_account_names_and_neutralizes_seventeen():
     accounts = _accounts()
     snap = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
     original = {entity["entity_id"]: entity for entity in snap["entities"]}
     projected = hf.project_person_free(snap)
-    assert hf.project_person_free.last_stats["names_neutralized"] == 12
+    # 12 standalone handles plus 5 compound names that repeat their own owner (audit 2026-12-16).
+    assert hf.project_person_free.last_stats["names_neutralized"] == 17
     by_id = {entity["entity_id"]: entity for entity in projected["entities"]}
     # Rule c also covers former owners of rows that are now Organization-owned.
     assert by_id["e_RYZNSTS8RB1"]["name"] == "System e_RYZNSTS8RB1"
     assert by_id["e_RYZNSTS8RB1"]["slug"] == "e_ryznsts8rb1"
-    # Dependency-only token matching must not neutralize hyphenated prose names.
-    for entity_id in ("e_C7XBRXBQQ1A", "e_SZKD4NSDYWH", "e_P8DR6F4BC0K",
-                      "e_R60YV8ENRHB", "e_25NRZ6KAYTE", "e_34ZSW4G3AHD"):
+    # A compound name, slug and repository name that repeat the system's own personal owner.
+    for entity_id in ("e_C7XBRXBQQ1A", "e_SZKD4NSDYWH", "e_P8DR6F4BC0K", "e_R60YV8ENRHB", "e_25NRZ6KAYTE"):
+        assert by_id[entity_id]["name"] == f"System {entity_id}"
+        assert by_id[entity_id]["slug"] == entity_id.lower()
+        assert by_id[entity_id]["repository"]["repo_name"] is None
+    # A hyphenated name that does not repeat its own personal owner stays public.
+    for entity_id in ("e_34ZSW4G3AHD",):
         assert by_id[entity_id]["name"] == original[entity_id]["name"]
         assert by_id[entity_id]["slug"] == original[entity_id]["slug"]
         assert by_id[entity_id]["repository"]["repo_name"] == original[entity_id]["github_repo"].split('/')[1]
@@ -71,12 +76,12 @@ def test_projection_keeps_project_account_names_and_neutralizes_twelve():
     assert by_id["e_ZQ2MJNFAEZS"]["name"] == "ACE-Step"
 
 
-def test_empty_accounts_map_neutralizes_23(monkeypatch):
+def test_empty_accounts_map_neutralizes_28(monkeypatch):
     monkeypatch.setattr("scripts.person_free.load_project_accounts", lambda _repo: {})
     snap = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
     projected = hf.project_person_free(snap)
-    # 12 masked + 10 User project accounts + the transferred ace-step organization.
-    assert hf.project_person_free.last_stats["names_neutralized"] == 23
+    # 17 masked + 10 User project accounts + the transferred ace-step organization.
+    assert hf.project_person_free.last_stats["names_neutralized"] == 28
     by_id = {entity["entity_id"]: entity for entity in projected["entities"]}
     assert by_id["e_ZQ2MJNFAEZS"]["name"] == "System e_ZQ2MJNFAEZS"
 

@@ -22,6 +22,36 @@ function snap(date: string, period: string, entities: any[]): any {
 }
 
 describe('typed feeds and immutable signal ids', () => {
+  it.each([
+    ['2026-10-03', '2026-w40', '90944349187e1883'],
+    ['2026-10-24', '2026-w43', 'eb0ff1991ecd7479'],
+  ])('retains the published threshold-loss address after masking on %s', (date, period, digest) => {
+    const id = 'e_6Y1JB29DYJA';
+    const current = { ...entity(id, [DEVELOPMENT_AXIS]), cohort: 'unassigned-v1' };
+    const prior = { ...current, convergent_axes: [DEVELOPMENT_AXIS] };
+    const entries = diffFeedEntries(snap('2026-09-26', '2026-w39', [prior]), snap(date, period, [current]),
+      { dropped: new Set(), resolveState: (e, s) => deriveMeasurementState(e, s, 4) });
+    const route = `observation-${period}-${digest}`;
+    expect(entries.map(e => e.id)).toEqual([route]);
+    expect(jsonFeed(entries).items[0].id).toBe(`https://evidaxis.org/signals/${route}/`);
+    expect(atomFeed(entries)).toContain(`/signals/${route}/`);
+  });
+
+  it('keeps identifiers and routes when redacting text, and distinguishes newly available axes', () => {
+    const before = { ...entity('e_TEST', [DEVELOPMENT_AXIS]), convergent_axes: [DEVELOPMENT_AXIS] };
+    const previous = snap('2099-01-03', '2099-w01', [before]);
+    const entries = (name: string) => diffFeedEntries(previous,
+      snap('2099-01-10', '2099-w02', [{ ...before, name, convergent_axes: [] }]),
+      { dropped: new Set(), resolveState: (e, s) => deriveMeasurementState(e, s, 4) });
+    const original = entries('Fixture name'), masked = entries('System e_TEST');
+    expect(masked.map(e => e.url)).toEqual(original.map(e => e.url));
+    expect(masked[0].event_kind).toBe('axis_threshold_lost');
+    expect(jsonFeed(masked).items[0].id).toBe(original[0].url);
+    expect(atomFeed(masked)).toContain(original[0].url);
+    expect(JSON.stringify(jsonFeed(masked)) + atomFeed(masked)).not.toContain('Fixture name');
+    const axis = { ...masked[0], event_kind: 'axis_available' as const };
+    expect(entryId({ ...axis, source_fields: ['/axes/a'] })).not.toBe(entryId({ ...axis, source_fields: ['/axes/b'] }));
+  });
   it('emits moment_signal only for two-axis convergence and keeps ids deterministic', () => {
     const previous = snap('2026-08-08', '2026-w32', Array.from({ length: 5 }, (_, i) => entity(`e_${i}`, [DEVELOPMENT_AXIS, CITATION_AXIS])));
     const currentEntities = Array.from({ length: 5 }, (_, i) => entity(`e_${i}`, [DEVELOPMENT_AXIS, CITATION_AXIS], i === 0));

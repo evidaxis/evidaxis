@@ -18,12 +18,14 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { assertProductionPaths, guardRegistryDir } from '../src/lib/path-policy.mjs';
 import { controlShellHash } from './canary-shell.mjs';
+import { dependencyCSVHits, parseCSV } from './csv.mjs';
+import masks from '../src/data/archive-name-masks.json' with { type: 'json' };
 import { relative, resolve } from 'node:path';
 import { join } from 'node:path';
 import { entityLexiconAllowed, scanEntityLexicon, scanEntityPageWide } from './entity-lexicon.mjs';
 import { isIndexable, isTemplateB } from '../src/lib/cardB/policy.mjs';
 import { parseHTML, elements, cardArticle, hasClass, plainText } from './card-b-html.mjs';
-import { FLOOR_HANDLES, classifyRegistry, validOwnerEntry, privacyDiagnostic, buildHandleIndex, handleHitsDecoded, dependencyFieldHits, lenientDecoded, decimalEntitiesDecoded, staleSlugHits } from '../src/lib/personFree.mjs';
+import { FLOOR_HANDLES, classifyRegistry, validOwnerEntry, privacyDiagnostic, buildHandleIndex, handleHitsDecoded, dependencyFieldHits, lenientDecoded, decimalEntitiesDecoded, staleSlugHits, neutralName, identityMatcher, registryIdentities, revealsIdentity, personalOwners, revealsPackage } from '../src/lib/personFree.mjs';
 
 assertProductionPaths();
 
@@ -47,6 +49,13 @@ const distFiles = [];
 const errors = [];
 const warns = [];
 const rel = (p) => p.replace(DIST, '');
+
+// The live handle index may no longer contain an owner whose release was corrected.
+// A corrected record publishes both the neutral name and the entity-id slug.
+function restoredName(snapshotId, id, name, slug) {
+  return masks[snapshotId]?.includes(id)
+    && (name !== neutralName(id) || (typeof slug === 'string' && slug !== String(id).toLowerCase()));
+}
 
 function hasOwnDeep(value, key) {
   if (!value || typeof value !== 'object') return false;
@@ -320,6 +329,46 @@ if (OWNER_TYPES?.schema_version !== 'owner_types_1'
   const userIndex = buildHandleIndex(classified.handles);
   const staleSlugs = classified.stalePaths;
   const canonicalPaths = classified.canonicalPaths;
+  // Compound repository names that repeat a distinctive personal owner, on every
+  // text surface; a short owner's name is checked on the entity records below.
+  const matchIdentity = identityMatcher(registryIdentities(registry, userIndex, classified));
+  // etl/id_map.json maps each repository to its entity id; CSV rows name the entity.
+  const storedByEntity = new Map(Object.entries(ID_MAP).map(([stored, id]) => [id, stored]));
+  const ownersFor = id => personalOwners(storedByEntity.get(id), registry, classified);
+  // A package label hidden by its own owner's rule (person_free.ts publicPackageLabel)
+  // must not reach rendered pages: anywhere when every system that pins it hides it,
+  // otherwise on the pages of the system that hides it.
+  const pinsPath = join(process.env.EVIDAXIS_DATA_DIR ? resolve(process.env.EVIDAXIS_DATA_DIR)
+    : new URL('../../data/', import.meta.url).pathname, 'deps_id_map.json');
+  const pins = existsSync(pinsPath) ? JSON.parse(readFileSync(pinsPath, 'utf8')).pins ?? {} : {};
+  const labelUse = new Map();
+  for (const [stored, pin] of Object.entries(pins)) {
+    if (typeof pin?.system !== 'string' || typeof pin?.package !== 'string') continue;
+    const hidden = revealsPackage(pin.system, pin.package, userIndex, classified, stored, registry);
+    for (const form of [`${pin.system}/${pin.package}`, `systems/${pin.system}/packages/${pin.package}`]) {
+      const use = labelUse.get(form.toLowerCase()) ?? { ids: new Set(), shown: false };
+      if (hidden) use.ids.add(ID_MAP[stored]); else use.shown = true;
+      labelUse.set(form.toLowerCase(), use);
+    }
+  }
+  const matchHiddenLabel = identityMatcher([...labelUse].filter(([, use]) => use.ids.size && !use.shown).map(([form]) => form));
+  const ownLabels = new Map();
+  for (const [form, use] of labelUse) if (use.shown) for (const id of use.ids) ownLabels.set(id, [...(ownLabels.get(id) ?? []), form]);
+  const matchOwnLabel = new Map([...ownLabels].map(([id, forms]) => [id, identityMatcher(forms)]));
+  const storedByRef = new Map();
+  for (const [stored, entry] of Object.entries(registry)) {
+    if (!validOwnerEntry(entry)) continue;
+    storedByRef.set(`gh:${entry.repo_id}`, stored);
+    storedByRef.set(entry.full_name.toLowerCase(), stored);
+    storedByRef.set(stored.toLowerCase(), stored);
+  }
+  const entityIdentityLeaks = e => {
+    if (!e || typeof e !== 'object') return [];
+    const stored = storedByRef.get(e.repository?.repo_ref) ?? storedByRef.get(String(e.github_repo ?? '').toLowerCase());
+    if (!stored) return [];
+    return [e.name, e.slug, e.repository?.repo_name].filter(value => typeof value === 'string'
+      && revealsIdentity(value, stored, registry, userIndex, classified));
+  };
   for (const file of distFiles) {
     const r = rel(file);
     // Binary assets (fonts, images) are not text: their bytes decoded as UTF-8 produce
@@ -352,14 +401,42 @@ if (OWNER_TYPES?.schema_version !== 'owner_types_1'
     for (const owner of handleHitsDecoded(body, userIndex)) {
       errors.push(`${privacyDiagnostic(r, 'f', owner, userIndex, classified)} contains private repository owner`);
     }
-    if (r.endsWith('.json')) {
-      let document;
-      try { document = JSON.parse(raw); } catch { /* General byte scan still applies. */ }
-      for (const owner of dependencyFieldHits(document, userIndex)) {
+    // Lenient decoding per sequence: one bare "%" must not drop the decoded copy.
+    const decodedBody = lenientDecoded(body).toLowerCase();
+    for (const identity of new Set([...matchIdentity(body), ...matchIdentity(decodedBody)])) {
+      errors.push(`${privacyDiagnostic(r, 'i', identity, userIndex, classified)} contains private compound name`);
+    }
+    const pageEntity = /(?:^|\/)(e_[0-9A-Za-z]+)(?:[/.]|$)/.exec(r)?.[1];
+    const matchOwn = matchOwnLabel.get(pageEntity) ?? (() => []);
+    for (const label of new Set([...matchHiddenLabel(body), ...matchHiddenLabel(decodedBody), ...matchOwn(body), ...matchOwn(decodedBody)])) {
+      errors.push(`${privacyDiagnostic(r, 'g', label, userIndex, classified)} contains private package label`);
+    }
+    if (r.endsWith('.json') || r.endsWith('.csv')) {
+      let hits, restored;
+      if (r.endsWith('.json')) {
+        let document;
+        try { document = JSON.parse(raw); } catch { /* General byte scan still applies. */ }
+        hits = dependencyFieldHits(document, userIndex);
+        restored = (Array.isArray(document?.entities) && document.entities.some(e =>
+          restoredName(document.snapshot_id, e?.entity_id, e?.name, e?.slug)))
+          || restoredName(document?.score_receipt?.snapshot_id, document?.entity?.entity_id, document?.entity?.name, document?.entity?.slug);
+        const records = [...(Array.isArray(document?.entities) ? document.entities : []), document?.entity, document];
+        for (const value of new Set(records.flatMap(entityIdentityLeaks))) {
+          errors.push(`${privacyDiagnostic(r, 'i', value, userIndex, classified)} contains private compound name`);
+        }
+      } else {
+        const rows = parseCSV(raw);
+        hits = dependencyCSVHits(rows, userIndex, ownersFor);
+        const [head = []] = rows;
+        const name = head.indexOf('name'), id = head.indexOf('entity_id'), release = head.indexOf('snapshot_id');
+        restored = name >= 0 && rows.some(row => restoredName(row[release], row[id], row[name]));
+      }
+      if (restored) errors.push(`${r}: archive name correction missing`);
+      for (const owner of hits) {
         errors.push(`${privacyDiagnostic(r, 'g', owner, userIndex, classified)} contains private dependency owner`);
       }
     }
-    for (const slug of staleSlugHits(`${body}\n${lenientDecoded(body)}`, staleSlugs, canonicalPaths)) {
+    for (const slug of staleSlugHits(`${body}\n${decodedBody}`, staleSlugs, canonicalPaths)) {
       errors.push(`${privacyDiagnostic(r, 'd', slug, userIndex, classified)} contains stale repository path`);
     }
   }

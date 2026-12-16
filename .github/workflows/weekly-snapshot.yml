@@ -243,14 +243,20 @@ jobs:
             ots stamp "$FILE" || echo "ots stamp deferred (calendar unreachable)"
           fi
 
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        if: ${{ steps.guard.outputs.skip == 'false' }}
+        with:
+          node-version: "22"
+
+      # The site and the HF/Zenodo projection read the same recorded corrections,
+      # so record them before the HF check and before the Saturday upload.
+      - name: Record archive privacy corrections with the snapshot
+        if: ${{ steps.guard.outputs.skip == 'false' }}
+        run: node web/scripts/archive-name-masks.mjs --write
+
       - name: Check the HF publication projection
         if: ${{ steps.guard.outputs.skip == 'false' && (inputs.mode == 'rehearsal') }}
         run: python3 scripts/hf_upload_snapshot.py --date "$SNAPSHOT_DATE" --dry-run
-
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        if: ${{ steps.guard.outputs.skip == 'false' && (inputs.mode == 'rehearsal') }}
-        with:
-          node-version: "22"
 
       - name: Verify the site against this rehearsal candidate
         if: ${{ steps.guard.outputs.skip == 'false' && (inputs.mode == 'rehearsal') }}
@@ -334,6 +340,11 @@ jobs:
             fi
             echo "push rejected (concurrent data commit?) - rebase and retry ($i/3)"
             git pull --rebase "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" main
+            # A concurrent change to the classifier can require more corrections:
+            # record them with this snapshot and push them, instead of stopping the release.
+            node web/scripts/archive-name-masks.mjs --write
+            git add web/src/data/archive-name-masks.json web/src/data/archive-package-masks.json
+            git diff --cached --quiet || git commit -m "snapshot: archive privacy corrections after rebase (automated)"
           done
           echo "push failed after 3 rebase attempts"
           exit 1

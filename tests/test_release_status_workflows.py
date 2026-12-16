@@ -116,3 +116,20 @@ def test_fallback_admits_failed_producer_and_serializes_duplicate_receipt_checks
     assert "steps.release.outputs.skip != 'true'" in steps[-1]["if"]
     assert "npm run verify" in indexed["build"]["run"]
     assert indexed["receipt"]["run"] == "node scripts/deploy-receipt.mjs"
+
+
+def test_weekly_rebase_retry_records_and_commits_new_privacy_corrections():
+    """Review 2026-12-16 (second pass), P2: after a rejected push, a correction that the
+    rebased classifier needs is recorded, committed and pushed; check mode would throw
+    under bash -e and stop that week's release."""
+    steps = workflow("weekly-snapshot")["jobs"]["snapshot"]["steps"]
+    run = next(step for step in steps if step.get("id") == "commit")["run"]
+    retry = [line.strip() for line in run[run.index("git pull --rebase"):run.rindex("done")].splitlines()]
+    recorder = [n for n, line in enumerate(retry) if "archive-name-masks.mjs" in line]
+    assert recorder and all(retry[n].endswith("archive-name-masks.mjs --write") for n in recorder)
+    add = next(n for n, line in enumerate(retry) if line.startswith("git add ")
+               and "web/src/data/archive-name-masks.json" in line and "web/src/data/archive-package-masks.json" in line)
+    commit = next(n for n, line in enumerate(retry) if "git commit" in line)
+    assert recorder[-1] < add < commit
+    # The loop pushes again on its next iteration.
+    assert run.index("git push") < run.index("git pull --rebase")

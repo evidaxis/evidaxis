@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import publishedDigests from '../data/published-signal-ids.json';
 import type { Entity, Snapshot } from './data';
 import { observationEvidence, observationStatus, recordAvailability, readSnapshotArtifactRaw, snapshots } from './archive';
 import {
@@ -61,11 +62,13 @@ export function entryId(payload: Omit<FeedEntry, 'id' | 'url'>): string {
     snapshot_date: payload.snapshot_date,
     cohort: payload.cohort,
     entity_ids: [...payload.entity_ids].sort((a, b) => a.localeCompare(b)),
-    title: payload.title,
-    summary: payload.summary,
+    // Availability is per axis. Threshold receipts aggregate all axes by direction.
+    axis: payload.event_kind === 'axis_available' ? payload.source_fields[0] : undefined,
     schema_version: payload.schema_version,
   });
-  const digest = createHash('sha256').update(canonical).digest('hex').slice(0, 16);
+  const key = createHash('sha256').update(canonical).digest('hex').slice(0, 16);
+  // Preserve the original public URLs without storing or reconstructing old titles.
+  const digest = (publishedDigests as Record<string, string>)[key] ?? key;
   return `${payload.type === 'moment_signal' ? 'moment' : 'observation'}-${payload.period}-${digest}`;
 }
 
@@ -289,8 +292,7 @@ export function diffFeedEntries(
       type: 'observation',
       event_kind: 'collection_failed',
       title: `Collection record unavailable: ${entity.name}`,
-      // The published summary participates in the immutable event ID. Add the
-      // corrected explanation as state metadata without removing old URLs.
+      // The historical wording is accompanied by the corrected state metadata.
       summary: `No observation record was produced for ${entity.name} in ${current.period}; collection state: failed.`,
       snapshot_date: current.snapshot_date,
       period: current.period,

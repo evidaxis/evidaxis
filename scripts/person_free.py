@@ -16,7 +16,7 @@ from functools import lru_cache
 import re
 from dataclasses import dataclass
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 SLUG = re.compile(r"(?<![a-z0-9_.-])([a-z0-9][a-z0-9-]{0,38})(?=/)")
 MENTION = re.compile(r"(?<![a-z0-9_.-])@([a-z0-9][a-z0-9-]{0,38})(?![a-z0-9-])")
@@ -146,6 +146,179 @@ def reveals_handle(text: str | None, index: HandleIndex, classified=None) -> boo
     return bool(handle_hits(text, index) or handle_hits(decoded, index)
                 or (classified and stale_slug_hits(decoded.lower(), classified.stale_paths,
                                                   classified.canonical_paths)))
+
+
+def compound_tokens(text: str) -> set[str]:
+    """Every contiguous run of hyphen-separated components (personFree.mjs compoundTokens).
+    Split on single hyphens as dependency_handle_hits does: "a--b" is not the login "a-b".
+    A GitHub login never exceeds 39 characters, so longer runs cannot equal one."""
+    raw = str(text)
+    decoded = decimal_entities_decoded(raw)
+    tokens: set[str] = set()
+    for value in {raw, decoded, lenient_decoded(raw), lenient_decoded(decoded)}:
+        for match in DEPENDENCY_WORD.finditer(value.lower()):
+            parts = match.group(0).split("-")
+            for start in range(len(parts)):
+                token = ""
+                for end in range(start, len(parts)):
+                    token += ("-" if end > start else "") + parts[end]
+                    if len(token) > 39:
+                        break
+                    if token:
+                        tokens.add(token)
+    return tokens
+
+
+def personal_owners(stored: str | None, registry: dict, classified) -> list[str]:
+    """Personal accounts that own or owned the repository. A transfer to an
+    organization keeps the former personal owner: its login stays in old names."""
+    entry = registry.get(stored) if isinstance(stored, str) else None
+    paths = [path for path in (stored, entry.get("full_name") if isinstance(entry, dict) else None)
+             if isinstance(path, str) and "/" in path]
+    owners: list[str] = []
+    for path in paths:
+        owner = path.split("/")[0].lower()
+        if owner in classified.handles and owner not in owners:
+            owners.append(owner)
+    return owners
+
+
+def reveals_identity(text, stored, registry: dict, index: HandleIndex, classified) -> bool:
+    """personFree.mjs revealsIdentity: a compound name that repeats its own personal
+    owner, whatever the login's length. Other people's short logins are not split."""
+    if not text:
+        return False
+    if reveals_handle(text, index, classified):
+        return True
+    owners = personal_owners(stored, registry, classified)
+    if not owners:
+        return False
+    tokens = compound_tokens(text)
+    return any(owner in tokens for owner in owners)
+
+
+def needs_name_mask(entity: dict, registry: dict, index: HandleIndex, classified) -> bool:
+    return any(isinstance(entity.get(key), str)
+               and reveals_identity(entity[key], entity.get("github_repo"), registry, index, classified)
+               for key in ("name", "slug"))
+
+
+def private_identities(entity: dict, registry: dict, index: HandleIndex, classified,
+                       recorded: bool = False) -> list[str]:
+    """The system's own name, slug and repository names that reveal a personal owner.
+    A recorded correction keeps the name and slug private after a later transfer."""
+    stored = entity.get("github_repo")
+    entry = registry.get(stored) if isinstance(stored, str) else None
+    repo_names = [path.split("/")[1] for path in
+                  (stored, entry.get("full_name") if isinstance(entry, dict) else None)
+                  if isinstance(path, str) and "/" in path]
+    identities: list[str] = []
+    for text in [entity.get("name"), entity.get("slug"), *repo_names]:
+        if not isinstance(text, str) or not text.strip():
+            continue
+        if ((recorded and text in (entity.get("name"), entity.get("slug")))
+                or reveals_identity(text, stored, registry, index, classified)):
+            key = text.strip().lower()
+            if key not in identities:
+                identities.append(key)
+    return identities
+
+
+def identity_hits(text, identities) -> list[str]:
+    """personFree.mjs identityHits: exact repeats bounded by non-alphanumerics.
+    No path is exempt: a canonical organization path that repeats a personal owner
+    is not published either (publishes_canonical_path)."""
+    if not identities or not isinstance(text, str) or not text:
+        return []
+    decoded = decimal_entities_decoded(text)
+    variants = {value.lower() for value in (text, decoded, lenient_decoded(text), lenient_decoded(decoded))}
+    hits: list[str] = []
+    for identity in identities:
+        for value in variants:
+            position = value.find(identity)
+            while position >= 0 and identity not in hits:
+                before = value[position - 1] if position > 0 else ""
+                after = value[position + len(identity)] if position + len(identity) < len(value) else ""
+                if not (_ALNUM.fullmatch(before or "-") or _ALNUM.fullmatch(after or "-")):
+                    hits.append(identity)
+                position = value.find(identity, position + 1)
+    return hits
+
+
+def redact_identity_text(node, identities, stats: dict | None = None):
+    """Withhold free text that repeats the private identity (``note`` is dropped)."""
+    if not identities:
+        return node
+    if isinstance(node, list):
+        return [redact_identity_text(child, identities, stats) for child in node]
+    if not isinstance(node, dict):
+        return node
+    out = {}
+    for key, child in node.items():
+        if key in FREE_TEXT_KEYS and isinstance(child, str) and identity_hits(child, identities):
+            if stats is not None:
+                stats["fields_redacted"] += 1
+            if key != "note":
+                out[key] = None
+            continue
+        out[key] = redact_identity_text(child, identities, stats)
+    return out
+
+
+def publishes_canonical_path(stored, registry: dict, index: HandleIndex, classified) -> bool:
+    """personFree.mjs publishesCanonicalPath: an organization path is published unless
+    it reveals a handle or its repository name repeats a personal owner."""
+    entry = registry.get(stored) if isinstance(stored, str) else None
+    if not isinstance(entry, dict) or not isinstance(entry.get("full_name"), str) or stored not in classified.public_repos:
+        return False
+    path = entry["full_name"]
+    if reveals_handle(path, index, classified):
+        return False
+    return not reveals_identity(path.split("/")[1], stored, registry, index, classified)
+
+
+def owner_component_hits(text, owners) -> list[str]:
+    """The repository's own personal owners a dependency value contains as a component,
+    whatever the login's length (short and all-digit logins included)."""
+    if not owners or not isinstance(text, str) or not text:
+        return []
+    tokens = compound_tokens(text)
+    return [owner for owner in owners if owner in tokens]
+
+
+def reveals_package(system: str, package: str, index: HandleIndex, classified,
+                    stored: str | None = None, registry: dict | None = None) -> bool:
+    """personFree.mjs revealsPackage, used for the daily package label and link."""
+    owners = personal_owners(stored, registry or {}, classified) if stored else []
+
+    def reveals(text):
+        return bool(reveals_handle(text, index, classified) or dependency_handle_hits(text, index)
+                    or owner_component_hits(text, owners))
+    url = f"https://api.deps.dev/v3alpha/systems/{quote(system, safe='')}/packages/{quote(package, safe='')}"
+    return reveals(system) or reveals(package) or bool(dependency_handle_hits(url, index))
+
+
+def registry_identities(registry: dict, index: HandleIndex, classified) -> list[str]:
+    """Repository names that embed a distinctive personal owner as one component.
+    The byte guard rejects them anywhere; a short owner's compound name is checked
+    per entity instead, so it cannot fail on ordinary prose elsewhere."""
+    identities: set[str] = set()
+    for stored, entry in registry.items():
+        if not isinstance(entry, dict):
+            continue
+        owners = [owner for owner in personal_owners(stored, registry, classified) if owner in index.words]
+        if not owners:
+            continue
+        for path in (stored, entry.get("full_name")):
+            if not isinstance(path, str) or "/" not in path:
+                continue
+            name = path.split("/")[1].strip().lower()
+            if name not in owners and any(owner in compound_tokens(name) for owner in owners):
+                identities.add(name)
+    return sorted(identities)
+
+
+_ALNUM = re.compile(r"[a-z0-9]")
 
 
 def lenient_decoded(text: str) -> str:
@@ -363,7 +536,7 @@ _DIAGNOSTIC_SALT = secrets.token_bytes(32)
 
 def diagnostic(path: str, rule: str, value: str, index=None, classified=None) -> str:
     digest = lambda text: hashlib.sha256(_DIAGNOSTIC_SALT + b"\0" + text.lower().encode()).hexdigest()[:8]
-    if (index and reveals_handle(path, index, classified)) or (rule == 'd' and value.lower() in lenient_decoded(path).lower()):
+    if (index and reveals_handle(path, index, classified)) or (rule in ('d', 'i') and value.lower() in lenient_decoded(path).lower()):
         path = f"[path:{digest(path)}]"
     return f"{path}: rule={rule} hash={digest(value)}"
 
@@ -372,7 +545,8 @@ def safe_homepage(homepage, stored, entry, classified, index):
     if not homepage:
         return None
     if stored in classified.public_repos and is_github_url(homepage):
-        return None if reveals_handle(entry['full_name'], index, classified) else f"https://github.com/{entry['full_name']}"
+        public = publishes_canonical_path(stored, {stored: entry}, index, classified)
+        return f"https://github.com/{entry['full_name']}" if public else None
     if not is_valid_url(homepage) or reveals_handle(homepage, index):
         return None
     decoded = lenient_decoded(homepage).lower()
