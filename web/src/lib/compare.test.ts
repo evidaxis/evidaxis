@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import evidence from '../data/comparison-evidence.json';
 import {
   FAMILIES, SERIES_STYLES, admitPair, alignFamily, assertEqualEmphasis, assertNeutralText, assertNoWinnerHighlight,
-  canonicalIds, checkEvidencePair, commonWindow, comparisonRows, familyChart, pairCsv, pairPath, pairedValue, sharedScale,
+  canonicalIds, checkEvidencePair, commonWindow, comparisonRows, familyChart, pairCsv, pairPath, pairedValue, resolveSystem, sharedScale,
   type ComparisonSystem, type EvidencePair, type Family, type Observation,
 } from './compare';
 
@@ -132,5 +132,23 @@ describe('values.csv', () => {
     expect(csv).toHaveLength(14);
     expect(csv[0]).toMatch(/^snapshot_date,measure,unit,window,source_date,first_id/);
     expect(csv[1]).toContain(',2026-11-23,e_A,Alpha,1134,e_B,Beta,83,1051,');
+  });
+});
+
+describe('tool: a shared name is not resolved silently (review 2026-12-17)', () => {
+  const systems = [
+    { id: 'e_RQT2A119WZV', name: 'LangChain' },
+    { id: 'e_SW0DQ4N81NG', name: 'langchain' },
+    { id: 'e_TRJN6D7V12H', name: 'Ollama' },
+  ];
+  it('returns every candidate for an ambiguous name', () => {
+    const match = resolveSystem('langchain', systems);
+    expect(match && 'candidates' in match && match.candidates.map(s => s.id)).toEqual(['e_RQT2A119WZV', 'e_SW0DQ4N81NG']);
+  });
+  it('resolves by entity ID, by "Name (ID)" and by a unique name', () => {
+    expect(resolveSystem('e_SW0DQ4N81NG', systems)).toEqual({ system: systems[1] });
+    expect(resolveSystem('LangChain (e_RQT2A119WZV)', systems)).toEqual({ system: systems[0] });
+    expect(resolveSystem(' ollama ', systems)).toEqual({ system: systems[2] });
+    expect(resolveSystem('nothing', systems)).toBeNull();
   });
 });

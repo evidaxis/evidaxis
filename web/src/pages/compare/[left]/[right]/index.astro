@@ -20,7 +20,7 @@ const description = `${a} and ${b} compared on ${measureList} over ${c.window.le
 const csvUrl = `${c.path}values.csv`;
 const toolUrl = `/compare/#${new URLSearchParams({ left: c.ids[0], right: c.ids[1] })}`;
 const ev = c.evidence;
-const roles = [c.left, c.right];
+const roles = c.roles;
 const graph = [
   breadcrumb([{ name: 'Compare', path: '/compare/' }, { name: `${a} vs ${b}`, path: c.path }]),
   { '@context': 'https://schema.org', '@type': 'Dataset', name: `${a} and ${b}: weekly measurements`, description,
@@ -62,14 +62,14 @@ const graph = [
       {roles.map(r => <div class="cmp-role">
         <h3><a href={`/e/${r.id}/`}>{r.name}</a></h3>
         <p>{r.claim.purpose}</p>
-        <p class="provenance">Source: <a href={r.claim.source}>{new URL(r.claim.source).host}{new URL(r.claim.source).pathname.replace(/\/$/, '')}</a> · checked <time datetime={r.claim.checked}>{r.claim.checked}</time></p>
+        <p class="provenance">Source: {r.source.url ? <a href={r.source.url}>{r.source.label}</a> : r.source.label} · checked <time datetime={r.claim.checked}>{r.claim.checked}</time></p>
       </div>)}
     </div>
     <h3>Typical uses</h3>
     <ul class="cmp-list">{ev.scenarios.map(s => <li>{s}</li>)}</ul>
     <h3>A difference beyond the counters</h3>
     <p>{ev.difference.text}</p>
-    <p class="provenance">Sources: {ev.difference.sources.map((u, i) => <>{i > 0 && ' · '}<a href={u}>{new URL(u).host}{new URL(u).pathname.replace(/\/$/, '')}</a></>)} · checked <time datetime={roles[0].claim.checked}>{roles[0].claim.checked}</time></p>
+    <p class="provenance">Sources: {c.differenceSources.map((src, i) => <>{i > 0 && ' · '}{src.url ? <a href={src.url}>{src.label}</a> : src.label}</>)} · checked <time datetime={roles[0].claim.checked}>{roles[0].claim.checked}</time></p>
   </section>
 
   <section class="card-b-section" id="charts">

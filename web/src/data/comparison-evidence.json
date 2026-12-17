@@ -23,7 +23,7 @@
       ],
       "difference": {
         "text": "llama.cpp is a C and C++ library and server built on the ggml tensor library. Ollama is an application with a desktop app and a command line, can also send requests to cloud-hosted models, and imports GGUF files that are quantized beforehand, for example with the llama.cpp quantize tool.",
-        "sources": ["https://github.com/ggml-org/llama.cpp", "https://docs.ollama.com/", "https://docs.ollama.com/import"]
+        "sources": ["gh:612354784", "https://docs.ollama.com/", "https://docs.ollama.com/import"]
       },
       "systems": {
         "e_TRJN6D7V12H": {
@@ -36,7 +36,7 @@
           "name": "llama.cpp", "repository": "ggml-org/llama.cpp", "repo_id": 612354784, "identity": "confirmed",
           "identity_note": "Repository ID matches data/registry_ids.json; the archive holds no other system named llama.cpp.",
           "purpose": "llama.cpp is an inference library written in C and C++ on top of ggml that runs language and multimodal models stored as GGUF files on many kinds of hardware. It ships a server with an OpenAI-compatible HTTP API.",
-          "source": "https://github.com/ggml-org/llama.cpp", "checked": "2026-12-17"
+          "source": "gh:612354784", "checked": "2026-12-17"
         }
       }
     },
@@ -138,7 +138,7 @@
         "Serve a model to many users from GPU servers with vLLM."
       ],
       "difference": {
-        "text": "The Unsloth documentation centres on training and fine-tuning and reports about twice the training speed with roughly 70% less GPU memory. The vLLM documentation centres on inference and serving with PagedAttention.",
+        "text": "The Unsloth documentation centres on training and fine-tuning models. The vLLM documentation centres on inference and serving with PagedAttention.",
         "sources": ["https://unsloth.ai/docs", "https://docs.vllm.ai/en/latest/"]
       },
       "systems": {

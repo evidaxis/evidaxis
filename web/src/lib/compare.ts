@@ -1,9 +1,25 @@
 // Comparison of two systems (site plan П13, governance/COMPARISON-ADMISSION-2026-12-16.md).
 // Pure functions only: the pages assemble archive readings in compare-pairs.ts.
+import { GH_REF } from './public-source-ref';
 
 /** Tool readings: one value per measure for the latest snapshot. */
 export type ComparisonReading = { value: number | null; date: string | null; window: string };
-export type ComparisonSystem = { id: string; name: string; readings: ComparisonReading[] };
+export type ComparisonSystem = { id: string; name: string; readings: ComparisonReading[]; snapshot?: string };
+/** Capture day of a weekly snapshot. The snapshot label names the release; GitHub and OpenAlex
+ * readings carry the day they were captured (governance/NOTE-2026-10-18-snapshot-2026-10-10-capture-date.md). */
+export const captureDate = (s: { captured_at?: unknown }): string | null =>
+  typeof s.captured_at === 'string' && /^\d{4}-\d{2}-\d{2}/.test(s.captured_at) ? s.captured_at.slice(0, 10) : null;
+
+/** Tool input: an entity ID, "Name (e_ID)" or a name. A name shared by several systems
+ * returns every candidate, so the reader chooses an ID instead of getting one at random. */
+export type SystemMatch<T> = { system: T } | { candidates: T[] } | null;
+export function resolveSystem<T extends { id: string; name: string }>(text: string, systems: T[]): SystemMatch<T> {
+  const value = text.trim();
+  const id = /^e_[0-9A-Z]+$/.test(value) ? value : value.match(/\((e_[0-9A-Z]+)\)\s*$/)?.[1];
+  if (id) { const hit = systems.find(s => s.id === id); return hit ? { system: hit } : null; }
+  const named = systems.filter(s => s.name.toLowerCase() === value.toLowerCase());
+  return named.length === 1 ? { system: named[0] } : named.length > 1 ? { candidates: named } : null;
+}
 
 // A difference is meaningful only for the same observation date and window.
 export function comparisonRows(left: ComparisonSystem, right: ComparisonSystem) {
@@ -139,6 +155,8 @@ export type EvidencePair = {
 };
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
+/** An https URL or a person-free repository reference gh:<repo_id>[/<path>@<revision>]. */
+const isSource = (u: string) => u.startsWith('https://') || GH_REF.test(u);
 const sentences = (s: string) => s.split(/(?<=[.!?])\s+(?=[A-Z])/).filter(Boolean).length;
 
 /** Evidence checks that need no archive: canonical IDs, confirmed identity, sourced roles, measured demand. */
@@ -150,13 +168,13 @@ export function checkEvidencePair(p: EvidencePair): EvidencePair {
   if (!(p.demand?.value >= 30) || !ISO.test(p.demand.measured) || !/^\d{4}-\d{2}$/.test(p.demand.month)) throw new Error(`${where}: demand below 30 searches or undated`);
   if (!['same_task', 'layers_of_one_task'].includes(p.relation) || !p.task) throw new Error(`${where}: shared task missing`);
   if (p.scenarios.length < 2) throw new Error(`${where}: two use cases required`);
-  if (!p.difference?.text || !p.difference.sources.length || p.difference.sources.some(u => !u.startsWith('https://'))) throw new Error(`${where}: sourced difference required`);
+  if (!p.difference?.text || !p.difference.sources.length || p.difference.sources.some(u => !isSource(u))) throw new Error(`${where}: sourced difference required`);
   for (const id of [a, b]) {
     const s = p.systems[id];
     if (s.identity !== 'confirmed') throw new Error(`${where}: ${s.name} (${id}) is an unconfirmed namesake`);
     if (!Number.isInteger(s.repo_id) || !s.repository.includes('/')) throw new Error(`${where}: ${id} lacks a repository ID`);
     if (!s.purpose || sentences(s.purpose) > 2) throw new Error(`${where}: purpose of ${id} must be one or two sentences`);
-    if (!s.source.startsWith('https://') || !ISO.test(s.checked)) throw new Error(`${where}: purpose of ${id} needs a source and check date`);
+    if (!isSource(s.source) || !ISO.test(s.checked)) throw new Error(`${where}: purpose of ${id} needs a source and check date`);
     assertNeutralText(s.purpose, `${where} purpose ${id}`);
   }
   for (const text of [p.task, ...p.scenarios, p.difference.text]) assertNeutralText(text, where);

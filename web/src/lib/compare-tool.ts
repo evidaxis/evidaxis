@@ -1,7 +1,7 @@
 // Readings for the /compare/ tool: every archived system at its own last snapshot.
 import { entityUniverse, publicEntity, type Entity } from './data';
 import { archivedName } from './archive';
-import type { ComparisonSystem } from './compare';
+import { captureDate, type ComparisonSystem } from './compare';
 
 export const TOOL_LABELS = ['Commits per week', 'Citing works', 'Direct dependents', 'Stars'];
 export const TOOL_SOURCES = ['GitHub', 'OpenAlex', 'deps.dev', 'GitHub'];
@@ -14,20 +14,21 @@ const safeName = (name: unknown, id: string) => {
 };
 
 // Names recorded as masked in a release stay masked there (archive-name-masks.json).
-export function toolSystem(e: Entity, date: string, snapshotId?: string): ComparisonSystem {
+// GitHub and OpenAlex readings carry the capture day; `snapshot` keeps the weekly label.
+export function toolSystem(e: Entity, date: string, snapshotId?: string, captured: string | null = date): ComparisonSystem {
   const gh = e.axes?.github_commit_velocity, oa = e.axes?.openalex_citation_momentum, dd = e.axes?.deps_direct_dependents_momentum;
   const num = (v: unknown) => typeof v === 'number' && Number.isFinite(v) ? v : null;
   return {
-    id: e.entity_id, name: safeName(snapshotId ? archivedName(snapshotId, { entity_id: e.entity_id, name: String(publicEntity(e).name) }) : publicEntity(e).name, e.entity_id),
+    id: e.entity_id, snapshot: date, name: safeName(snapshotId ? archivedName(snapshotId, { entity_id: e.entity_id, name: String(publicEntity(e).name) }) : publicEntity(e).name, e.entity_id),
     readings: [
-      { value: num(gh?.recent_weekly_commits), date, window: TOOL_WINDOWS[0] },
-      { value: oa && oa.status !== 'absent' && e.openalex_work_ids?.length ? num(oa.total_citations) : null, date, window: TOOL_WINDOWS[1] },
+      { value: num(gh?.recent_weekly_commits), date: captured, window: TOOL_WINDOWS[0] },
+      { value: oa && oa.status !== 'absent' && e.openalex_work_ids?.length ? num(oa.total_citations) : null, date: captured, window: TOOL_WINDOWS[1] },
       { value: dd && dd.status !== 'out_of_panel' ? num(dd.latest) : null, date: dd?.as_of_partition ?? null, window: TOOL_WINDOWS[2] },
-      { value: num(gh?.stars_not_scored), date, window: TOOL_WINDOWS[3] },
+      { value: num(gh?.stars_not_scored), date: captured, window: TOOL_WINDOWS[3] },
     ],
   };
 }
 
 export const toolSystems = (): ComparisonSystem[] => entityUniverse
-  .map(({ entity, snapshot }) => toolSystem(entity, snapshot.snapshot_date, snapshot.snapshot_id))
+  .map(({ entity, snapshot }) => toolSystem(entity, snapshot.snapshot_date, snapshot.snapshot_id, captureDate(snapshot)))
   .sort((a, b) => a.name.localeCompare(b.name, 'en') || a.id.localeCompare(b.id));

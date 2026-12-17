@@ -1,0 +1,130 @@
+---
+// Alternatives page (site plan §6.4, П14). Admission: governance/ALTERNATIVES-ADMISSION-2026-12-17.md.
+import Base from '../../../layouts/Base.astro';
+import { alternativesPages, type AlternativesPageModel, type Reading } from '../../../lib/alternatives-pages';
+import { fmt } from '../../../lib/compare';
+import { breadcrumb } from '../../../lib/jsonld';
+
+export function getStaticPaths() {
+  return alternativesPages.map(page => ({ params: { id: page.id }, props: { page } }));
+}
+const { page: p } = Astro.props as { page: AlternativesPageModel };
+const s = p.source, ev = p.evidence;
+const n = p.items.length;
+const title = `${s.name} alternatives: ${n} replacements by reason to switch | Evidaxis`;
+const description = `${n} replacements for ${s.name}, grouped by reason to switch, each with its way of use, licence, what carries over and weekly activity to the ${s.snapshot} snapshot. CSV included.`;
+const csvUrl = `${p.path}systems.csv`;
+const tiles: [string, string, Reading | null, string][] = [
+  ['commits', 'commits/wk', s.commits, 'averaged, trailing 12 weeks'],
+  ['stars', 'stars', s.stars, 'recorded, not scored'],
+  ['dependents', 'direct dependents', s.dependents, s.dependents ? `deps.dev partition ${s.dependents.date}` : 'no dated weekly reading'],
+];
+const graph = [
+  breadcrumb([{ name: `${s.name} card`, path: s.card }, { name: `${s.name} alternatives`, path: p.path }]),
+  { '@context': 'https://schema.org', '@type': 'Dataset', name: `${s.name} alternatives: systems, licences and weekly activity`, description,
+    url: `https://evidaxis.org${p.path}`, license: 'https://creativecommons.org/publicdomain/zero/1.0/', dateModified: s.snapshot,
+    creator: { '@type': 'Organization', name: 'Evidaxis', url: 'https://evidaxis.org/' },
+    distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `https://evidaxis.org${csvUrl}` } },
+];
+---
+<Base lab title={title} description={description} canonical={p.path} jsonLd={graph}>
+<article class="card-b wrap alt" data-alternatives={p.id}>
+  <nav class="crumb breadcrumb" aria-label="Breadcrumb"><a href="/coverage/">coverage</a> / <a href={s.card}>{s.name}</a> / <span>alternatives</span></nav>
+  <header class="card-b-hero">
+    <div class="card-b-eyebrow date">Dated alternatives</div>
+    <h1>{s.name} alternatives</h1>
+    <div class="card-b-identity identity"><a href={s.card}>{s.name} card</a> ({s.repoUrl ? <a href={s.repoUrl}>{s.repoLabel}</a> : s.repoLabel}) · {n} replacements in {p.groups.length} groups · snapshot <time datetime={s.snapshot}>{s.snapshot}</time></div>
+    <p class="answer card-b-answer" data-b-answer><span class="first-sentence">{p.answerLead}</span> {p.answerRest}</p>
+    <div class="card-b-tiles measurements">
+      {tiles.map(([key, label, r, note]) => <div class="card-b-tile measurement" data-tile={key}>
+        <span class="card-b-tile-label">{s.name}, {label}</span>
+        <strong>{r ? <data value={String(r.value)}>{fmt(r.value)}</data> : <span class="card-b-tile-empty">not shown</span>}</strong>
+        <span>{note}</span>
+        <small class="measurement-source">{r ? <><a href={r.source}>{key === 'dependents' ? 'deps.dev snapshot' : 'GitHub'}</a> · {key === 'dependents' ? 'partition ' : 'captured '}{r.date ? <time datetime={r.date}>{r.date}</time> : 'day not recorded'}</> : 'no dated reading'}</small>
+      </div>)}
+    </div>
+    <div class="card-b-actions actions">
+      <a class="card-b-primary" href={csvUrl} download data-fnd="fnd_download">Download systems (CSV)</a>
+      <a href={s.card}>{s.name} card</a>
+      <a href="/compare/" data-fnd="fnd_tool_run">Compare two systems</a>
+    </div>
+  </header>
+
+  <section class="card-b-section" id="replaced">
+    <h2>What is being replaced</h2>
+    <p class="answer">{ev.source.function}</p>
+    <p>{ev.source.boundary}</p>
+    <p class="provenance">Source: {p.origin.url ? <a href={p.origin.url}>{p.origin.label}</a> : p.origin.label} · licence {ev.source.licence.text} · checked <time datetime={ev.source.checked}>{ev.source.checked}</time></p>
+    <nav class="alt-toc" aria-label="Reasons to switch"><ol>{p.groups.map(g => <li><a href={`#${g.reason.key}`}>{g.reason.title}</a> <span class="alt-count">({g.items.length})</span></li>)}</ol></nav>
+  </section>
+
+  {p.groups.map(g => <section class="card-b-section alt-group" id={g.reason.key}>
+    <h2>{g.reason.title}</h2>
+    <p class="answer">{g.reason.text}</p>
+    <div class="alt-items">
+      {g.items.map(i => <div class="alt-item" data-replacement={i.id}>
+        <h3><a href={i.card}>{i.name}</a> <span class="alt-role">{i.claim.role}</span></h3>
+        <p><span class="alt-label">Replaces:</span> {i.claim.replaces}</p>
+        <p>{i.claim.purpose}</p>
+        <p><span class="alt-label">How it is used:</span> {i.claim.use}</p>
+        <p><span class="alt-label">What carries over:</span> {i.claim.portability}</p>
+        <dl class="alt-facts">
+          <div><dt>Licence</dt><dd><a href={i.claim.licence.source}>{i.claim.licence.text}</a></dd></div>
+          <div><dt>Commits/wk</dt><dd><data value={String(i.commits.value)}>{fmt(i.commits.value)}</data> <small><a href={i.commits.source}>GitHub</a>, captured {i.commits.date ? <time datetime={i.commits.date}>{i.commits.date}</time> : 'day not recorded'}</small></dd></div>
+          <div><dt>Stars</dt><dd><data value={String(i.stars.value)}>{fmt(i.stars.value)}</data> <small><a href={i.stars.source}>GitHub</a>, captured {i.stars.date ? <time datetime={i.stars.date}>{i.stars.date}</time> : 'day not recorded'}</small></dd></div>
+          <div><dt>Direct dependents</dt><dd>{i.dependents ? <><data value={String(i.dependents.value)}>{fmt(i.dependents.value)}</data> <small><a href={i.dependents.source}>deps.dev</a>, partition <time datetime={i.dependents.date!}>{i.dependents.date}</time></small></> : <span class="alt-none">no dated weekly reading</span>}</dd></div>
+        </dl>
+        <p class="provenance">Source: {i.origin.url ? <a href={i.origin.url}>{i.origin.label}</a> : i.origin.label} · checked <time datetime={i.claim.checked}>{i.claim.checked}</time> · <a href={i.card}>{i.name} card</a>{i.repoUrl && <> · <a href={i.repoUrl}>{i.repoLabel}</a></>}{i.compare && <> · <a href={i.compare}>{s.name} vs {i.name}</a></>}</p>
+      </div>)}
+    </div>
+  </section>)}
+
+  <section class="card-b-section" id="values">
+    <h2>Licences and weekly activity side by side</h2>
+    <div class="card-b-scroll">
+      <table class="alt-table">
+        <caption>Latest archived readings for {s.name} and each replacement, by weekly snapshot label. GitHub values carry the day the snapshot was captured, dependents their deps.dev partition. Commits are a 12-week average; stars are recorded, not scored; missing readings are not zero.</caption>
+        <thead><tr><th scope="col">System</th><th scope="col">Reason to switch</th><th scope="col">Licence</th><th scope="col">Commits/wk</th><th scope="col">Stars</th><th scope="col">Direct dependents</th><th scope="col">Snapshot</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href={s.card}>{s.name}</a></th><td class="alt-text"><span>source</span></td><td class="alt-text"><span>{ev.source.licence.text}</span></td><td><data value={String(s.commits.value)}>{fmt(s.commits.value)}</data></td><td><data value={String(s.stars.value)}>{fmt(s.stars.value)}</data></td><td>{s.dependents ? <data value={String(s.dependents.value)}>{fmt(s.dependents.value)}</data> : 'no dated reading'}</td><td><time datetime={s.snapshot}>{s.snapshot}</time></td></tr>
+          {p.groups.flatMap(g => g.items.map(i => <tr><th scope="row"><a href={i.card}>{i.name}</a></th><td class="alt-text"><span>{g.reason.title}</span></td><td class="alt-text"><span>{i.claim.licence.spdx ?? i.claim.licence.text}</span></td><td><data value={String(i.commits.value)}>{fmt(i.commits.value)}</data></td><td><data value={String(i.stars.value)}>{fmt(i.stars.value)}</data></td><td>{i.dependents ? <data value={String(i.dependents.value)}>{fmt(i.dependents.value)}</data> : 'no dated reading'}</td><td><time datetime={i.snapshot}>{i.snapshot}</time></td></tr>))}
+        </tbody>
+      </table>
+    </div>
+    <p class="provenance"><span>Evidaxis snapshot <time datetime={s.snapshot}>{s.snapshot}</time>, captured {s.captured ? <time datetime={s.captured}>{s.captured}</time> : 'day not recorded'}</span> · <span><a href="/methodology/current/">methodology</a></span> · <span><a href={csvUrl} download data-fnd="fnd_download">systems.csv</a></span> · <span>data CC0-1.0</span></p>
+  </section>
+
+  {p.rejected.length > 0 && <section class="card-b-section" id="not-listed">
+    <h2>Checked and not listed</h2>
+    <p>A system that only works with {s.name}, or that does a different job, is not a replacement.</p>
+    <ul class="alt-list">{p.rejected.map(r => <li><a href={`/e/${r.id}/`}>{r.name}</a>: {r.note}</li>)}</ul>
+  </section>}
+</article>
+</Base>
+
+<style is:global>
+  .alt .alt-toc ol { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 4px; }
+  .alt .alt-count { color: #59666b; font-size: 13px; }
+  .alt .alt-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px 40px; }
+  .alt .alt-item { min-width: 0; }
+  .alt .alt-item h3 { margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .alt .alt-role { font-size: 14px; color: #59666b; font-weight: 400; }
+  .alt .alt-item p { margin: 6px 0; max-width: 790px; overflow-wrap: anywhere; }
+  .alt .alt-label { color: #59666b; }
+  .alt .alt-facts { margin: 10px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 16px; max-width: 640px; }
+  .alt .alt-facts div { min-width: 0; }
+  .alt .alt-facts dt { font-size: 13px; color: #59666b; }
+  .alt .alt-facts dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .alt .alt-facts dd data { font: 400 18px/1.3 var(--font-mono); color: #20272a; }
+  .alt .alt-facts small { color: #59666b; font-size: 12px; }
+  .alt .alt-none { color: #59666b; font-size: 14px; }
+  .alt .alt-list { padding-left: 1.2em; max-width: 790px; }
+  .alt .alt-table { min-width: 720px; }
+  .alt .alt-table td { white-space: nowrap; }
+  .alt .alt-table td.alt-text { white-space: normal; min-width: 150px; }
+  .alt .alt-table td.alt-text span { font-family: var(--font-body); font-size: 14px; }
+  .alt .alt-table th[scope="row"] { min-width: 140px; }
+  @media (max-width: 768px) {
+    .alt .alt-facts dd data { font-size: 16px; }
+  }
+</style>

@@ -1,13 +1,19 @@
 // Static comparison pairs: archive readings for the pairs admitted in comparison-evidence.json.
 import evidence from '../data/comparison-evidence.json';
-import { snapshots, archiveEntityById } from './archive';
+import { snapshots, latest, archiveEntityById } from './archive';
+import type { Snapshot } from './data';
 import { ownerTypes, publicEntity, publicRepoApi, publicRepoLabel, publicRepoUrl, type Entity } from './data';
+import { publicSource } from './public-source';
 import {
-  FAMILIES, FAMILY_META, admitPair, alignFamily, assertNeutralText, checkEvidencePair, commonWindow, familyChart, fmt,
+  FAMILIES, FAMILY_META, admitPair, captureDate, alignFamily, assertNeutralText, checkEvidencePair, commonWindow, familyChart, fmt,
   pairCsv, pairPath, type EvidencePair, type Family, type Observation, type Point,
 } from './compare';
 
-function observe(e: Entity, date: string): Observation[] {
+// `date` is the weekly snapshot label. GitHub and OpenAlex readings carry the day the snapshot
+// was captured as their source date (governance/NOTE-2026-10-18-snapshot-2026-10-10-capture-date.md);
+// dependents carry their deps.dev partition. A reading without its own date stays out.
+function observe(e: Entity, snap: Snapshot): Observation[] {
+  const date = snap.snapshot_date, captured = captureDate(snap);
   const gh = e.axes?.github_commit_velocity, oa = e.axes?.openalex_citation_momentum, dd = e.axes?.deps_direct_dependents_momentum;
   const api = publicRepoApi(e);
   const obs = (family: Family, value: number | null | undefined, sourceDate: string | null, source: string): Observation => ({
@@ -16,51 +22,57 @@ function observe(e: Entity, date: string): Observation[] {
   });
   const linked = oa && oa.status !== 'absent' && e.openalex_work_ids?.length;
   return [
-    obs('commits', gh?.recent_weekly_commits, date, `${api}/stats/commit_activity`),
-    obs('citations', linked ? oa.total_citations : null, date, linked ? `https://api.openalex.org/works?filter=openalex:${e.openalex_work_ids.join('|')}` : ''),
-    // A dependents value without its partition date is undated and stays out of the comparison.
+    obs('commits', gh?.recent_weekly_commits, captured, `${api}/stats/commit_activity`),
+    obs('citations', linked ? oa.total_citations : null, captured, linked ? `https://api.openalex.org/works?filter=openalex:${e.openalex_work_ids.join('|')}` : ''),
     obs('dependents', dd && dd.status !== 'out_of_panel' ? dd.latest : null, dd?.as_of_partition ?? null, `https://evidaxis.org/snapshots/${date}/snapshot.json`),
-    obs('stars', gh?.stars_not_scored, date, api),
+    obs('stars', gh?.stars_not_scored, captured, api),
   ];
 }
 
-function history(id: string) {
-  const rows = snapshots.flatMap(s => s.entities.filter(e => e.entity_id === id).map(e => ({ date: s.snapshot_date, e })));
-  return { dates: rows.map(r => r.date), observations: rows.flatMap(r => observe(r.e, r.date)) };
+export type History = { dates: string[]; observations: Observation[] };
+/** Weekly readings of one system up to the selected latest snapshot, as buildEntityUniverse reads them. */
+export function pairHistory(id: string, snaps: Snapshot[] = snapshots, latestDate: string = latest.snapshot_date): History {
+  const rows = snaps.filter(s => s.snapshot_date <= latestDate)
+    .flatMap(s => s.entities.filter(e => e.entity_id === id).map(e => ({ snap: s, e })));
+  return { dates: rows.map(r => r.snap.snapshot_date), observations: rows.flatMap(r => observe(r.e, r.snap)) };
 }
 
 const familyText = (f: Family, p: Point, a: string, b: string) => {
   const diff = `${a} minus ${b} is ${fmt(p.difference)}`;
   switch (f) {
-    case 'commits': return `On ${p.date}, GitHub recorded ${fmt(p.left)} commits per week for ${a} and ${fmt(p.right)} for ${b}, both averaged over the same trailing 12 weeks.`;
-    case 'citations': return `OpenAlex indexed ${fmt(p.left)} citing works for ${a} and ${fmt(p.right)} for ${b} as of ${p.date}; ${diff}.`;
+    case 'commits': return `In the snapshot captured on ${p.sourceDate}, GitHub recorded ${fmt(p.left)} commits per week for ${a} and ${fmt(p.right)} for ${b}, both averaged over the same trailing 12 weeks.`;
+    case 'citations': return `OpenAlex indexed ${fmt(p.left)} citing works for ${a} and ${fmt(p.right)} for ${b} as of ${p.sourceDate}; ${diff}.`;
     case 'dependents': return `deps.dev counted ${fmt(p.left)} direct dependents of ${a} and ${fmt(p.right)} of ${b} in the weekly partition of ${p.sourceDate}; ${diff}.`;
-    case 'stars': return `GitHub counted ${fmt(p.left)} stars for ${a} and ${fmt(p.right)} for ${b} on ${p.date}.`;
+    case 'stars': return `GitHub counted ${fmt(p.left)} stars for ${a} and ${fmt(p.right)} for ${b} on ${p.sourceDate}.`;
   }
 };
 
-function build(p: EvidencePair) {
+/** A pair the weekly data no longer supports: no page, no sitemap entry, no links. */
+export type ExcludedPair = { excluded: true; ids: string[]; query: string; reasons: string[] };
+
+/** Authoring errors in the evidence throw; weekly data only excludes the pair. */
+export function buildPair(p: EvidencePair, historyOf: (id: string) => History = id => pairHistory(id)) {
   checkEvidencePair(p);
   const ids = p.ids as [string, string];
+  const exclude = (reasons: string[]): ExcludedPair => ({ excluded: true, ids, query: p.query, reasons });
+  const problems: string[] = [];
   const records = ids.map(id => {
     const record = archiveEntityById.get(id);
-    if (!record) throw new Error(`Comparison ${p.query}: ${id} is not in the archive`);
+    if (!record) { problems.push(`${id} is not in the archive`); return null; }
     const e = record.entity, claim = p.systems[id];
-    const registered = ownerTypes.repos[e.github_repo];
-    if (e.github_repo !== claim.repository || registered?.repo_id !== claim.repo_id) {
-      throw new Error(`Comparison ${p.query}: ${id} does not resolve to repository ID ${claim.repo_id}`);
-    }
+    if (ownerTypes.repos[e.github_repo]?.repo_id !== claim.repo_id) { problems.push(`${id} does not resolve to repository ID ${claim.repo_id}`); return null; }
     const name = String(publicEntity(e).name ?? '');
-    if (name.toLowerCase() !== claim.name.toLowerCase()) throw new Error(`Comparison ${p.query}: ${id} is named ${name}, not ${claim.name}`);
-    return { id, name, entity: e, claim, repoLabel: publicRepoLabel(e), repoUrl: publicRepoUrl(e), ...history(id) };
+    if (name.toLowerCase() !== claim.name.toLowerCase()) { problems.push(`${id} is named ${name}, not ${claim.name}`); return null; }
+    return { id, name, entity: e, claim, repoLabel: publicRepoLabel(e), repoUrl: publicRepoUrl(e), ...historyOf(id) };
   });
-  const [left, right] = records;
+  if (problems.length) return exclude(problems);
+  const [left, right] = records as NonNullable<typeof records[number]>[];
   const names = [left.name, right.name] as [string, string];
   const window = commonWindow(left.dates, right.dates);
   const all = Object.fromEntries(FAMILIES.map(f => [f, alignFamily(
     left.observations.filter(o => o.family === f), right.observations.filter(o => o.family === f), window)])) as Record<Family, Point[]>;
   const admission = admitPair(window, all);
-  if (!admission.admitted) throw new Error(`Comparison ${p.query} fails admission: ${admission.reasons.join('; ')}`);
+  if (!admission.admitted) return exclude(admission.reasons);
   const families = Object.fromEntries(admission.families.map(f => [f, all[f]])) as Partial<Record<Family, Point[]>>;
   const absent = FAMILIES.filter(f => !admission.families.includes(f)).map(f => {
     const has = (r: typeof left) => r.observations.some(o => o.family === f && o.value !== null && o.sourceDate && window.includes(o.date));
@@ -68,21 +80,28 @@ function build(p: EvidencePair) {
     const why = f === 'citations' ? 'no OpenAlex work is linked to' : f === 'dependents' ? 'no dated weekly dependents reading for' : 'no reading for';
     return { family: f, text: `${FAMILY_META[f].label} are not compared: ${why} ${missing.length ? missing.join(' or ') : 'both systems on the same dates'}.` };
   });
-  const latest = admission.families.map(f => ({ family: f, point: families[f]!.at(-1)! }));
-  const sentences = latest.map(({ family, point }) => familyText(family, point, names[0], names[1]));
-  const windowText = `Each measure is read on the same ${window.length} weekly snapshots, ${window[0]} to ${window.at(-1)}, for both systems.`;
+  const latestPoints = admission.families.map(f => ({ family: f, point: families[f]!.at(-1)! }));
+  const sentences = latestPoints.map(({ family, point }) => familyText(family, point, names[0], names[1]));
+  const windowText = `Each measure is read on the same ${window.length} weekly snapshots, labelled ${window[0]} to ${window.at(-1)}, for both systems.`;
   const answer = [...sentences, ...absent.map(a => a.text), windowText].join(' ');
   assertNeutralText(answer, `answer ${p.query}`);
   const charts = admission.families.map(f => ({ family: f, svg: familyChart(f, families[f]!, window, names), points: families[f]! }));
+  // Each system's description source goes through the current public projection.
+  const roles = [left, right].map(r => ({ ...r, source: publicSource(r.claim.source, ownerTypes) }));
   return {
-    ids, path: pairPath(ids[0], ids[1]), query: p.query, evidence: p, names, left, right, window, families, admission,
-    absent, latest, answer, answerLead: sentences[0], answerRest: [...sentences.slice(1), ...absent.map(a => a.text), windowText].join(' '),
-    charts, csv: pairCsv(ids, names, families),
+    ids, path: pairPath(ids[0], ids[1]), query: p.query, evidence: p, names, left, right, roles, window, families, admission,
+    absent, latest: latestPoints, answer, answerLead: sentences[0], answerRest: [...sentences.slice(1), ...absent.map(a => a.text), windowText].join(' '),
+    charts, csv: pairCsv(ids, names, families), differenceSources: p.difference.sources.map(u => publicSource(u, ownerTypes)),
   };
 }
 
-export const comparisonPairs = (evidence.pairs as EvidencePair[]).map(build);
-export type ComparisonPair = typeof comparisonPairs[number];
+type Built = ReturnType<typeof buildPair>;
+export type ComparisonPair = Exclude<Built, ExcludedPair>;
+const built = (evidence.pairs as EvidencePair[]).map(p => buildPair(p));
+const isExcluded = (b: Built): b is ExcludedPair => 'excluded' in b;
+export const comparisonPairs: ComparisonPair[] = built.filter((b): b is ComparisonPair => !isExcluded(b));
+/** Evidence pairs that the current archive does not support, with the reasons. */
+export const excludedPairs: ExcludedPair[] = built.filter(isExcluded);
 
 // Removing the names and shared wording must still leave each answer distinct.
 const stripped = comparisonPairs.map(c => c.names.reduce((s, n) => s.split(n).join('#'), c.answer).replace(/[A-Za-z#.,;:()]+/g, ' ').replace(/\s+/g, ' ').trim());

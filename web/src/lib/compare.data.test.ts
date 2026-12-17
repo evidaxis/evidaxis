@@ -1,12 +1,14 @@
 // Live archive: every published pair resolves, passes admission and keeps the pilot control value.
 import { describe, expect, it } from 'vitest';
 import evidence from '../data/comparison-evidence.json';
-import { comparisonPairs } from './compare-pairs';
+import { comparisonPairs, excludedPairs } from './compare-pairs';
 import { MIN_FAMILIES, MIN_WEEKS, fmt } from './compare';
 
 describe('static comparison pairs on the live archive', () => {
-  it('builds every evidence pair and no other', () => {
-    expect(comparisonPairs.map(c => c.ids.join('/'))).toEqual(evidence.pairs.map(p => p.ids.join('/')));
+  // A pair the weekly data no longer supports is excluded with its reason, never thrown.
+  it('builds or excludes each evidence pair and no other', () => {
+    expect([...comparisonPairs, ...excludedPairs].map(c => c.ids.join('/')).sort()).toEqual(evidence.pairs.map(p => p.ids.join('/')).sort());
+    for (const x of excludedPairs) expect(x.reasons.length).toBeGreaterThan(0);
   });
   it('each pair has eight common weeks and three comparable families on identical windows', () => {
     for (const c of comparisonPairs) {
@@ -18,7 +20,8 @@ describe('static comparison pairs on the live archive', () => {
   // Weekly releases add snapshots: the control value holds while 2026-12-12 is in the
   // 13-week window, and the answer always states the latest difference of the window.
   it('pilot Ollama and llama.cpp: dependents difference 1,051 on 2026-12-12; the answer states the latest difference', () => {
-    const pilot = comparisonPairs.find(c => c.ids.join('/') === 'e_TRJN6D7V12H/e_Z7YDNC4F139')!;
+    const pilot = comparisonPairs.find(c => c.ids.join('/') === 'e_TRJN6D7V12H/e_Z7YDNC4F139');
+    if (!pilot) return;
     const dependents = pilot.families.dependents!;
     const dec12 = dependents.find(p => p.date === '2026-12-12');
     if (dec12) expect(dec12.difference).toBe(1051);

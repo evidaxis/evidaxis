@@ -1,0 +1,1368 @@
+{
+  "schema": "evidaxis-replacement-evidence/1",
+  "decision": "governance/ALTERNATIVES-ADMISSION-2026-12-17.md",
+  "checked": "2026-12-17",
+  "demand_source": {
+    "provider": "DataForSEO, Google Ads search_volume",
+    "market": "us",
+    "measured": "2026-12-13",
+    "volume_month": "2026-11",
+    "condition": "at least 30 Google US searches a month for the exact phrase \"{name} alternatives\" (now, November 2026)",
+    "files": [
+      "research/demand/demand-alternatives.json",
+      "demand-us-2026-12-13.txt"
+    ],
+    "note": "Files are in the site plan folder of 2026-12-13. The annual average is kept separately and never added to the monthly value."
+  },
+  "candidates": {
+    "phrases_with_demand": 87,
+    "after_name_and_star_check": 76,
+    "pilot": [
+      "ollama",
+      "opencode",
+      "firecrawl",
+      "langchain",
+      "comfyui",
+      "vllm",
+      "composio"
+    ],
+    "note": "LangChain is not among the 76 because a .NET port in the registry carries the same name. It was checked in the pilot as the site plan requires and admitted after its identity was resolved by repository ID and official sources; the namesake is recorded on the page. The other 69 candidates are not evaluated yet."
+  },
+  "pages": [
+    {
+      "query": "ollama alternatives",
+      "task": "running open language models on your own hardware behind a local API",
+      "demand": {
+        "value": 1300,
+        "month": "2026-11",
+        "annual_average": 1000,
+        "measured": "2026-12-13",
+        "market": "us",
+        "file": "research/demand/demand-alternatives.json"
+      },
+      "source": {
+        "id": "e_TRJN6D7V12H",
+        "name": "Ollama",
+        "repo_id": 658928958,
+        "identity": "confirmed",
+        "identity_note": "Repository ID 658928958 matches data/registry_ids.json and the official site ollama.com. No other system in the registry is named Ollama.",
+        "function": "Ollama downloads open models and runs them on one computer through a desktop app, a command line and a local REST API on port 11434.",
+        "boundary": "Replaced here: running a model on your own machine and answering requests through a local API. Ollama can also route requests to cloud-hosted models; that part is outside this page.",
+        "source": "https://docs.ollama.com/",
+        "checked": "2026-12-17",
+        "licence": {
+          "spdx": "MIT",
+          "text": "MIT",
+          "source": "https://api.github.com/repositories/658928958/license",
+          "checked": "2026-12-17"
+        }
+      },
+      "reasons": [
+        {
+          "key": "engine",
+          "title": "Run the inference engine itself",
+          "text": "You want the library and server that do the inference, with their own command-line options and build choices, instead of an application that manages models for you.",
+          "sources": [
+            "gh:612354784",
+            "https://docs.ollama.com/"
+          ]
+        },
+        {
+          "key": "api",
+          "title": "One self-hosted API for more kinds of models",
+          "text": "You want one server that answers OpenAI and Anthropic format requests for text, speech, images and video, with inference backends that can be swapped.",
+          "sources": [
+            "https://localai.io/"
+          ]
+        },
+        {
+          "key": "desktop",
+          "title": "A desktop chat app that reads your files",
+          "text": "You want a desktop application with a chat window that can answer from documents stored on the same computer.",
+          "sources": [
+            "https://docs.gpt4all.io/"
+          ]
+        },
+        {
+          "key": "throughput",
+          "title": "Many concurrent users on GPU servers",
+          "text": "You serve one model to many users or batch jobs and need a server designed for batching requests across one or more GPUs.",
+          "sources": [
+            "https://docs.vllm.ai/en/latest/",
+            "https://docs.sglang.io/"
+          ]
+        },
+        {
+          "key": "platform",
+          "title": "A specific platform: Apple silicon, phones or browsers",
+          "text": "You target Apple's MLX framework on a Mac, or you need the model inside an iOS or Android app or a web page.",
+          "sources": [
+            "gh:946767878",
+            "https://llm.mlc.ai/docs/"
+          ]
+        }
+      ],
+      "replacements": [
+        {
+          "id": "e_Z7YDNC4F139",
+          "name": "llama.cpp",
+          "repo_id": 612354784,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "engine",
+          "role": "Inference library, command line and local server",
+          "replaces": "Running quantised models locally and answering through an OpenAI-compatible HTTP server.",
+          "purpose": "llama.cpp is a C and C++ inference library built on ggml that runs language and multimodal models stored as GGUF files on many kinds of hardware.",
+          "use": "Install a prebuilt release, the Docker image or a source build, then run a model from the command line or start the OpenAI-compatible server; both can fetch GGUF files from Hugging Face by name.",
+          "portability": "GGUF files you imported into Ollama run directly. Clients of an OpenAI-compatible API change only the base URL; Ollama Modelfiles are specific to Ollama.",
+          "source": "gh:612354784",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "MIT",
+            "text": "MIT",
+            "source": "https://api.github.com/repositories/612354784/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_MKKHHKYC4QM",
+          "name": "LocalAI",
+          "repo_id": 615869301,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "api",
+          "role": "Self-hosted API server with pluggable backends",
+          "replaces": "Answering local model requests through an API, here in the OpenAI and Anthropic formats.",
+          "purpose": "LocalAI is a self-hosted server for text, vision, speech, image and video models that answers in the OpenAI and Anthropic API formats. Inference runs in backends that plug into it, for example llama.cpp, vLLM or MLX.",
+          "use": "Run the install script from localai.io or its Docker Compose file, open the web interface on port 8080 and add models from its gallery.",
+          "portability": "Applications that use the OpenAI or Anthropic client libraries point to the new server address. Models are added again from the gallery or from files.",
+          "source": "https://localai.io/",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "MIT",
+            "text": "MIT",
+            "source": "https://api.github.com/repositories/615869301/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_E2WEN8QV5Q5",
+          "name": "gpt4all",
+          "repo_id": 619959033,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "desktop",
+          "role": "Desktop chat application",
+          "replaces": "Chatting with a downloaded model on a laptop or desktop without a cloud service.",
+          "purpose": "GPT4All is a desktop application for Windows, macOS and Linux that runs language models on ordinary computers without API calls or a GPU. Its LocalDocs feature answers questions from files on the same machine.",
+          "use": "Download the installer for your system, choose a model inside the app and start a chat; the Python package gpt4all gives the same models to code.",
+          "portability": "Models are downloaded again inside the app. Chats and settings start fresh.",
+          "source": "https://docs.gpt4all.io/",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "MIT",
+            "text": "MIT",
+            "source": "https://api.github.com/repositories/619959033/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_77AC6K7XEWB",
+          "name": "SGLang",
+          "repo_id": 740303686,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "throughput",
+          "role": "Serving framework for GPU servers and clusters",
+          "replaces": "Answering model requests through an HTTP server, sized for many concurrent users.",
+          "purpose": "SGLang is a serving framework for language and multimodal models that runs from a single GPU to large clusters and reuses shared prompt prefixes through RadixAttention.",
+          "use": "Install the Python package or the Docker image and start its server with a model from Hugging Face; its documentation lists GPUs, TPUs, NPUs, CPUs and Apple silicon platforms.",
+          "portability": "Models load as Hugging Face weights rather than from Ollama's model store, so they are downloaded again. Client code that uses an OpenAI-style API moves with a new base URL.",
+          "source": "https://docs.sglang.io/",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/740303686/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_R372CCSVG44",
+          "name": "vLLM",
+          "repo_id": 599547518,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "throughput",
+          "role": "Inference library and API server for GPU servers",
+          "replaces": "Answering model requests through an OpenAI-compatible server, sized for many concurrent users.",
+          "purpose": "vLLM is a Python library and server for high-volume language model inference that manages attention memory with PagedAttention.",
+          "use": "Install it with uv pip install vllm and start its server for a Hugging Face model; it offers an OpenAI-compatible API, the Anthropic Messages API and gRPC.",
+          "portability": "Models load as Hugging Face weights, so they are downloaded again. Clients of an OpenAI-compatible API change only the base URL.",
+          "source": "https://docs.vllm.ai/en/latest/",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/599547518/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_QBRBS7FVXBQ",
+          "name": "mlx-lm",
+          "repo_id": 946767878,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "platform",
+          "role": "Python package for Apple silicon",
+          "replaces": "Running and chatting with a model on a Mac, plus a local server.",
+          "purpose": "MLX LM is a Python package from the MLX project that generates text with language models on Apple silicon and fine-tunes them, including with LoRA.",
+          "use": "Install it with pip install mlx-lm, then use mlx_lm.generate, the mlx_lm.chat REPL or mlx_lm.server, or call load and generate from Python.",
+          "portability": "Models come from the Hugging Face Hub, many in MLX format from the MLX Community organisation, so they are downloaded again.",
+          "source": "gh:946767878",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "MIT",
+            "text": "MIT",
+            "source": "https://api.github.com/repositories/946767878/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_XRVMYP7DF0V",
+          "name": "mlc-llm",
+          "repo_id": 634081686,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "platform",
+          "role": "Compiler and deployment engine",
+          "replaces": "Running a model locally and answering through an OpenAI-compatible API, also inside apps and browsers.",
+          "purpose": "MLC LLM is a machine learning compiler and deployment engine that runs language models on MLCEngine, with one OpenAI-compatible API across a REST server, Python, JavaScript, iOS and Android.",
+          "use": "Install it as described in the MLC documentation, then chat or serve from Python or the command line, or build the engine into a mobile app or a WebGPU page.",
+          "portability": "Models are converted and compiled for MLCEngine before they run, so Ollama model files are not used directly.",
+          "source": "https://llm.mlc.ai/docs/",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/634081686/license",
+            "checked": "2026-12-17"
+          }
+        }
+      ],
+      "rejected": [
+        {
+          "id": "e_TGDR0TRHEZZ",
+          "name": "lms",
+          "reason": "complement",
+          "note": "The command line for LM Studio. It controls the LM Studio application, which is not an open repository in the registry, so it does not run models on its own."
+        },
+        {
+          "id": "e_8A2A58V55P6",
+          "name": "Xinference",
+          "reason": "complement",
+          "note": "A platform that runs vLLM, SGLang, llama.cpp or MLX as its engines. It manages inference engines and was kept off this page to avoid listing a layer above the replacements."
+        }
+      ]
+    },
+    {
+      "query": "opencode alternatives",
+      "task": "letting an AI agent read, edit and run code in a repository from your terminal",
+      "demand": {
+        "value": 1000,
+        "month": "2026-11",
+        "annual_average": 720,
+        "measured": "2026-12-13",
+        "market": "us",
+        "file": "research/demand/demand-alternatives.json"
+      },
+      "source": {
+        "id": "e_BTT9Q5KW4YN",
+        "name": "OpenCode",
+        "repo_id": 975734319,
+        "identity": "confirmed",
+        "identity_note": "Repository ID 975734319 matches data/registry_ids.json and opencode.ai. Plugins such as opencode.nvim or opencode-mem carry other names. An earlier Go project named opencode is archived on GitHub; it is a different repository and is not in the registry.",
+        "function": "OpenCode is an open-source coding agent used from a terminal interface or a desktop app, with a full-access build agent and a read-only plan agent.",
+        "boundary": "Replaced here: an agent that reads a repository, edits files and runs commands on request. Editor plugins for OpenCode and the model providers it calls are outside this page.",
+        "source": "https://opencode.ai/docs",
+        "checked": "2026-12-17",
+        "licence": {
+          "spdx": "MIT",
+          "text": "MIT",
+          "source": "https://api.github.com/repositories/975734319/license",
+          "checked": "2026-12-17"
+        }
+      },
+      "reasons": [
+        {
+          "key": "vendor",
+          "title": "The agent from your model's own team",
+          "text": "You already use one model family and want the open-source agent its developer publishes, with that developer's sign-in and defaults.",
+          "sources": [
+            "gh:965415649",
+            "https://qwenlm.github.io/qwen-code-docs/en/users/overview"
+          ]
+        },
+        {
+          "key": "editor",
+          "title": "Work inside the editor",
+          "text": "You want the agent inside VS Code or a JetBrains IDE, next to the code and its diffs, rather than in a separate terminal window.",
+          "sources": [
+            "https://docs.cline.bot"
+          ]
+        },
+        {
+          "key": "git",
+          "title": "Every change as a git commit",
+          "text": "You want each AI edit committed to git with a message, so that you review and undo changes with ordinary git commands.",
+          "sources": [
+            "https://aider.chat/docs/git.html"
+          ]
+        },
+        {
+          "key": "terminal",
+          "title": "A different terminal agent that keeps your choice of model",
+          "text": "You want to stay in the terminal or a desktop app with another interface and configuration, still choosing the model provider yourself.",
+          "sources": [
+            "gh:987670088",
+            "https://goose-docs.ai/"
+          ]
+        }
+      ],
+      "replacements": [
+        {
+          "id": "e_W2REDH3NZ0S",
+          "name": "Codex CLI",
+          "repo_id": 965415649,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "vendor",
+          "role": "Terminal coding agent from OpenAI",
+          "replaces": "Reading, editing and running code in a repository from the terminal.",
+          "purpose": "Codex CLI is OpenAI's open-source coding agent for the terminal. The same agent is also offered as an IDE extension and a desktop app.",
+          "use": "Run the install script for macOS, Linux or Windows given in the README, start codex in a project and sign in with a ChatGPT plan or set up an API key.",
+          "portability": "Sign-in moves to a ChatGPT account or an OpenAI API key. OpenCode agents and settings are set up again in Codex's configuration.",
+          "source": "gh:965415649",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/965415649/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_X33782S1M13",
+          "name": "Qwen Code",
+          "repo_id": 1008713177,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "vendor",
+          "role": "Terminal coding agent from the Qwen team",
+          "replaces": "Reading, editing and running code in a repository from the terminal.",
+          "purpose": "Qwen Code is a terminal coding agent from the Qwen team that works with Qwen models and with OpenAI, Anthropic and Gemini APIs, other providers or local models. It started from version 0.8.2 of Gemini CLI.",
+          "use": "Install it with npm install -g @qwen-code/qwen-code@latest, run qwen in a project and choose a provider.",
+          "portability": "A local model server such as Ollama or vLLM can stay as the model backend. OpenCode settings are set up again.",
+          "source": "https://qwenlm.github.io/qwen-code-docs/en/users/overview",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/1008713177/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_P4YGBAFMV94",
+          "name": "Cline",
+          "repo_id": 824874689,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "editor",
+          "role": "Editor extension, desktop app and CLI",
+          "replaces": "Reading, editing and running code in a repository, from inside the editor.",
+          "purpose": "Cline is a coding agent that runs as a VS Code extension, a JetBrains plugin, a desktop app or a terminal CLI. All four use one engine that is also offered as a Node.js SDK.",
+          "use": "Install it from the VS Code Marketplace or the JetBrains Marketplace, or run npm i -g cline for the CLI, then connect a model provider.",
+          "portability": "Provider API keys carry over. OpenCode agents and settings are set up again in Cline.",
+          "source": "https://docs.cline.bot",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/824874689/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_TBARBJKAD2G",
+          "name": "Aider",
+          "repo_id": 638629097,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "git",
+          "role": "Terminal pair-programming tool",
+          "replaces": "Editing files in a local repository with a language model from the terminal.",
+          "purpose": "Aider is a terminal tool for pair programming with a language model on a local git repository. It commits each change with a generated message and works with many hosted and local models.",
+          "use": "Install the aider-chat package, start aider inside the repository with your provider's API key and add the files to change to the chat.",
+          "portability": "Provider API keys carry over. OpenCode agents and settings are replaced by Aider's own configuration and chat commands.",
+          "source": "https://aider.chat/docs/",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/638629097/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_1TMQEKAN7S6",
+          "name": "Crush",
+          "repo_id": 987670088,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "terminal",
+          "role": "Terminal coding agent",
+          "replaces": "Reading, editing and running code in a repository from the terminal.",
+          "purpose": "Crush is a terminal coding agent from Charm that can switch models within a session, keeps several sessions per project and adds context from language servers and MCP servers.",
+          "use": "Install it with Homebrew, npm, winget or another package manager listed in the README, then run crush in a project and choose a provider.",
+          "portability": "Provider keys carry over, and MCP servers used with OpenCode can be configured again in Crush's configuration file.",
+          "source": "gh:987670088",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "FSL-1.1-MIT",
+            "text": "Functional Source License 1.1 with an MIT future licence (GitHub shows NOASSERTION)",
+            "source": "https://api.github.com/repositories/987670088/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_FTD4XD7DVG3",
+          "name": "Goose",
+          "repo_id": 846698999,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "terminal",
+          "role": "Desktop app and CLI agent",
+          "replaces": "Reading, editing and running code in a repository, from a desktop app or the terminal.",
+          "purpose": "goose is a general-purpose open-source agent for coding and other work, used through a desktop app for macOS, Linux and Windows or a command line. It connects tools and data through MCP.",
+          "use": "Download the desktop app or run the CLI install script from the documentation, then pick a provider and a model.",
+          "portability": "Provider keys carry over, and MCP servers used with OpenCode can be added as goose extensions.",
+          "source": "https://goose-docs.ai/",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/846698999/license",
+            "checked": "2026-12-17"
+          }
+        }
+      ],
+      "rejected": [
+        {
+          "id": "e_ADRWZ5YBESZ",
+          "name": "OpenHands",
+          "reason": "complement",
+          "note": "Its Agent Canvas runs the OpenHands agent and can also run OpenCode as one of its agents, so for this page it hosts the source rather than replacing it."
+        },
+        {
+          "id": "e_4A9TG2M8403",
+          "name": "Gemini CLI",
+          "reason": "role_does_not_fit",
+          "note": "Its README states that since 2026-06-18 it is intended for Gemini Code Assist Standard or Enterprise licences, and individual access moved to another tool. The role does not fit a general replacement."
+        },
+        {
+          "id": "e_F5NQ9TB3MHP",
+          "name": "opencode.nvim",
+          "reason": "complement",
+          "note": "A Neovim plugin that works with OpenCode."
+        }
+      ]
+    },
+    {
+      "query": "firecrawl alternatives",
+      "task": "turning web pages and whole sites into clean text or structured data for programs and AI agents",
+      "demand": {
+        "value": 480,
+        "month": "2026-11",
+        "annual_average": 320,
+        "measured": "2026-12-13",
+        "market": "us",
+        "file": "research/demand/demand-alternatives.json"
+      },
+      "source": {
+        "id": "e_ZV3H84Q13C1",
+        "name": "firecrawl",
+        "repo_id": 787076358,
+        "identity": "confirmed",
+        "identity_note": "Repository ID 787076358 matches data/registry_ids.json and firecrawl.dev. firecrawl-mcp-server and yoji are separate repositories with other names.",
+        "function": "Firecrawl turns pages and whole sites into clean Markdown or structured data for AI agents, through a hosted API, a self-hosted server or a local binary, and also searches, maps and crawls sites.",
+        "boundary": "Replaced here: fetching a page or a site and returning clean text, Markdown or structured data to a program. Firecrawl's hosted search, its page interaction endpoints and its agent features are outside this page.",
+        "source": "gh:787076358",
+        "checked": "2026-12-17",
+        "licence": {
+          "spdx": "AGPL-3.0",
+          "text": "AGPL-3.0",
+          "source": "https://api.github.com/repositories/787076358/license",
+          "checked": "2026-12-17"
+        }
+      },
+      "reasons": [
+        {
+          "key": "library",
+          "title": "A crawler inside your own code",
+          "text": "You want crawling to run as a library in your application, with control over browsers, proxies and queues, instead of calling a separate service.",
+          "sources": [
+            "https://crawlee.dev",
+            "gh:116590428"
+          ]
+        },
+        {
+          "key": "licence",
+          "title": "A self-hosted service under a permissive licence",
+          "text": "Firecrawl's repository is licensed under AGPL-3.0. You want a self-hosted crawling service under the MIT or Apache-2.0 licence instead.",
+          "sources": [
+            "https://api.github.com/repositories/787076358/license",
+            "https://docs.anycrawl.dev",
+            "https://docs.crawl4ai.com"
+          ]
+        },
+        {
+          "key": "prompt",
+          "title": "Extraction described in a prompt",
+          "text": "You want to say in plain language what data you need and let a language model build the extraction, inside your own Python code.",
+          "sources": [
+            "https://docs.scrapegraphai.com/introduction"
+          ]
+        },
+        {
+          "key": "text",
+          "title": "Main text and metadata, no service to run",
+          "text": "You need the main text and metadata of pages for a corpus or a search index and work from Python or a command line.",
+          "sources": [
+            "https://trafilatura.readthedocs.io"
+          ]
+        }
+      ],
+      "replacements": [
+        {
+          "id": "e_FZY5GV4TSE1",
+          "name": "crawlee",
+          "repo_id": 66670819,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "library",
+          "role": "Crawling library for Node.js",
+          "replaces": "Fetching pages and sites and extracting their data, written as crawler code.",
+          "purpose": "Crawlee is Apify's library for crawlers and browser automation in JavaScript and TypeScript, with crawlers that use plain HTTP or a headless browser through Playwright or Puppeteer.",
+          "use": "Start a project with npx crawlee create my-crawler, or add it to an existing one with npm install crawlee playwright.",
+          "portability": "Firecrawl calls become crawler code: request handlers, the queue and the storage of results are defined in your project.",
+          "source": "https://crawlee.dev",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/66670819/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_TK5EHXM1Q93",
+          "name": "crawlee-python",
+          "repo_id": 741365632,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "library",
+          "role": "Crawling library for Python",
+          "replaces": "Fetching pages and sites and extracting their data, written as crawler code.",
+          "purpose": "Crawlee for Python is the Python version of Apify's crawling library, with HTTP crawlers that parse pages with BeautifulSoup or Parsel and browser crawlers based on Playwright.",
+          "use": "Install it with python -m pip install 'crawlee[all]' and run playwright install when you need browser crawling.",
+          "portability": "Firecrawl calls become crawler code in Python; results are stored where your crawler puts them.",
+          "source": "https://crawlee.dev/python/",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/741365632/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_KNEA051ASY7",
+          "name": "spider",
+          "repo_id": 116590428,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "library",
+          "role": "Crawling library for Rust",
+          "replaces": "Crawling whole sites and returning each page to a program.",
+          "purpose": "Spider is a Rust crate that crawls a site concurrently and hands over each page as it arrives, over plain HTTP or, with its chrome feature, through headless Chrome for pages that need JavaScript.",
+          "use": "Add it with cargo add spider and run a crawl from Rust code; turn on the chrome feature for pages that render with JavaScript.",
+          "portability": "Crawls move into Rust code. Conversion to Markdown is offered by Spider Cloud, the hosted service built on the same engine.",
+          "source": "gh:116590428",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "MIT",
+            "text": "MIT",
+            "source": "https://api.github.com/repositories/116590428/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_PF3ZH9JRXT2",
+          "name": "AnyCrawl",
+          "repo_id": 957756643,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "licence",
+          "role": "Self-hosted crawling and scraping API",
+          "replaces": "Scraping single pages and crawling sites through an HTTP API that you host.",
+          "purpose": "AnyCrawl is a Node.js and TypeScript service that scrapes single pages, crawls whole sites and collects search engine results, with optional extraction into JSON by a language model.",
+          "use": "Run it with Docker as its documentation describes, generate an API key when authentication is on and send requests to its HTTP API.",
+          "portability": "Endpoints and response fields are documented on docs.anycrawl.dev; compare them with your Firecrawl calls before switching.",
+          "source": "https://docs.anycrawl.dev",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "MIT",
+            "text": "MIT",
+            "source": "https://api.github.com/repositories/957756643/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_291FVHEKPA8",
+          "name": "crawl4ai",
+          "repo_id": 798201435,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "licence",
+          "role": "Python crawler library and self-hosted server",
+          "replaces": "Turning pages into clean Markdown or structured JSON, from Python or a server you host.",
+          "purpose": "Crawl4AI is a crawler that turns pages into clean Markdown and structured JSON for retrieval and agents. It runs as a Python library, a command line or a Docker server, and the same code powers a hosted API.",
+          "use": "Install it with pip install -U crawl4ai, run crawl4ai-setup once to install the browser, then call its asynchronous crawler from Python or use the crwl command.",
+          "portability": "Output is Markdown and JSON, as with Firecrawl; request options and extraction schemas are rewritten for Crawl4AI.",
+          "source": "https://docs.crawl4ai.com",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/798201435/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_09D1B0R0TN9",
+          "name": "Scrapegraph-ai",
+          "repo_id": 749126547,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "prompt",
+          "role": "Python scraping library driven by a language model",
+          "replaces": "Extracting structured data from a page described in a prompt.",
+          "purpose": "ScrapeGraphAI is a Python library that builds scraping pipelines from a prompt and a source with a language model and graph logic, for websites and for local HTML, JSON or Markdown documents.",
+          "use": "Install it with pip install scrapegraphai and run a graph such as SmartScraperGraph with a prompt, a URL and a model configuration.",
+          "portability": "Prompts written for Firecrawl's extraction can be reused as text; the model and its key are set in the graph configuration.",
+          "source": "https://docs.scrapegraphai.com/introduction",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "MIT",
+            "text": "MIT",
+            "source": "https://api.github.com/repositories/749126547/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_P754ACTP4N5",
+          "name": "trafilatura",
+          "repo_id": 180136168,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "text",
+          "role": "Python package and command-line tool",
+          "replaces": "Getting the main text and metadata of pages as Markdown or other text formats.",
+          "purpose": "Trafilatura is a Python package and command-line tool that downloads pages, finds their main text and metadata and writes them as Markdown, TXT, JSON, XML or CSV. It can discover pages through sitemaps and feeds.",
+          "use": "Install it with pip install trafilatura, then use the trafilatura command or its extract function in Python.",
+          "portability": "Results are plain files or strings in your own process; there is no service or API key to manage.",
+          "source": "https://trafilatura.readthedocs.io",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/180136168/license",
+            "checked": "2026-12-17"
+          }
+        }
+      ],
+      "rejected": [
+        {
+          "id": "e_S8J4YGB72TK",
+          "name": "firecrawl-mcp-server",
+          "reason": "complement",
+          "note": "An MCP server that calls the Firecrawl API for agents; it needs Firecrawl to work."
+        },
+        {
+          "id": "e_1GSH6ZQHW7B",
+          "name": "Browser Use",
+          "reason": "different_task",
+          "note": "Browser infrastructure for agents that act on pages. It does not convert pages or sites into text or data for a program."
+        }
+      ]
+    },
+    {
+      "query": "langchain alternatives",
+      "task": "connecting models, tools and retrieval into an application or an agent written in code",
+      "demand": {
+        "value": 390,
+        "month": "2026-11",
+        "annual_average": 390,
+        "measured": "2026-12-13",
+        "market": "us",
+        "file": "research/demand/demand-alternatives.json"
+      },
+      "source": {
+        "id": "e_SW0DQ4N81NG",
+        "name": "langchain",
+        "repo_id": 552661142,
+        "identity": "confirmed",
+        "identity_note": "Repository ID 552661142 matches data/registry_ids.json and docs.langchain.com. The registry also holds a .NET port named LangChain (e_RQT2A119WZV, repository ID 648854280) that describes itself as a C# implementation; it was resolved by repository ID and is not the source of this page. Other ports such as langchain4j and langchaingo carry other names.",
+        "function": "LangChain is a Python framework for building agents and LLM applications by chaining interoperable components and third-party integrations.",
+        "boundary": "Replaced here: a code framework that connects models, tools, retrieval and agent loops inside an application. LangGraph orchestration and LangSmith tracing are separate products and outside this page.",
+        "source": "https://docs.langchain.com/langchain/",
+        "checked": "2026-12-17",
+        "licence": {
+          "spdx": "MIT",
+          "text": "MIT",
+          "source": "https://api.github.com/repositories/552661142/license",
+          "checked": "2026-12-17"
+        }
+      },
+      "reasons": [
+        {
+          "key": "retrieval",
+          "title": "Retrieval over your own documents",
+          "text": "Your application mostly answers from documents, and you want a framework built around indexing, retrieval and RAG pipelines.",
+          "sources": [
+            "https://haystack.deepset.ai",
+            "https://developers.llamaindex.ai"
+          ]
+        },
+        {
+          "key": "typed",
+          "title": "Typed agents with a small code surface",
+          "text": "You want an agent loop with typed inputs and outputs and few layers of abstraction instead of a broad component library.",
+          "sources": [
+            "https://pydantic.dev/docs/ai/",
+            "https://huggingface.co/docs/smolagents"
+          ]
+        },
+        {
+          "key": "optimise",
+          "title": "Prompts tuned by an optimiser",
+          "text": "You want to write the program as modules and let an optimiser tune prompts and weights against examples and a metric.",
+          "sources": [
+            "https://dspy.ai"
+          ]
+        },
+        {
+          "key": "typescript",
+          "title": "A TypeScript stack",
+          "text": "Your application is written in TypeScript and you want agents, workflows and memory in the same language.",
+          "sources": [
+            "https://mastra.ai/docs"
+          ]
+        }
+      ],
+      "replacements": [
+        {
+          "id": "e_32QX0FNB0V3",
+          "name": "haystack",
+          "repo_id": 221654678,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "retrieval",
+          "role": "Pipeline and agent framework for Python",
+          "replaces": "Connecting retrievers, models and tools into an application.",
+          "purpose": "Haystack is a Python framework from deepset in which components for retrieval, routing, memory and generation are joined into pipelines or agents that you define explicitly.",
+          "use": "Install it with pip install haystack-ai and assemble components into a Pipeline in Python.",
+          "portability": "Chains and retrievers are rebuilt as Haystack components; check its integrations for the vector database and models you already use.",
+          "source": "https://haystack.deepset.ai",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/221654678/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_HCYGXT0JCHH",
+          "name": "llama_index",
+          "repo_id": 560704231,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "retrieval",
+          "role": "Document and retrieval framework for Python",
+          "replaces": "Indexing documents and building retrieval and agent workflows over them.",
+          "purpose": "LlamaIndex is an open Python toolkit for indexing documents and building retrieval and agent workflows, installed as a core package plus integration packages. Its developers state that their main focus moved to the LlamaParse platform and that the open framework stays available.",
+          "use": "Install llama-index-core and the integration packages you need, for example llama-index-llms-openai.",
+          "portability": "Data loaders and vector stores are chosen again from its integration packages; chains are rewritten as query engines or workflows.",
+          "source": "https://developers.llamaindex.ai",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "MIT",
+            "text": "MIT",
+            "source": "https://api.github.com/repositories/560704231/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_2CS7SM2993J",
+          "name": "PydanticAI",
+          "repo_id": 818331198,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "typed",
+          "role": "Typed agent framework for Python",
+          "replaces": "Calling models and tools from an agent loop in an application.",
+          "purpose": "Pydantic AI is a Python agent framework from the Pydantic team with a typed, extensible agent loop; each run returns output validated against the type you declare.",
+          "use": "Install it with pip install pydantic-ai, create an Agent with a model name and an output type, and add tools as Python functions.",
+          "portability": "Tools written as plain Python functions move with small changes; chains are rewritten as agent runs.",
+          "source": "https://pydantic.dev/docs/ai/",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "MIT",
+            "text": "MIT",
+            "source": "https://api.github.com/repositories/818331198/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_4P7EDPAWCY2",
+          "name": "smolagents",
+          "repo_id": 898968194,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "typed",
+          "role": "Minimal agent library for Python",
+          "replaces": "Running an agent that calls tools and models from an application.",
+          "purpose": "smolagents is a small Hugging Face library for agents whose core logic is about a thousand lines; its CodeAgent writes its actions as Python code, and it works with local and hosted models.",
+          "use": "Install it with pip install smolagents and create a CodeAgent or a ToolCallingAgent with tools and a model.",
+          "portability": "LangChain tools can be wrapped with Tool.from_langchain, and tools can also be shared through the Hugging Face Hub.",
+          "source": "https://huggingface.co/docs/smolagents",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/898968194/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_X9JA7ZTD6TF",
+          "name": "DSPy",
+          "repo_id": 587050620,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "optimise",
+          "role": "Framework for programming language models",
+          "replaces": "Composing model calls into a program with retrieval and tools.",
+          "purpose": "DSPy is a Python framework in which you build AI systems from declarative modules and let its algorithms optimise their prompts and weights against examples.",
+          "use": "Install it with pip install dspy, configure a language model, define signatures and modules, then compile them with an optimiser.",
+          "portability": "Prompt templates and chains are rewritten as DSPy signatures and modules.",
+          "source": "https://dspy.ai",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "MIT",
+            "text": "MIT",
+            "source": "https://api.github.com/repositories/587050620/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_TV0JWZEFEAQ",
+          "name": "Mastra",
+          "repo_id": 839037098,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "typescript",
+          "role": "Agent and workflow framework for TypeScript",
+          "replaces": "Building agents with tools and multi-step workflows in an application.",
+          "purpose": "Mastra is a TypeScript framework for AI applications with agents that call tools, a graph-based workflow engine and steps that pause for human approval.",
+          "use": "Create a project with npm create mastra@latest or add its packages to an existing TypeScript application, following the installation guide.",
+          "portability": "Python chains are rewritten in TypeScript; model providers and tools are configured again in Mastra.",
+          "source": "https://mastra.ai/docs",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": null,
+            "text": "Apache-2.0, except directories named ee, which carry Mastra's own licence (GitHub shows NOASSERTION)",
+            "source": "https://api.github.com/repositories/839037098/license",
+            "checked": "2026-12-17"
+          }
+        }
+      ],
+      "rejected": [
+        {
+          "id": "e_13NVVKJA2MM",
+          "name": "LangGraph",
+          "reason": "complement",
+          "note": "The orchestration framework from the same developers, pointed to from LangChain's README for agent workflows. It is used with LangChain rather than instead of it."
+        },
+        {
+          "id": "e_E8B10KHSJTB",
+          "name": "langchain4j",
+          "reason": "port",
+          "note": "A Java library with the same design ideas; a port to another language is not counted as a replacement."
+        },
+        {
+          "id": "e_RQT2A119WZV",
+          "name": "LangChain",
+          "reason": "namesake",
+          "note": "A C# implementation of LangChain with the same name, resolved by repository ID 648854280."
+        },
+        {
+          "id": "e_AZCYKJ5JKZ1",
+          "name": "semantic-kernel",
+          "reason": "successor_named",
+          "note": "Its README names Microsoft Agent Framework as its successor; a page would point readers to a project its own developers redirect from."
+        }
+      ]
+    },
+    {
+      "query": "comfyui alternatives",
+      "task": "generating images and video with open diffusion models on your own hardware",
+      "demand": {
+        "value": 720,
+        "month": "2026-11",
+        "annual_average": 480,
+        "measured": "2026-12-13",
+        "market": "us",
+        "file": "demand-us-2026-12-13.txt"
+      },
+      "source": {
+        "id": "e_126THNX952P",
+        "name": "ComfyUI",
+        "repo_id": 589831718,
+        "identity": "confirmed",
+        "identity_note": "Repository ID 589831718 matches data/registry_ids.json and comfy.org. ComfyUI_frontend, comfy-cli and custom node packs are separate repositories with other names.",
+        "function": "ComfyUI is a node graph interface, API and backend for diffusion models that generate images, video and other media, used locally or in a cloud.",
+        "boundary": "Replaced here: generating images or video with open diffusion models on your own hardware through an interface or code. Custom node packs, partner nodes for closed models and the hosted service are outside this page.",
+        "source": "gh:589831718",
+        "checked": "2026-12-17",
+        "licence": {
+          "spdx": "GPL-3.0",
+          "text": "GPL-3.0",
+          "source": "https://api.github.com/repositories/589831718/license",
+          "checked": "2026-12-17"
+        }
+      },
+      "reasons": [
+        {
+          "key": "forms",
+          "title": "Tabs and forms instead of a node graph",
+          "text": "You prefer a web interface with separate modes for text-to-image, image-to-image and inpainting over wiring nodes together.",
+          "sources": [
+            "gh:527591471/README.md@82a973c04367123ae98bd9abdf80d9eda9b910e2",
+            "gh:581913613/README.md@86dbc880908f28036d0595e16eaf67552e55e754"
+          ]
+        },
+        {
+          "key": "canvas",
+          "title": "A layered canvas for editing",
+          "text": "Your work centres on editing images on a canvas with layers, masks and brushes.",
+          "sources": [
+            "https://invoke.ai"
+          ]
+        },
+        {
+          "key": "code",
+          "title": "Pipelines written in Python",
+          "text": "You want generation inside your own Python program, with the pipeline written as code.",
+          "sources": [
+            "https://huggingface.co/docs/diffusers"
+          ]
+        }
+      ],
+      "replacements": [
+        {
+          "id": "e_VPM80Y39Y1P",
+          "name": "sdnext",
+          "repo_id": 581913613,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "forms",
+          "role": "Web interface for many model families",
+          "replaces": "Generating and editing images and video from a browser interface on your own hardware.",
+          "purpose": "SD.Next is a web interface for generating and editing images and video with a wide range of diffusion models, on NVIDIA, AMD, Intel and Apple hardware among others.",
+          "use": "Clone the repository and run webui.sh on Linux and macOS or webui.bat on Windows; the built-in installer sets up dependencies on the first launch and manages updates.",
+          "portability": "Model files you add are detected automatically. ComfyUI node graphs are replaced by its tabs and settings.",
+          "source": "gh:581913613/README.md@86dbc880908f28036d0595e16eaf67552e55e754",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/581913613/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_DY4152Q1HEE",
+          "name": "stable-diffusion-webui",
+          "repo_id": 527591471,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "forms",
+          "role": "Web interface built on Gradio",
+          "replaces": "Generating images from a browser interface on your own hardware.",
+          "purpose": "Stable Diffusion web UI is a browser interface built on Gradio with text-to-image, image-to-image and inpainting modes and a large set of community extensions.",
+          "use": "Install Python and git, then run webui-user.bat on Windows or webui.sh on Linux; its README links separate instructions for Apple silicon.",
+          "portability": "ComfyUI node graphs are replaced by its txt2img, img2img and inpainting modes, scripts and extensions.",
+          "source": "gh:527591471/README.md@82a973c04367123ae98bd9abdf80d9eda9b910e2",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "AGPL-3.0",
+            "text": "AGPL-3.0",
+            "source": "https://api.github.com/repositories/527591471/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_SM1CW4383GR",
+          "name": "stable-diffusion-webui-forge",
+          "repo_id": 743116659,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "forms",
+          "role": "Web interface built on Stable Diffusion web UI",
+          "replaces": "Generating images from a browser interface on your own hardware.",
+          "purpose": "Forge is a platform on top of Stable Diffusion web UI, based on its version 1.10.1, that adds Flux models, including quantised NF4 and GGUF files.",
+          "use": "Download the one-click package, which includes git and Python, or install it the same way as Stable Diffusion web UI from a clone of its repository.",
+          "portability": "ComfyUI node graphs are replaced by the tabs and extensions it shares with Stable Diffusion web UI, its base.",
+          "source": "gh:743116659/README.md@dfdcbab685e57677014f05a3309b48cc87383167",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "AGPL-3.0",
+            "text": "AGPL-3.0",
+            "source": "https://api.github.com/repositories/743116659/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_Q1HPCRF9CHR",
+          "name": "InvokeAI",
+          "repo_id": 525592995,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "canvas",
+          "role": "Creative application with a layered canvas",
+          "replaces": "Generating and editing images and video with open models on your own hardware.",
+          "purpose": "Invoke is an open-source creative application that runs on your own hardware, generates images and video and lets you compose results on a layered canvas. Node workflows run from simple forms.",
+          "use": "Install it with the Invoke Launcher for your platform, which also updates and starts it, then add models in the app.",
+          "portability": "Invoke documents a migration guide for ComfyUI users that maps familiar nodes, and community node packs install through its Custom Node Manager.",
+          "source": "https://invoke.ai",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/525592995/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_9VRK70WNP96",
+          "name": "Diffusers",
+          "repo_id": 498011141,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "code",
+          "role": "Python library",
+          "replaces": "Running diffusion pipelines for images, video and audio on your own hardware, from code.",
+          "purpose": "Diffusers is the Hugging Face library of pretrained diffusion pipelines, models and noise schedulers for image, video and audio generation in PyTorch.",
+          "use": "Install it with pip install --upgrade diffusers[torch], load a pipeline with DiffusionPipeline.from_pretrained and call it with a prompt.",
+          "portability": "Models come from the Hugging Face Hub in Diffusers format; a node graph becomes a few lines of Python.",
+          "source": "https://huggingface.co/docs/diffusers",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/498011141/license",
+            "checked": "2026-12-17"
+          }
+        }
+      ],
+      "rejected": [
+        {
+          "id": "e_Y949MHJRDK3",
+          "name": "SwarmUI",
+          "reason": "complement",
+          "note": "It can install ComfyUI and use it as its generation backend, so it runs on top of the source."
+        },
+        {
+          "id": "e_8XFSZ5X7953",
+          "name": "krita-ai-diffusion",
+          "reason": "complement",
+          "note": "A Krita plugin that uses a ComfyUI server as its backend."
+        },
+        {
+          "id": "e_EXPN6VQGB6F",
+          "name": "ComfyUI_frontend",
+          "reason": "complement",
+          "note": "The web interface of ComfyUI itself."
+        }
+      ]
+    },
+    {
+      "query": "vllm alternatives",
+      "task": "serving language models to many concurrent requests through an API",
+      "demand": {
+        "value": 140,
+        "month": "2026-11",
+        "annual_average": 140,
+        "measured": "2026-12-13",
+        "market": "us",
+        "file": "research/demand/demand-alternatives.json"
+      },
+      "source": {
+        "id": "e_R372CCSVG44",
+        "name": "vLLM",
+        "repo_id": 599547518,
+        "identity": "confirmed",
+        "identity_note": "Repository ID 599547518 matches data/registry_ids.json and vllm.ai. Nano-vLLM, vllm-omni, vllm.cpp and other forks are separate repositories with other names.",
+        "function": "vLLM is a Python library and server for high-volume language model inference with an OpenAI-compatible API, the Anthropic Messages API and gRPC, on NVIDIA, AMD and Intel GPUs, CPUs and hardware plugins.",
+        "boundary": "Replaced here: loading a model and answering many concurrent requests through an HTTP API, plus offline batch inference from Python. vLLM's use as an engine inside other platforms is outside this page.",
+        "source": "https://docs.vllm.ai/en/latest/",
+        "checked": "2026-12-17",
+        "licence": {
+          "spdx": "Apache-2.0",
+          "text": "Apache-2.0",
+          "source": "https://api.github.com/repositories/599547518/license",
+          "checked": "2026-12-17"
+        }
+      },
+      "reasons": [
+        {
+          "key": "engine",
+          "title": "Another serving engine for the same job",
+          "text": "You keep the job, serving open models over an API on GPUs, but want a different memory manager, scheduler or quantisation path.",
+          "sources": [
+            "https://docs.sglang.io/",
+            "https://lmdeploy.readthedocs.io/en/latest/",
+            "https://lightllm-en.readthedocs.io/en/latest/"
+          ]
+        },
+        {
+          "key": "nvidia",
+          "title": "NVIDIA's own runtime",
+          "text": "You serve only on NVIDIA GPUs and want the inference library NVIDIA publishes for them.",
+          "sources": [
+            "https://nvidia.github.io/TensorRT-LLM/"
+          ]
+        },
+        {
+          "key": "local",
+          "title": "One machine, CPUs or consumer hardware",
+          "text": "You serve a few users from one machine, such as a laptop, a CPU server or a consumer GPU, with quantised model files.",
+          "sources": [
+            "gh:612354784",
+            "https://docs.ollama.com/"
+          ]
+        }
+      ],
+      "replacements": [
+        {
+          "id": "e_77AC6K7XEWB",
+          "name": "SGLang",
+          "repo_id": 740303686,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "engine",
+          "role": "Serving framework for GPU servers and clusters",
+          "replaces": "Serving models to many concurrent requests from one GPU up to a cluster.",
+          "purpose": "SGLang is a serving framework for language and multimodal models that runs from a single GPU to large clusters and reuses shared prompt prefixes through RadixAttention.",
+          "use": "Install the Python package or the Docker image and start its server with a model from Hugging Face; its documentation lists GPUs, TPUs, NPUs, CPUs and Apple silicon platforms.",
+          "portability": "Hugging Face model weights load in both, so models carry over; server flags and tuning options are set again.",
+          "source": "https://docs.sglang.io/",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/740303686/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_1ER3NPA3Y77",
+          "name": "LMDeploy",
+          "repo_id": 654122609,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "engine",
+          "role": "Compression and serving toolkit",
+          "replaces": "Serving language and vision-language models through an API, and offline batch inference.",
+          "purpose": "LMDeploy is a toolkit for compressing, deploying and serving language and vision-language models, with two inference engines: TurboMind and a PyTorch engine.",
+          "use": "Install it with pip install lmdeploy, then run offline batch inference from Python or start its API server.",
+          "portability": "Models load from Hugging Face by default, or from ModelScope; server settings are set again for its engines.",
+          "source": "https://lmdeploy.readthedocs.io/en/latest/",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/654122609/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_HGTEB53CWKQ",
+          "name": "LightLLM",
+          "repo_id": 669420857,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "engine",
+          "role": "Python serving framework",
+          "replaces": "Serving language models to many requests through an API.",
+          "purpose": "LightLLM is an inference and serving framework written mostly in Python, designed to stay small and to scale out.",
+          "use": "Install it or pull its Docker image as the documentation describes, then start its API server with a model directory.",
+          "portability": "Models are loaded from local model directories; check its supported model list before moving.",
+          "source": "https://lightllm-en.readthedocs.io/en/latest/",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "Apache-2.0",
+            "text": "Apache-2.0",
+            "source": "https://api.github.com/repositories/669420857/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_9SWWW2SWASG",
+          "name": "TensorRT-LLM",
+          "repo_id": 679366051,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "nvidia",
+          "role": "NVIDIA inference library",
+          "replaces": "Serving and batch inference of language models on NVIDIA GPUs.",
+          "purpose": "TensorRT-LLM is NVIDIA's library for language model inference on NVIDIA GPUs, built on PyTorch, with a Python LLM API, a command line and a serve command.",
+          "use": "Install it by following the installation guide, then run models through the LLM API or start its serve command.",
+          "portability": "Hugging Face checkpoints are the usual starting point; hardware is limited to NVIDIA GPUs.",
+          "source": "https://nvidia.github.io/TensorRT-LLM/",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": null,
+            "text": "Apache-2.0, except some kernel directories under the NVIDIA Software License Agreement (GitHub shows NOASSERTION)",
+            "source": "https://api.github.com/repositories/679366051/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_Z7YDNC4F139",
+          "name": "llama.cpp",
+          "repo_id": 612354784,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "local",
+          "role": "Inference library, command line and local server",
+          "replaces": "Answering requests through an OpenAI-compatible HTTP server on one machine.",
+          "purpose": "llama.cpp is a C and C++ inference library built on ggml that runs language and multimodal models stored as GGUF files on many kinds of hardware.",
+          "use": "Install a prebuilt release, the Docker image or a source build, then start the OpenAI-compatible server, which can fetch GGUF files from Hugging Face by name.",
+          "portability": "Clients of the OpenAI-compatible API change only the base URL. Models are used as GGUF files, so Hugging Face weights are converted or a GGUF version is downloaded.",
+          "source": "gh:612354784",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "MIT",
+            "text": "MIT",
+            "source": "https://api.github.com/repositories/612354784/license",
+            "checked": "2026-12-17"
+          }
+        },
+        {
+          "id": "e_TRJN6D7V12H",
+          "name": "Ollama",
+          "repo_id": 658928958,
+          "identity": "confirmed",
+          "relation": "replacement",
+          "requires_source": false,
+          "reason": "local",
+          "role": "Local model application",
+          "replaces": "Answering model requests through a local API on one machine.",
+          "purpose": "Ollama is an application for running open models through a desktop app, a command line or a local API that works with OpenAI and Anthropic client libraries.",
+          "use": "Install it from ollama.com, run ollama run with a model name, and send requests to its REST API on port 11434.",
+          "portability": "Models come from the Ollama library or from imported GGUF files. Clients of an OpenAI-style API change the base URL.",
+          "source": "https://docs.ollama.com/",
+          "checked": "2026-12-17",
+          "licence": {
+            "spdx": "MIT",
+            "text": "MIT",
+            "source": "https://api.github.com/repositories/658928958/license",
+            "checked": "2026-12-17"
+          }
+        }
+      ],
+      "rejected": [
+        {
+          "id": "e_8A2A58V55P6",
+          "name": "Xinference",
+          "reason": "complement",
+          "note": "A platform that runs vLLM, SGLang, TensorRT-LLM, llama.cpp or MLX as its engines; it can run on top of vLLM."
+        },
+        {
+          "id": "e_ZYC51F7E6YQ",
+          "name": "mini-sglang",
+          "reason": "role_does_not_fit",
+          "note": "A compact version of SGLang from the same project, not checked as a serving replacement in this pilot."
+        }
+      ]
+    }
+  ],
+  "rejected_pages": [
+    {
+      "query": "composio alternatives",
+      "source_id": "e_7G5QEJYWPGK",
+      "source_name": "composio",
+      "demand": {
+        "value": 320,
+        "month": "2026-11",
+        "annual_average": 170,
+        "measured": "2026-12-13",
+        "market": "us"
+      },
+      "reason": "fewer_than_three_replacements",
+      "note": "Source conditions are met (31,556 stars on 2026-12-12, unique name). Composio gives agents tool kits for third-party apps with managed authentication. Of the registry candidates only open-connector (e_8VPT2ZWVJ74, an auth gateway to SaaS providers under a modified Apache 2.0 licence) is a valid replacement. aci (e_58JZH36WGGM) and klavis (e_W8PZPKFJEBW) are archived on GitHub as of 2026-12-17. mcp-context-forge (e_YFFYRWNNBHM) is a gateway in front of existing MCP, A2A and REST servers, and mcp-use (e_B0XVR4VCCQ9) is a client library; both complement tool providers. One valid replacement, fewer than three.",
+      "checked": "2026-12-17"
+    }
+  ]
+}
