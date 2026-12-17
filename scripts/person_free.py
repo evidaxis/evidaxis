@@ -45,13 +45,50 @@ class HandleIndex:
     max_word_length: int = 0
 
 
+_EVIDENCE_PROSE = frozenset({"purpose", "use", "portability", "role", "replaces", "boundary",
+                             "function", "reason", "task", "text", "note", "title"})
+_EVIDENCE_IDENTITY = frozenset({"name", "namesake", "query", "repository", "source", "source_name",
+                                "source_id", "id", "identity_note", "key", "file"})
+
+
+def _evidence_prose_words(data_dir: Path) -> set[str]:
+    """Authored evidence prose counts as template text; identity words stay out (personFree.mjs)."""
+    words: set[str] = set()
+    for name in ("comparison-evidence.json", "replacement-evidence.json"):
+        try:
+            doc = json.loads((data_dir / name).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        prose: list[str] = []
+        names: set[str] = set()
+
+        def visit(node, key):
+            if isinstance(node, str):
+                if key in _EVIDENCE_IDENTITY:
+                    names.update(re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", node.lower()))
+                elif key in _EVIDENCE_PROSE and not re.match(r"https?:", node, re.I):
+                    prose.append(node)
+            elif isinstance(node, list):
+                for item in node:
+                    visit(item, key)
+            elif isinstance(node, dict):
+                for k, v in node.items():
+                    visit(v, k)
+
+        visit(doc, "")
+        for text in prose:
+            words.update(t for t in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", text.lower()) if t not in names)
+    return words
+
+
 @lru_cache(maxsize=1)
 def template_words() -> frozenset[str]:
     # Source vocabulary, never registry data: template words need GitHub context.
     root = Path(__file__).resolve().parents[1] / "web" / "src"
-    return frozenset(token for path in root.rglob("*")
-                     if path.suffix in {".astro", ".ts"} and ".test." not in path.name
-                     for token in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", path.read_text().lower()))
+    source = {token for path in root.rglob("*")
+              if path.suffix in {".astro", ".ts"} and ".test." not in path.name
+              for token in re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", path.read_text().lower())}
+    return frozenset(source | _evidence_prose_words(root / "data"))
 
 
 def build_handle_index(handles, template_vocabulary=None) -> HandleIndex:
