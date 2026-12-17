@@ -13,14 +13,14 @@ function latestFile(dir: string, file: string): string | null {
 }
 const registry = json(etlPath('owner_types.json'), {}).repos ?? {};
 const idMap = json(etlPath('id_map.json'), {});
-const users = new Set<string>(personalOwnerHandles(registry));
+// Owner classification comes only from the shared person-free module.
+const users = new Set<string>(personalOwnerHandles(registry).map(h => String(h).toLowerCase()));
 const owners = new Map<string, { owner: string; type: string }>();
 const ids = new Map<string, string>();
 for (const [path, value] of Object.entries(registry) as [string, any][]) {
   if (!value || typeof value !== 'object') continue;
   const owner = String(value.full_name ?? path).split('/')[0];
-  if (value.owner_type === 'User') { users.add(owner); users.add(path.split('/')[0]); }
-  if (value.repo_id != null) owners.set(`gh:${value.repo_id}`, { owner, type: value.owner_type });
+  if (value.repo_id != null) owners.set(`gh:${value.repo_id}`, { owner, type: users.has(owner.toLowerCase()) || users.has(path.split('/')[0].toLowerCase()) ? 'User' : 'Organization' });
   if (idMap[path] && value.repo_id != null) ids.set(`gh:${value.repo_id}`, idMap[path]);
 }
 const vocabPath = latestFile('topic-vocabulary', 'vocabulary.json');
