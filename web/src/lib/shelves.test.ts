@@ -22,3 +22,12 @@ it('renders the admitted index without the personal login', async () => {
   expect(html).not.toContain('/topics/alice/');
   expect(html).not.toContain('\u2014');
 });
+
+it('keeps reserved lexicon words (e.g. calibration) out of topic shelves and card topic links', () => {
+  const sys = (id: string, topics: string[]) => ({ id, repoId: 'gh:' + id, topics, owner: 'org-' + id, ownerType: 'Organization', commits: 1 });
+  const systems = ['a', 'b', 'c', 'd', 'e'].map(x => sys('e_' + x, ['calibration', 'rag']));
+  const shelves = buildShelves(systems, ['calibration', 'rag'], []);
+  const ids = shelves.topics.map((t: { id: string }) => t.id);
+  expect(ids).toContain('rag');
+  expect(ids).not.toContain('calibration');
+});
