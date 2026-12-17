@@ -1,4 +1,5 @@
 ---
+import { publicLabel } from '../../lib/cardB/public-labels';
 import type { CardBModel } from '../../lib/cardB/build';
 import { fmt } from '../../lib/cardB/build';
 import { chartsFor } from '../../lib/cardB/charts';
@@ -109,7 +110,7 @@ const series: [string, string][] = [
         <Chart chart={charts.heatmap} />
       </details>
       <details><summary>All {m.ruler.weeks.length} weeks</summary><table><caption>Weekly commits</caption><thead><tr><th>Week starting</th><th>Commits</th></tr></thead><tbody>{m.ruler.weeks.map(p => <tr><th>{p.date}</th><td><Number value={p.value} /></td></tr>)}</tbody></table></details>
-      <Provenance model={m} source="GitHub commit_activity" href={codeSource} period={`${m.ruler.firstWeek} to ${m.ruler.weeks.at(-1)!.date}`} n={m.ruler.weeks.length} unit="weeks" method="weekly totals; reconstructed dates"> · <a href={m.valuesUrl} download data-fnd="fnd_download">CSV</a></Provenance>
+      <Provenance model={m} source={publicLabel('GitHub commit_activity')} href={codeSource} period={`${m.ruler.firstWeek} to ${m.ruler.weeks.at(-1)!.date}`} n={m.ruler.weeks.length} unit="weeks" method="weekly totals; reconstructed dates"> · <a href={m.valuesUrl} download data-fnd="fnd_download">CSV</a></Provenance>
     </section>}
 
     <section class="card-b-section" id="changes" data-block="5" data-claim={m.texts.changes.claim_id} data-class="CHANGES" data-release={m.release}>
@@ -141,8 +142,8 @@ const series: [string, string][] = [
       <h2>Is anyone using {m.entity.name}?</h2><p class="answer"><Sentence text={m.facets.dependents.text} /></p>
       <Chart chart={charts.dependents} />
       <table><caption>Weekly dependents</caption><thead><tr><th>Partition</th><th>Direct dependents</th><th>Weekly points</th><th>Method</th></tr></thead><tbody><tr><td>{m.deps?.as_of_partition ?? 'no partition'}</td><td><Number value={m.deps?.latest ?? null} /></td><td><Number value={m.deps?.points ?? null} /></td><td>{axis3Method}</td></tr></tbody></table>
-      <p>{weeklyDependents.definition}</p>
-      <p>{dailyDependents.label}: <Number value={dailyDependents.value as number | null} source={dailyDependents.source} date={dailyDependents.date} entity={m.entity.id} />; captured {dailyDependents.date}; package: {dailyDependents.package_scope ?? 'not captured'}. {dailyDependents.definition} {m.facets.stars?.text}</p>
+      <p>{publicLabel(weeklyDependents.definition)}</p>
+      <p>{dailyDependents.label}: <Number value={dailyDependents.value as number | null} source={dailyDependents.source} date={dailyDependents.date} entity={m.entity.id} />; captured {dailyDependents.date}; package: {dailyDependents.package_scope ?? 'not captured'}. {publicLabel(dailyDependents.definition)} {m.facets.stars?.text}</p>
       <Chart chart={charts.daily} />
       {m.dailySeries.length > 0 && <details><summary>Captured daily series</summary><table><caption>Unscored daily dependents, as captured</caption><thead><tr><th>Period</th><th>Dependents</th></tr></thead><tbody>{m.dailySeries.map(p => <tr><th>{p.period}</th><td><Number value={p.value} /></td></tr>)}</tbody></table></details>}
       <Provenance model={m} source="deps.dev" href={`/snapshots/${m.date}/snapshot.json`} period={m.deps?.as_of_partition ?? m.date} n={m.deps?.points ?? 0} unit="partitions" method={axis3Method}> · <a href={m.valuesUrl} download data-fnd="fnd_download">CSV</a></Provenance>

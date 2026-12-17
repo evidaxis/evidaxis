@@ -1,16 +1,17 @@
 ---
+import { publicLabel } from '../lib/cardB/public-labels';
 import type { AxisDependents } from '../lib/data';
 import { AXIS_LABEL, fmtZ, fmtSlope } from '../lib/data';
 import { AXIS3_ATTRIBUTION, DEPENDENTS_AXIS, axis3Estimand, axis3History, axis3Permalink } from '../lib/methodology';
 
-export interface Props { axis?: AxisDependents; snapshotDate: string; phrase?: string; methodologyVersion: string }
-const { axis, snapshotDate, phrase, methodologyVersion } = Astro.props;
+export interface Props { axis?: AxisDependents; snapshotDate: string; phrase?: string; methodologyVersion: string; publicLabels?: boolean }
+const { axis, snapshotDate, phrase, methodologyVersion, publicLabels = false } = Astro.props;
 ---
 <section class="panel" style="padding:20px;margin-top:18px" aria-label="Weekly direct-dependents axis">
   <h2 class="eyebrow">{AXIS_LABEL[DEPENDENTS_AXIS]}</h2>
   <p>{phrase ?? 'Direct-dependents axis: no observation data.'}</p>
   <dl class="mono" style="display:flex;flex-wrap:wrap;gap:12px 24px;font-size:.78rem">
-    <div><dt>Coverage state</dt><dd>{axis?.status ?? 'no_data'}</dd></div>
+    <div><dt>Coverage state</dt><dd>{publicLabels ? publicLabel(axis?.status ?? 'no_data') : (axis?.status ?? 'no_data')}</dd></div>
     <div><dt>Cohort z</dt><dd>{fmtZ(axis?.cohort_z ?? null)}</dd></div>
     <div><dt>OLS slope</dt><dd>{fmtSlope(axis?.slope ?? null)}</dd></div>
     <div><dt>Theil-Sen slope</dt><dd>{fmtSlope(axis?.theil_sen ?? null)}</dd></div>
