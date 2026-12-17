@@ -20,7 +20,7 @@ describe('alternatives pages on the live archive', () => {
     }
     for (const p of alternativesPages) expect(alternativesHref(p.id)).toBe(`/alternatives/${p.id}/`);
   });
-  it('each built page keeps at least three replacements and a source above the star threshold', () => {
+  it('each built page keeps at least two replacements and a source above the star threshold', () => {
     for (const p of alternativesPages) {
       expect(p.items.length).toBeGreaterThanOrEqual(MIN_REPLACEMENTS);
       expect(p.source.stars.value).toBeGreaterThanOrEqual(MIN_STARS);

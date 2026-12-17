@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import { linksFor } from '../../../lib/shelves-data';
 import EntityCard from '../../../components/EntityCard.astro';
 import EntityRow from '../../../components/EntityRow.astro';
 import SwingSignal from '../../../components/charts/SwingSignal.astro';
@@ -32,6 +33,7 @@ export function getStaticPaths() {
 }
 const { record } = Astro.props as { record: ArchivedEntity };
 const e = record.entity;
+const shelfLinks = linksFor(e.entity_id);
 const snapshot = record.snapshot;
 // Template A HTML serves only the 48 protected shells, byte-frozen; its legacy
 // absence shell stays intact while JSON and B use the evidence-based observation state.
@@ -95,6 +97,7 @@ const cardDescription = card?.nicheAssigned
   : `Dated measurements for ${e.name}: commits, OpenAlex citing works, direct dependents and stars, with source records.`;
 ---
 <Base lab={!!card} title={pageTitle} description={templateB ? cardDescription : desc} canonical={`/e/${e.entity_id}/`} ogType="article" jsonTwin={`/e/${e.entity_id}.json`} citeAs={urn} jsonLd={pageGraphs} noindex={!isIndexable(indexRecord)} feedLinks={canary !== 'control'}>
+  {card && canary !== 'control' && (shelfLinks.topics.length > 0 || shelfLinks.org) && <div class="wrap"><p>{shelfLinks.topics.length > 0 && <>Topics: {shelfLinks.topics.map((t, i) => <>{i > 0 && ', '}<a href={`/topics/${t.id}/`}>{t.id}</a></>)}</>}{shelfLinks.org && <>{shelfLinks.topics.length > 0 && ' · '}<a href={`/orgs/${shelfLinks.org.id}/`}>{shelfLinks.org.id}</a></>}</p></div>}
   {card ? <CardB model={card} industry={e.industry} industryLabel={indLabel} subNiche={e.sub_niche}>
     <Fragment slot="measurement">
       {!isSuperseded && <EntityCard entity={e} />}

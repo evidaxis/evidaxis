@@ -69,3 +69,10 @@ that cohort. **Stop expanding alternatives if the share is below 30% or
 the cohort has zero clicks.**
 
 - [ ] Sign (date + signature note) ______
+
+## Amendment 2026-12-17: traffic first
+
+The owner instructed on 2026-12-17 that traffic comes before precision and compliance, so rules 1, 4, 6 and 8 are relaxed: the source needs 5,000 stars and 30 US searches a month, and a search that clearly means a different, non-AI product is skipped.
+A page needs two replacements that do the same job; it may list them in one group without reasons to switch or carry-over notes.
+Each replacement keeps a purpose and way of use in our own words, its licence, its latest archived measurement and one repository source; no review round is required.
+Person-free masking, the neutral wording check and the rule that weekly data only drops a replacement or a page, never the build, stay in force.

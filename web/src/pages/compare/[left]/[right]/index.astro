@@ -3,7 +3,7 @@
 import Base from '../../../../layouts/Base.astro';
 import ComparisonTable from '../../../../components/ComparisonTable.astro';
 import { comparisonPairs, type ComparisonPair } from '../../../../lib/compare-pairs';
-import { FAMILY_META, SERIES_STYLES, assertEqualEmphasis, fmt } from '../../../../lib/compare';
+import { FAMILY_META, RELATIONS, SERIES_STYLES, assertEqualEmphasis, fmt } from '../../../../lib/compare';
 import { breadcrumb } from '../../../../lib/jsonld';
 
 export function getStaticPaths() {
@@ -15,14 +15,14 @@ const [a, b] = c.names;
 const last = c.window.at(-1)!;
 const measures = c.admission.families.map(f => FAMILY_META[f].label.toLowerCase());
 const measureList = measures.length > 1 ? `${measures.slice(0, -1).join(', ')} and ${measures.at(-1)}` : measures[0];
-const title = `${a} vs ${b}: measured side by side | Evidaxis`;
-const description = `${a} and ${b} compared on ${measureList} over ${c.window.length} common weekly snapshots to ${last}, with sources and a CSV.`;
+const title = `${c.headline}: measured side by side | Evidaxis`;
+const description = `${c.headline.replace(' vs ', ' and ')} compared on ${measureList} over ${c.window.length} common weekly snapshots to ${last}, with sources and a CSV.`;
 const csvUrl = `${c.path}values.csv`;
 const toolUrl = `/compare/#${new URLSearchParams({ left: c.ids[0], right: c.ids[1] })}`;
 const ev = c.evidence;
 const roles = c.roles;
 const graph = [
-  breadcrumb([{ name: 'Compare', path: '/compare/' }, { name: `${a} vs ${b}`, path: c.path }]),
+  breadcrumb([{ name: 'Compare', path: '/compare/' }, { name: c.headline, path: c.path }]),
   { '@context': 'https://schema.org', '@type': 'Dataset', name: `${a} and ${b}: weekly measurements`, description,
     url: `https://evidaxis.org${c.path}`, license: 'https://creativecommons.org/publicdomain/zero/1.0/',
     temporalCoverage: `${c.window[0]}/${last}`, creator: { '@type': 'Organization', name: 'Evidaxis', url: 'https://evidaxis.org/' },
@@ -31,10 +31,10 @@ const graph = [
 ---
 <Base lab title={title} description={description} canonical={c.path} jsonLd={graph}>
 <article class="card-b wrap cmp" data-compare={c.ids.join(' ')}>
-  <nav class="crumb breadcrumb" aria-label="Breadcrumb"><a href="/coverage/">coverage</a> / <a href="/compare/">compare</a> / <span>{a} and {b}</span></nav>
+  <nav class="crumb breadcrumb" aria-label="Breadcrumb"><a href="/coverage/">coverage</a> / <a href="/compare/">compare</a> / <span>{c.headline.replace(' vs ', ' and ')}</span></nav>
   <header class="card-b-hero">
     <div class="card-b-eyebrow date">Dated comparison</div>
-    <h1>{a} vs {b}</h1>
+    <h1>{c.headline}</h1>
     <div class="card-b-identity identity"><a href={`/e/${c.ids[0]}/`}>{a} card</a> ({c.left.repoUrl ? <a href={c.left.repoUrl}>{c.left.repoLabel}</a> : c.left.repoLabel}) · <a href={`/e/${c.ids[1]}/`}>{b} card</a> ({c.right.repoUrl ? <a href={c.right.repoUrl}>{c.right.repoLabel}</a> : c.right.repoLabel}) · {c.window.length} common weekly snapshots · as of <time datetime={last}>{last}</time></div>
     <p class="answer card-b-answer" data-b-answer><span class="first-sentence">{c.answerLead}</span> {c.answerRest}</p>
     <div class="card-b-tiles measurements cmp-tiles">
@@ -57,19 +57,20 @@ const graph = [
 
   <section class="card-b-section" id="purpose">
     <h2>What each system is for</h2>
-    <p class="answer">{ev.relation === 'same_task' ? 'Shared task' : 'One task, two layers'}: {ev.task}</p>
+    <p class="answer">{RELATIONS[ev.relation as keyof typeof RELATIONS]}: {ev.task}</p>
     <div class="cmp-roles">
       {roles.map(r => <div class="cmp-role">
         <h3><a href={`/e/${r.id}/`}>{r.name}</a></h3>
         <p>{r.claim.purpose}</p>
+        {r.claim.namesake && <p class="cmp-namesake">{r.claim.namesake}</p>}
         <p class="provenance">Source: {r.source.url ? <a href={r.source.url}>{r.source.label}</a> : r.source.label} · checked <time datetime={r.claim.checked}>{r.claim.checked}</time></p>
       </div>)}
     </div>
-    <h3>Typical uses</h3>
-    <ul class="cmp-list">{ev.scenarios.map(s => <li>{s}</li>)}</ul>
-    <h3>A difference beyond the counters</h3>
+    {ev.scenarios && <><h3>Typical uses</h3>
+    <ul class="cmp-list">{ev.scenarios.map(s => <li>{s}</li>)}</ul></>}
+    {ev.difference && <><h3>A difference beyond the counters</h3>
     <p>{ev.difference.text}</p>
-    <p class="provenance">Sources: {c.differenceSources.map((src, i) => <>{i > 0 && ' · '}{src.url ? <a href={src.url}>{src.label}</a> : src.label}</>)} · checked <time datetime={roles[0].claim.checked}>{roles[0].claim.checked}</time></p>
+    <p class="provenance">Sources: {c.differenceSources.map((src, i) => <>{i > 0 && ' · '}{src.url ? <a href={src.url}>{src.label}</a> : src.label}</>)} · checked <time datetime={roles[0].claim.checked}>{roles[0].claim.checked}</time></p></>}
   </section>
 
   <section class="card-b-section" id="charts">
@@ -101,6 +102,7 @@ const graph = [
   .cmp .cmp-pair-values dd { margin: 0; font: 400 24px/1.2 var(--font-mono); font-variant-numeric: tabular-nums; color: #20272a; white-space: nowrap; }
   .cmp .cmp-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 8px 0 16px; }
   .cmp .cmp-role h3 { margin: 0 0 6px; }
+  .cmp .cmp-namesake { font-size: 14px; color: #59666b; }
   .cmp .cmp-list { padding-left: 1.2em; max-width: 790px; }
   .cmp .cmp-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 28px 40px; }
   .cmp .cmp-chart { margin: 0; min-width: 0; }

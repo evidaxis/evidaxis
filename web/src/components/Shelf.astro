@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { shelfRows } from '../lib/shelves-data';
+import { fmt } from '../lib/compare';
+import type { Shelf } from '../lib/shelves';
+const { shelf, kind } = Astro.props as { shelf: Shelf; kind: 'topics' | 'orgs' };
+const rows = shelfRows(shelf.systems);
+const values = rows.map(r => r.commits.value).filter((v): v is number => v !== null).sort((a, b) => a - b);
+const middle = Math.floor(values.length / 2);
+const median = values.length ? (values.length % 2 ? values[middle] : (values[middle - 1] + values[middle]) / 2) : null;
+const label = kind === 'topics' ? 'topic' : 'organization';
+const path = `/${kind}/${shelf.id}/`;
+const words = shelf.id.replace(/-/g, ' ');
+// Titles follow search phrasing: "open source speech to text", "<org> open source projects".
+const heading = kind === 'topics' ? `Open-source ${words} AI projects` : `${shelf.id} open-source AI projects`;
+const title = `${heading}: ${rows.length} ranked by weekly activity | Evidaxis`;
+const description = `${rows.length} open-source AI repositories ${kind === 'topics' ? `tagged ${shelf.id}` : `from ${shelf.id}`}, ranked by commits per week with stars and dependents.${values.length ? ` Most active: ${rows[0].name}.` : ''} Weekly CC0 data.`;
+---
+<Base lab title={title} description={description} canonical={path}>
+  <article class="card-b wrap">
+    <nav class="crumb breadcrumb"><a href={`/${kind}/`}>{kind}</a> / {shelf.id}</nav>
+    <header class="card-b-hero">
+      <div class="card-b-eyebrow date">Systems by {label}</div>
+      <h1>{heading}</h1>
+      <p class="answer">{rows.length} systems with {label} {shelf.id}; median commits per week: {fmt(median)}. {values.length ? `Most active: ${rows[0].name}, ${fmt(rows[0].commits.value)} commits per week.` : 'No commit readings available.'}</p>
+      <div class="card-b-actions"><a class="card-b-primary" href={`${path}systems.csv`} download>Download systems (CSV)</a></div>
+    </header>
+    <section class="card-b-section"><div class="card-b-scroll"><table class="cmp-table">
+      <caption>Latest archived measurements, ordered by commits per week. Commit values are trailing 12-week averages.</caption>
+      <thead><tr><th>System</th><th>Commits/wk</th><th>Stars</th><th>Direct dependents</th></tr></thead>
+      <tbody>{rows.map(r => <tr><th scope="row"><a href={r.card}>{r.name}</a></th><td>{fmt(r.commits.value)} <small><a href={r.commits.source}>GitHub snapshot</a> · {r.commits.date ?? 'day not recorded'}</small></td><td>{fmt(r.stars.value)} <small><a href={r.stars.source}>GitHub snapshot</a> · {r.stars.date ?? 'day not recorded'}</small></td><td>{r.dependents ? <>{fmt(r.dependents.value)} <small><a href={r.dependents.source}>deps.dev snapshot</a> · {r.dependents.date}</small></> : 'no dated reading'}</td></tr>)}</tbody>
+    </table></div></section>
+  </article>
+</Base>

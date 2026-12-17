@@ -39,8 +39,12 @@ export const FAMILY_META: Record<Family, { label: string; unit: string; window: 
   dependents: { label: 'Direct dependents', unit: 'packages', window: 'weekly partition', source: 'deps.dev' },
   stars: { label: 'Stars', unit: 'stars', window: 'count at capture', source: 'GitHub' },
 };
-export const MIN_WEEKS = 8;
-export const MIN_FAMILIES = 3;
+// Relaxed 2026-12-17 (governance/COMPARISON-ADMISSION-2026-12-16.md, amendment): two common weekly
+// snapshots and one measured family publish a pair; missing families are named on the page.
+export const MIN_WEEKS = 2;
+export const MIN_FAMILIES = 1;
+/** Monthly Google US searches a pair needs (largest of the latest month and the annual average). */
+export const MIN_DEMAND = 10;
 
 /** One recorded value. `date` is the Evidaxis snapshot; `sourceDate` the date the source value refers to. */
 export type Observation = {
@@ -95,7 +99,8 @@ export function commonWindow(left: string[], right: string[], weeks = 13): strin
   return shared.filter(d => d >= start);
 }
 
-/** Admission rule 4: at least eight common weekly dates and three comparable measure families. */
+/** Admission rule 4 (amended 2026-12-17): at least MIN_WEEKS common weekly dates and MIN_FAMILIES measure
+ * families with at least MIN_WEEKS matched readings each. */
 export function admitPair(window: string[], families: Partial<Record<Family, Point[]>>) {
   const admitted = FAMILIES.filter(f => (families[f]?.length ?? 0) >= MIN_WEEKS);
   const reasons = [
@@ -146,11 +151,14 @@ export function assertNoWinnerHighlight(html: string) {
 export type EvidenceSystem = {
   name: string; repository: string; repo_id: number; identity: string; identity_note: string;
   purpose: string; source: string; checked: string;
+  /** One line naming another archived system with the same name, when the query could mean it. */
+  namesake?: string;
 };
+export const RELATIONS = { same_task: 'Shared task', layers_of_one_task: 'One task, two layers', related: 'Where they meet' } as const;
 export type EvidencePair = {
-  ids: string[]; query: string; relation: string; task: string; scenarios: string[];
+  ids: string[]; query: string; relation: string; task: string; scenarios?: string[];
   demand: { value: number; month: string; annual_average: number; measured: string; market: string; meets: string };
-  difference: { text: string; sources: string[] };
+  difference?: { text: string; sources: string[] };
   systems: Record<string, EvidenceSystem>;
 };
 
@@ -165,10 +173,11 @@ export function checkEvidencePair(p: EvidencePair): EvidencePair {
   const [a, b] = canonicalIds(p.ids[0], p.ids[1]);
   if (p.ids.length !== 2 || p.ids[0] !== a || p.ids[1] !== b) throw new Error(`${where}: IDs must be two distinct IDs in ASCII order`);
   if (Object.keys(p.systems).sort().join() !== [a, b].join()) throw new Error(`${where}: systems must describe exactly the two IDs`);
-  if (!(p.demand?.value >= 30) || !ISO.test(p.demand.measured) || !/^\d{4}-\d{2}$/.test(p.demand.month)) throw new Error(`${where}: demand below 30 searches or undated`);
-  if (!['same_task', 'layers_of_one_task'].includes(p.relation) || !p.task) throw new Error(`${where}: shared task missing`);
-  if (p.scenarios.length < 2) throw new Error(`${where}: two use cases required`);
-  if (!p.difference?.text || !p.difference.sources.length || p.difference.sources.some(u => !isSource(u))) throw new Error(`${where}: sourced difference required`);
+  if (!(p.demand?.value >= MIN_DEMAND) || !ISO.test(p.demand.measured) || !/^\d{4}-\d{2}$/.test(p.demand.month)) throw new Error(`${where}: demand below ${MIN_DEMAND} searches or undated`);
+  if (!(p.relation in RELATIONS) || !p.task) throw new Error(`${where}: shared task missing`);
+  // Use cases and a difference beyond the counters are optional; when given, the difference is sourced.
+  if (p.scenarios && p.scenarios.length < 2) throw new Error(`${where}: list two use cases or none`);
+  if (p.difference && (!p.difference.text || !p.difference.sources.length || p.difference.sources.some(u => !isSource(u)))) throw new Error(`${where}: sourced difference required`);
   for (const id of [a, b]) {
     const s = p.systems[id];
     if (s.identity !== 'confirmed') throw new Error(`${where}: ${s.name} (${id}) is an unconfirmed namesake`);
@@ -176,8 +185,9 @@ export function checkEvidencePair(p: EvidencePair): EvidencePair {
     if (!s.purpose || sentences(s.purpose) > 2) throw new Error(`${where}: purpose of ${id} must be one or two sentences`);
     if (!isSource(s.source) || !ISO.test(s.checked)) throw new Error(`${where}: purpose of ${id} needs a source and check date`);
     assertNeutralText(s.purpose, `${where} purpose ${id}`);
+    if (s.namesake !== undefined) assertNeutralText(s.namesake, `${where} namesake ${id}`);
   }
-  for (const text of [p.task, ...p.scenarios, p.difference.text]) assertNeutralText(text, where);
+  for (const text of [p.task, ...(p.scenarios ?? []), ...(p.difference ? [p.difference.text] : [])]) assertNeutralText(text, where);
   return p;
 }
 

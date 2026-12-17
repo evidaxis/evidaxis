@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Shelf } from '../lib/shelves';
+const { kind, shelves } = Astro.props as { kind: 'topics' | 'orgs'; shelves: Shelf[] };
+const title = kind === 'topics' ? 'Topics' : 'Organizations';
+const groups = [...new Set(shelves.map(s => /^[a-z]/.test(s.id) ? s.id[0].toUpperCase() : '0-9'))];
+---
+<Base lab title={`${title} | Evidaxis`} description={`Browse systems by ${title.toLowerCase()}.`} canonical={`/${kind}/`}>
+  <article class="card-b wrap"><header class="card-b-hero"><h1>{title}</h1><p>Browse {shelves.length} {title.toLowerCase()} with measured systems.</p></header>
+    <nav aria-label="Alphabet">{groups.map(g => <a href={`#group-${g}`}>{g} </a>)}</nav>
+    {groups.map(g => <section class="card-b-section" id={`group-${g}`}><h2>{g}</h2><ul>{shelves.filter(s => (/^[a-z]/.test(s.id) ? s.id[0].toUpperCase() : '0-9') === g).map(s => <li><a href={`/${kind}/${s.id}/`}>{s.id}</a> · {s.systems.length} systems</li>)}</ul></section>)}
+  </article>
+</Base>

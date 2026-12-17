@@ -2,7 +2,7 @@
 // a gap, a rename or a new snapshot in the real data cannot change these results.
 import { describe, expect, it } from 'vitest';
 import evidence from '../data/comparison-evidence.json';
-import { assemblePair, buildPair, pairHistory, type PairSystem } from './compare-pairs';
+import { assemblePair, buildPair, distinctAnswers, pairHistory, type PairSystem } from './compare-pairs';
 import { toolSystem } from './compare-tool';
 import type { EvidencePair } from './compare';
 import type { Entity, Snapshot } from './data';
@@ -57,10 +57,43 @@ describe('a pair that loses admission is excluded, not thrown', () => {
     const built = assemble(archive());
     expect('excluded' in built).toBe(false);
   });
-  it('six undated dependents weeks leave two families and exclude the pair with that reason', () => {
+  it('undated dependents leave that family out and name it plainly, the pair stays published', () => {
+    const built = assemble(archive(0));
+    if ('excluded' in built) throw new Error('two families must still publish the pair');
+    expect(built.admission.families).toEqual(['commits', 'stars']);
+    expect(built.answer).toContain('No dated deps.dev dependents recorded for Beta in these weeks.');
+    expect(built.answer).toContain('No OpenAlex citations recorded for Alpha or Beta in these weeks.');
+  });
+  it('a system seen in one common weekly snapshot excludes the pair with that reason, without throwing', () => {
+    const snaps = labels.map((label, i) => snap(label, i === labels.length - 1
+      ? [entity(IDS[0], REPO.A, i), entity(IDS[1], REPO.B, i)] : [entity(IDS[0], REPO.A, i)]));
     let built: ReturnType<typeof assemble> | undefined;
-    expect(() => { built = assemble(archive(labels.length - 6)); }).not.toThrow();
-    expect(built && 'excluded' in built && built.reasons.join(' ')).toMatch(/2 comparable measure families, fewer than 3/);
+    expect(() => { built = assemble(snaps); }).not.toThrow();
+    expect(built && 'excluded' in built && built.reasons.join(' ')).toMatch(/1 common weekly dates, fewer than 2/);
+  });
+  it('a pair without any measured family is excluded with that reason', () => {
+    const blank = (id: string, repo: string, i: number) => {
+      const e = entity(id, repo, i) as unknown as { axes: Record<string, Record<string, unknown>> };
+      e.axes.github_commit_velocity = {}; e.axes.deps_direct_dependents_momentum = { status: 'out_of_panel' };
+      return e as unknown as Entity;
+    };
+    const snaps = labels.map((label, i) => snap(label, [blank(IDS[0], REPO.A, i), blank(IDS[1], REPO.B, i)]));
+    const built = assemble(snaps);
+    expect('excluded' in built && built.reasons.join(' ')).toMatch(/0 comparable measure families, fewer than 1/);
+  });
+  it('an answer that repeats another pair once names are removed excludes the later pair, not the build', () => {
+    const built = assemble(archive());
+    const twin = { ...built, query: 'alpha vs beta again' } as typeof built;
+    const [first, second] = distinctAnswers([built, twin]);
+    expect('excluded' in first).toBe(false);
+    expect('excluded' in second && second.reasons.join(' ')).toMatch(/repeats another pair/);
+  });
+  it('the heading follows the searched order while the URL keeps the ID order', () => {
+    const built = assemblePair({ ...pair, query: 'beta vs alpha' }, side(IDS[0], archive(), labels.at(-1)!), side(IDS[1], archive(), labels.at(-1)!));
+    if ('excluded' in built) throw new Error('fixture pair must be admitted');
+    expect(built.headline).toBe('Beta vs Alpha');
+    expect(built.path).toBe(`/compare/${IDS[0]}/${IDS[1]}/`);
+    expect(built.names).toEqual(['Alpha', 'Beta']);
   });
   it('a system the archive does not resolve excludes the pair with an identity reason', () => {
     // The unit fixture archive holds neither pilot system.

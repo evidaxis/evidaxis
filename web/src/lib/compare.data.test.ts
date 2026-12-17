@@ -1,7 +1,7 @@
 // Live archive: every published pair resolves, passes admission and keeps the pilot control value.
 import { describe, expect, it } from 'vitest';
 import evidence from '../data/comparison-evidence.json';
-import { comparisonPairs, excludedPairs } from './compare-pairs';
+import { comparedWith, comparisonPairs, excludedPairs } from './compare-pairs';
 import { MIN_FAMILIES, MIN_WEEKS, fmt } from './compare';
 
 describe('static comparison pairs on the live archive', () => {
@@ -10,11 +10,20 @@ describe('static comparison pairs on the live archive', () => {
     expect([...comparisonPairs, ...excludedPairs].map(c => c.ids.join('/')).sort()).toEqual(evidence.pairs.map(p => p.ids.join('/')).sort());
     for (const x of excludedPairs) expect(x.reasons.length).toBeGreaterThan(0);
   });
-  it('each pair has eight common weeks and three comparable families on identical windows', () => {
+  it('each pair meets the admission minimum on identical windows and names every missing family', () => {
     for (const c of comparisonPairs) {
       expect(c.window.length).toBeGreaterThanOrEqual(MIN_WEEKS);
       expect(c.admission.families.length).toBeGreaterThanOrEqual(MIN_FAMILIES);
       for (const points of Object.values(c.families)) for (const p of points!) expect(c.window).toContain(p.date);
+      expect(c.admission.families.length + c.absent.length).toBe(4);
+    }
+  });
+  it('every "Compared with" link on a card points to a published pair of that system', () => {
+    const paths = new Set(comparisonPairs.map(c => c.path));
+    for (const c of comparisonPairs) for (const id of c.ids) {
+      const links = comparedWith(id);
+      expect(links.map(l => l.path)).toContain(c.path);
+      for (const l of links) expect(paths.has(l.path)).toBe(true);
     }
   });
   // Weekly releases add snapshots: the control value holds while 2026-12-12 is in the

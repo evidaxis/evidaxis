@@ -64,11 +64,24 @@ describe('time windows', () => {
     expect(Object.values(families).every(p => p.length === 0)).toBe(true);
     expect(admitPair(weeks, families).admitted).toBe(false);
   });
-  it('admits eight common weeks and three families, not fewer', () => {
+  it('admits two common weeks and one family with two matched readings, not fewer (amendment 2026-12-17)', () => {
     const points = (n: number) => alignFamily(weeks.slice(0, n).map(d => obs('commits', d, 2)), weeks.slice(0, n).map(d => obs('commits', d, 1)), weeks);
-    expect(admitPair(weeks, { commits: points(8), stars: points(8), dependents: points(8) }).admitted).toBe(true);
-    expect(admitPair(weeks, { commits: points(8), stars: points(8), dependents: points(7) }).admitted).toBe(false);
-    expect(admitPair(weeks.slice(0, 7), { commits: points(7), stars: points(7), dependents: points(7) }).reasons[0]).toMatch(/7 common weekly dates/);
+    expect(admitPair(weeks.slice(0, 2), { stars: points(2) })).toMatchObject({ admitted: true, families: ['stars'] });
+    expect(admitPair(weeks, { commits: points(13), stars: points(1) })).toMatchObject({ admitted: true, families: ['commits'] });
+    expect(admitPair(weeks, { commits: points(1), stars: points(1) }).reasons).toEqual(['0 comparable measure families, fewer than 1']);
+    expect(admitPair(weeks.slice(0, 1), { commits: points(1) }).reasons[0]).toMatch(/1 common weekly dates, fewer than 2/);
+  });
+  it('accepts demand of ten searches and optional use cases, and rejects nine', () => {
+    const p = clone(pairs[0]);
+    p.demand.value = 10; delete p.scenarios; delete p.difference;
+    expect(() => checkEvidencePair(p)).not.toThrow();
+    p.demand.value = 9;
+    expect(() => checkEvidencePair(p)).toThrow(/demand below 10/);
+  });
+  it('keeps judgement wording out of a namesake line', () => {
+    const p = clone(pairs[0]);
+    p.systems[p.ids[0]].namesake = 'The namesake is abandoned.';
+    expect(() => checkEvidencePair(p)).toThrow(/judgement/);
   });
   it('limits the window to the common weeks ending at the latest shared date', () => {
     expect(commonWindow([...weeks, '2026-12-19'], weeks.slice(2))).toEqual(weeks.slice(2));
@@ -109,8 +122,8 @@ describe('comparison-evidence.json', () => {
   });
   it('rejected pairs keep a reason and never reappear as pages', () => {
     const published = new Set(pairs.map(p => p.ids.join('/')));
-    for (const r of evidence.rejected) {
-      expect(r.reason).toMatch(/^(fewer_than_three_families|fewer_than_eight_weeks|unresolved_namesake)$/);
+    for (const r of evidence.rejected as { reason: string; ids: string[] }[]) {
+      expect(r.reason).toMatch(/^(fewer_than_two_weeks|no_measured_family|not_in_archive)$/);
       expect(published.has([...r.ids].sort().join('/'))).toBe(false);
     }
   });

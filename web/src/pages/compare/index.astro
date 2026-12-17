@@ -42,7 +42,7 @@ const cell = (value: number | null, date: string | null) => value === null || !d
   <section class="card-b-section">
     <h2>Comparisons with their own page</h2>
     <p>These pairs have measured search demand and pass the comparison admission rule, with a shared scale, sources and a CSV.</p>
-    <ul class="cmp-pairs">{comparisonPairs.map(p => <li><a href={p.path}>{p.names[0]} vs {p.names[1]}</a></li>)}</ul>
+    <ul class="cmp-pairs">{comparisonPairs.map(p => <li><a href={p.path}>{p.headline}</a></li>)}</ul>
   </section>
 </article>
 <script>

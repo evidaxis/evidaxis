@@ -3,14 +3,17 @@
 import { assertNeutralText } from './compare';
 import { GH_REF } from './public-source-ref';
 
-export const MIN_STARS = 10_000;
+// Traffic-first amendment of 2026-12-17: 5,000 stars and two replacements are enough.
+export const MIN_STARS = 5_000;
 export const MIN_DEMAND = 30;
-export const MIN_REPLACEMENTS = 3;
+export const MIN_REPLACEMENTS = 2;
+/** A page without stated reasons to switch lists its replacements in this one group. */
+export const SAME_JOB = 'same-job';
 
 export type Licence = { spdx: string | null; text: string; source: string; checked: string };
 export type SourceClaim = {
   id: string; name: string; repo_id: number; identity: string; identity_note: string;
-  function: string; boundary: string; source: string; checked: string; licence: Licence;
+  function: string; boundary?: string; source: string; checked: string; licence: Licence;
 };
 export type Reason = { key: string; title: string; text: string; sources: string[] };
 export type ReplacementClaim = {
@@ -19,15 +22,33 @@ export type ReplacementClaim = {
   relation: string;
   /** True when the system needs the source to run, for example as its backend. */
   requires_source: boolean;
-  reason: string; role: string; replaces: string; purpose: string; use: string; portability: string;
+  /** Optional on pages without reasons to switch: such a page has one group, SAME_JOB. */
+  reason?: string; role?: string; replaces?: string; purpose: string; use: string; portability?: string;
   source: string; checked: string; licence: Licence;
 };
 export type Demand = { value: number; month: string; annual_average: number; measured: string; market: string; file: string };
 export type RejectedCandidate = { id: string; name: string; reason: string; note: string };
 export type AlternativesPage = {
-  query: string; task: string; demand: Demand; source: SourceClaim; reasons: Reason[];
-  replacements: ReplacementClaim[]; rejected: RejectedCandidate[];
+  query: string; task: string; demand: Demand; source: SourceClaim; reasons?: Reason[];
+  replacements: ReplacementClaim[]; rejected?: RejectedCandidate[];
 };
+/** A page after defaults: reasons, a reason on every replacement and a rejected list are always present. */
+export type NormalPage = Omit<AlternativesPage, 'reasons' | 'replacements' | 'rejected'> & {
+  reasons: Reason[]; replacements: (ReplacementClaim & { reason: string })[]; rejected: RejectedCandidate[];
+};
+
+/** Fills the defaults of a short page: one group of systems that do the same job. */
+export function normalisePage(page: AlternativesPage): NormalPage {
+  const reasons = page.reasons?.length ? page.reasons : [{
+    key: SAME_JOB, title: 'Systems that do the same job',
+    text: `Each system below covers ${page.task} on its own, without ${page.source.name} underneath.`,
+    sources: [page.source.source],
+  }];
+  return {
+    ...page, reasons, rejected: page.rejected ?? [],
+    replacements: page.replacements.map(r => ({ ...r, reason: r.reason ?? (page.reasons?.length ? '' : SAME_JOB) })),
+  };
+}
 /** What the registry says about an ID: public name, repository ID, stars, whether the latest snapshot holds it. */
 export type Resolved = { name: string; repo_id: number | null; stars: number | null; current: boolean };
 export type Resolver = (id: string) => Resolved | null;
@@ -57,35 +78,37 @@ function identityProblem(id: string, name: string, repoId: number, resolve: Reso
 }
 
 /** Evidence written by hand: a wrong claim is an authoring error and fails loudly. */
-export function checkReplacement(r: ReplacementClaim, page: AlternativesPage): ReplacementClaim {
+export function checkReplacement(r: ReplacementClaim, page: NormalPage): ReplacementClaim {
   const where = `${page.query}: ${r.name}`;
   if (r.relation !== 'replacement' || r.requires_source) throw new Error(`${where}: a complement of ${page.source.name} is presented as a replacement`);
   if (r.id === page.source.id) throw new Error(`${where}: the source cannot replace itself`);
   if (!ID.test(r.id)) throw new Error(`${where}: ${r.id} is not an entity ID`);
   if (r.identity !== 'confirmed') throw new Error(`${where}: ${r.name} (${r.id}) is an unconfirmed namesake`);
   if (!page.reasons.some(x => x.key === r.reason)) throw new Error(`${where}: reason ${r.reason} is not one of the page's reasons to switch`);
-  for (const [field, value] of Object.entries({ role: r.role, replaces: r.replaces, use: r.use, portability: r.portability })) {
-    if (!value?.trim()) throw new Error(`${where}: ${field} is required`);
+  if (!r.use?.trim()) throw new Error(`${where}: use is required`);
+  for (const [field, value] of Object.entries({ role: r.role, replaces: r.replaces, portability: r.portability })) {
+    if (value !== undefined && !value.trim()) throw new Error(`${where}: ${field} is empty`);
   }
   if (!r.purpose || sentences(r.purpose) > 2) throw new Error(`${where}: purpose must be one or two sentences`);
   if (!isSource(r.source) || !ISO.test(r.checked)) throw new Error(`${where}: purpose and way of use need a source and a check date`);
   checkLicence(r.licence, where);
-  for (const text of [r.role, r.replaces, r.purpose, r.use, r.portability, r.licence.text]) assertNeutralText(text, where);
+  for (const text of [r.role, r.replaces, r.purpose, r.use, r.portability, r.licence.text]) if (text !== undefined) assertNeutralText(text, where);
   return r;
 }
 
 export type Dropped = { id: string; name: string; reason: string };
-export type Admission = { admitted: boolean; page: AlternativesPage; dropped: Dropped[]; reasons: string[] };
+export type Admission = { admitted: boolean; page: NormalPage; dropped: Dropped[]; reasons: string[] };
 
 /** Admission of one page. Authoring errors throw; weekly data only drops a replacement or refuses the page. */
-export function admitPage(page: AlternativesPage, resolve: Resolver): Admission {
+export function admitPage(input: AlternativesPage, resolve: Resolver): Admission {
+  const page = normalisePage(input);
   const s = page.source, where = page.query;
   if (!ID.test(s.id)) throw new Error(`${where}: ${s.id} is not an entity ID`);
   if (s.identity !== 'confirmed') throw new Error(`${where}: ${s.name} (${s.id}) is an unconfirmed namesake`);
   if (page.query !== `${s.name.toLowerCase()} alternatives`) throw new Error(`${where}: the query must be "{name} alternatives"`);
   const d = page.demand;
   if (!(d?.value >= MIN_DEMAND) || !ISO.test(d.measured) || !/^\d{4}-\d{2}$/.test(d.month)) throw new Error(`${where}: demand below ${MIN_DEMAND} searches a month or undated`);
-  if (!s.function?.trim() || !s.boundary?.trim() || !page.task?.trim()) throw new Error(`${where}: the replaced function and its boundary are required`);
+  if (!s.function?.trim() || !page.task?.trim() || (s.boundary !== undefined && !s.boundary.trim())) throw new Error(`${where}: the replaced function is required and a stated boundary cannot be empty`);
   if (!isSource(s.source) || !ISO.test(s.checked)) throw new Error(`${where}: the source description needs a source and a check date`);
   checkLicence(s.licence, where);
   if (!page.reasons.length) throw new Error(`${where}: at least one confirmed reason to switch is required`);
@@ -93,7 +116,7 @@ export function admitPage(page: AlternativesPage, resolve: Resolver): Admission 
     if (!reason.title || !reason.text || !reason.sources.length || !reason.sources.every(isSource)) throw new Error(`${where}: reason ${reason.key} needs a title, a text and sources`);
     if (!page.replacements.some(r => r.reason === reason.key)) throw new Error(`${where}: reason ${reason.key} has no replacement`);
   }
-  for (const text of [page.task, s.function, s.boundary, ...page.reasons.flatMap(x => [x.title, x.text])]) assertNeutralText(text, where);
+  for (const text of [page.task, s.function, s.boundary ?? '', ...page.reasons.flatMap(x => [x.title, x.text])]) assertNeutralText(text, where);
   page.replacements.forEach(r => checkReplacement(r, page));
   const ids = page.replacements.map(r => r.id);
   if (new Set(ids).size !== ids.length) throw new Error(`${where}: a replacement is listed twice`);

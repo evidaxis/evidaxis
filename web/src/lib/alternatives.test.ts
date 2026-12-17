@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import evidence from '../data/replacement-evidence.json';
 import {
-  MIN_REPLACEMENTS, admitPage, checkReplacement, groupReplacements, systemsCsv, CSV_HEAD,
+  MIN_REPLACEMENTS, SAME_JOB, admitPage, checkReplacement, groupReplacements, normalisePage, systemsCsv, CSV_HEAD,
   type AlternativesPage, type CsvRow, type ReplacementClaim, type Resolver,
 } from './alternatives';
 
@@ -14,7 +14,7 @@ const registry: Resolver = id => {
   for (const p of pages) {
     const r = p.replacements.find(x => x.id === id);
     if (r) return { name: r.name, repo_id: r.repo_id, stars: 5_000, current: true };
-    const c = p.rejected.find(x => x.id === id);
+    const c = p.rejected?.find(x => x.id === id);
     if (c) return { name: c.name, repo_id: 1, stars: 5_000, current: true };
   }
   return null;
@@ -22,7 +22,7 @@ const registry: Resolver = id => {
 const ollama = () => clone(pages.find(p => p.source.id === 'e_TRJN6D7V12H')!);
 
 describe('replacement-evidence.json', () => {
-  it('every published page passes admission with at least three replacements', () => {
+  it('every published page passes admission with at least two replacements', () => {
     expect(pages.length).toBeGreaterThanOrEqual(1);
     for (const p of pages) {
       expect(admitPage(p, registry).admitted).toBe(true);
@@ -32,7 +32,7 @@ describe('replacement-evidence.json', () => {
   it('rejected pages keep a reason and never appear as pages', () => {
     const sources = new Set(pages.map(p => p.source.id));
     for (const r of evidence.rejected_pages) {
-      expect(r.reason).toMatch(/^(fewer_than_three_replacements|unresolved_namesake|no_confirmed_reason|below_threshold)$/);
+      expect(r.reason).toMatch(/^(fewer_than_two_replacements|fewer_than_three_replacements|unresolved_namesake|different_product|no_confirmed_reason|below_threshold)$/);
       expect(r.note.length).toBeGreaterThan(40);
       expect(sources.has(r.source_id)).toBe(false);
     }
@@ -72,17 +72,17 @@ describe('same name, different product', () => {
 });
 
 describe('page admission', () => {
-  it('fails with fewer than three valid replacements', () => {
+  it('fails with fewer than two valid replacements', () => {
     const page = ollama();
-    page.replacements = page.replacements.filter(r => r.reason === 'throughput');
-    page.reasons = page.reasons.filter(r => r.key === 'throughput');
-    expect(page.replacements).toHaveLength(2);
+    page.replacements = page.replacements.filter(r => r.reason === 'throughput').slice(0, 1);
+    page.reasons = page.reasons!.filter(r => r.key === 'throughput');
+    expect(page.replacements).toHaveLength(1);
     const result = admitPage(page, registry);
     expect(result.admitted).toBe(false);
-    expect(result.reasons.join(' ')).toMatch(/fewer than 3/);
+    expect(result.reasons.join(' ')).toMatch(/fewer than 2/);
   });
-  it('fails below 10,000 stars, below 30 searches or without a licence', () => {
-    const small = admitPage(ollama(), id => ({ ...registry(id)!, stars: 9_999 }));
+  it('fails below 5,000 stars, below 30 searches or without a licence', () => {
+    const small = admitPage(ollama(), id => ({ ...registry(id)!, stars: 4_999 }));
     expect(small.admitted).toBe(false);
     expect(small.reasons.join(' ')).toMatch(/stars/);
     const quiet = ollama(); quiet.demand.value = 20;
@@ -129,12 +129,42 @@ describe('a replacement without a current measurement (review 2026-12-17)', () =
     expect(result.page.replacements).toHaveLength(page.replacements.length - 1);
     expect(result.dropped).toEqual([{ id: 'e_32QX0FNB0V3', name: 'haystack', reason: expect.stringMatching(/measurement/) }]);
   });
-  it('refuses the page without throwing when fewer than three remain', () => {
+  it('refuses the page without throwing when fewer than two remain', () => {
     const page = byId('e_126THNX952P');
-    const gone = new Set(page.replacements.slice(0, 3).map(r => r.id));
+    const gone = new Set(page.replacements.slice(1).map(r => r.id));
     let result: ReturnType<typeof admitPage> | undefined;
     expect(() => { result = admitPage(page, id => gone.has(id) ? { ...registry(id)!, current: false } : registry(id)); }).not.toThrow();
     expect(result!.admitted).toBe(false);
-    expect(result!.reasons.join(' ')).toMatch(/fewer than 3/);
+    expect(result!.reasons.join(' ')).toMatch(/fewer than 2/);
+  });
+});
+
+describe('a short page (traffic-first amendment 2026-12-17)', () => {
+  // Purpose, way of use, licence and source only: no reasons, roles or carry-over notes.
+  const short = (): AlternativesPage => {
+    const page = ollama();
+    const reps = page.replacements.slice(0, 2).map(({ role, replaces, portability, reason, ...rest }) => rest);
+    return { query: page.query, task: page.task, demand: page.demand, source: { ...page.source, boundary: undefined }, replacements: reps };
+  };
+  it('passes with two replacements and lists them in one group of systems that do the same job', () => {
+    const result = admitPage(short(), registry);
+    expect(result.admitted).toBe(true);
+    expect(result.page.reasons.map(r => r.key)).toEqual([SAME_JOB]);
+    expect(result.page.replacements.every(r => r.reason === SAME_JOB)).toBe(true);
+    expect(groupReplacements(result.page.reasons, result.page.replacements)).toHaveLength(1);
+  });
+  it('still needs a way of use and a neutral purpose', () => {
+    const noUse = short(); noUse.replacements[0].use = '';
+    expect(() => admitPage(noUse, registry)).toThrow(/use is required/);
+    const judged = short(); judged.replacements[0].purpose = 'It is unmaintained.';
+    expect(() => admitPage(judged, registry)).toThrow(/judgement/);
+  });
+  it('refuses a short page with one replacement left this week without throwing', () => {
+    const page = short();
+    const gone = new Set([page.replacements[1].id]);
+    let result: ReturnType<typeof admitPage> | undefined;
+    expect(() => { result = admitPage(page, id => gone.has(id) ? { ...registry(id)!, current: false } : registry(id)); }).not.toThrow();
+    expect(result!.admitted).toBe(false);
+    expect(normalisePage(page).rejected).toEqual([]);
   });
 });

@@ -5,7 +5,7 @@ import type { Snapshot } from './data';
 import { ownerTypes, publicEntity, publicRepoApi, publicRepoLabel, publicRepoUrl, type Entity } from './data';
 import { publicSource } from './public-source';
 import {
-  FAMILIES, FAMILY_META, admitPair, captureDate, alignFamily, assertNeutralText, checkEvidencePair, commonWindow, familyChart, fmt,
+  FAMILIES, FAMILY_META, MIN_WEEKS, admitPair, captureDate, alignFamily, assertNeutralText, checkEvidencePair, commonWindow, familyChart, fmt,
   pairCsv, pairPath, type EvidencePair, type EvidenceSystem, type Family, type Observation, type Point,
 } from './compare';
 
@@ -64,11 +64,14 @@ export function assemblePair(p: EvidencePair, left: PairSystem, right: PairSyste
   const admission = admitPair(window, all);
   if (!admission.admitted) return { excluded: true, ids, query: p.query, reasons: admission.reasons } as ExcludedPair;
   const families = Object.fromEntries(admission.families.map(f => [f, all[f]])) as Partial<Record<Family, Point[]>>;
+  // Each missing family is named plainly, with the system that lacks the reading.
   const absent = FAMILIES.filter(f => !admission.families.includes(f)).map(f => {
     const has = (r: PairSystem) => r.observations.some(o => o.family === f && o.value !== null && o.sourceDate && window.includes(o.date));
     const missing = [left, right].filter(r => !has(r)).map(r => r.name);
-    const why = f === 'citations' ? 'no OpenAlex work is linked to' : f === 'dependents' ? 'no dated weekly dependents reading for' : 'no reading for';
-    return { family: f, text: `${FAMILY_META[f].label} are not compared: ${why} ${missing.length ? missing.join(' or ') : 'both systems on the same dates'}.` };
+    const what = { citations: 'No OpenAlex citations', dependents: 'No dated deps.dev dependents', commits: 'No GitHub commit counts', stars: 'No GitHub star counts' }[f];
+    return { family: f, text: missing.length
+      ? `${what} recorded for ${missing.join(' or ')} in these weeks.`
+      : `${FAMILY_META[f].label} are not compared: the two systems have fewer than ${MIN_WEEKS} readings on the same dates.` };
   });
   const latestPoints = admission.families.map(f => ({ family: f, point: families[f]!.at(-1)! }));
   const sentences = latestPoints.map(({ family, point }) => familyText(family, point, names[0], names[1]));
@@ -78,10 +81,14 @@ export function assemblePair(p: EvidencePair, left: PairSystem, right: PairSyste
   const charts = admission.families.map(f => ({ family: f, svg: familyChart(f, families[f]!, window, names), points: families[f]! }));
   // Each system's description source goes through the current public projection.
   const roles = [left, right].map(r => ({ ...r, source: publicSource(r.claim.source, ownerTypes) }));
+  // Title and heading follow the order people search in; URL, table and charts keep the canonical ID order.
+  const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const searched = p.query.split(' vs ').map(norm);
+  const headline = norm(names[1]) === searched[0] && norm(names[0]) === searched[1] ? `${names[1]} vs ${names[0]}` : `${names[0]} vs ${names[1]}`;
   return {
-    ids, path: pairPath(ids[0], ids[1]), query: p.query, evidence: p, names, left, right, roles, window, families, admission,
+    ids, path: pairPath(ids[0], ids[1]), query: p.query, headline, evidence: p, names, left, right, roles, window, families, admission,
     absent, latest: latestPoints, answer, answerLead: sentences[0], answerRest: [...sentences.slice(1), ...absent.map(a => a.text), windowText].join(' '),
-    charts, csv: pairCsv(ids, names, families), differenceSources: p.difference.sources.map(u => publicSource(u, ownerTypes)),
+    charts, csv: pairCsv(ids, names, families), differenceSources: (p.difference?.sources ?? []).map(u => publicSource(u, ownerTypes)),
   };
 }
 
@@ -105,14 +112,34 @@ export function buildPair(p: EvidencePair, historyOf: (id: string) => History = 
 
 type Built = ReturnType<typeof buildPair>;
 export type ComparisonPair = Exclude<Built, ExcludedPair>;
-const built = (evidence.pairs as EvidencePair[]).map(p => buildPair(p));
 const isExcluded = (b: Built): b is ExcludedPair => 'excluded' in b;
+
+/** Removing the names and shared wording must still leave each answer distinct. The answers come
+ * from weekly data, so a repeated answer excludes the later pair instead of failing the build. */
+export function distinctAnswers(built: Built[]): Built[] {
+  const seen = new Set<string>();
+  return built.map(b => {
+    if (isExcluded(b)) return b;
+    const key = b.names.reduce((s, n) => s.split(n).join('#'), b.answer).replace(/[A-Za-z#.,;:()]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (seen.has(key)) return { excluded: true, ids: b.ids, query: b.query, reasons: ['the answer repeats another pair once names are removed'] } as ExcludedPair;
+    seen.add(key);
+    return b;
+  });
+}
+
+const evidencePairs = evidence.pairs as EvidencePair[];
+const paths = evidencePairs.map(p => pairPath(p.ids[0], p.ids[1]));
+if (new Set(paths).size !== paths.length) throw new Error('Duplicate comparison pair');
+const built = distinctAnswers(evidencePairs.map(p => buildPair(p)));
 export const comparisonPairs: ComparisonPair[] = built.filter((b): b is ComparisonPair => !isExcluded(b));
 /** Evidence pairs that the current archive does not support, with the reasons. */
 export const excludedPairs: ExcludedPair[] = built.filter(isExcluded);
 
-// Removing the names and shared wording must still leave each answer distinct.
-const stripped = comparisonPairs.map(c => c.names.reduce((s, n) => s.split(n).join('#'), c.answer).replace(/[A-Za-z#.,;:()]+/g, ' ').replace(/\s+/g, ' ').trim());
-if (new Set(stripped).size !== stripped.length) throw new Error('Two comparison answers are identical without names');
-const paths = comparisonPairs.map(c => c.path);
-if (new Set(paths).size !== paths.length) throw new Error('Duplicate comparison pair');
+/** Published pairs of one system, for the "Compared with" line on its card. */
+const pairsBySystem = new Map<string, { name: string; path: string }[]>();
+for (const c of comparisonPairs) c.ids.forEach((id, i) => {
+  const other = { name: c.names[1 - i], path: c.path };
+  pairsBySystem.set(id, [...(pairsBySystem.get(id) ?? []), other]);
+});
+for (const list of pairsBySystem.values()) list.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+export const comparedWith = (id: string): { name: string; path: string }[] => pairsBySystem.get(id) ?? [];

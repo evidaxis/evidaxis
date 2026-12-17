@@ -8,6 +8,7 @@ import { archiveEntityById } from '../../lib/archive';
 import { badgeData } from '../../lib/badges';
 import { axis3Permalink, axis3MethodLabel } from '../../lib/methodology';
 import { alternativesHref } from '../../lib/alternatives-pages';
+import { comparedWith } from '../../lib/compare-pairs';
 import WeeklyBars from './WeeklyBars.astro';
 import Chart from './Chart.astro';
 import Number from './Number.astro';
@@ -29,6 +30,7 @@ const dailyDependents = m.readings.find(r => r.key === 'daily')!;
 const citationCount = m.readings.find(r => r.key === 'citations')!.value as number | null;
 const badgeRecord = archiveEntityById.get(m.entity.id);
 const alternatives = alternativesHref(m.entity.id);
+const compared = comparedWith(m.entity.id);
 const hasBadge = badgeRecord && (badgeData(badgeRecord, 'citations').offered || badgeData(badgeRecord, 'dependents').offered || badgeData(badgeRecord, 'rising').offered);
 const workSearch = (id: string) => encodeURIComponent(m.display.paper_works.find(p => p.id === id)?.title ?? (m.workIds.length === 1 && m.paper ? `arXiv:${m.paper}` : `https://openalex.org/${id}`));
 // Existing instruments remain intact in Measurement detail. The B projection
@@ -86,6 +88,7 @@ const series: [string, string][] = [
       {hasBadge && <a href={`/badge/${m.entity.id}/`} data-fnd="fnd_badge_open">README badge</a>}
       {alternatives && <a href={alternatives}>Alternatives to {m.entity.name}</a>}
     </div>
+    {compared.length > 0 && <p class="card-b-compared">Compared with: {compared.map((c, i) => <>{i > 0 && ', '}<a href={c.path}>{c.name}</a></>)}</p>}
   </header>
   <div class="card-b-body">
     <div class="card-b-main">

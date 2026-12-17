@@ -1,0 +1,7 @@
+---
+import Shelf from '../../../components/Shelf.astro';
+import { shelves } from '../../../lib/shelves-data';
+export function getStaticPaths() { return shelves.orgs.map(shelf => ({ params: { owner: shelf.id }, props: { shelf } })); }
+const { shelf } = Astro.props;
+---
+<Shelf kind="orgs" shelf={shelf} />

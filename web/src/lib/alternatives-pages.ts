@@ -1,6 +1,6 @@
 // Alternatives pages: archive measurements for the pages admitted in replacement-evidence.json.
 // Weekly data never stops the build: a replacement without a current measurement is dropped,
-// and a page left with fewer than three replacements is not published and loses its card link.
+// and a page left with fewer than two replacements is not published and loses its card link.
 import evidence from '../data/replacement-evidence.json';
 import { archiveEntityById } from './archive';
 import { ownerTypes, publicEntity, publicRepoApi, publicRepoLabel, publicRepoUrl } from './data';
@@ -8,7 +8,7 @@ import { comparisonPairs } from './compare-pairs';
 import { assertNeutralText, captureDate, fmt, pairPath } from './compare';
 import { publicSource } from './public-source';
 import {
-  admitPage, alternativesPath, groupReplacements, systemsCsv,
+  SAME_JOB, admitPage, alternativesPath, groupReplacements, systemsCsv,
   type AlternativesPage, type CsvRow, type Dropped, type ReplacementClaim, type Resolver,
 } from './alternatives';
 
@@ -70,10 +70,16 @@ export function buildAlternativesPage(page: AlternativesPage, resolve: Resolver 
   }));
   const groups = groupReplacements(admitted.reasons, items);
   const n = items.length, k = groups.length;
-  const answerLead = `${n} systems tracked by Evidaxis can replace ${source.name} for ${admitted.task}, in ${k} ${k === 1 ? 'group' : 'groups'} by reason to switch.`;
+  const oneGroup = k === 1 && groups[0].reason.key === SAME_JOB;
+  const answerLead = oneGroup
+    ? `${n} systems tracked by Evidaxis can replace ${source.name} for ${admitted.task}.`
+    : `${n} systems tracked by Evidaxis can replace ${source.name} for ${admitted.task}, in ${k} ${k === 1 ? 'group' : 'groups'} by reason to switch.`;
+  const full = items.every(i => i.claim.replaces && i.claim.portability);
   const answerRest = [
     activity(source),
-    `Each replacement lists what it takes over, how it is used, its licence, what carries over and its latest weekly measurements from the same archive.`,
+    full
+      ? `Each replacement lists what it takes over, how it is used, its licence, what carries over and its latest weekly measurements from the same archive.`
+      : `Each replacement lists its purpose, how it is used, its licence and its latest weekly measurements from the same archive.`,
   ].join(' ');
   const answer = `${answerLead} ${answerRest}`;
   assertNeutralText(answer, `answer ${admitted.query}`);
@@ -99,7 +105,7 @@ export function buildAlternativesPage(page: AlternativesPage, resolve: Resolver 
     return found ? [{ ...c, name: found.name }] : [];
   });
   return {
-    id: source.id, path: alternativesPath(source.id), query: admitted.query, evidence: admitted, source, origin, groups, items, rejected,
+    id: source.id, path: alternativesPath(source.id), query: admitted.query, evidence: admitted, source, origin, groups, items, rejected, oneGroup,
     dropped: admission.dropped, answer, answerLead, answerRest, csv: systemsCsv(rows), rows: rows.length,
   };
 }
@@ -108,17 +114,25 @@ type Built = ReturnType<typeof buildAlternativesPage>;
 export type AlternativesPageModel = Exclude<Built, ExcludedPage>;
 const built = (evidence.pages as AlternativesPage[]).map(p => buildAlternativesPage(p));
 const isExcluded = (b: Built): b is ExcludedPage => 'excluded' in b;
-export const alternativesPages: AlternativesPageModel[] = built.filter((b): b is AlternativesPageModel => !isExcluded(b));
+// Removing the names and shared wording must still leave each answer distinct. Weekly readings
+// decide the numbers, so a page whose answer repeats an earlier one is excluded, never thrown.
+const strip = (p: AlternativesPageModel) => [p.source.name, ...p.items.map(i => i.name)]
+  .reduce((s, n) => s.split(n).join('#'), p.answer).replace(/[A-Za-z#.,;:()]+/g, ' ').replace(/\s+/g, ' ').trim();
+const seenAnswers = new Set<string>();
+const distinct = built.map((b): Built => {
+  if (isExcluded(b)) return b;
+  const key = strip(b);
+  if (!seenAnswers.has(key)) { seenAnswers.add(key); return b; }
+  return { excluded: true, id: b.id, query: b.query, reasons: ['its answer without names repeats another page this week'], dropped: b.dropped };
+});
+export const alternativesPages: AlternativesPageModel[] = distinct.filter((b): b is AlternativesPageModel => !isExcluded(b));
 /** Evidence pages that the current archive does not support, with the reasons. */
-export const excludedAlternatives: ExcludedPage[] = built.filter(isExcluded);
+export const excludedAlternatives: ExcludedPage[] = distinct.filter(isExcluded);
 
 const publishedSources = new Set(alternativesPages.map(p => p.id));
 /** Link from a card: only sources whose page is built this week. */
 export const alternativesHref = (id: string): string | null => publishedSources.has(id) ? alternativesPath(id) : null;
 
-// Removing the names and shared wording must still leave each answer distinct.
-const stripped = alternativesPages.map(p => [p.source.name, ...p.items.map(i => i.name)]
-  .reduce((s, n) => s.split(n).join('#'), p.answer).replace(/[A-Za-z#.,;:()]+/g, ' ').replace(/\s+/g, ' ').trim());
-if (new Set(stripped).size !== stripped.length) throw new Error('Two alternatives answers are identical without names');
-const paths = alternativesPages.map(p => p.path);
+// Two evidence pages for one source are an authoring error, independent of weekly data.
+const paths = (evidence.pages as AlternativesPage[]).map(p => p.source.id);
 if (new Set(paths).size !== paths.length) throw new Error('Duplicate alternatives page');

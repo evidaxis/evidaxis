@@ -6,7 +6,7 @@ import { alternativesHref, buildAlternativesPage, type Measured } from './altern
 import type { AlternativesPage, Resolver } from './alternatives';
 
 const langchain = (evidence.pages as AlternativesPage[]).find(p => p.source.id === 'e_SW0DQ4N81NG')!;
-const claims = [langchain.source, ...langchain.replacements, ...langchain.rejected.map(r => ({ ...r, repo_id: 1 }))];
+const claims = [langchain.source, ...langchain.replacements, ...(langchain.rejected ?? []).map(r => ({ ...r, repo_id: 1 }))];
 const registry = (notCurrent: Set<string>): Resolver => id => {
   const c = claims.find(x => x.id === id);
   return c ? { name: c.name, repo_id: c.repo_id, stars: id === langchain.source.id ? 150_000 : 5_000, current: !notCurrent.has(id) } : null;
@@ -27,10 +27,10 @@ describe('a replacement without a current measurement', () => {
     expect(page.rejected.find(r => r.id === HAYSTACK)?.reason).toBe('not_measured');
     expect(page.csv).not.toContain(HAYSTACK);
   });
-  it('excludes the page without throwing or reading measurements when fewer than three remain', () => {
-    const gone = new Set(langchain.replacements.slice(2).map(r => r.id));
+  it('excludes the page without throwing or reading measurements when fewer than two remain', () => {
+    const gone = new Set(langchain.replacements.slice(1).map(r => r.id));
     const page = buildAlternativesPage(langchain, registry(gone), () => { throw new Error('an excluded page reads no measurement'); });
-    expect('excluded' in page && page.reasons.join(' ')).toMatch(/fewer than 3/);
+    expect('excluded' in page && page.reasons.join(' ')).toMatch(/fewer than 2/);
   });
   it('excludes the page when the source itself has no current measurement', () => {
     const page = buildAlternativesPage(langchain, registry(new Set([langchain.source.id])), measure);

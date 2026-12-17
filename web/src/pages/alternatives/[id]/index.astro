@@ -4,6 +4,8 @@ import Base from '../../../layouts/Base.astro';
 import { alternativesPages, type AlternativesPageModel, type Reading } from '../../../lib/alternatives-pages';
 import { fmt } from '../../../lib/compare';
 import { breadcrumb } from '../../../lib/jsonld';
+import { publicSource } from '../../../lib/public-source';
+import { ownerTypes } from '../../../lib/data';
 
 export function getStaticPaths() {
   return alternativesPages.map(page => ({ params: { id: page.id }, props: { page } }));
@@ -11,8 +13,12 @@ export function getStaticPaths() {
 const { page: p } = Astro.props as { page: AlternativesPageModel };
 const s = p.source, ev = p.evidence;
 const n = p.items.length;
-const title = `${s.name} alternatives: ${n} replacements by reason to switch | Evidaxis`;
-const description = `${n} replacements for ${s.name}, grouped by reason to switch, each with its way of use, licence, what carries over and weekly activity to the ${s.snapshot} snapshot. CSV included.`;
+const title = p.oneGroup
+  ? `${s.name} alternatives: ${n} open-source replacements | Evidaxis`
+  : `${s.name} alternatives: ${n} replacements by reason to switch | Evidaxis`;
+const description = p.oneGroup
+  ? `${n} open-source replacements for ${s.name}, each with its purpose, way of use, licence and weekly activity to the ${s.snapshot} snapshot. CSV included.`
+  : `${n} replacements for ${s.name}, grouped by reason to switch, each with its way of use, licence, what carries over and weekly activity to the ${s.snapshot} snapshot. CSV included.`;
 const csvUrl = `${p.path}systems.csv`;
 const tiles: [string, string, Reading | null, string][] = [
   ['commits', 'commits/wk', s.commits, 'averaged, trailing 12 weeks'],
@@ -33,7 +39,7 @@ const graph = [
   <header class="card-b-hero">
     <div class="card-b-eyebrow date">Dated alternatives</div>
     <h1>{s.name} alternatives</h1>
-    <div class="card-b-identity identity"><a href={s.card}>{s.name} card</a> ({s.repoUrl ? <a href={s.repoUrl}>{s.repoLabel}</a> : s.repoLabel}) · {n} replacements in {p.groups.length} groups · snapshot <time datetime={s.snapshot}>{s.snapshot}</time></div>
+    <div class="card-b-identity identity"><a href={s.card}>{s.name} card</a> ({s.repoUrl ? <a href={s.repoUrl}>{s.repoLabel}</a> : s.repoLabel}) · {n} replacements{p.oneGroup ? '' : ` in ${p.groups.length} groups`} · snapshot <time datetime={s.snapshot}>{s.snapshot}</time></div>
     <p class="answer card-b-answer" data-b-answer><span class="first-sentence">{p.answerLead}</span> {p.answerRest}</p>
     <div class="card-b-tiles measurements">
       {tiles.map(([key, label, r, note]) => <div class="card-b-tile measurement" data-tile={key}>
@@ -53,9 +59,9 @@ const graph = [
   <section class="card-b-section" id="replaced">
     <h2>What is being replaced</h2>
     <p class="answer">{ev.source.function}</p>
-    <p>{ev.source.boundary}</p>
+    {ev.source.boundary && <p>{ev.source.boundary}</p>}
     <p class="provenance">Source: {p.origin.url ? <a href={p.origin.url}>{p.origin.label}</a> : p.origin.label} · licence {ev.source.licence.text} · checked <time datetime={ev.source.checked}>{ev.source.checked}</time></p>
-    <nav class="alt-toc" aria-label="Reasons to switch"><ol>{p.groups.map(g => <li><a href={`#${g.reason.key}`}>{g.reason.title}</a> <span class="alt-count">({g.items.length})</span></li>)}</ol></nav>
+    {!p.oneGroup && <nav class="alt-toc" aria-label="Reasons to switch"><ol>{p.groups.map(g => <li><a href={`#${g.reason.key}`}>{g.reason.title}</a> <span class="alt-count">({g.items.length})</span></li>)}</ol></nav>}
   </section>
 
   {p.groups.map(g => <section class="card-b-section alt-group" id={g.reason.key}>
@@ -63,13 +69,13 @@ const graph = [
     <p class="answer">{g.reason.text}</p>
     <div class="alt-items">
       {g.items.map(i => <div class="alt-item" data-replacement={i.id}>
-        <h3><a href={i.card}>{i.name}</a> <span class="alt-role">{i.claim.role}</span></h3>
-        <p><span class="alt-label">Replaces:</span> {i.claim.replaces}</p>
+        <h3><a href={i.card}>{i.name}</a>{i.claim.role && <> <span class="alt-role">{i.claim.role}</span></>}</h3>
+        {i.claim.replaces && <p><span class="alt-label">Replaces:</span> {i.claim.replaces}</p>}
         <p>{i.claim.purpose}</p>
         <p><span class="alt-label">How it is used:</span> {i.claim.use}</p>
-        <p><span class="alt-label">What carries over:</span> {i.claim.portability}</p>
+        {i.claim.portability && <p><span class="alt-label">What carries over:</span> {i.claim.portability}</p>}
         <dl class="alt-facts">
-          <div><dt>Licence</dt><dd><a href={i.claim.licence.source}>{i.claim.licence.text}</a></dd></div>
+          <div><dt>Licence</dt><dd>{publicSource(i.claim.licence.source, ownerTypes).url ? <a href={publicSource(i.claim.licence.source, ownerTypes).url!}>{i.claim.licence.text}</a> : i.claim.licence.text}</dd></div>
           <div><dt>Commits/wk</dt><dd><data value={String(i.commits.value)}>{fmt(i.commits.value)}</data> <small><a href={i.commits.source}>GitHub</a>, captured {i.commits.date ? <time datetime={i.commits.date}>{i.commits.date}</time> : 'day not recorded'}</small></dd></div>
           <div><dt>Stars</dt><dd><data value={String(i.stars.value)}>{fmt(i.stars.value)}</data> <small><a href={i.stars.source}>GitHub</a>, captured {i.stars.date ? <time datetime={i.stars.date}>{i.stars.date}</time> : 'day not recorded'}</small></dd></div>
           <div><dt>Direct dependents</dt><dd>{i.dependents ? <><data value={String(i.dependents.value)}>{fmt(i.dependents.value)}</data> <small><a href={i.dependents.source}>deps.dev</a>, partition <time datetime={i.dependents.date!}>{i.dependents.date}</time></small></> : <span class="alt-none">no dated weekly reading</span>}</dd></div>
@@ -84,10 +90,10 @@ const graph = [
     <div class="card-b-scroll">
       <table class="alt-table">
         <caption>Latest archived readings for {s.name} and each replacement, by weekly snapshot label. GitHub values carry the day the snapshot was captured, dependents their deps.dev partition. Commits are a 12-week average; stars are recorded, not scored; missing readings are not zero.</caption>
-        <thead><tr><th scope="col">System</th><th scope="col">Reason to switch</th><th scope="col">Licence</th><th scope="col">Commits/wk</th><th scope="col">Stars</th><th scope="col">Direct dependents</th><th scope="col">Snapshot</th></tr></thead>
+        <thead><tr><th scope="col">System</th><th scope="col">{p.oneGroup ? 'Role' : 'Reason to switch'}</th><th scope="col">Licence</th><th scope="col">Commits/wk</th><th scope="col">Stars</th><th scope="col">Direct dependents</th><th scope="col">Snapshot</th></tr></thead>
         <tbody>
           <tr><th scope="row"><a href={s.card}>{s.name}</a></th><td class="alt-text"><span>source</span></td><td class="alt-text"><span>{ev.source.licence.text}</span></td><td><data value={String(s.commits.value)}>{fmt(s.commits.value)}</data></td><td><data value={String(s.stars.value)}>{fmt(s.stars.value)}</data></td><td>{s.dependents ? <data value={String(s.dependents.value)}>{fmt(s.dependents.value)}</data> : 'no dated reading'}</td><td><time datetime={s.snapshot}>{s.snapshot}</time></td></tr>
-          {p.groups.flatMap(g => g.items.map(i => <tr><th scope="row"><a href={i.card}>{i.name}</a></th><td class="alt-text"><span>{g.reason.title}</span></td><td class="alt-text"><span>{i.claim.licence.spdx ?? i.claim.licence.text}</span></td><td><data value={String(i.commits.value)}>{fmt(i.commits.value)}</data></td><td><data value={String(i.stars.value)}>{fmt(i.stars.value)}</data></td><td>{i.dependents ? <data value={String(i.dependents.value)}>{fmt(i.dependents.value)}</data> : 'no dated reading'}</td><td><time datetime={i.snapshot}>{i.snapshot}</time></td></tr>))}
+          {p.groups.flatMap(g => g.items.map(i => <tr><th scope="row"><a href={i.card}>{i.name}</a></th><td class="alt-text"><span>{p.oneGroup ? 'replacement' : g.reason.title}</span></td><td class="alt-text"><span>{i.claim.licence.spdx ?? i.claim.licence.text}</span></td><td><data value={String(i.commits.value)}>{fmt(i.commits.value)}</data></td><td><data value={String(i.stars.value)}>{fmt(i.stars.value)}</data></td><td>{i.dependents ? <data value={String(i.dependents.value)}>{fmt(i.dependents.value)}</data> : 'no dated reading'}</td><td><time datetime={i.snapshot}>{i.snapshot}</time></td></tr>))}
         </tbody>
       </table>
     </div>
