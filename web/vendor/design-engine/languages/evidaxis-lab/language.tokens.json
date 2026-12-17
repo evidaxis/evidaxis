@@ -236,7 +236,7 @@
         "unit": "rem"
       },
       "$extensions": {
-        "org.ivitskiy.css": "13px"
+        "org.design-engine.css": "13px"
       }
     },
     "body": {
@@ -245,7 +245,7 @@
         "unit": "rem"
       },
       "$extensions": {
-        "org.ivitskiy.css": "17px"
+        "org.design-engine.css": "17px"
       }
     },
     "lead": {
@@ -254,7 +254,7 @@
         "unit": "rem"
       },
       "$extensions": {
-        "org.ivitskiy.css": "21px"
+        "org.design-engine.css": "21px"
       }
     },
     "h3": {
@@ -263,7 +263,7 @@
         "unit": "rem"
       },
       "$extensions": {
-        "org.ivitskiy.css": "20px"
+        "org.design-engine.css": "20px"
       }
     },
     "h2": {
@@ -272,7 +272,7 @@
         "unit": "rem"
       },
       "$extensions": {
-        "org.ivitskiy.css": "28px"
+        "org.design-engine.css": "28px"
       }
     },
     "h1": {
@@ -281,7 +281,7 @@
         "unit": "rem"
       },
       "$extensions": {
-        "org.ivitskiy.css": "56px"
+        "org.design-engine.css": "56px"
       }
     },
     "metric": {
@@ -290,7 +290,7 @@
         "unit": "rem"
       },
       "$extensions": {
-        "org.ivitskiy.css": "40px"
+        "org.design-engine.css": "40px"
       }
     }
   },
@@ -317,7 +317,7 @@
     "text": {
       "$value": 49.375,
       "$extensions": {
-        "org.ivitskiy.css": "790px"
+        "org.design-engine.css": "790px"
       }
     }
   }

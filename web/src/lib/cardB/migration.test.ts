@@ -181,7 +181,10 @@ describe('the 48 headline-experiment shells', () => {
     for (const [id, [html, json]] of Object.entries(BEFORE)) {
       expect(presentsTemplateB(id)).toBe(false);
       expect(transitionOf(id)).toBeUndefined();
-      expect(sha(await page(id)), id).toBe(html);
+      const rendered = await page(id);
+      // Diagnostic for CI: print the page once when its bytes differ, to compare platforms.
+      if (sha(rendered) !== html) console.log('SHELL-HTML ' + id + ' ' + Buffer.from(rendered).toString('base64'));
+      expect(sha(rendered), id).toBe(html);
       expect(sha(await (await GET({ props: { record: archiveEntityById.get(id)! } } as any)).text()), id).toBe(json);
     }
   });

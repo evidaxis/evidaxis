@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "version": "0.1.0+bea580bdb96ea81029d3c0db37cda8135b25ee4c",
+  "version": "0.1.0+c6a351843434c7e62377462987f2e5c5628cd55d",
   "package_version": "0.1.0",
-  "git_sha": "bea580bdb96ea81029d3c0db37cda8135b25ee4c",
+  "git_sha": "c6a351843434c7e62377462987f2e5c5628cd55d",
   "stack": "astro",
   "language": "evidaxis-lab",
   "files": {
@@ -94,7 +94,7 @@
     "components/astro/variant_picker.astro": "56bcf0f29e8b53e1fdb8c30fd423d982b5e4dfd5dd973228f5fca1a5581d5847",
     "components/astro/vs_table.astro": "b0e82e93ebe7ba9750c2c2e267b74f6651355923ab12e58b2de64cbda165b51a",
     "components/licenses/publishing-components-MIT.md": "685b9885b4a7549a11210004773b1859b005daa8855d8c988b9125bdcd094c3a",
-    "components/MAPPING.md": "810867005e85881e562a472e2cd2a56436ce216c9d05f8a51ac09d756a02da8f",
+    "components/MAPPING.md": "71755afbc9a426b0c82f34292708276d618c9d2fbe2c66a1572ca65e2a6fec1b",
     "dist/article-icons.svg": "cc488f516ec36b1b0755084d40d4cb15cde1f3004d30fbe673e701d0baedcf08",
     "dist/core-tokens.css": "bceedd9d2b95c3afe6ed242b8822a6f6e03f63bcc78d7449173c4bd08d2bd2c8",
     "dist/core.css": "758f41ca05234ed25fc1a4d070632107a5eff7e5dcb0bd983674027bd4b93690",
@@ -154,15 +154,15 @@
     "icons/build.mjs": "71c922e3867767c060c51076d801b0ad86d4017976fc9e880f92ec7bd652d153",
     "languages/evidaxis-lab/brand.example.json": "da26dc28022845ff86629c6cc127922dba80ec356b4875ccc13fda50bb684a7a",
     "languages/evidaxis-lab/language.css": "91b833251cd6e097c67d8ddcae5750d0bc94dd2fb9f432d4d2c53996b9215dce",
-    "languages/evidaxis-lab/language.tokens.json": "005e100859984b30a40e676c95d8f97322399a16aef5b5c8a5fb917ca17e5629",
+    "languages/evidaxis-lab/language.tokens.json": "f018180319d2136a3f36d4a2ac822d9f8071537839bfea15392f741d3db8c2ee",
     "lib/brand.mjs": "fe7fbec901eb7df381afcf3c13e7a569acfd39569cc107638421d1c6b6a1e4af",
     "lib/copy.json": "70fc5d83ffc3f6fe26c732db76bbbf0546b701562aa05fd3b512bce8299344d4",
     "lib/enhance.js": "4e5dac938fdbb08df88fceba2d2d28be18dc16c8b0192023e3ca4891ae846c17",
     "lib/format.mjs": "1a47aee76c28ffa4894dcf17ee6607c42bdf461781c2016f40aa2c430123b3f3",
-    "package.json": "617a3745a4badea26fa27884148e5ebf0e3aeafef073963329ec4c74df0f1ab2",
+    "package.json": "c5f3955ed6e652d3a004eed8b1b2900a8c12543f2dcd95e6303d2bfea924c512",
     "third_party/govuk-frontend/logo.njk": "395a5b36db4961706014365292ceab56deadeb128b2eae839a3d345ef778842b",
-    "tokens/build.mjs": "ae3a6dcbc9846b9c58a4bf854f84fd3ac8f62e1aa12e8d7324d0b46f784be82f",
-    "tokens/core.tokens.json": "16b856959a55a5b31b0224ce1fa1ea595f59e821f524dc4a01d71f951c06ff9b"
+    "tokens/build.mjs": "8c48b73703865c97a06285e34d4b2f9a95bc9403cc6b186b93784acb71b2a8db",
+    "tokens/core.tokens.json": "582a5875dcd43db00859f298ddaa30b31f2be0f0343dcd0240bb6ca787031d22"
   },
   "page_templates": {
     "stand/src/pages/[slug].astro": "b9b2b0387df21bed0f530e61642c6899e5cf6313a12ce1a16ca05b27251ca3dd",

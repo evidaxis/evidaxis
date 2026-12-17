@@ -38,7 +38,7 @@ function color(value) {
 }
 const dimension = value => `${value.value}${value.unit}`;
 function serialize(name, token, leaves) {
-  if (token.$extensions?.['org.ivitskiy.css']) return token.$extensions['org.ivitskiy.css'];
+  if (token.$extensions?.['org.design-engine.css']) return token.$extensions['org.design-engine.css'];
   const value = token.$value;
   if (typeof value === 'string' && /^\{.+\}$/.test(value)) {
     resolveToken(leaves, name); // Validate the reference, retaining the live CSS alias.
