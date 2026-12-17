@@ -5,6 +5,7 @@ import { fmt } from '../lib/compare';
 import type { Shelf } from '../lib/shelves';
 const { shelf, kind } = Astro.props as { shelf: Shelf; kind: 'topics' | 'orgs' };
 const rows = shelfRows(shelf.systems);
+const noDependents = rows.every(r => r.dependents === null);
 const values = rows.map(r => r.commits.value).filter((v): v is number => v !== null).sort((a, b) => a - b);
 const middle = Math.floor(values.length / 2);
 const median = values.length ? (values.length % 2 ? values[middle] : (values[middle - 1] + values[middle]) / 2) : null;
@@ -25,10 +26,21 @@ const description = `${rows.length} open-source AI repositories ${kind === 'topi
       <p class="answer">{rows.length} systems with {label} {shelf.id}; median commits per week: {fmt(median)}. {values.length ? `Most active: ${rows[0].name}, ${fmt(rows[0].commits.value)} commits per week.` : 'No commit readings available.'}</p>
       <div class="card-b-actions"><a class="card-b-primary" href={`${path}systems.csv`} download>Download systems (CSV)</a></div>
     </header>
-    <section class="card-b-section"><div class="card-b-scroll"><table class="cmp-table">
+    <section class="card-b-section"><p class="shelf-mobile-source">Source: <a href="/snapshots/">Evidaxis snapshots</a> (GitHub and deps.dev).</p><div class="card-b-scroll"><table class="cmp-table">
       <caption>Latest archived measurements, ordered by commits per week. Commit values are trailing 12-week averages.</caption>
-      <thead><tr><th>System</th><th>Commits/wk</th><th>Stars</th><th>Direct dependents</th></tr></thead>
-      <tbody>{rows.map(r => <tr><th scope="row"><a href={r.card}>{r.name}</a></th><td>{fmt(r.commits.value)} <small><a href={r.commits.source}>GitHub snapshot</a> · {r.commits.date ?? 'day not recorded'}</small></td><td>{fmt(r.stars.value)} <small><a href={r.stars.source}>GitHub snapshot</a> · {r.stars.date ?? 'day not recorded'}</small></td><td>{r.dependents ? <>{fmt(r.dependents.value)} <small><a href={r.dependents.source}>deps.dev snapshot</a> · {r.dependents.date}</small></> : 'no dated reading'}</td></tr>)}</tbody>
+      <thead><tr><th>System</th><th>Commits/wk</th><th>Stars</th><th class:list={{ "shelf-empty-dependents": noDependents }}>Direct dependents</th></tr></thead>
+      <tbody>{rows.map(r => <tr><th scope="row"><a href={r.card}>{r.name}</a></th><td>{fmt(r.commits.value)} <small><a href={r.commits.source}>GitHub snapshot</a> · {r.commits.date ?? 'day not recorded'}</small></td><td>{fmt(r.stars.value)} <small><a href={r.stars.source}>GitHub snapshot</a> · {r.stars.date ?? 'day not recorded'}</small></td><td class:list={{ "shelf-empty-dependents": noDependents }}>{r.dependents ? <>{fmt(r.dependents.value)} <small><a href={r.dependents.source}>deps.dev snapshot</a> · {r.dependents.date}</small></> : 'no dated reading'}</td></tr>)}</tbody>
     </table></div></section>
   </article>
 </Base>
+
+<style>
+  @layer site {
+    .shelf-mobile-source { display: none; }
+    @media (max-width: 600px) {
+      .shelf-mobile-source { display: block; }
+      .cmp-table td small, .shelf-empty-dependents { display: none; }
+      .cmp-table td { white-space: nowrap; }
+    }
+  }
+</style>

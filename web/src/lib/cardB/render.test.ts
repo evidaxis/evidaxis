@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import CardB from '../../components/cardB/CardB.astro';
 import EntityCard from '../../components/EntityCard.astro';
+import Axis3Details from '../../components/Axis3Details.astro';
+import { HIDDEN_CODES } from './public-labels';
 import { archiveEntityById, snapshots } from '../archive';
 import { cardBFor, contextFor } from './context';
 import { buildCardB } from './build';
@@ -30,6 +32,21 @@ describe('actual Astro Card B render', () => {
     expect(html).toContain('/methodology/m5/#dependents');
     expect(html).toContain('m5 own packages');
     expect(html).not.toContain('/methodology/m3/#dependents');
+  });
+
+  it('shows labels instead of service codes in card text', async () => {
+    const container = await AstroContainer.create();
+    const record = archiveEntityById.get('e_002Y62PR7VR')!;
+    for (const status of ['below_floor', 'out_of_panel', 'scored', 'held', 'stale', undefined] as const) {
+      const axis = { ...record.entity.axes.deps_direct_dependents_momentum!, status } as any;
+      const html = await container.renderToString(Axis3Details, { props: { axis, publicLabels: true, snapshotDate: record.snapshot.snapshot_date, methodologyVersion: record.snapshot.methodology_version } });
+      const visible = html.replace(/<[^>]*>/g, ' ');
+      for (const code of HIDDEN_CODES) expect(visible).not.toContain(code);
+    }
+    const model = cardBFor(record);
+    const html = await container.renderToString(CardB, { props: { model, industry: record.entity.industry, industryLabel: record.entity.industry, subNiche: record.entity.sub_niche }, slots: { measurement: '' } });
+    const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '').replace(/<[^>]*>/g, ' ');
+    for (const code of HIDDEN_CODES) expect(visible).not.toContain(code);
   });
 
   it('renders all twelve fixtures twice, preserving raw numeric HTML and the old instruments', async () => {

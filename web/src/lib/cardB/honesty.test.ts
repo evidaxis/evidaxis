@@ -77,7 +77,8 @@ describe('honest observations across public formats', () => {
     const html = await htmlFor(record);
     expect(html).toContain('weekly axis input; partition 2026-09-28');
     expect(html).toContain('captured 2026-10-16; package: npm/qwen-code');
-    expect(html).toContain('no_link');
+    expect(html).toContain('packages without a repository link');
+    expect(html).not.toContain('no_link');
     const item = systemFeed(model).items.find(i => 'dependent_readings' in i._evidaxis)!;
     expect((item._evidaxis as any).dependent_readings.weekly.value).toBe(21);
     expect((item._evidaxis as any).dependent_readings.daily.value).toBe(0);

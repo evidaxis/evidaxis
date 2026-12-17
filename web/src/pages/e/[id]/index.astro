@@ -27,6 +27,7 @@ import CardB from '../../../components/cardB/CardB.astro';
 import { cardBFor } from '../../../lib/cardB/context';
 import { cardBGraphs } from '../../../lib/cardB/jsonld';
 import { presentsTemplateB, isIndexable } from '../../../lib/cardB/policy.mjs';
+import { cardTitle, cardDescription as cardMetaDescription } from '../../../lib/cardB/meta';
 
 export function getStaticPaths() {
   return entityUniverse.map((record) => ({ params: { id: record.entity.entity_id }, props: { record } }));
@@ -86,15 +87,14 @@ const desc = `Weekly open-data measurement of ${e.name} in the ${cohortName} coh
 const momStr = e.momentum != null ? `${e.momentum.toFixed(1)} of 100` : 'not yet scored';
 const bluf = `${e.name} holds an Evidaxis momentum score of ${momStr} on methodology ${snapshot.methodology_version}, snapshot ${snapshot.snapshot_date}, measured within the ${cohortName} cohort (n = ${cohortN}). ${statePhrases.axis_coverage} ${statePhrases.gate}`;
 const answerFirst = treatmentAnswerFirst(e.name, cohortName, measurementState);
-const pageTitle = isTreatment ? treatmentTitle(e.name, measurementState) : `${e.name}, Evidaxis measurement`;
 const templateB = presentsTemplateB(e.entity_id, `/e/${e.entity_id}/`);
 const card = templateB ? cardBFor(record) : null;
+// Template B leads with measured values in search wording; the 48 protected shells keep their frozen titles.
+const pageTitle = card ? cardTitle(card) : isTreatment ? treatmentTitle(e.name, measurementState) : `${e.name}, Evidaxis measurement`;
 const indexRecord = { entity: e, canonical: `https://evidaxis.org/e/${e.entity_id}/`, measurement_state: measurementState, ...(card ? { display: card.display, readings: card.readings } : {}) };
 const graphs = [entityGraph(e, snapshot, urn, dep), crumbs];
 const pageGraphs = card ? cardBGraphs(graphs, card) : graphs;
-const cardDescription = card?.nicheAssigned
-  ? `Dated measurements for ${e.name}: commits, OpenAlex citing works, direct dependents and stars, with niche medians and source records.`
-  : `Dated measurements for ${e.name}: commits, OpenAlex citing works, direct dependents and stars, with source records.`;
+const cardDescription = card ? cardMetaDescription(card) : desc;
 ---
 <Base lab={!!card} title={pageTitle} description={templateB ? cardDescription : desc} canonical={`/e/${e.entity_id}/`} ogType="article" jsonTwin={`/e/${e.entity_id}.json`} citeAs={urn} jsonLd={pageGraphs} noindex={!isIndexable(indexRecord)} feedLinks={canary !== 'control'}>
   {card && canary !== 'control' && (shelfLinks.topics.length > 0 || shelfLinks.org) && <div class="wrap"><p>{shelfLinks.topics.length > 0 && <>Topics: {shelfLinks.topics.map((t, i) => <>{i > 0 && ', '}<a href={`/topics/${t.id}/`}>{t.id}</a></>)}</>}{shelfLinks.org && <>{shelfLinks.topics.length > 0 && ' · '}<a href={`/orgs/${shelfLinks.org.id}/`}>{shelfLinks.org.id}</a></>}</p></div>}
@@ -104,7 +104,7 @@ const cardDescription = card?.nicheAssigned
       <div class="db-grid"><SwingSignal series={cs} /><SharpeSignal series={cs} /><ChangepointSignal series={cs} /><LagSignal /><AlphaSignal /></div>
       <SignalQuality entity={e} series={cs} />
       <SnapshotProvenance total={card.history.length} index={card.history.length} />
-      {methodologyAxes(snapshot.methodology_version).includes(DEPENDENTS_AXIS) && <Axis3Details axis={e.axes.deps_direct_dependents_momentum} snapshotDate={snapshot.snapshot_date} methodologyVersion={snapshot.methodology_version} phrase={statePhrases.dependents_axis} />}
+      {methodologyAxes(snapshot.methodology_version).includes(DEPENDENTS_AXIS) && <Axis3Details publicLabels axis={e.axes.deps_direct_dependents_momentum} snapshotDate={snapshot.snapshot_date} methodologyVersion={snapshot.methodology_version} phrase={statePhrases.dependents_axis} />}
     </Fragment>
   </CardB> : (<>{' '}<section class="section ent-wrap">
     <div class="wrap">
