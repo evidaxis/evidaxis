@@ -1,0 +1,42 @@
+---
+// Accessible table of one comparison pair: latest matched values, signed difference, sources.
+import type { ComparisonPair } from '../lib/compare-pairs';
+import { FAMILY_META, fmt } from '../lib/compare';
+export interface Props { pair: ComparisonPair }
+const { pair: c } = Astro.props;
+const [a, b] = c.names;
+---
+<div class="card-b-scroll">
+  <table class="cmp-table">
+    <caption>Latest matched values, same window and source date for {a} and {b}. Difference is {a} minus {b}.</caption>
+    <thead><tr>
+      <th scope="col">Measure</th><th scope="col">Source date</th><th scope="col">{a}</th><th scope="col">{b}</th>
+      <th scope="col">Difference</th><th scope="col">Sources</th>
+    </tr></thead>
+    <tbody>
+      {c.latest.map(({ family, point: p }) => <tr>
+        <th scope="row">{FAMILY_META[family].label} <span class="cmp-unit">({FAMILY_META[family].window})</span></th>
+        <td><time datetime={p.sourceDate}>{p.sourceDate}</time></td>
+        <td><data value={String(p.left)}>{fmt(p.left)}</data></td>
+        <td><data value={String(p.right)}>{fmt(p.right)}</data></td>
+        <td><data value={String(p.difference)}>{fmt(p.difference)}</data></td>
+        <td class="cmp-sources">{FAMILY_META[family].source}: <a href={p.leftSource}>{a}</a>, <a href={p.rightSource}>{b}</a></td>
+      </tr>)}
+    </tbody>
+  </table>
+</div>
+<details class="cmp-weekly">
+  <summary>All weekly values ({c.window.length} snapshots)</summary>
+  <div class="card-b-scroll">
+    <table class="cmp-table">
+      <caption>Weekly values by snapshot date, the data behind the charts.</caption>
+      <thead><tr><th scope="col">Snapshot</th>{c.admission.families.map(f => <><th scope="col">{FAMILY_META[f].label}, {a}</th><th scope="col">{FAMILY_META[f].label}, {b}</th></>)}</tr></thead>
+      <tbody>
+        {c.window.map(date => <tr><th scope="row"><time datetime={date}>{date}</time></th>{c.admission.families.map(f => {
+          const p = c.families[f]!.find(x => x.date === date);
+          return <><td>{p ? <data value={String(p.left)}>{fmt(p.left)}</data> : 'no matched reading'}</td><td>{p ? <data value={String(p.right)}>{fmt(p.right)}</data> : 'no matched reading'}</td></>;
+        })}</tr>)}
+      </tbody>
+    </table>
+  </div>
+</details>

@@ -1,0 +1,2498 @@
+{
+  "schema": "evidaxis-comparison-evidence/1",
+  "decision": "governance/COMPARISON-ADMISSION-2026-12-16.md",
+  "checked": "2026-12-17",
+  "demand_source": {
+    "provider": "DataForSEO, Google Ads search_volume",
+    "market": "us",
+    "measured": "2026-12-13",
+    "volume_month": "2026-11",
+    "condition": "at least 10 Google US searches per month for the comparison (DataForSEO); amended 2026-12-17 from 30",
+    "note": "Reversed names count as one pair; the largest measured monthly volume across formulations and sources is used, never a sum. From 2026-12-17 the value is the larger of the November 2026 volume and the annual average; the annual average is kept separately and is null where only one month was measured."
+  },
+  "pairs": [
+    {
+      "ids": [
+        "e_TRJN6D7V12H",
+        "e_Z7YDNC4F139"
+      ],
+      "query": "ollama vs llama.cpp",
+      "demand": {
+        "value": 1900,
+        "month": "2026-11",
+        "annual_average": 1300,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_30"
+      },
+      "relation": "same_task",
+      "task": "Run open language models on local hardware.",
+      "scenarios": [
+        "Chat with a downloaded model on a laptop or workstation without a cloud service.",
+        "Give a local application an HTTP endpoint that answers with a local model."
+      ],
+      "difference": {
+        "text": "llama.cpp is a C and C++ library and server built on the ggml tensor library. Ollama is an application with a desktop app and a command line, can also send requests to cloud-hosted models, and imports GGUF files that are quantized beforehand, for example with the llama.cpp quantize tool.",
+        "sources": [
+          "gh:612354784",
+          "https://docs.ollama.com/",
+          "https://docs.ollama.com/import"
+        ]
+      },
+      "systems": {
+        "e_TRJN6D7V12H": {
+          "name": "Ollama",
+          "repository": "ollama/ollama",
+          "repo_id": 658928958,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json; the archive holds no other system named Ollama.",
+          "purpose": "Ollama is an application for running open models through a desktop app, a command line or a local API that works with OpenAI and Anthropic client libraries. It can also route requests to cloud-hosted models.",
+          "source": "https://docs.ollama.com/",
+          "checked": "2026-12-17"
+        },
+        "e_Z7YDNC4F139": {
+          "name": "llama.cpp",
+          "repository": "ggml-org/llama.cpp",
+          "repo_id": 612354784,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json; the archive holds no other system named llama.cpp.",
+          "purpose": "llama.cpp is an inference library written in C and C++ on top of ggml that runs language and multimodal models stored as GGUF files on many kinds of hardware. It ships a server with an OpenAI-compatible HTTP API.",
+          "source": "gh:612354784",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_77AC6K7XEWB",
+        "e_R372CCSVG44"
+      ],
+      "query": "vllm vs sglang",
+      "demand": {
+        "value": 880,
+        "month": "2026-11",
+        "annual_average": 590,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_30"
+      },
+      "relation": "same_task",
+      "task": "Serve language models to many requests on GPUs.",
+      "scenarios": [
+        "Put a model behind an HTTP endpoint that an application or a team calls.",
+        "Run large batches of prompts on one GPU or across a cluster."
+      ],
+      "difference": {
+        "text": "The vLLM documentation names PagedAttention for managing attention key and value memory. The SGLang documentation names RadixAttention for reusing shared prompt prefixes.",
+        "sources": [
+          "https://docs.vllm.ai/en/latest/",
+          "https://docs.sglang.io/"
+        ]
+      },
+      "systems": {
+        "e_77AC6K7XEWB": {
+          "name": "SGLang",
+          "repository": "sgl-project/sglang",
+          "repo_id": 740303686,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json. sglang-omni and mini-sglang are separate repositories with other names.",
+          "purpose": "SGLang is a serving framework for language and multimodal models, built for high-volume inference from a single GPU up to large clusters. Its runtime reuses shared prompt prefixes through RadixAttention.",
+          "source": "https://docs.sglang.io/",
+          "checked": "2026-12-17"
+        },
+        "e_R372CCSVG44": {
+          "name": "vLLM",
+          "repository": "vllm-project/vllm",
+          "repo_id": 599547518,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json. Nano-vLLM, vllm-omni and other forks are separate repositories with other names.",
+          "purpose": "vLLM is a Python library and server for language model inference that manages attention memory with PagedAttention. It offers an OpenAI-compatible API and runs on NVIDIA and AMD GPUs and on several CPU architectures.",
+          "source": "https://docs.vllm.ai/en/latest/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_R372CCSVG44",
+        "e_TRJN6D7V12H"
+      ],
+      "query": "ollama vs vllm",
+      "demand": {
+        "value": 720,
+        "month": "2026-11",
+        "annual_average": 590,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_30"
+      },
+      "relation": "same_task",
+      "task": "Run open language models behind an API.",
+      "scenarios": [
+        "Run a model on a personal computer during local development.",
+        "Serve a model from GPU servers to many users at once."
+      ],
+      "difference": {
+        "text": "Ollama processes one request per model at a time on most backends unless OLLAMA_NUM_PARALLEL is set. vLLM is a serving library that manages attention memory with PagedAttention and lists NVIDIA and AMD GPUs and x86, ARM and PowerPC CPUs as targets.",
+        "sources": [
+          "https://docs.ollama.com/faq",
+          "https://docs.vllm.ai/en/latest/"
+        ]
+      },
+      "systems": {
+        "e_R372CCSVG44": {
+          "name": "vLLM",
+          "repository": "vllm-project/vllm",
+          "repo_id": 599547518,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json.",
+          "purpose": "vLLM is a Python library and server for language model inference that manages attention memory with PagedAttention. It offers an OpenAI-compatible API and runs on NVIDIA and AMD GPUs and on several CPU architectures.",
+          "source": "https://docs.vllm.ai/en/latest/",
+          "checked": "2026-12-17"
+        },
+        "e_TRJN6D7V12H": {
+          "name": "Ollama",
+          "repository": "ollama/ollama",
+          "repo_id": 658928958,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json.",
+          "purpose": "Ollama is an application for running open models through a desktop app, a command line or a local API that works with OpenAI and Anthropic client libraries. It can also route requests to cloud-hosted models.",
+          "source": "https://docs.ollama.com/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_J16JY8N155H",
+        "e_TRJN6D7V12H"
+      ],
+      "query": "ollama vs unsloth",
+      "demand": {
+        "value": 110,
+        "month": "2026-11",
+        "annual_average": 50,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_30"
+      },
+      "relation": "layers_of_one_task",
+      "task": "Adapt an open model and run it locally. Unsloth covers the training layer, Ollama the running layer.",
+      "scenarios": [
+        "Fine-tune a model on your own data with Unsloth, export it as GGUF and run it in Ollama.",
+        "Run an existing open model in Ollama without any training step."
+      ],
+      "difference": {
+        "text": "Unsloth trains and fine-tunes models and exports them to formats such as GGUF. Ollama imports GGUF or Safetensors files through a Modelfile and runs them.",
+        "sources": [
+          "https://unsloth.ai/docs",
+          "https://docs.ollama.com/import"
+        ]
+      },
+      "systems": {
+        "e_J16JY8N155H": {
+          "name": "Unsloth",
+          "repository": "unslothai/unsloth",
+          "repo_id": 725205304,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json; the archive holds no other system named Unsloth.",
+          "purpose": "Unsloth is an open-source framework for fine-tuning and training language and other models on your own GPU, with export to formats such as GGUF. It can also run models locally behind an OpenAI-compatible API.",
+          "source": "https://unsloth.ai/docs",
+          "checked": "2026-12-17"
+        },
+        "e_TRJN6D7V12H": {
+          "name": "Ollama",
+          "repository": "ollama/ollama",
+          "repo_id": 658928958,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json.",
+          "purpose": "Ollama is an application for running open models through a desktop app, a command line or a local API that works with OpenAI and Anthropic client libraries. It imports GGUF and Safetensors models through a Modelfile.",
+          "source": "https://docs.ollama.com/import",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_J16JY8N155H",
+        "e_R372CCSVG44"
+      ],
+      "query": "vllm vs unsloth",
+      "demand": {
+        "value": 30,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_30"
+      },
+      "relation": "layers_of_one_task",
+      "task": "Adapt an open model and serve it. Unsloth covers the training layer, vLLM the serving layer.",
+      "scenarios": [
+        "Fine-tune a model on a single GPU with Unsloth.",
+        "Serve a model to many users from GPU servers with vLLM."
+      ],
+      "difference": {
+        "text": "The Unsloth documentation centres on training and fine-tuning models. The vLLM documentation centres on inference and serving with PagedAttention.",
+        "sources": [
+          "https://unsloth.ai/docs",
+          "https://docs.vllm.ai/en/latest/"
+        ]
+      },
+      "systems": {
+        "e_J16JY8N155H": {
+          "name": "Unsloth",
+          "repository": "unslothai/unsloth",
+          "repo_id": 725205304,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json.",
+          "purpose": "Unsloth is an open-source framework for fine-tuning and training language and other models on your own GPU, with export to formats such as GGUF. It can also run models locally behind an OpenAI-compatible API.",
+          "source": "https://unsloth.ai/docs",
+          "checked": "2026-12-17"
+        },
+        "e_R372CCSVG44": {
+          "name": "vLLM",
+          "repository": "vllm-project/vllm",
+          "repo_id": 599547518,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json.",
+          "purpose": "vLLM is a Python library and server for language model inference that manages attention memory with PagedAttention. It offers an OpenAI-compatible API and runs on NVIDIA and AMD GPUs and on several CPU architectures.",
+          "source": "https://docs.vllm.ai/en/latest/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_13NVVKJA2MM",
+        "e_SW0DQ4N81NG"
+      ],
+      "query": "langchain vs langgraph",
+      "demand": {
+        "value": 3600,
+        "month": "2026-11",
+        "annual_average": 3600,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "layers_of_one_task",
+      "task": "Build applications and agents on language models. LangChain supplies the model, tool and data integrations; LangGraph runs agents as stateful graphs of steps.",
+      "systems": {
+        "e_SW0DQ4N81NG": {
+          "name": "langchain",
+          "repository": "langchain-ai/langchain",
+          "repo_id": 552661142,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the most-starred archived system with this name.",
+          "purpose": "LangChain is an open-source framework in Python and JavaScript for building applications and agents on language models. It gives one interface to many models, tools and data sources.",
+          "source": "https://docs.langchain.com/",
+          "checked": "2026-12-17",
+          "namesake": "The archive also holds a C# port named LangChain (e_RQT2A119WZV); this page measures the original project."
+        },
+        "e_13NVVKJA2MM": {
+          "name": "LangGraph",
+          "repository": "langchain-ai/langgraph",
+          "repo_id": 676672661,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "LangGraph is a library from the LangChain team for building stateful, long-running agents as graphs of steps. It adds persistence, streaming and human review of steps.",
+          "source": "https://docs.langchain.com/oss/python/langgraph/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_5AE2F3GDM57",
+        "e_9CDJXKFG3CJ"
+      ],
+      "query": "ponytail vs caveman",
+      "demand": {
+        "value": 170,
+        "month": "2026-11",
+        "annual_average": 70,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Shape how a coding agent writes, to keep its output and its code short.",
+      "systems": {
+        "e_9CDJXKFG3CJ": {
+          "name": "ponytail",
+          "repository": "DietrichGebert/ponytail",
+          "repo_id": 1266797999,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Ponytail is a skill for AI coding agents that steers them toward writing as little code as a task needs.",
+          "source": "https://ponytail.dev",
+          "checked": "2026-12-17"
+        },
+        "e_5AE2F3GDM57": {
+          "name": "caveman",
+          "repository": "JuliusBrussee/caveman",
+          "repo_id": 1201173969,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "caveman is a skill and local proxy for coding agents that makes answers terse and tool output smaller to save tokens. The full original output stays recoverable.",
+          "source": "https://docs.caveman.so/caveman",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_52RJ4AYNG35",
+        "e_5VB3GYJAWRC"
+      ],
+      "query": "paddleocr vs tesseract",
+      "demand": {
+        "value": 140,
+        "month": "2026-11",
+        "annual_average": 90,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Extract text from images and scanned documents (OCR).",
+      "systems": {
+        "e_5VB3GYJAWRC": {
+          "name": "PaddleOCR",
+          "repository": "PaddlePaddle/PaddleOCR",
+          "repo_id": 262296122,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "PaddleOCR is an OCR and document parsing toolkit built on the PaddlePaddle framework. It turns images and PDFs into text and structured data, with models for more than 100 languages.",
+          "source": "gh:262296122",
+          "checked": "2026-12-17"
+        },
+        "e_52RJ4AYNG35": {
+          "name": "tesseract",
+          "repository": "tesseract-ocr/tesseract",
+          "repo_id": 22887094,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the most-starred archived system with this name.",
+          "purpose": "Tesseract is an open-source OCR engine with a command line program and a C and C++ library. Its LSTM models recognise text in more than 100 languages.",
+          "source": "https://tesseract-ocr.github.io/",
+          "checked": "2026-12-17",
+          "namesake": "The archive also holds a .NET wrapper also named tesseract (e_ZMAX5BXYTXW); this page measures the OCR engine itself."
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_FWVGDT69YKX",
+        "e_YBZXRM1C0VS"
+      ],
+      "query": "streamlit vs gradio",
+      "demand": {
+        "value": 140,
+        "month": "2026-11",
+        "annual_average": 140,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Build a web interface for data or a machine learning model in Python.",
+      "systems": {
+        "e_FWVGDT69YKX": {
+          "name": "streamlit",
+          "repository": "streamlit/streamlit",
+          "repo_id": 204086862,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Streamlit is a Python framework that turns data scripts into interactive web apps and dashboards without front-end code.",
+          "source": "https://docs.streamlit.io/",
+          "checked": "2026-12-17"
+        },
+        "e_YBZXRM1C0VS": {
+          "name": "gradio",
+          "repository": "gradio-app/gradio",
+          "repo_id": 162405963,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Gradio is a Python library for building web interfaces and demos around machine learning models. An app can be shared by link or hosted on Hugging Face Spaces.",
+          "source": "https://www.gradio.app/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_HCYGXT0JCHH",
+        "e_SW0DQ4N81NG"
+      ],
+      "query": "langchain vs llamaindex",
+      "demand": {
+        "value": 140,
+        "month": "2026-11",
+        "annual_average": null,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Build applications that connect language models to your own data.",
+      "systems": {
+        "e_SW0DQ4N81NG": {
+          "name": "langchain",
+          "repository": "langchain-ai/langchain",
+          "repo_id": 552661142,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the most-starred archived system with this name.",
+          "purpose": "LangChain is an open-source framework in Python and JavaScript for building applications and agents on language models. It gives one interface to many models, tools and data sources.",
+          "source": "https://docs.langchain.com/",
+          "checked": "2026-12-17",
+          "namesake": "The archive also holds a C# port named LangChain (e_RQT2A119WZV); this page measures the original project."
+        },
+        "e_HCYGXT0JCHH": {
+          "name": "llama_index",
+          "repository": "run-llama/llama_index",
+          "repo_id": 560704231,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "LlamaIndex is a framework for connecting language models to your own documents. It covers parsing, indexing and retrieval for agents and question answering.",
+          "source": "https://developers.llamaindex.ai",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_FWG4CE0H6WC",
+        "e_SW0DQ4N81NG"
+      ],
+      "query": "langflow vs langchain",
+      "demand": {
+        "value": 90,
+        "month": "2026-11",
+        "annual_average": 90,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Build agents and workflows on language models, on a visual canvas in Langflow or in code with LangChain.",
+      "systems": {
+        "e_FWG4CE0H6WC": {
+          "name": "langflow",
+          "repository": "langflow-ai/langflow",
+          "repo_id": 599320067,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Langflow is a visual builder for AI agents and workflows in which models, prompts and tools are connected on a canvas. Each flow can be served as an API.",
+          "source": "https://www.langflow.org/",
+          "checked": "2026-12-17"
+        },
+        "e_SW0DQ4N81NG": {
+          "name": "langchain",
+          "repository": "langchain-ai/langchain",
+          "repo_id": 552661142,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the most-starred archived system with this name.",
+          "purpose": "LangChain is an open-source framework in Python and JavaScript for building applications and agents on language models. It gives one interface to many models, tools and data sources.",
+          "source": "https://docs.langchain.com/",
+          "checked": "2026-12-17",
+          "namesake": "The archive also holds a C# port named LangChain (e_RQT2A119WZV); this page measures the original project."
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_81FTWFJCT3R",
+        "e_HJQMZJBWY59"
+      ],
+      "query": "taste-skill vs impeccable",
+      "demand": {
+        "value": 90,
+        "month": "2026-11",
+        "annual_average": 30,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Give a coding agent design direction for the interfaces it builds.",
+      "systems": {
+        "e_81FTWFJCT3R": {
+          "name": "taste-skill",
+          "repository": "Leonxlnx/taste-skill",
+          "repo_id": 1162099055,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "taste-skill is a set of agent skills that give coding agents art direction for web pages. It uses reference images and a browser check to steer away from generic layouts.",
+          "source": "https://tasteskill.dev",
+          "checked": "2026-12-17"
+        },
+        "e_HJQMZJBWY59": {
+          "name": "impeccable",
+          "repository": "pbakaus/impeccable",
+          "repo_id": 1097346685,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Impeccable gives coding agents a set of design commands to polish, critique and audit interface work. It aims to catch generic machine-made design before it ships.",
+          "source": "https://impeccable.style",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_9EZDXGXH5BE",
+        "e_PQGAVQ9ZT94"
+      ],
+      "query": "paperclip vs herdr",
+      "demand": {
+        "value": 90,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "related",
+      "task": "Run several AI coding agents at once. Paperclip organises agents around goals and budgets; herdr keeps their terminal sessions running.",
+      "systems": {
+        "e_PQGAVQ9ZT94": {
+          "name": "paperclip",
+          "repository": "paperclipai/paperclip",
+          "repo_id": 1170821064,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Paperclip is an open-source server and web app for running a team of AI agents on business work. You bring your own agents, assign goals, and track tasks and costs in one dashboard.",
+          "source": "https://paperclip.ing",
+          "checked": "2026-12-17"
+        },
+        "e_9EZDXGXH5BE": {
+          "name": "herdr",
+          "repository": "herdrdev/herdr",
+          "repo_id": 1193909050,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "herdr is a terminal workspace for coding agents that keeps their sessions running in a background server after the client closes. It gathers agents from several machines into one window.",
+          "source": "https://herdr.dev",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_291FVHEKPA8",
+        "e_ZV3H84Q13C1"
+      ],
+      "query": "firecrawl vs crawl4ai",
+      "demand": {
+        "value": 70,
+        "month": "2026-11",
+        "annual_average": 70,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Turn web pages into clean text and structured data for language models.",
+      "systems": {
+        "e_ZV3H84Q13C1": {
+          "name": "firecrawl",
+          "repository": "firecrawl/firecrawl",
+          "repo_id": 787076358,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Firecrawl is a web data API with an open-source core that turns websites into Markdown or structured data for AI agents. It offers search, scrape and crawl endpoints.",
+          "source": "https://docs.firecrawl.dev/",
+          "checked": "2026-12-17"
+        },
+        "e_291FVHEKPA8": {
+          "name": "crawl4ai",
+          "repository": "unclecode/crawl4ai",
+          "repo_id": 798201435,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Crawl4AI is an open-source web crawler that turns pages into clean Markdown and structured data for language models. It can be self-hosted, and a hosted API runs on the same code.",
+          "source": "https://docs.crawl4ai.com/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_7JW04Q252D6",
+        "e_VYZ3F276TRB"
+      ],
+      "query": "superpowers vs openspec",
+      "demand": {
+        "value": 70,
+        "month": "2026-11",
+        "annual_average": 70,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Give an AI coding assistant a structured way of working, with the change planned or specified before code is written.",
+      "systems": {
+        "e_7JW04Q252D6": {
+          "name": "superpowers",
+          "repository": "obra/superpowers",
+          "repo_id": 1073224795,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Superpowers is a library of skills for coding agents such as Claude Code. It sets a working method of brainstorming, planning, test-driven implementation and review.",
+          "source": "gh:1073224795",
+          "checked": "2026-12-17"
+        },
+        "e_VYZ3F276TRB": {
+          "name": "OpenSpec",
+          "repository": "Fission-AI/OpenSpec",
+          "repo_id": 1032459340,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "OpenSpec is a spec-driven development tool for AI coding assistants. A change is first written and agreed as a specification, then implemented by the assistant.",
+          "source": "https://openspec.dev/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_13NVVKJA2MM",
+        "e_FWG4CE0H6WC"
+      ],
+      "query": "langflow vs langgraph",
+      "demand": {
+        "value": 70,
+        "month": "2026-11",
+        "annual_average": 70,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Build agents and multi-step workflows on language models, visually in Langflow or in code with LangGraph.",
+      "systems": {
+        "e_FWG4CE0H6WC": {
+          "name": "langflow",
+          "repository": "langflow-ai/langflow",
+          "repo_id": 599320067,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Langflow is a visual builder for AI agents and workflows in which models, prompts and tools are connected on a canvas. Each flow can be served as an API.",
+          "source": "https://www.langflow.org/",
+          "checked": "2026-12-17"
+        },
+        "e_13NVVKJA2MM": {
+          "name": "LangGraph",
+          "repository": "langchain-ai/langgraph",
+          "repo_id": 676672661,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "LangGraph is a library from the LangChain team for building stateful, long-running agents as graphs of steps. It adds persistence, streaming and human review of steps.",
+          "source": "https://docs.langchain.com/oss/python/langgraph/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_10VB6VXCZ8R",
+        "e_YW9VKN5CXZK"
+      ],
+      "query": "strix vs artex",
+      "demand": {
+        "value": 70,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Run AI agents that test applications and systems for security vulnerabilities.",
+      "systems": {
+        "e_YW9VKN5CXZK": {
+          "name": "strix",
+          "repository": "usestrix/strix",
+          "repo_id": 1032808806,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Strix is an open-source tool in which AI agents probe an application for security vulnerabilities the way a penetration tester would. It reports what it finds together with fixes.",
+          "source": "https://strix.ai",
+          "checked": "2026-12-17"
+        },
+        "e_10VB6VXCZ8R": {
+          "name": "ARTEX",
+          "repository": "BaaRai/ARTEX",
+          "repo_id": 1410961834,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "ARTEX is a self-hosted system in which AI agents run penetration tests and back each finding with evidence. It works with models from several providers.",
+          "source": "gh:1410961834",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_CX38VRJW42V",
+        "e_PQGAVQ9ZT94"
+      ],
+      "query": "orca vs paperclip",
+      "demand": {
+        "value": 50,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Run and coordinate several AI agents from one place.",
+      "systems": {
+        "e_CX38VRJW42V": {
+          "name": "orca",
+          "repository": "stablyai/orca",
+          "repo_id": 1183888342,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Orca is an application for running a fleet of coding agents such as Claude Code and Codex on your own subscriptions. It runs on desktop, on mobile and on a remote runtime.",
+          "source": "https://orca.dev",
+          "checked": "2026-12-17"
+        },
+        "e_PQGAVQ9ZT94": {
+          "name": "paperclip",
+          "repository": "paperclipai/paperclip",
+          "repo_id": 1170821064,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Paperclip is an open-source server and web app for running a team of AI agents on business work. You bring your own agents, assign goals, and track tasks and costs in one dashboard.",
+          "source": "https://paperclip.ing",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_GP8J1E7TFDC",
+        "e_TP1WNE77VC5"
+      ],
+      "query": "rtk vs headroom",
+      "demand": {
+        "value": 50,
+        "month": "2026-11",
+        "annual_average": 50,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Reduce the tokens a coding agent spends by shrinking tool output before the model reads it.",
+      "systems": {
+        "e_GP8J1E7TFDC": {
+          "name": "rtk",
+          "repository": "rtk-ai/rtk",
+          "repo_id": 1139971460,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "rtk is a command line proxy, shipped as one Rust binary, that shortens the output of common development commands before a coding agent reads it. The goal is fewer tokens per task.",
+          "source": "https://www.rtk-ai.app",
+          "checked": "2026-12-17"
+        },
+        "e_TP1WNE77VC5": {
+          "name": "headroom",
+          "repository": "headroomlabs-ai/headroom",
+          "repo_id": 1129940957,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Headroom compresses tool outputs, logs, files and retrieved chunks before they reach a language model, so an agent sends fewer tokens. It ships as a library, a proxy and an MCP server.",
+          "source": "https://docs.headroomlabs.ai/docs",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_MKKHHKYC4QM",
+        "e_TRJN6D7V12H"
+      ],
+      "query": "ollama vs localai",
+      "demand": {
+        "value": 50,
+        "month": "2026-11",
+        "annual_average": 50,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Run open models on local hardware behind an API.",
+      "systems": {
+        "e_TRJN6D7V12H": {
+          "name": "Ollama",
+          "repository": "ollama/ollama",
+          "repo_id": 658928958,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json.",
+          "purpose": "Ollama is an application for running open models through a desktop app, a command line or a local API that works with OpenAI and Anthropic client libraries. It can also route requests to cloud-hosted models.",
+          "source": "https://docs.ollama.com/",
+          "checked": "2026-12-17"
+        },
+        "e_MKKHHKYC4QM": {
+          "name": "LocalAI",
+          "repository": "mudler/LocalAI",
+          "repo_id": 615869301,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "LocalAI is a self-hosted engine with an OpenAI-compatible API that runs language, vision, voice and image models on local hardware, including machines without a GPU.",
+          "source": "https://localai.io",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_5KDH98J0A8B",
+        "e_JK3185AM772"
+      ],
+      "query": "milvus vs qdrant",
+      "demand": {
+        "value": 50,
+        "month": "2026-11",
+        "annual_average": 50,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Store embeddings and run vector similarity search.",
+      "systems": {
+        "e_JK3185AM772": {
+          "name": "milvus",
+          "repository": "milvus-io/milvus",
+          "repo_id": 208728772,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Milvus is an open-source, cloud-native vector database. It stores embeddings and runs approximate nearest neighbour search at large scale.",
+          "source": "https://milvus.io",
+          "checked": "2026-12-17"
+        },
+        "e_5KDH98J0A8B": {
+          "name": "qdrant",
+          "repository": "qdrant/qdrant",
+          "repo_id": 268163609,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Qdrant is a vector database and similarity search engine written in Rust that filters results on stored payloads. It runs self-hosted or as a cloud service.",
+          "source": "https://qdrant.tech",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_10VB6VXCZ8R",
+        "e_QQV43ZFWWC2"
+      ],
+      "query": "pentagi vs artex",
+      "demand": {
+        "value": 40,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Run AI agents that carry out penetration testing.",
+      "systems": {
+        "e_QQV43ZFWWC2": {
+          "name": "pentagi",
+          "repository": "vxcontrol/pentagi",
+          "repo_id": 913030762,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "PentAGI is a system of autonomous AI agents that carries out penetration testing tasks with security tools in an isolated environment.",
+          "source": "https://pentagi.com",
+          "checked": "2026-12-17"
+        },
+        "e_10VB6VXCZ8R": {
+          "name": "ARTEX",
+          "repository": "BaaRai/ARTEX",
+          "repo_id": 1410961834,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "ARTEX is a self-hosted system in which AI agents run penetration tests and back each finding with evidence. It works with models from several providers.",
+          "source": "gh:1410961834",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_JYS5BHD9SQG",
+        "e_N5AQB63DB6D"
+      ],
+      "query": "graphify vs code-review-graph",
+      "demand": {
+        "value": 40,
+        "month": "2026-11",
+        "annual_average": 40,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Map a codebase into a graph that AI coding tools can query.",
+      "systems": {
+        "e_JYS5BHD9SQG": {
+          "name": "graphify",
+          "repository": "Graphify-Labs/graphify",
+          "repo_id": 1200597263,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "graphify is a skill for coding agents such as Claude Code, Cursor, Codex and Gemini CLI. It turns a codebase with its docs, schemas and configs into a queryable knowledge graph built by local syntax-tree parsing, without a vector store.",
+          "source": "gh:1200597263",
+          "checked": "2026-12-17"
+        },
+        "e_N5AQB63DB6D": {
+          "name": "code-review-graph",
+          "repository": "tirth8205/code-review-graph",
+          "repo_id": 1167788341,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "code-review-graph builds a local, persistent graph of a codebase and serves it over MCP and a command line. AI coding tools use it to read only the files that matter for a review or a change.",
+          "source": "https://code-review-graph.com",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_FJR4TMY1CZN",
+        "e_GGG3D7FNNXX"
+      ],
+      "query": "whisper.cpp vs faster-whisper",
+      "demand": {
+        "value": 40,
+        "month": "2026-11",
+        "annual_average": 40,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Run the OpenAI Whisper speech recognition model locally to transcribe audio.",
+      "systems": {
+        "e_GGG3D7FNNXX": {
+          "name": "whisper.cpp",
+          "repository": "ggml-org/whisper.cpp",
+          "repo_id": 541269386,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "whisper.cpp is a C and C++ implementation of the OpenAI Whisper speech recognition model on the ggml library. It runs transcription locally on CPUs and many kinds of GPU.",
+          "source": "gh:541269386",
+          "checked": "2026-12-17"
+        },
+        "e_FJR4TMY1CZN": {
+          "name": "faster-whisper",
+          "repository": "SYSTRAN/faster-whisper",
+          "repo_id": 600368121,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "faster-whisper reimplements the OpenAI Whisper speech recognition model on CTranslate2, an inference engine for Transformer models. It transcribes audio from Python.",
+          "source": "gh:600368121",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_PQGAVQ9ZT94",
+        "e_TEXN6TK2CRK"
+      ],
+      "query": "hermes-agent vs paperclip",
+      "demand": {
+        "value": 30,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "related",
+      "task": "Put AI agents to work over time. Hermes Agent is one agent that keeps memory and skills; Paperclip coordinates a team of agents.",
+      "systems": {
+        "e_TEXN6TK2CRK": {
+          "name": "hermes-agent",
+          "repository": "NousResearch/hermes-agent",
+          "repo_id": 1024554267,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Hermes Agent is an open-source AI agent from Nous Research that writes reusable skills from experience and searches its own past conversations. It runs on a server and can be reached from messaging apps such as Telegram.",
+          "source": "gh:1024554267",
+          "checked": "2026-12-17"
+        },
+        "e_PQGAVQ9ZT94": {
+          "name": "paperclip",
+          "repository": "paperclipai/paperclip",
+          "repo_id": 1170821064,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Paperclip is an open-source server and web app for running a team of AI agents on business work. You bring your own agents, assign goals, and track tasks and costs in one dashboard.",
+          "source": "https://paperclip.ing",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_15DZEMC0CJY",
+        "e_JYS5BHD9SQG"
+      ],
+      "query": "graphify vs understand-anything",
+      "demand": {
+        "value": 30,
+        "month": "2026-11",
+        "annual_average": 30,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Turn a codebase into a knowledge graph to explore and question.",
+      "systems": {
+        "e_JYS5BHD9SQG": {
+          "name": "graphify",
+          "repository": "Graphify-Labs/graphify",
+          "repo_id": 1200597263,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "graphify is a skill for coding agents such as Claude Code, Cursor, Codex and Gemini CLI. It turns a codebase with its docs, schemas and configs into a queryable knowledge graph built by local syntax-tree parsing, without a vector store.",
+          "source": "gh:1200597263",
+          "checked": "2026-12-17"
+        },
+        "e_15DZEMC0CJY": {
+          "name": "Understand-Anything",
+          "repository": "Egonex-AI/Understand-Anything",
+          "repo_id": 1182081931,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Understand-Anything turns a codebase into an interactive knowledge graph that can be explored, searched and questioned. It works with coding agents such as Claude Code, Codex and Cursor.",
+          "source": "https://understand-anything.com/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_4099QBRBZWP",
+        "e_MMY970P9MX6"
+      ],
+      "query": "lightrag vs graphrag",
+      "demand": {
+        "value": 30,
+        "month": "2026-11",
+        "annual_average": 30,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Answer questions over documents with retrieval that uses a knowledge graph.",
+      "systems": {
+        "e_MMY970P9MX6": {
+          "name": "LightRAG",
+          "repository": "HKUDS/LightRAG",
+          "repo_id": 866513204,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "LightRAG is a retrieval-augmented generation system from the University of Hong Kong that indexes documents into a knowledge graph. It combines graph and vector retrieval to answer questions.",
+          "source": "gh:866513204",
+          "checked": "2026-12-17"
+        },
+        "e_4099QBRBZWP": {
+          "name": "graphrag",
+          "repository": "microsoft/graphrag",
+          "repo_id": 778431525,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "GraphRAG is a Microsoft library that uses a language model to extract a knowledge graph from a text collection. It then answers questions over the whole collection with that graph.",
+          "source": "https://microsoft.github.io/graphrag/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_52RJ4AYNG35",
+        "e_5ME10PZ8CCX"
+      ],
+      "query": "tesseract vs easyocr",
+      "demand": {
+        "value": 30,
+        "month": "2026-11",
+        "annual_average": 30,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Extract text from images (OCR).",
+      "systems": {
+        "e_52RJ4AYNG35": {
+          "name": "tesseract",
+          "repository": "tesseract-ocr/tesseract",
+          "repo_id": 22887094,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the most-starred archived system with this name.",
+          "purpose": "Tesseract is an open-source OCR engine with a command line program and a C and C++ library. Its LSTM models recognise text in more than 100 languages.",
+          "source": "https://tesseract-ocr.github.io/",
+          "checked": "2026-12-17",
+          "namesake": "The archive also holds a .NET wrapper also named tesseract (e_ZMAX5BXYTXW); this page measures the OCR engine itself."
+        },
+        "e_5ME10PZ8CCX": {
+          "name": "EasyOCR",
+          "repository": "JaidedAI/EasyOCR",
+          "repo_id": 247266215,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "EasyOCR is a Python library for reading text in images, with pretrained models for more than 80 languages and scripts such as Latin, Chinese, Arabic and Cyrillic.",
+          "source": "gh:247266215",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_EDX1R1KVT3X",
+        "e_SV60T2QMXGE"
+      ],
+      "query": "crewai vs autogen",
+      "demand": {
+        "value": 30,
+        "month": "2026-11",
+        "annual_average": null,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Build applications in which several AI agents work together.",
+      "systems": {
+        "e_SV60T2QMXGE": {
+          "name": "CrewAI",
+          "repository": "crewAIInc/crewAI",
+          "repo_id": 710601088,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "CrewAI is a Python framework for orchestrating teams of AI agents, each with a role, goals and tools, that work through tasks together.",
+          "source": "https://docs.crewai.com/",
+          "checked": "2026-12-17"
+        },
+        "e_EDX1R1KVT3X": {
+          "name": "AutoGen",
+          "repository": "microsoft/autogen",
+          "repo_id": 680120071,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the most-starred archived system with this name.",
+          "purpose": "AutoGen is a Microsoft framework for building applications in which several AI agents converse and work together, with or without a person in the loop.",
+          "source": "https://microsoft.github.io/autogen/",
+          "checked": "2026-12-17",
+          "namesake": "The archive also holds AG2 (e_6YGRHNBSSP5), a separate fork published as formerly AutoGen; this page measures the Microsoft repository."
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_CX38VRJW42V",
+        "e_TEXN6TK2CRK"
+      ],
+      "query": "hermes-agent vs orca",
+      "demand": {
+        "value": 20,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "related",
+      "task": "Run AI agents for ongoing work. Hermes Agent is one agent with its own memory; Orca runs a fleet of existing coding agents.",
+      "systems": {
+        "e_TEXN6TK2CRK": {
+          "name": "hermes-agent",
+          "repository": "NousResearch/hermes-agent",
+          "repo_id": 1024554267,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Hermes Agent is an open-source AI agent from Nous Research that writes reusable skills from experience and searches its own past conversations. It runs on a server and can be reached from messaging apps such as Telegram.",
+          "source": "gh:1024554267",
+          "checked": "2026-12-17"
+        },
+        "e_CX38VRJW42V": {
+          "name": "orca",
+          "repository": "stablyai/orca",
+          "repo_id": 1183888342,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Orca is an application for running a fleet of coding agents such as Claude Code and Codex on your own subscriptions. It runs on desktop, on mobile and on a remote runtime.",
+          "source": "https://orca.dev",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_5AE2F3GDM57",
+        "e_TP1WNE77VC5"
+      ],
+      "query": "caveman vs headroom",
+      "demand": {
+        "value": 20,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Cut the tokens a coding agent spends on answers and tool output.",
+      "systems": {
+        "e_5AE2F3GDM57": {
+          "name": "caveman",
+          "repository": "JuliusBrussee/caveman",
+          "repo_id": 1201173969,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "caveman is a skill and local proxy for coding agents that makes answers terse and tool output smaller to save tokens. The full original output stays recoverable.",
+          "source": "https://docs.caveman.so/caveman",
+          "checked": "2026-12-17"
+        },
+        "e_TP1WNE77VC5": {
+          "name": "headroom",
+          "repository": "headroomlabs-ai/headroom",
+          "repo_id": 1129940957,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Headroom compresses tool outputs, logs, files and retrieved chunks before they reach a language model, so an agent sends fewer tokens. It ships as a library, a proxy and an MCP server.",
+          "source": "https://docs.headroomlabs.ai/docs",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_4VBT50A7VD2",
+        "e_TEVNVWBZ8HJ"
+      ],
+      "query": "claude-mem vs mem0",
+      "demand": {
+        "value": 20,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Give AI agents memory that lasts across sessions.",
+      "systems": {
+        "e_4VBT50A7VD2": {
+          "name": "claude-mem",
+          "repository": "thedotmack/claude-mem",
+          "repo_id": 1048065319,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "claude-mem is a memory plugin for coding agents such as Claude Code and Codex. It records what the agent does in a session, compresses it with a model and feeds the relevant parts into later sessions.",
+          "source": "https://claude-mem.ai",
+          "checked": "2026-12-17"
+        },
+        "e_TEVNVWBZ8HJ": {
+          "name": "mem0",
+          "repository": "mem0ai/mem0",
+          "repo_id": 656099147,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Mem0 is a memory layer for AI agents and assistants. It extracts facts from conversations, stores them and retrieves the relevant ones in later sessions.",
+          "source": "https://docs.mem0.ai/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_HYYQTQZZ5ND",
+        "e_JYS5BHD9SQG"
+      ],
+      "query": "graphify vs codebase-memory-mcp",
+      "demand": {
+        "value": 20,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Give AI coding agents a persistent graph of a codebase to query.",
+      "systems": {
+        "e_JYS5BHD9SQG": {
+          "name": "graphify",
+          "repository": "Graphify-Labs/graphify",
+          "repo_id": 1200597263,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "graphify is a skill for coding agents such as Claude Code, Cursor, Codex and Gemini CLI. It turns a codebase with its docs, schemas and configs into a queryable knowledge graph built by local syntax-tree parsing, without a vector store.",
+          "source": "gh:1200597263",
+          "checked": "2026-12-17"
+        },
+        "e_HYYQTQZZ5ND": {
+          "name": "codebase-memory-mcp",
+          "repository": "DeusData/codebase-memory-mcp",
+          "repo_id": 1166102148,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "codebase-memory-mcp keeps a local, persistent graph of code, documentation and infrastructure and exposes it to AI agents through MCP tools. It also picks the tests affected by a change.",
+          "source": "gh:1166102148",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_77AC6K7XEWB",
+        "e_TRJN6D7V12H"
+      ],
+      "query": "ollama vs sglang",
+      "demand": {
+        "value": 20,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Run open language models behind an API.",
+      "systems": {
+        "e_TRJN6D7V12H": {
+          "name": "Ollama",
+          "repository": "ollama/ollama",
+          "repo_id": 658928958,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json.",
+          "purpose": "Ollama is an application for running open models through a desktop app, a command line or a local API that works with OpenAI and Anthropic client libraries. It can also route requests to cloud-hosted models.",
+          "source": "https://docs.ollama.com/",
+          "checked": "2026-12-17"
+        },
+        "e_77AC6K7XEWB": {
+          "name": "SGLang",
+          "repository": "sgl-project/sglang",
+          "repo_id": 740303686,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json.",
+          "purpose": "SGLang is a serving framework for language and multimodal models, built for high-volume inference from a single GPU up to large clusters. Its runtime reuses shared prompt prefixes through RadixAttention.",
+          "source": "https://docs.sglang.io/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_NNTBRJVA4Z1",
+        "e_TEVNVWBZ8HJ"
+      ],
+      "query": "mem0 vs cognee",
+      "demand": {
+        "value": 20,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Give AI agents long-term memory.",
+      "systems": {
+        "e_TEVNVWBZ8HJ": {
+          "name": "mem0",
+          "repository": "mem0ai/mem0",
+          "repo_id": 656099147,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Mem0 is a memory layer for AI agents and assistants. It extracts facts from conversations, stores them and retrieves the relevant ones in later sessions.",
+          "source": "https://docs.mem0.ai/",
+          "checked": "2026-12-17"
+        },
+        "e_NNTBRJVA4Z1": {
+          "name": "cognee",
+          "repository": "topoteretes/cognee",
+          "repo_id": 679343504,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Cognee is an open-source memory SDK for AI agents. It turns documents and conversations into a knowledge graph with embeddings that agents query later.",
+          "source": "https://www.cognee.ai",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_QTQXDDS7QZN",
+        "e_W82JBD8T3H6"
+      ],
+      "query": "airflow vs mlflow",
+      "demand": {
+        "value": 20,
+        "month": "2026-11",
+        "annual_average": 20,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "layers_of_one_task",
+      "task": "Run machine learning pipelines. Airflow schedules the pipeline steps; MLflow tracks the experiments and models they produce.",
+      "systems": {
+        "e_W82JBD8T3H6": {
+          "name": "airflow",
+          "repository": "apache/airflow",
+          "repo_id": 33884891,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Apache Airflow is a platform for defining workflows as Python code and then scheduling and monitoring their runs. Each workflow is a graph of tasks with dependencies between them.",
+          "source": "https://airflow.apache.org/",
+          "checked": "2026-12-17"
+        },
+        "e_QTQXDDS7QZN": {
+          "name": "mlflow",
+          "repository": "mlflow/mlflow",
+          "repo_id": 136202695,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "MLflow is an open-source platform for tracking machine learning experiments and registering models. It also traces, evaluates and monitors applications built on language models and agents.",
+          "source": "https://mlflow.org",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_9FCQF6CJ5E1",
+        "e_TRJN6D7V12H"
+      ],
+      "query": "ollama vs transformers",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "layers_of_one_task",
+      "task": "Run open models. Transformers defines and loads models in Python code; Ollama packages local models behind an app and an API.",
+      "systems": {
+        "e_TRJN6D7V12H": {
+          "name": "Ollama",
+          "repository": "ollama/ollama",
+          "repo_id": 658928958,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json.",
+          "purpose": "Ollama is an application for running open models through a desktop app, a command line or a local API that works with OpenAI and Anthropic client libraries. It can also route requests to cloud-hosted models.",
+          "source": "https://docs.ollama.com/",
+          "checked": "2026-12-17"
+        },
+        "e_9FCQF6CJ5E1": {
+          "name": "transformers",
+          "repository": "huggingface/transformers",
+          "repo_id": 155220641,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Transformers is the Hugging Face library that defines and loads pretrained models for text, vision, audio and multimodal tasks. It is used for both training and inference in Python.",
+          "source": "https://huggingface.co/docs/transformers",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_1GSH6ZQHW7B",
+        "e_ZV3H84Q13C1"
+      ],
+      "query": "firecrawl vs browser use",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "related",
+      "task": "Let AI agents work with the web. Firecrawl fetches and converts pages; Browser Use drives a live browser.",
+      "systems": {
+        "e_ZV3H84Q13C1": {
+          "name": "firecrawl",
+          "repository": "firecrawl/firecrawl",
+          "repo_id": 787076358,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Firecrawl is a web data API with an open-source core that turns websites into Markdown or structured data for AI agents. It offers search, scrape and crawl endpoints.",
+          "source": "https://docs.firecrawl.dev/",
+          "checked": "2026-12-17"
+        },
+        "e_1GSH6ZQHW7B": {
+          "name": "Browser Use",
+          "repository": "browser-use/browser-use",
+          "repo_id": 881458615,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Browser Use is a library that lets AI agents control a web browser to read pages, click and fill in forms. The project also runs hosted browsers for agents.",
+          "source": "https://browser-use.com",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_4VBT50A7VD2",
+        "e_JYS5BHD9SQG"
+      ],
+      "query": "graphify vs claude-mem",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "related",
+      "task": "Give a coding agent context it would otherwise rebuild. graphify maps the codebase; claude-mem remembers past sessions.",
+      "systems": {
+        "e_JYS5BHD9SQG": {
+          "name": "graphify",
+          "repository": "Graphify-Labs/graphify",
+          "repo_id": 1200597263,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "graphify is a skill for coding agents such as Claude Code, Cursor, Codex and Gemini CLI. It turns a codebase with its docs, schemas and configs into a queryable knowledge graph built by local syntax-tree parsing, without a vector store.",
+          "source": "gh:1200597263",
+          "checked": "2026-12-17"
+        },
+        "e_4VBT50A7VD2": {
+          "name": "claude-mem",
+          "repository": "thedotmack/claude-mem",
+          "repo_id": 1048065319,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "claude-mem is a memory plugin for coding agents such as Claude Code and Codex. It records what the agent does in a session, compresses it with a model and feeds the relevant parts into later sessions.",
+          "source": "https://claude-mem.ai",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_JYS5BHD9SQG",
+        "e_XZQ0ECHT30V"
+      ],
+      "query": "graphify vs archify",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "related",
+      "task": "Turn a codebase into something an agent or a person can read: a queryable graph in graphify, diagrams and one-page answers in archify.",
+      "systems": {
+        "e_JYS5BHD9SQG": {
+          "name": "graphify",
+          "repository": "Graphify-Labs/graphify",
+          "repo_id": 1200597263,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "graphify is a skill for coding agents such as Claude Code, Cursor, Codex and Gemini CLI. It turns a codebase with its docs, schemas and configs into a queryable knowledge graph built by local syntax-tree parsing, without a vector store.",
+          "source": "gh:1200597263",
+          "checked": "2026-12-17"
+        },
+        "e_XZQ0ECHT30V": {
+          "name": "archify",
+          "repository": "tt-a1i/archify",
+          "repo_id": 1211139949,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "archify is an agent skill for coding assistants such as Claude Code, Codex and Cursor. It turns an idea, a plan or a codebase into an interactive diagram or a one-page answer.",
+          "source": "https://archify.si",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_9FCQF6CJ5E1",
+        "e_R372CCSVG44"
+      ],
+      "query": "transformers vs vllm",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "layers_of_one_task",
+      "task": "Run open language models. Transformers defines and loads the models; vLLM serves them to many requests.",
+      "systems": {
+        "e_9FCQF6CJ5E1": {
+          "name": "transformers",
+          "repository": "huggingface/transformers",
+          "repo_id": 155220641,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Transformers is the Hugging Face library that defines and loads pretrained models for text, vision, audio and multimodal tasks. It is used for both training and inference in Python.",
+          "source": "https://huggingface.co/docs/transformers",
+          "checked": "2026-12-17"
+        },
+        "e_R372CCSVG44": {
+          "name": "vLLM",
+          "repository": "vllm-project/vllm",
+          "repo_id": 599547518,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json.",
+          "purpose": "vLLM is a Python library and server for language model inference that manages attention memory with PagedAttention. It offers an OpenAI-compatible API and runs on NVIDIA and AMD GPUs and on several CPU architectures.",
+          "source": "https://docs.vllm.ai/en/latest/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_15DZEMC0CJY",
+        "e_XZQ0ECHT30V"
+      ],
+      "query": "archify vs understand-anything",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Turn a codebase into an interactive visual explanation.",
+      "systems": {
+        "e_XZQ0ECHT30V": {
+          "name": "archify",
+          "repository": "tt-a1i/archify",
+          "repo_id": 1211139949,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "archify is an agent skill for coding assistants such as Claude Code, Codex and Cursor. It turns an idea, a plan or a codebase into an interactive diagram or a one-page answer.",
+          "source": "https://archify.si",
+          "checked": "2026-12-17"
+        },
+        "e_15DZEMC0CJY": {
+          "name": "Understand-Anything",
+          "repository": "Egonex-AI/Understand-Anything",
+          "repo_id": 1182081931,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Understand-Anything turns a codebase into an interactive knowledge graph that can be explored, searched and questioned. It works with coding agents such as Claude Code, Codex and Cursor.",
+          "source": "https://understand-anything.com/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_0HWS8572QP9",
+        "e_SW0DQ4N81NG"
+      ],
+      "query": "langchain vs ragflow",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Build retrieval-augmented generation over your own documents.",
+      "systems": {
+        "e_SW0DQ4N81NG": {
+          "name": "langchain",
+          "repository": "langchain-ai/langchain",
+          "repo_id": 552661142,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the most-starred archived system with this name.",
+          "purpose": "LangChain is an open-source framework in Python and JavaScript for building applications and agents on language models. It gives one interface to many models, tools and data sources.",
+          "source": "https://docs.langchain.com/",
+          "checked": "2026-12-17",
+          "namesake": "The archive also holds a C# port named LangChain (e_RQT2A119WZV); this page measures the original project."
+        },
+        "e_0HWS8572QP9": {
+          "name": "ragflow",
+          "repository": "infiniflow/ragflow",
+          "repo_id": 730534580,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "RAGFlow is an open-source retrieval-augmented generation engine that parses complex documents. It answers from them with citations in chat and agent workflows.",
+          "source": "https://ragflow.io",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_1GSH6ZQHW7B",
+        "e_291FVHEKPA8"
+      ],
+      "query": "browser use vs crawl4ai",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "related",
+      "task": "Let AI agents get information from the web. Crawl4AI crawls and converts pages; Browser Use controls a live browser.",
+      "systems": {
+        "e_1GSH6ZQHW7B": {
+          "name": "Browser Use",
+          "repository": "browser-use/browser-use",
+          "repo_id": 881458615,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Browser Use is a library that lets AI agents control a web browser to read pages, click and fill in forms. The project also runs hosted browsers for agents.",
+          "source": "https://browser-use.com",
+          "checked": "2026-12-17"
+        },
+        "e_291FVHEKPA8": {
+          "name": "crawl4ai",
+          "repository": "unclecode/crawl4ai",
+          "repo_id": 798201435,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Crawl4AI is an open-source web crawler that turns pages into clean Markdown and structured data for language models. It can be self-hosted, and a hosted API runs on the same code.",
+          "source": "https://docs.crawl4ai.com/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_JYFZ2CANJXT",
+        "e_PQGAVQ9ZT94"
+      ],
+      "query": "paperclip vs ruflo",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Coordinate many AI agents on shared work.",
+      "systems": {
+        "e_PQGAVQ9ZT94": {
+          "name": "paperclip",
+          "repository": "paperclipai/paperclip",
+          "repo_id": 1170821064,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Paperclip is an open-source server and web app for running a team of AI agents on business work. You bring your own agents, assign goals, and track tasks and costs in one dashboard.",
+          "source": "https://paperclip.ing",
+          "checked": "2026-12-17"
+        },
+        "e_JYFZ2CANJXT": {
+          "name": "ruflo",
+          "repository": "ruvnet/ruflo",
+          "repo_id": 995029641,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Ruflo is an agent orchestration harness for running coordinated swarms of AI agents with shared memory. It integrates with Claude Code, Codex and other agents.",
+          "source": "gh:995029641",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_9CDJXKFG3CJ",
+        "e_TP1WNE77VC5"
+      ],
+      "query": "ponytail vs headroom",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "related",
+      "task": "Reduce what a coding agent writes or reads. Ponytail steers it toward less code; Headroom compresses tool output.",
+      "systems": {
+        "e_9CDJXKFG3CJ": {
+          "name": "ponytail",
+          "repository": "DietrichGebert/ponytail",
+          "repo_id": 1266797999,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Ponytail is a skill for AI coding agents that steers them toward writing as little code as a task needs.",
+          "source": "https://ponytail.dev",
+          "checked": "2026-12-17"
+        },
+        "e_TP1WNE77VC5": {
+          "name": "headroom",
+          "repository": "headroomlabs-ai/headroom",
+          "repo_id": 1129940957,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Headroom compresses tool outputs, logs, files and retrieved chunks before they reach a language model, so an agent sends fewer tokens. It ships as a library, a proxy and an MCP server.",
+          "source": "https://docs.headroomlabs.ai/docs",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_9CDJXKFG3CJ",
+        "e_Z710VS4AR12"
+      ],
+      "query": "ponytail vs i-have-adhd",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Change how a coding agent writes through a skill it loads.",
+      "systems": {
+        "e_9CDJXKFG3CJ": {
+          "name": "ponytail",
+          "repository": "DietrichGebert/ponytail",
+          "repo_id": 1266797999,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Ponytail is a skill for AI coding agents that steers them toward writing as little code as a task needs.",
+          "source": "https://ponytail.dev",
+          "checked": "2026-12-17"
+        },
+        "e_Z710VS4AR12": {
+          "name": "i-have-adhd",
+          "repository": "ayghri/i-have-adhd",
+          "repo_id": 1238120057,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "i-have-adhd is a skill for coding agents that makes them put the answer first and keep output short and easy to scan.",
+          "source": "gh:1238120057",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_P51ZTQMQHBK",
+        "e_TEVNVWBZ8HJ"
+      ],
+      "query": "mem0 vs mempalace",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Give AI assistants memory across sessions.",
+      "systems": {
+        "e_TEVNVWBZ8HJ": {
+          "name": "mem0",
+          "repository": "mem0ai/mem0",
+          "repo_id": 656099147,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Mem0 is a memory layer for AI agents and assistants. It extracts facts from conversations, stores them and retrieves the relevant ones in later sessions.",
+          "source": "https://docs.mem0.ai/",
+          "checked": "2026-12-17"
+        },
+        "e_P51ZTQMQHBK": {
+          "name": "mempalace",
+          "repository": "MemPalace/mempalace",
+          "repo_id": 1201656210,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "MemPalace is a local-first memory system for AI assistants that stores conversations word for word and retrieves them without calls to an outside API. Its storage backend can be swapped.",
+          "source": "https://mempalaceofficial.com",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_4VBT50A7VD2",
+        "e_P51ZTQMQHBK"
+      ],
+      "query": "claude-mem vs mempalace",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Give AI coding assistants memory across sessions.",
+      "systems": {
+        "e_4VBT50A7VD2": {
+          "name": "claude-mem",
+          "repository": "thedotmack/claude-mem",
+          "repo_id": 1048065319,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "claude-mem is a memory plugin for coding agents such as Claude Code and Codex. It records what the agent does in a session, compresses it with a model and feeds the relevant parts into later sessions.",
+          "source": "https://claude-mem.ai",
+          "checked": "2026-12-17"
+        },
+        "e_P51ZTQMQHBK": {
+          "name": "mempalace",
+          "repository": "MemPalace/mempalace",
+          "repo_id": 1201656210,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "MemPalace is a local-first memory system for AI assistants that stores conversations word for word and retrieves them without calls to an outside API. Its storage backend can be swapped.",
+          "source": "https://mempalaceofficial.com",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_824XAJ5ETWG",
+        "e_H0B31D0RH9Z"
+      ],
+      "query": "opencv vs yolov5",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "layers_of_one_task",
+      "task": "Computer vision on images and video. OpenCV handles image processing and running models; YOLOv5 supplies trained object detection models.",
+      "systems": {
+        "e_824XAJ5ETWG": {
+          "name": "opencv",
+          "repository": "opencv/opencv",
+          "repo_id": 5108051,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "OpenCV is a computer vision library written in C++ with Python bindings. It covers image processing, feature detection, camera calibration and running neural network models.",
+          "source": "https://opencv.org",
+          "checked": "2026-12-17"
+        },
+        "e_H0B31D0RH9Z": {
+          "name": "yolov5",
+          "repository": "ultralytics/yolov5",
+          "repo_id": 264818686,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "YOLOv5 is an Ultralytics family of object detection models with its PyTorch training code. It also covers instance segmentation, image classification and export to deployment formats.",
+          "source": "https://docs.ultralytics.com/yolov5/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_MKKHHKYC4QM",
+        "e_R372CCSVG44"
+      ],
+      "query": "vllm vs localai",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Serve open models behind an OpenAI-compatible API.",
+      "systems": {
+        "e_R372CCSVG44": {
+          "name": "vLLM",
+          "repository": "vllm-project/vllm",
+          "repo_id": 599547518,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json.",
+          "purpose": "vLLM is a Python library and server for language model inference that manages attention memory with PagedAttention. It offers an OpenAI-compatible API and runs on NVIDIA and AMD GPUs and on several CPU architectures.",
+          "source": "https://docs.vllm.ai/en/latest/",
+          "checked": "2026-12-17"
+        },
+        "e_MKKHHKYC4QM": {
+          "name": "LocalAI",
+          "repository": "mudler/LocalAI",
+          "repo_id": 615869301,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "LocalAI is a self-hosted engine with an OpenAI-compatible API that runs language, vision, voice and image models on local hardware, including machines without a GPU.",
+          "source": "https://localai.io",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_R372CCSVG44",
+        "e_Y98XE4W85GQ"
+      ],
+      "query": "vllm vs ray",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "layers_of_one_task",
+      "task": "Serve model inference at scale. vLLM runs the model; Ray distributes work across a cluster, and vLLM can use it for multi-node serving.",
+      "systems": {
+        "e_R372CCSVG44": {
+          "name": "vLLM",
+          "repository": "vllm-project/vllm",
+          "repo_id": 599547518,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json.",
+          "purpose": "vLLM is a Python library and server for language model inference that manages attention memory with PagedAttention. It offers an OpenAI-compatible API and runs on NVIDIA and AMD GPUs and on several CPU architectures.",
+          "source": "https://docs.vllm.ai/en/latest/",
+          "checked": "2026-12-17"
+        },
+        "e_Y98XE4W85GQ": {
+          "name": "ray",
+          "repository": "ray-project/ray",
+          "repo_id": 71932349,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Ray is a distributed compute engine for Python. Its libraries cover data processing, training, tuning and model serving across a cluster.",
+          "source": "https://docs.ray.io/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_5BBNZHAXNXS",
+        "e_TRJN6D7V12H"
+      ],
+      "query": "ollama vs airllm",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Run large language models on local hardware.",
+      "systems": {
+        "e_TRJN6D7V12H": {
+          "name": "Ollama",
+          "repository": "ollama/ollama",
+          "repo_id": 658928958,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json.",
+          "purpose": "Ollama is an application for running open models through a desktop app, a command line or a local API that works with OpenAI and Anthropic client libraries. It can also route requests to cloud-hosted models.",
+          "source": "https://docs.ollama.com/",
+          "checked": "2026-12-17"
+        },
+        "e_5BBNZHAXNXS": {
+          "name": "airllm",
+          "repository": "lyogavin/airllm",
+          "repo_id": 652712035,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "AirLLM is a Python library that runs inference on large language models with little GPU memory by loading the model one layer at a time.",
+          "source": "gh:652712035",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_R372CCSVG44",
+        "e_V5ZSV50RYN3"
+      ],
+      "query": "vllm vs deepspeed",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "related",
+      "task": "Run large models on GPUs. vLLM centres on serving; DeepSpeed on distributed training and inference.",
+      "systems": {
+        "e_R372CCSVG44": {
+          "name": "vLLM",
+          "repository": "vllm-project/vllm",
+          "repo_id": 599547518,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json.",
+          "purpose": "vLLM is a Python library and server for language model inference that manages attention memory with PagedAttention. It offers an OpenAI-compatible API and runs on NVIDIA and AMD GPUs and on several CPU architectures.",
+          "source": "https://docs.vllm.ai/en/latest/",
+          "checked": "2026-12-17"
+        },
+        "e_V5ZSV50RYN3": {
+          "name": "DeepSpeed",
+          "repository": "deepspeedai/DeepSpeed",
+          "repo_id": 235860204,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "DeepSpeed is a deep learning optimization library for training and running very large models across many GPUs. Its ZeRO technique splits model state across devices to save memory.",
+          "source": "https://www.deepspeed.ai/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_E87SEZDZSGR",
+        "e_TEVNVWBZ8HJ"
+      ],
+      "query": "mem0 vs openviking",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Give AI agents persistent memory and context.",
+      "systems": {
+        "e_TEVNVWBZ8HJ": {
+          "name": "mem0",
+          "repository": "mem0ai/mem0",
+          "repo_id": 656099147,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Mem0 is a memory layer for AI agents and assistants. It extracts facts from conversations, stores them and retrieves the relevant ones in later sessions.",
+          "source": "https://docs.mem0.ai/",
+          "checked": "2026-12-17"
+        },
+        "e_E87SEZDZSGR": {
+          "name": "OpenViking",
+          "repository": "volcengine/OpenViking",
+          "repo_id": 1128123594,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "OpenViking is a context database for AI agents from Volcengine. It keeps agent memory, retrieval knowledge and skills in one store.",
+          "source": "https://openviking.ai",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_0HWS8572QP9",
+        "e_MMY970P9MX6"
+      ],
+      "query": "ragflow vs lightrag",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Build retrieval-augmented generation over your own documents.",
+      "systems": {
+        "e_0HWS8572QP9": {
+          "name": "ragflow",
+          "repository": "infiniflow/ragflow",
+          "repo_id": 730534580,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "RAGFlow is an open-source retrieval-augmented generation engine that parses complex documents. It answers from them with citations in chat and agent workflows.",
+          "source": "https://ragflow.io",
+          "checked": "2026-12-17"
+        },
+        "e_MMY970P9MX6": {
+          "name": "LightRAG",
+          "repository": "HKUDS/LightRAG",
+          "repo_id": 866513204,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "LightRAG is a retrieval-augmented generation system from the University of Hong Kong that indexes documents into a knowledge graph. It combines graph and vector retrieval to answer questions.",
+          "source": "gh:866513204",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_JYS5BHD9SQG",
+        "e_MMY970P9MX6"
+      ],
+      "query": "graphify vs lightrag",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "related",
+      "task": "Build a knowledge graph from source material for a language model to query: code in graphify, documents in LightRAG.",
+      "systems": {
+        "e_JYS5BHD9SQG": {
+          "name": "graphify",
+          "repository": "Graphify-Labs/graphify",
+          "repo_id": 1200597263,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "graphify is a skill for coding agents such as Claude Code, Cursor, Codex and Gemini CLI. It turns a codebase with its docs, schemas and configs into a queryable knowledge graph built by local syntax-tree parsing, without a vector store.",
+          "source": "gh:1200597263",
+          "checked": "2026-12-17"
+        },
+        "e_MMY970P9MX6": {
+          "name": "LightRAG",
+          "repository": "HKUDS/LightRAG",
+          "repo_id": 866513204,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "LightRAG is a retrieval-augmented generation system from the University of Hong Kong that indexes documents into a knowledge graph. It combines graph and vector retrieval to answer questions.",
+          "source": "gh:866513204",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_4099QBRBZWP",
+        "e_JYS5BHD9SQG"
+      ],
+      "query": "graphify vs graphrag",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "related",
+      "task": "Build a knowledge graph from source material for a language model to query: code in graphify, documents in GraphRAG.",
+      "systems": {
+        "e_JYS5BHD9SQG": {
+          "name": "graphify",
+          "repository": "Graphify-Labs/graphify",
+          "repo_id": 1200597263,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "graphify is a skill for coding agents such as Claude Code, Cursor, Codex and Gemini CLI. It turns a codebase with its docs, schemas and configs into a queryable knowledge graph built by local syntax-tree parsing, without a vector store.",
+          "source": "gh:1200597263",
+          "checked": "2026-12-17"
+        },
+        "e_4099QBRBZWP": {
+          "name": "graphrag",
+          "repository": "microsoft/graphrag",
+          "repo_id": 778431525,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "GraphRAG is a Microsoft library that uses a language model to extract a knowledge graph from a text collection. It then answers questions over the whole collection with that graph.",
+          "source": "https://microsoft.github.io/graphrag/",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_QQV43ZFWWC2",
+        "e_YW9VKN5CXZK"
+      ],
+      "query": "strix vs pentagi",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Run AI agents that test systems for security vulnerabilities.",
+      "systems": {
+        "e_YW9VKN5CXZK": {
+          "name": "strix",
+          "repository": "usestrix/strix",
+          "repo_id": 1032808806,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Strix is an open-source tool in which AI agents probe an application for security vulnerabilities the way a penetration tester would. It reports what it finds together with fixes.",
+          "source": "https://strix.ai",
+          "checked": "2026-12-17"
+        },
+        "e_QQV43ZFWWC2": {
+          "name": "pentagi",
+          "repository": "vxcontrol/pentagi",
+          "repo_id": 913030762,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "PentAGI is a system of autonomous AI agents that carries out penetration testing tasks with security tools in an isolated environment.",
+          "source": "https://pentagi.com",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_HYYQTQZZ5ND",
+        "e_N5AQB63DB6D"
+      ],
+      "query": "codebase-memory-mcp vs code-review-graph",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Give AI coding tools a persistent local graph of a codebase.",
+      "systems": {
+        "e_HYYQTQZZ5ND": {
+          "name": "codebase-memory-mcp",
+          "repository": "DeusData/codebase-memory-mcp",
+          "repo_id": 1166102148,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "codebase-memory-mcp keeps a local, persistent graph of code, documentation and infrastructure and exposes it to AI agents through MCP tools. It also picks the tests affected by a change.",
+          "source": "gh:1166102148",
+          "checked": "2026-12-17"
+        },
+        "e_N5AQB63DB6D": {
+          "name": "code-review-graph",
+          "repository": "tirth8205/code-review-graph",
+          "repo_id": 1167788341,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "code-review-graph builds a local, persistent graph of a codebase and serves it over MCP and a command line. AI coding tools use it to read only the files that matter for a review or a change.",
+          "source": "https://code-review-graph.com",
+          "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_AJF6T37J8P5",
+        "e_W82JBD8T3H6"
+      ],
+      "query": "airflow vs conductor",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Orchestrate multi-step workflows with retries and scheduling.",
+      "systems": {
+        "e_W82JBD8T3H6": {
+          "name": "airflow",
+          "repository": "apache/airflow",
+          "repo_id": 33884891,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Apache Airflow is a platform for defining workflows as Python code and then scheduling and monitoring their runs. Each workflow is a graph of tasks with dependencies between them.",
+          "source": "https://airflow.apache.org/",
+          "checked": "2026-12-17"
+        },
+        "e_AJF6T37J8P5": {
+          "name": "conductor",
+          "repository": "conductor-oss/conductor",
+          "repo_id": 728981719,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the most-starred archived system with this name.",
+          "purpose": "Conductor is a workflow orchestration engine created at Netflix and now maintained as Conductor OSS. It runs durable workflows across microservices and AI agents.",
+          "source": "https://docs.conductor-oss.org/",
+          "checked": "2026-12-17",
+          "namesake": "Two other archived repositories are also named conductor: a Gemini CLI extension for spec-driven development (e_DYY0SA2HNYJ) and a Microsoft command line tool for multi-agent workflows (e_VEPQGS1GB94)."
+        }
+      }
+    },
+    {
+      "ids": [
+        "e_CKEK2QX8VKC",
+        "e_W82JBD8T3H6"
+      ],
+      "query": "airflow vs kestra",
+      "demand": {
+        "value": 10,
+        "month": "2026-11",
+        "annual_average": 10,
+        "measured": "2026-12-13",
+        "market": "us",
+        "meets": "dataforseo_10"
+      },
+      "relation": "same_task",
+      "task": "Orchestrate scheduled and event-driven workflows.",
+      "systems": {
+        "e_W82JBD8T3H6": {
+          "name": "airflow",
+          "repository": "apache/airflow",
+          "repo_id": 33884891,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Apache Airflow is a platform for defining workflows as Python code and then scheduling and monitoring their runs. Each workflow is a graph of tasks with dependencies between them.",
+          "source": "https://airflow.apache.org/",
+          "checked": "2026-12-17"
+        },
+        "e_CKEK2QX8VKC": {
+          "name": "kestra",
+          "repository": "kestra-io/kestra",
+          "repo_id": 204164353,
+          "identity": "confirmed",
+          "identity_note": "Repository ID matches etl/owner_types.json; the archive holds no other system with this name.",
+          "purpose": "Kestra is an open-source, event-driven orchestration platform. Workflows for data, infrastructure, business processes and AI agents are declared in YAML and kept in Git.",
+          "source": "https://kestra.io/docs",
+          "checked": "2026-12-17"
+        }
+      }
+    }
+  ],
+  "rejected": []
+}

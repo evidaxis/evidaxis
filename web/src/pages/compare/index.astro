@@ -1,0 +1,116 @@
+---
+// General comparison tool (site plan П13): any two systems, state in the URL fragment,
+// noindex and outside the sitemap. The example below is complete without JavaScript.
+import Base from '../../layouts/Base.astro';
+import { archiveEntityById } from '../../lib/data';
+import { captureDate, comparisonRows, fmt } from '../../lib/compare';
+import { comparisonPairs } from '../../lib/compare-pairs';
+import { TOOL_LABELS, TOOL_SOURCES, toolSystem } from '../../lib/compare-tool';
+
+// The example is the first published pair; with none published this week, the first two archived systems.
+const exampleIds = comparisonPairs[0]?.ids ?? [...archiveEntityById.keys()].slice(0, 2);
+const [left, right] = exampleIds.map(id => { const r = archiveEntityById.get(id)!; return toolSystem(r.entity, r.snapshot.snapshot_date, r.snapshot.snapshot_id, captureDate(r.snapshot)); });
+const rows = comparisonRows(left, right);
+const cell = (value: number | null, date: string | null) => value === null || !date ? 'no reading' : `${fmt(value)} (${date})`;
+---
+<Base title="Compare two systems | Evidaxis" description="Compare the recorded measurements of any two systems in the Evidaxis archive, with dates and windows." canonical="/compare/" noindex lab>
+<article class="card-b wrap cmp-tool">
+  <nav class="crumb breadcrumb" aria-label="Breadcrumb"><a href="/coverage/">coverage</a> / <span>compare</span></nav>
+  <header class="card-b-hero">
+    <div class="card-b-eyebrow date">Comparison tool</div>
+    <h1>Compare two systems</h1>
+    <p class="answer card-b-answer"><span class="first-sentence">Choose any two systems to see their latest recorded values side by side.</span> A difference appears only when both readings share a date and a window; missing readings are not zero.</p>
+    <form id="compare-form" class="cmp-form">
+      <label>First system <input name="left" list="compare-systems" value={`${left.name} (${left.id})`} autocomplete="off" spellcheck="false" /></label>
+      <label>Second system <input name="right" list="compare-systems" value={`${right.name} (${right.id})`} autocomplete="off" spellcheck="false" /></label>
+      <button type="submit">Compare</button>
+      <button type="button" id="compare-swap">Swap</button>
+      <datalist id="compare-systems"></datalist>
+    </form>
+    <p id="compare-message" role="status">Example: {left.name} and {right.name}. Type a name or an entity ID; suggestions load with JavaScript.</p>
+  </header>
+  <section class="card-b-section">
+    <div class="card-b-scroll">
+      <table><caption>Recorded values with the day they were captured (dependents: their weekly partition); difference is first minus second</caption>
+        <thead><tr><th scope="col">Measure and source</th><th scope="col" id="compare-left">{left.name}</th><th scope="col" id="compare-right">{right.name}</th><th scope="col">Difference</th></tr></thead>
+        <tbody>{rows.map((row, i) => <tr><th scope="row">{TOOL_LABELS[i]} · {TOOL_SOURCES[i]}</th><td>{cell(row.left.value, row.left.date)}</td><td>{cell(row.right.value, row.right.date)}</td><td>{row.difference === null ? 'not comparable' : fmt(row.difference)}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <p><a id="compare-left-link" href={`/e/${left.id}/`}>First system card</a> · <a id="compare-right-link" href={`/e/${right.id}/`}>Second system card</a></p>
+    <p id="compare-snapshots">Weekly snapshot {left.snapshot} for {left.name}, {right.snapshot} for {right.name}. Commit values are trailing 12-week averages. GitHub and OpenAlex values carry the day the snapshot was captured; direct dependents carry the date of their weekly deps.dev partition. Stars are recorded, not scored.</p>
+  </section>
+  <section class="card-b-section">
+    <h2>Comparisons with their own page</h2>
+    <p>These pairs have measured search demand and pass the comparison admission rule, with a shared scale, sources and a CSV.</p>
+    <ul class="cmp-pairs">{comparisonPairs.map(p => <li><a href={p.path}>{p.headline}</a></li>)}</ul>
+  </section>
+</article>
+<script>
+  import { comparisonRows, fmt, resolveSystem, type ComparisonSystem } from '../../lib/compare';
+  const form = document.querySelector<HTMLFormElement>('#compare-form');
+  const message = document.querySelector('#compare-message');
+  if (form && message) {
+    const left = form.elements.namedItem('left') as HTMLInputElement;
+    const right = form.elements.namedItem('right') as HTMLInputElement;
+    let byId = new Map<string, ComparisonSystem>();
+    let systems: ComparisonSystem[] = [];
+    const cell = (value: number | null, date: string | null) => value === null || !date ? 'no reading' : `${fmt(value)} (${date})`;
+    const render = (a: ComparisonSystem, b: ComparisonSystem) => {
+      const rows = comparisonRows(a, b);
+      document.querySelector('#compare-left')!.textContent = a.name;
+      document.querySelector('#compare-right')!.textContent = b.name;
+      (document.querySelector('#compare-left-link') as HTMLAnchorElement).href = `/e/${a.id}/`;
+      (document.querySelector('#compare-right-link') as HTMLAnchorElement).href = `/e/${b.id}/`;
+      document.querySelectorAll('.cmp-tool tbody tr').forEach((tr, i) => {
+        const row = rows[i], cells = tr.querySelectorAll('td');
+        cells[0].textContent = cell(row.left.value, row.left.date);
+        cells[1].textContent = cell(row.right.value, row.right.date);
+        cells[2].textContent = row.difference === null ? 'not comparable' : fmt(row.difference);
+      });
+      message.textContent = `Showing ${a.name} and ${b.name}.`;
+      const snaps = document.querySelector('#compare-snapshots');
+      if (snaps) snaps.textContent = `Weekly snapshot ${a.snapshot} for ${a.name}, ${b.snapshot} for ${b.name}. Commit values are trailing 12-week averages. GitHub and OpenAlex values carry the day the snapshot was captured; direct dependents carry the date of their weekly deps.dev partition. Stars are recorded, not scored.`;
+    };
+    const fromHash = () => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const a = byId.get(params.get('left') ?? ''), b = byId.get(params.get('right') ?? '');
+      if (a && b && a.id !== b.id) { left.value = `${a.name} (${a.id})`; right.value = `${b.name} (${b.id})`; render(a, b); }
+    };
+    type Row = [string, string, number | null, number | null, number | null, string | null, number | null, string?, (string | null)?];
+    fetch('/compare/systems.json').then(r => r.json()).then((data: { date: string; captured: string | null; systems: Row[] }) => {
+      systems = data.systems.map(([id, name, commits, citations, dependents, partition, stars, snap = data.date, captured = data.captured]) => ({ id, name, snapshot: snap,
+        readings: [[commits, captured], [citations, captured], [dependents, partition], [stars, captured]].map(([value, date], i) => ({ value: value as number | null, date: (date ?? null) as string | null, window: String(i) })) }));
+      byId = new Map(systems.map(s => [s.id, s]));
+      const list = document.querySelector('#compare-systems')!;
+      list.append(...systems.map(s => Object.assign(document.createElement('option'), { value: `${s.name} (${s.id})` })));
+      fromHash();
+    }).catch(() => { message.textContent = 'The system list could not be loaded; the example stays.'; });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const ma = resolveSystem(left.value, systems), mb = resolveSystem(right.value, systems);
+      // A name shared by several systems is not resolved silently: the reader picks an ID.
+      const shared = [ma, mb].find(m => m && 'candidates' in m);
+      if (shared && 'candidates' in shared) {
+        message.textContent = `Several systems are named ${shared.candidates[0].name}. Choose one by entity ID: ${shared.candidates.map(s => `${s.name} (${s.id})`).join(', ')}.`;
+        return;
+      }
+      const a = ma && 'system' in ma ? ma.system : null, b = mb && 'system' in mb ? mb.system : null;
+      if (!a || !b) { message.textContent = 'Choose two systems from the list, by name or entity ID.'; return; }
+      if (a.id === b.id) { message.textContent = 'Choose two different systems.'; return; }
+      location.hash = new URLSearchParams({ left: a.id, right: b.id }).toString();
+    });
+    document.querySelector('#compare-swap')?.addEventListener('click', () => {
+      [left.value, right.value] = [right.value, left.value];
+      form.requestSubmit();
+    });
+    window.addEventListener('hashchange', fromHash);
+  }
+</script>
+<style is:global>
+  .cmp-tool .cmp-form { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; margin: 16px 0; }
+  .cmp-tool .cmp-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #59666b; min-width: 0; flex: 1 1 240px; }
+  .cmp-tool .cmp-form input { font: 15px var(--font-mono); min-height: 44px; padding: 8px 10px; border: 1px solid #8a8e91; border-radius: 2px; background: #fff; color: #20272a; width: 100%; box-sizing: border-box; }
+  .cmp-tool .cmp-pairs { padding-left: 1.2em; }
+  .cmp-tool .cmp-pairs li { min-height: 32px; }
+</style>
+</Base>

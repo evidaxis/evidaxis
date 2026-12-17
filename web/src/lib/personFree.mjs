@@ -33,6 +33,25 @@ export function templateWords() {
     // Template source only: never derive ordinary words from the owner registry.
     // REPO_ROOT is stable for source modules and Astro's dist/chunks modules.
     walk(join(REPO_ROOT, 'web/src'));
+    // Authored prose in the evidence files ("runs on NVIDIA and AMD GPUs") is template
+    // text too. Identity words stay out: system names, queries, repositories and URLs,
+    // so a system name that equals a personal login is still masked.
+    const PROSE = new Set(['purpose', 'use', 'portability', 'role', 'replaces', 'boundary', 'function', 'reason', 'task', 'text', 'note', 'title']);
+    const IDENTITY = new Set(['name', 'namesake', 'query', 'repository', 'source', 'source_name', 'source_id', 'id', 'identity_note', 'key', 'file']);
+    for (const file of ['comparison-evidence.json', 'replacement-evidence.json']) {
+      let doc;
+      try { doc = JSON.parse(readFileSync(join(REPO_ROOT, 'web/src/data', file), 'utf8')); } catch { continue; }
+      const prose = [], names = new Set();
+      const visit = (node, key) => {
+        if (typeof node === 'string') {
+          if (IDENTITY.has(key)) for (const t of node.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g) ?? []) names.add(t);
+          else if (PROSE.has(key) && !/^https?:/i.test(node)) prose.push(node);
+        } else if (Array.isArray(node)) node.forEach(item => visit(item, key));
+        else if (node && typeof node === 'object') for (const [k, v] of Object.entries(node)) visit(v, k);
+      };
+      visit(doc, '');
+      for (const text of prose) for (const t of text.toLowerCase().match(/[a-z0-9]+(?:-[a-z0-9]+)*/g) ?? []) if (!names.has(t)) vocabulary.add(t);
+    }
   }
   return vocabulary;
 }

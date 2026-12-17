@@ -1,0 +1,3 @@
+import { shelves, shelfCsv } from '../../../lib/shelves-data';
+export function getStaticPaths() { return shelves.orgs.map(shelf => ({ params: { owner: shelf.id }, props: { shelf } })); }
+export const GET = ({ props }: any) => new Response(shelfCsv(props.shelf.systems), { headers: { 'Content-Type': 'text/csv; charset=utf-8' } });

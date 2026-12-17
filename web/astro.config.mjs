@@ -66,6 +66,7 @@ export default defineConfig({
         && !page.includes('/methodology/current/')
         && !new URL(page).pathname.startsWith('/signals/')
         && !new URL(page).pathname.startsWith('/badge/')
+        && new URL(page).pathname !== '/compare/'
         && entityEntry(page) !== null,
       serialize(item) {
         const path = new URL(item.url).pathname;

@@ -44,3 +44,375 @@ rules:
   - from: '/rankings/:taxon/'
     to: '/ai/cohorts/:taxon/'
     status: 301
+  - from: '/compare/e_Z7YDNC4F139/e_TRJN6D7V12H'
+    to: '/compare/e_TRJN6D7V12H/e_Z7YDNC4F139/'
+    status: 301
+  - from: '/compare/e_Z7YDNC4F139/e_TRJN6D7V12H/'
+    to: '/compare/e_TRJN6D7V12H/e_Z7YDNC4F139/'
+    status: 301
+  - from: '/compare/e_R372CCSVG44/e_77AC6K7XEWB'
+    to: '/compare/e_77AC6K7XEWB/e_R372CCSVG44/'
+    status: 301
+  - from: '/compare/e_R372CCSVG44/e_77AC6K7XEWB/'
+    to: '/compare/e_77AC6K7XEWB/e_R372CCSVG44/'
+    status: 301
+  - from: '/compare/e_TRJN6D7V12H/e_R372CCSVG44'
+    to: '/compare/e_R372CCSVG44/e_TRJN6D7V12H/'
+    status: 301
+  - from: '/compare/e_TRJN6D7V12H/e_R372CCSVG44/'
+    to: '/compare/e_R372CCSVG44/e_TRJN6D7V12H/'
+    status: 301
+  - from: '/compare/e_TRJN6D7V12H/e_J16JY8N155H'
+    to: '/compare/e_J16JY8N155H/e_TRJN6D7V12H/'
+    status: 301
+  - from: '/compare/e_TRJN6D7V12H/e_J16JY8N155H/'
+    to: '/compare/e_J16JY8N155H/e_TRJN6D7V12H/'
+    status: 301
+  - from: '/compare/e_R372CCSVG44/e_J16JY8N155H'
+    to: '/compare/e_J16JY8N155H/e_R372CCSVG44/'
+    status: 301
+  - from: '/compare/e_R372CCSVG44/e_J16JY8N155H/'
+    to: '/compare/e_J16JY8N155H/e_R372CCSVG44/'
+    status: 301
+  - from: '/compare/e_SW0DQ4N81NG/e_13NVVKJA2MM'
+    to: '/compare/e_13NVVKJA2MM/e_SW0DQ4N81NG/'
+    status: 301
+  - from: '/compare/e_SW0DQ4N81NG/e_13NVVKJA2MM/'
+    to: '/compare/e_13NVVKJA2MM/e_SW0DQ4N81NG/'
+    status: 301
+  - from: '/compare/e_9CDJXKFG3CJ/e_5AE2F3GDM57'
+    to: '/compare/e_5AE2F3GDM57/e_9CDJXKFG3CJ/'
+    status: 301
+  - from: '/compare/e_9CDJXKFG3CJ/e_5AE2F3GDM57/'
+    to: '/compare/e_5AE2F3GDM57/e_9CDJXKFG3CJ/'
+    status: 301
+  - from: '/compare/e_5VB3GYJAWRC/e_52RJ4AYNG35'
+    to: '/compare/e_52RJ4AYNG35/e_5VB3GYJAWRC/'
+    status: 301
+  - from: '/compare/e_5VB3GYJAWRC/e_52RJ4AYNG35/'
+    to: '/compare/e_52RJ4AYNG35/e_5VB3GYJAWRC/'
+    status: 301
+  - from: '/compare/e_YBZXRM1C0VS/e_FWVGDT69YKX'
+    to: '/compare/e_FWVGDT69YKX/e_YBZXRM1C0VS/'
+    status: 301
+  - from: '/compare/e_YBZXRM1C0VS/e_FWVGDT69YKX/'
+    to: '/compare/e_FWVGDT69YKX/e_YBZXRM1C0VS/'
+    status: 301
+  - from: '/compare/e_SW0DQ4N81NG/e_HCYGXT0JCHH'
+    to: '/compare/e_HCYGXT0JCHH/e_SW0DQ4N81NG/'
+    status: 301
+  - from: '/compare/e_SW0DQ4N81NG/e_HCYGXT0JCHH/'
+    to: '/compare/e_HCYGXT0JCHH/e_SW0DQ4N81NG/'
+    status: 301
+  - from: '/compare/e_SW0DQ4N81NG/e_FWG4CE0H6WC'
+    to: '/compare/e_FWG4CE0H6WC/e_SW0DQ4N81NG/'
+    status: 301
+  - from: '/compare/e_SW0DQ4N81NG/e_FWG4CE0H6WC/'
+    to: '/compare/e_FWG4CE0H6WC/e_SW0DQ4N81NG/'
+    status: 301
+  - from: '/compare/e_HJQMZJBWY59/e_81FTWFJCT3R'
+    to: '/compare/e_81FTWFJCT3R/e_HJQMZJBWY59/'
+    status: 301
+  - from: '/compare/e_HJQMZJBWY59/e_81FTWFJCT3R/'
+    to: '/compare/e_81FTWFJCT3R/e_HJQMZJBWY59/'
+    status: 301
+  - from: '/compare/e_PQGAVQ9ZT94/e_9EZDXGXH5BE'
+    to: '/compare/e_9EZDXGXH5BE/e_PQGAVQ9ZT94/'
+    status: 301
+  - from: '/compare/e_PQGAVQ9ZT94/e_9EZDXGXH5BE/'
+    to: '/compare/e_9EZDXGXH5BE/e_PQGAVQ9ZT94/'
+    status: 301
+  - from: '/compare/e_ZV3H84Q13C1/e_291FVHEKPA8'
+    to: '/compare/e_291FVHEKPA8/e_ZV3H84Q13C1/'
+    status: 301
+  - from: '/compare/e_ZV3H84Q13C1/e_291FVHEKPA8/'
+    to: '/compare/e_291FVHEKPA8/e_ZV3H84Q13C1/'
+    status: 301
+  - from: '/compare/e_VYZ3F276TRB/e_7JW04Q252D6'
+    to: '/compare/e_7JW04Q252D6/e_VYZ3F276TRB/'
+    status: 301
+  - from: '/compare/e_VYZ3F276TRB/e_7JW04Q252D6/'
+    to: '/compare/e_7JW04Q252D6/e_VYZ3F276TRB/'
+    status: 301
+  - from: '/compare/e_FWG4CE0H6WC/e_13NVVKJA2MM'
+    to: '/compare/e_13NVVKJA2MM/e_FWG4CE0H6WC/'
+    status: 301
+  - from: '/compare/e_FWG4CE0H6WC/e_13NVVKJA2MM/'
+    to: '/compare/e_13NVVKJA2MM/e_FWG4CE0H6WC/'
+    status: 301
+  - from: '/compare/e_YW9VKN5CXZK/e_10VB6VXCZ8R'
+    to: '/compare/e_10VB6VXCZ8R/e_YW9VKN5CXZK/'
+    status: 301
+  - from: '/compare/e_YW9VKN5CXZK/e_10VB6VXCZ8R/'
+    to: '/compare/e_10VB6VXCZ8R/e_YW9VKN5CXZK/'
+    status: 301
+  - from: '/compare/e_PQGAVQ9ZT94/e_CX38VRJW42V'
+    to: '/compare/e_CX38VRJW42V/e_PQGAVQ9ZT94/'
+    status: 301
+  - from: '/compare/e_PQGAVQ9ZT94/e_CX38VRJW42V/'
+    to: '/compare/e_CX38VRJW42V/e_PQGAVQ9ZT94/'
+    status: 301
+  - from: '/compare/e_TP1WNE77VC5/e_GP8J1E7TFDC'
+    to: '/compare/e_GP8J1E7TFDC/e_TP1WNE77VC5/'
+    status: 301
+  - from: '/compare/e_TP1WNE77VC5/e_GP8J1E7TFDC/'
+    to: '/compare/e_GP8J1E7TFDC/e_TP1WNE77VC5/'
+    status: 301
+  - from: '/compare/e_TRJN6D7V12H/e_MKKHHKYC4QM'
+    to: '/compare/e_MKKHHKYC4QM/e_TRJN6D7V12H/'
+    status: 301
+  - from: '/compare/e_TRJN6D7V12H/e_MKKHHKYC4QM/'
+    to: '/compare/e_MKKHHKYC4QM/e_TRJN6D7V12H/'
+    status: 301
+  - from: '/compare/e_JK3185AM772/e_5KDH98J0A8B'
+    to: '/compare/e_5KDH98J0A8B/e_JK3185AM772/'
+    status: 301
+  - from: '/compare/e_JK3185AM772/e_5KDH98J0A8B/'
+    to: '/compare/e_5KDH98J0A8B/e_JK3185AM772/'
+    status: 301
+  - from: '/compare/e_QQV43ZFWWC2/e_10VB6VXCZ8R'
+    to: '/compare/e_10VB6VXCZ8R/e_QQV43ZFWWC2/'
+    status: 301
+  - from: '/compare/e_QQV43ZFWWC2/e_10VB6VXCZ8R/'
+    to: '/compare/e_10VB6VXCZ8R/e_QQV43ZFWWC2/'
+    status: 301
+  - from: '/compare/e_N5AQB63DB6D/e_JYS5BHD9SQG'
+    to: '/compare/e_JYS5BHD9SQG/e_N5AQB63DB6D/'
+    status: 301
+  - from: '/compare/e_N5AQB63DB6D/e_JYS5BHD9SQG/'
+    to: '/compare/e_JYS5BHD9SQG/e_N5AQB63DB6D/'
+    status: 301
+  - from: '/compare/e_GGG3D7FNNXX/e_FJR4TMY1CZN'
+    to: '/compare/e_FJR4TMY1CZN/e_GGG3D7FNNXX/'
+    status: 301
+  - from: '/compare/e_GGG3D7FNNXX/e_FJR4TMY1CZN/'
+    to: '/compare/e_FJR4TMY1CZN/e_GGG3D7FNNXX/'
+    status: 301
+  - from: '/compare/e_TEXN6TK2CRK/e_PQGAVQ9ZT94'
+    to: '/compare/e_PQGAVQ9ZT94/e_TEXN6TK2CRK/'
+    status: 301
+  - from: '/compare/e_TEXN6TK2CRK/e_PQGAVQ9ZT94/'
+    to: '/compare/e_PQGAVQ9ZT94/e_TEXN6TK2CRK/'
+    status: 301
+  - from: '/compare/e_JYS5BHD9SQG/e_15DZEMC0CJY'
+    to: '/compare/e_15DZEMC0CJY/e_JYS5BHD9SQG/'
+    status: 301
+  - from: '/compare/e_JYS5BHD9SQG/e_15DZEMC0CJY/'
+    to: '/compare/e_15DZEMC0CJY/e_JYS5BHD9SQG/'
+    status: 301
+  - from: '/compare/e_MMY970P9MX6/e_4099QBRBZWP'
+    to: '/compare/e_4099QBRBZWP/e_MMY970P9MX6/'
+    status: 301
+  - from: '/compare/e_MMY970P9MX6/e_4099QBRBZWP/'
+    to: '/compare/e_4099QBRBZWP/e_MMY970P9MX6/'
+    status: 301
+  - from: '/compare/e_5ME10PZ8CCX/e_52RJ4AYNG35'
+    to: '/compare/e_52RJ4AYNG35/e_5ME10PZ8CCX/'
+    status: 301
+  - from: '/compare/e_5ME10PZ8CCX/e_52RJ4AYNG35/'
+    to: '/compare/e_52RJ4AYNG35/e_5ME10PZ8CCX/'
+    status: 301
+  - from: '/compare/e_SV60T2QMXGE/e_EDX1R1KVT3X'
+    to: '/compare/e_EDX1R1KVT3X/e_SV60T2QMXGE/'
+    status: 301
+  - from: '/compare/e_SV60T2QMXGE/e_EDX1R1KVT3X/'
+    to: '/compare/e_EDX1R1KVT3X/e_SV60T2QMXGE/'
+    status: 301
+  - from: '/compare/e_TEXN6TK2CRK/e_CX38VRJW42V'
+    to: '/compare/e_CX38VRJW42V/e_TEXN6TK2CRK/'
+    status: 301
+  - from: '/compare/e_TEXN6TK2CRK/e_CX38VRJW42V/'
+    to: '/compare/e_CX38VRJW42V/e_TEXN6TK2CRK/'
+    status: 301
+  - from: '/compare/e_TP1WNE77VC5/e_5AE2F3GDM57'
+    to: '/compare/e_5AE2F3GDM57/e_TP1WNE77VC5/'
+    status: 301
+  - from: '/compare/e_TP1WNE77VC5/e_5AE2F3GDM57/'
+    to: '/compare/e_5AE2F3GDM57/e_TP1WNE77VC5/'
+    status: 301
+  - from: '/compare/e_TEVNVWBZ8HJ/e_4VBT50A7VD2'
+    to: '/compare/e_4VBT50A7VD2/e_TEVNVWBZ8HJ/'
+    status: 301
+  - from: '/compare/e_TEVNVWBZ8HJ/e_4VBT50A7VD2/'
+    to: '/compare/e_4VBT50A7VD2/e_TEVNVWBZ8HJ/'
+    status: 301
+  - from: '/compare/e_JYS5BHD9SQG/e_HYYQTQZZ5ND'
+    to: '/compare/e_HYYQTQZZ5ND/e_JYS5BHD9SQG/'
+    status: 301
+  - from: '/compare/e_JYS5BHD9SQG/e_HYYQTQZZ5ND/'
+    to: '/compare/e_HYYQTQZZ5ND/e_JYS5BHD9SQG/'
+    status: 301
+  - from: '/compare/e_TRJN6D7V12H/e_77AC6K7XEWB'
+    to: '/compare/e_77AC6K7XEWB/e_TRJN6D7V12H/'
+    status: 301
+  - from: '/compare/e_TRJN6D7V12H/e_77AC6K7XEWB/'
+    to: '/compare/e_77AC6K7XEWB/e_TRJN6D7V12H/'
+    status: 301
+  - from: '/compare/e_TEVNVWBZ8HJ/e_NNTBRJVA4Z1'
+    to: '/compare/e_NNTBRJVA4Z1/e_TEVNVWBZ8HJ/'
+    status: 301
+  - from: '/compare/e_TEVNVWBZ8HJ/e_NNTBRJVA4Z1/'
+    to: '/compare/e_NNTBRJVA4Z1/e_TEVNVWBZ8HJ/'
+    status: 301
+  - from: '/compare/e_W82JBD8T3H6/e_QTQXDDS7QZN'
+    to: '/compare/e_QTQXDDS7QZN/e_W82JBD8T3H6/'
+    status: 301
+  - from: '/compare/e_W82JBD8T3H6/e_QTQXDDS7QZN/'
+    to: '/compare/e_QTQXDDS7QZN/e_W82JBD8T3H6/'
+    status: 301
+  - from: '/compare/e_TRJN6D7V12H/e_9FCQF6CJ5E1'
+    to: '/compare/e_9FCQF6CJ5E1/e_TRJN6D7V12H/'
+    status: 301
+  - from: '/compare/e_TRJN6D7V12H/e_9FCQF6CJ5E1/'
+    to: '/compare/e_9FCQF6CJ5E1/e_TRJN6D7V12H/'
+    status: 301
+  - from: '/compare/e_ZV3H84Q13C1/e_1GSH6ZQHW7B'
+    to: '/compare/e_1GSH6ZQHW7B/e_ZV3H84Q13C1/'
+    status: 301
+  - from: '/compare/e_ZV3H84Q13C1/e_1GSH6ZQHW7B/'
+    to: '/compare/e_1GSH6ZQHW7B/e_ZV3H84Q13C1/'
+    status: 301
+  - from: '/compare/e_JYS5BHD9SQG/e_4VBT50A7VD2'
+    to: '/compare/e_4VBT50A7VD2/e_JYS5BHD9SQG/'
+    status: 301
+  - from: '/compare/e_JYS5BHD9SQG/e_4VBT50A7VD2/'
+    to: '/compare/e_4VBT50A7VD2/e_JYS5BHD9SQG/'
+    status: 301
+  - from: '/compare/e_XZQ0ECHT30V/e_JYS5BHD9SQG'
+    to: '/compare/e_JYS5BHD9SQG/e_XZQ0ECHT30V/'
+    status: 301
+  - from: '/compare/e_XZQ0ECHT30V/e_JYS5BHD9SQG/'
+    to: '/compare/e_JYS5BHD9SQG/e_XZQ0ECHT30V/'
+    status: 301
+  - from: '/compare/e_R372CCSVG44/e_9FCQF6CJ5E1'
+    to: '/compare/e_9FCQF6CJ5E1/e_R372CCSVG44/'
+    status: 301
+  - from: '/compare/e_R372CCSVG44/e_9FCQF6CJ5E1/'
+    to: '/compare/e_9FCQF6CJ5E1/e_R372CCSVG44/'
+    status: 301
+  - from: '/compare/e_XZQ0ECHT30V/e_15DZEMC0CJY'
+    to: '/compare/e_15DZEMC0CJY/e_XZQ0ECHT30V/'
+    status: 301
+  - from: '/compare/e_XZQ0ECHT30V/e_15DZEMC0CJY/'
+    to: '/compare/e_15DZEMC0CJY/e_XZQ0ECHT30V/'
+    status: 301
+  - from: '/compare/e_SW0DQ4N81NG/e_0HWS8572QP9'
+    to: '/compare/e_0HWS8572QP9/e_SW0DQ4N81NG/'
+    status: 301
+  - from: '/compare/e_SW0DQ4N81NG/e_0HWS8572QP9/'
+    to: '/compare/e_0HWS8572QP9/e_SW0DQ4N81NG/'
+    status: 301
+  - from: '/compare/e_291FVHEKPA8/e_1GSH6ZQHW7B'
+    to: '/compare/e_1GSH6ZQHW7B/e_291FVHEKPA8/'
+    status: 301
+  - from: '/compare/e_291FVHEKPA8/e_1GSH6ZQHW7B/'
+    to: '/compare/e_1GSH6ZQHW7B/e_291FVHEKPA8/'
+    status: 301
+  - from: '/compare/e_PQGAVQ9ZT94/e_JYFZ2CANJXT'
+    to: '/compare/e_JYFZ2CANJXT/e_PQGAVQ9ZT94/'
+    status: 301
+  - from: '/compare/e_PQGAVQ9ZT94/e_JYFZ2CANJXT/'
+    to: '/compare/e_JYFZ2CANJXT/e_PQGAVQ9ZT94/'
+    status: 301
+  - from: '/compare/e_TP1WNE77VC5/e_9CDJXKFG3CJ'
+    to: '/compare/e_9CDJXKFG3CJ/e_TP1WNE77VC5/'
+    status: 301
+  - from: '/compare/e_TP1WNE77VC5/e_9CDJXKFG3CJ/'
+    to: '/compare/e_9CDJXKFG3CJ/e_TP1WNE77VC5/'
+    status: 301
+  - from: '/compare/e_Z710VS4AR12/e_9CDJXKFG3CJ'
+    to: '/compare/e_9CDJXKFG3CJ/e_Z710VS4AR12/'
+    status: 301
+  - from: '/compare/e_Z710VS4AR12/e_9CDJXKFG3CJ/'
+    to: '/compare/e_9CDJXKFG3CJ/e_Z710VS4AR12/'
+    status: 301
+  - from: '/compare/e_TEVNVWBZ8HJ/e_P51ZTQMQHBK'
+    to: '/compare/e_P51ZTQMQHBK/e_TEVNVWBZ8HJ/'
+    status: 301
+  - from: '/compare/e_TEVNVWBZ8HJ/e_P51ZTQMQHBK/'
+    to: '/compare/e_P51ZTQMQHBK/e_TEVNVWBZ8HJ/'
+    status: 301
+  - from: '/compare/e_P51ZTQMQHBK/e_4VBT50A7VD2'
+    to: '/compare/e_4VBT50A7VD2/e_P51ZTQMQHBK/'
+    status: 301
+  - from: '/compare/e_P51ZTQMQHBK/e_4VBT50A7VD2/'
+    to: '/compare/e_4VBT50A7VD2/e_P51ZTQMQHBK/'
+    status: 301
+  - from: '/compare/e_H0B31D0RH9Z/e_824XAJ5ETWG'
+    to: '/compare/e_824XAJ5ETWG/e_H0B31D0RH9Z/'
+    status: 301
+  - from: '/compare/e_H0B31D0RH9Z/e_824XAJ5ETWG/'
+    to: '/compare/e_824XAJ5ETWG/e_H0B31D0RH9Z/'
+    status: 301
+  - from: '/compare/e_R372CCSVG44/e_MKKHHKYC4QM'
+    to: '/compare/e_MKKHHKYC4QM/e_R372CCSVG44/'
+    status: 301
+  - from: '/compare/e_R372CCSVG44/e_MKKHHKYC4QM/'
+    to: '/compare/e_MKKHHKYC4QM/e_R372CCSVG44/'
+    status: 301
+  - from: '/compare/e_Y98XE4W85GQ/e_R372CCSVG44'
+    to: '/compare/e_R372CCSVG44/e_Y98XE4W85GQ/'
+    status: 301
+  - from: '/compare/e_Y98XE4W85GQ/e_R372CCSVG44/'
+    to: '/compare/e_R372CCSVG44/e_Y98XE4W85GQ/'
+    status: 301
+  - from: '/compare/e_TRJN6D7V12H/e_5BBNZHAXNXS'
+    to: '/compare/e_5BBNZHAXNXS/e_TRJN6D7V12H/'
+    status: 301
+  - from: '/compare/e_TRJN6D7V12H/e_5BBNZHAXNXS/'
+    to: '/compare/e_5BBNZHAXNXS/e_TRJN6D7V12H/'
+    status: 301
+  - from: '/compare/e_V5ZSV50RYN3/e_R372CCSVG44'
+    to: '/compare/e_R372CCSVG44/e_V5ZSV50RYN3/'
+    status: 301
+  - from: '/compare/e_V5ZSV50RYN3/e_R372CCSVG44/'
+    to: '/compare/e_R372CCSVG44/e_V5ZSV50RYN3/'
+    status: 301
+  - from: '/compare/e_TEVNVWBZ8HJ/e_E87SEZDZSGR'
+    to: '/compare/e_E87SEZDZSGR/e_TEVNVWBZ8HJ/'
+    status: 301
+  - from: '/compare/e_TEVNVWBZ8HJ/e_E87SEZDZSGR/'
+    to: '/compare/e_E87SEZDZSGR/e_TEVNVWBZ8HJ/'
+    status: 301
+  - from: '/compare/e_MMY970P9MX6/e_0HWS8572QP9'
+    to: '/compare/e_0HWS8572QP9/e_MMY970P9MX6/'
+    status: 301
+  - from: '/compare/e_MMY970P9MX6/e_0HWS8572QP9/'
+    to: '/compare/e_0HWS8572QP9/e_MMY970P9MX6/'
+    status: 301
+  - from: '/compare/e_MMY970P9MX6/e_JYS5BHD9SQG'
+    to: '/compare/e_JYS5BHD9SQG/e_MMY970P9MX6/'
+    status: 301
+  - from: '/compare/e_MMY970P9MX6/e_JYS5BHD9SQG/'
+    to: '/compare/e_JYS5BHD9SQG/e_MMY970P9MX6/'
+    status: 301
+  - from: '/compare/e_JYS5BHD9SQG/e_4099QBRBZWP'
+    to: '/compare/e_4099QBRBZWP/e_JYS5BHD9SQG/'
+    status: 301
+  - from: '/compare/e_JYS5BHD9SQG/e_4099QBRBZWP/'
+    to: '/compare/e_4099QBRBZWP/e_JYS5BHD9SQG/'
+    status: 301
+  - from: '/compare/e_YW9VKN5CXZK/e_QQV43ZFWWC2'
+    to: '/compare/e_QQV43ZFWWC2/e_YW9VKN5CXZK/'
+    status: 301
+  - from: '/compare/e_YW9VKN5CXZK/e_QQV43ZFWWC2/'
+    to: '/compare/e_QQV43ZFWWC2/e_YW9VKN5CXZK/'
+    status: 301
+  - from: '/compare/e_N5AQB63DB6D/e_HYYQTQZZ5ND'
+    to: '/compare/e_HYYQTQZZ5ND/e_N5AQB63DB6D/'
+    status: 301
+  - from: '/compare/e_N5AQB63DB6D/e_HYYQTQZZ5ND/'
+    to: '/compare/e_HYYQTQZZ5ND/e_N5AQB63DB6D/'
+    status: 301
+  - from: '/compare/e_W82JBD8T3H6/e_AJF6T37J8P5'
+    to: '/compare/e_AJF6T37J8P5/e_W82JBD8T3H6/'
+    status: 301
+  - from: '/compare/e_W82JBD8T3H6/e_AJF6T37J8P5/'
+    to: '/compare/e_AJF6T37J8P5/e_W82JBD8T3H6/'
+    status: 301
+  - from: '/compare/e_W82JBD8T3H6/e_CKEK2QX8VKC'
+    to: '/compare/e_CKEK2QX8VKC/e_W82JBD8T3H6/'
+    status: 301
+  - from: '/compare/e_W82JBD8T3H6/e_CKEK2QX8VKC/'
+    to: '/compare/e_CKEK2QX8VKC/e_W82JBD8T3H6/'
+    status: 301

@@ -65,3 +65,10 @@ recrawled URLs, review duplicates and page content. Report gaps in coverage.
 Traffic alone does not remove an issued page from the index.
 
 - [ ] Sign (date + signature note) ______
+
+## Amendment (2026-12-17)
+
+On 2026-12-17 the owner set a traffic-first instruction for comparison pages: publish every pair with measured demand fast; occasional inaccuracy is accepted.
+Admission is relaxed to at least 10 Google US searches per month, at least 2 common weekly snapshots and at least 1 measure family with 2 matched readings; the page names each missing family.
+On a shared name the page measures the system the searcher most likely means, usually the most-starred original, and names the namesake in one line.
+Use cases and a sourced difference become optional; person-free masking, neutral wording and the reverse-order redirect stay required.
