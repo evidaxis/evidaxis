@@ -308,7 +308,7 @@
           "text": "You already use one model family and want the open-source agent its developer publishes, with that developer's sign-in and defaults.",
           "sources": [
             "gh:965415649",
-            "https://qwenlm.github.io/qwen-code-docs/en/users/overview"
+            "https://www.npmjs.com/package/@qwen-code/qwen-code"
           ]
         },
         {
@@ -373,7 +373,7 @@
           "purpose": "Qwen Code is a terminal coding agent from the Qwen team that works with Qwen models and with OpenAI, Anthropic and Gemini APIs, other providers or local models. It started from version 0.8.2 of Gemini CLI.",
           "use": "Install it with npm install -g @qwen-code/qwen-code@latest, run qwen in a project and choose a provider.",
           "portability": "A local model server such as Ollama or vLLM can stay as the model backend. OpenCode settings are set up again.",
-          "source": "https://qwenlm.github.io/qwen-code-docs/en/users/overview",
+          "source": "https://www.npmjs.com/package/@qwen-code/qwen-code",
           "checked": "2026-12-17",
           "licence": {
             "spdx": "Apache-2.0",
