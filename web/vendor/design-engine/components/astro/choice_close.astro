@@ -1,0 +1,8 @@
+---
+import { heading } from './commerce_helpers.mjs';
+import { url } from '../../lib/format.mjs';
+const { data = {} } = Astro.props;
+const Heading = heading(data, 'choice_close');
+const ItemHeading = `h${Math.min(data.level ?? 2, 5) + 1}`;
+---
+<section class="commerce-section commerce-choice"><Heading>{data.title}</Heading><div class="commerce-card-grid">{(data.items ?? []).map(item => <article class="commerce-card"><ItemHeading>{item.title}</ItemHeading><p>{item.text}</p></article>)}</div>{data.action && <p><a class="commerce-button" href={url(data.action.href)}>{data.action.label}</a></p>}</section>

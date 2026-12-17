@@ -1,0 +1,324 @@
+{
+  "$description": "Evidaxis laboratory (direction B, approved 2026-12-16). Pale canvas, ink numbers, one steel-blue accent, no shadow. DTCG 2025.10. Values from mockups style.css and b/b.css, except the two non-text contrast fixes.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.96863,
+          0.97647,
+          0.98039
+        ],
+        "hex": "#f7f9fa"
+      }
+    },
+    "surface": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.12549,
+          0.15294,
+          0.16471
+        ],
+        "hex": "#20272a"
+      }
+    },
+    "muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.34902,
+          0.4,
+          0.41961
+        ],
+        "hex": "#59666b"
+      }
+    },
+    "line": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.85098,
+          0.87451,
+          0.89412
+        ],
+        "hex": "#d9dfe4"
+      }
+    },
+    "accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.18431,
+          0.33333,
+          0.45098
+        ],
+        "hex": "#2f5573"
+      }
+    },
+    "accent-text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "action": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.18431,
+          0.33333,
+          0.45098
+        ],
+        "hex": "#2f5573"
+      }
+    },
+    "action-text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "action-hover": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.14118,
+          0.24706,
+          0.33725
+        ],
+        "hex": "#243f56"
+      }
+    },
+    "focus": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.18431,
+          0.33333,
+          0.45098
+        ],
+        "hex": "#2f5573"
+      }
+    },
+    "panel": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "panel-text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.12549,
+          0.15294,
+          0.16471
+        ],
+        "hex": "#20272a"
+      }
+    },
+    "panel-muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.34902,
+          0.4,
+          0.41961
+        ],
+        "hex": "#59666b"
+      }
+    },
+    "panel-line": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.85098,
+          0.87451,
+          0.89412
+        ],
+        "hex": "#d9dfe4"
+      }
+    },
+    "selected": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      }
+    },
+    "reference": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.34902,
+          0.4,
+          0.41961
+        ],
+        "hex": "#59666b"
+      }
+    },
+    "chart": {
+      "peer": {
+        "$description": "Non-current niche bars. #8a8e8d is #a7acaa darkened to 3.14:1 on #f7f9fa. The mockup 2.18:1 value is not used.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.54118,
+            0.55686,
+            0.55294
+          ],
+          "hex": "#8a8e8d"
+        }
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "heading": {
+      "$value": [
+        "Familjen Grotesk",
+        "Arial",
+        "sans-serif"
+      ]
+    },
+    "body": {
+      "$value": [
+        "IBM Plex Sans",
+        "Arial",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "$value": [
+        "IBM Plex Mono",
+        "ui-monospace",
+        "monospace"
+      ]
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "small": {
+      "$value": {
+        "value": 0.8125,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "org.design-engine.css": "13px"
+      }
+    },
+    "body": {
+      "$value": {
+        "value": 1.0625,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "org.design-engine.css": "17px"
+      }
+    },
+    "lead": {
+      "$value": {
+        "value": 1.3125,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "org.design-engine.css": "21px"
+      }
+    },
+    "h3": {
+      "$value": {
+        "value": 1.25,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "org.design-engine.css": "20px"
+      }
+    },
+    "h2": {
+      "$value": {
+        "value": 1.75,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "org.design-engine.css": "28px"
+      }
+    },
+    "h1": {
+      "$value": {
+        "value": 3.5,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "org.design-engine.css": "56px"
+      }
+    },
+    "metric": {
+      "$value": {
+        "value": 2.5,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "org.design-engine.css": "40px"
+      }
+    }
+  },
+  "line": {
+    "$type": "number",
+    "body": {
+      "$value": 1.48
+    },
+    "heading": {
+      "$value": 1.12
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    }
+  },
+  "measure": {
+    "$type": "number",
+    "text": {
+      "$value": 49.375,
+      "$extensions": {
+        "org.design-engine.css": "790px"
+      }
+    }
+  }
+}

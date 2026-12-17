@@ -1,0 +1,16 @@
+---
+import { human, t } from '../../lib/format.mjs';
+const { block, data = {}, language = 'en-GB', loud = false, extraClass = '' } = Astro.props;
+const Heading = `h${data.level ?? 2}`;
+if (![2, 3, 4, 5, 6].includes(data.level ?? 2)) throw new Error('Section heading level must be 2–6');
+if (data.state === 'empty' && !data.reason) throw new Error(`${block}: an empty state needs a reason`);
+---
+{data.state !== 'inapplicable' && (data.state === 'empty' ?
+  <p class={`b-${block} missing`} id={data.id ?? block} data-state="empty">{data.title && `${data.title} — `}{human(t(language, 'no_data') + data.reason)}</p> :
+  <section class={`engine-block b-${block}${extraClass ? ` ${extraClass}` : ''}`} data-state={data.state ?? 'ready'} data-comparison-reference={data.comparison_reference} data-loud={loud ? '1' : undefined} data-cta-id={block === 'offer' ? data.cta_id : undefined}>
+    {data.comparison_basis && <p class="comparison-basis">{data.comparison_basis}</p>}
+    <slot name="before-heading" />
+    {data.title && <Heading id={data.id ?? block}>{data.title}</Heading>}
+    <slot />
+  </section>
+)}

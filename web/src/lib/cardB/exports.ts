@@ -3,7 +3,7 @@ import { ambiguousSnapshotIds, observationEvidence, observationStatus, recordAva
 import { entityFeedEntries } from '../feed';
 import { neutralName } from '../person_free';
 import { legacyReleaseId, presentationReleaseId } from './config';
-import { assetVersion, baselineDate, readingValues } from './presentation.mjs';
+import { assetVersion, baselineDate, readingValues, transitionOf } from './presentation.mjs';
 import { legacyReleases } from './published.mjs';
 import { baselineAvailability } from './context';
 
@@ -51,7 +51,7 @@ export function cohortCSV(m: CardBModel) {
   ]);
 }
 
-let baselineEvidence: ReturnType<typeof observationEvidence>;
+const gapEvidence = new Map<string, ReturnType<typeof observationEvidence>>();
 export function systemFeed(m: CardBModel) {
   const ambiguous = ambiguousSnapshotIds();
   const published = legacyReleases(m.entity.id);
@@ -89,14 +89,17 @@ export function systemFeed(m: CardBModel) {
   }
   const observations = new Map<string, typeof m.availability>();
   if (m.availability.state !== 'measured') observations.set(m.availability.latest_snapshot, m.availability);
-  if (published && baselineDate < m.availability.latest_snapshot && snapshotByDate.has(baselineDate)) {
-    const prior = m.history.findLast(p => p.snapshot.snapshot_date <= baselineDate);
-    if (prior && prior.snapshot.snapshot_date < baselineDate) {
+  // A gap published by the reference build (legacy B) or by the transition
+  // build (former A) keeps its event after the next snapshot.
+  const gap = published ? baselineDate : transitionOf(m.entity.id);
+  if (gap && gap < m.availability.latest_snapshot && snapshotByDate.has(gap)) {
+    const prior = m.history.findLast(p => p.snapshot.snapshot_date <= gap);
+    if (prior && prior.snapshot.snapshot_date < gap) {
       const lastSeenSnapshot = prior.snapshot.snapshot_date;
-      baselineEvidence ??= observationEvidence(baselineDate);
-      observations.set(baselineDate, recordAvailability({
-        recordStatus: observationStatus(prior.entity, lastSeenSnapshot, baselineDate, baselineEvidence),
-        latestSnapshot: baselineDate, lastSeenSnapshot,
+      if (!gapEvidence.has(gap)) gapEvidence.set(gap, observationEvidence(gap));
+      observations.set(gap, recordAvailability({
+        recordStatus: observationStatus(prior.entity, lastSeenSnapshot, gap, gapEvidence.get(gap)!),
+        latestSnapshot: gap, lastSeenSnapshot,
       }));
     }
   }

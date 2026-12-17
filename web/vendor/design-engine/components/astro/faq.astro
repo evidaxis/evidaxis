@@ -1,0 +1,8 @@
+---
+import BlockShell from './BlockShell.astro';
+import Disclosure from './Disclosure.astro';
+import { display } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB' } = Astro.props;
+const items = (data.items ?? []).filter(item => item.answer);
+---
+{(items.length > 0 || ['empty', 'inapplicable'].includes(data.state)) && <BlockShell block="faq" data={data} language={language}>{items.map(item => <Disclosure summary={item.question}><p>{display(item.answer, language)}</p></Disclosure>)}</BlockShell>}

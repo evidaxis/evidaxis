@@ -1,0 +1,15 @@
+---
+import SummaryList from './SummaryList.astro';
+import Disclosure from './Disclosure.astro';
+import { t, url } from '../../lib/format.mjs';
+const { data, language = 'en-GB' } = Astro.props;
+const attrs = Object.fromEntries(Object.entries(data.filter_values ?? {}).map(([k, v]) => [`data-${k}`, v]));
+const register = item => item.role === 'register' || ['Status', 'Office area'].includes(item.name);
+const fields = data.fields ?? [];
+const priority = item => item.role === 'service' || item.name === 'Air conditioning installation' ? 0 : item.role === 'coverage' ? 1 : 2;
+const visible = fields.filter(item => !register(item)).sort((a, b) => priority(a) - priority(b));
+const registerFields = fields.filter(register);
+const Heading = `h${data.level ?? 3}`;
+if (![2, 3, 4, 5, 6].includes(data.level ?? 3)) throw new Error('Section heading level must be 2–6');
+---
+<li class="b-list_item" {...attrs}><Heading>{data.name}</Heading><SummaryList items={visible} language={language} /><p><a href={url(data.href)}>{data.action_label ?? t(language, 'open_profile')}</a></p>{(registerFields.length > 0 || data.checked || data.register_href) && <Disclosure summary={data.register_label ?? 'Register details'}><SummaryList items={registerFields} language={language} />{data.checked && <p class="provenance">{t(language, 'register_entry')}: <time datetime={data.checked}>{data.checked}</time>.</p>}{data.register_href && <p><a href={url(data.register_href)}>{data.register_link_label ?? 'View register entry'}</a></p>}</Disclosure>}</li>

@@ -1,0 +1,5 @@
+---
+import { display, human, t, url } from '../../lib/format.mjs';
+const { value, language = 'en-GB', label = '' } = Astro.props;
+---
+{value?.short_label ? <><span class="short-label">{value.href ? <a href={url(value.href)}>{value.short_label}</a> : value.short_label}</span><small class="official-label">{value.text}</small></> : value && typeof value === 'object' ? (value.href ? <a href={url(value.href)}>{display(value.text, language, label)}</a> : value.text ? display(value.text, language, label) : human(t(language, 'no_data') + (value.reason ?? 'this information is not provided by the source'))) : display(value, language, label)}

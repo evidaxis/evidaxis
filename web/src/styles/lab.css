@@ -1,0 +1,98 @@
+/* Site layer of the laboratory language (design B "Clean lab", approved 16.12.2026).
+   src/lib/lab-stylesheet.ts appends it to the vendored language and serves both as one hashed
+   file, linked from Base.astro on pages with `lab`. The vendored language is never edited.
+   The older global.css is unlayered, so a site rule that must beat it on lab pages carries !important. */
+
+@layer site {
+  /* Site tokens mapped to the language values (B-TOKENS.md section 2). */
+  .lab-page {
+    --paper: #f7f9fa; --paper-2: #f7f9fa; --surface: #fff; --surface-2: #f7f9fa;
+    --ink: #20272a; --ink-soft: #59666b; --ink-mute: #59666b;
+    --hairline: #d9dfe4; --hairline-2: #d9dfe4; --grid: #d9dfe4;
+    --velocity: #2f5573; --velocity-ink: #2f5573; --citation: #2f5573; --citation-ink: #2f5573;
+    --slate: #2f5573; --c1: #2f5573; --c2: #2f5573; --c3: #2f5573; --rising: #2f5573;
+    --rise-wash: #eef2f5; --shadow-card: none; --shadow-float: none;
+    --maxw: 1152px; --maxw-text: 790px; --r: 2px;
+    font-size: 17px !important; line-height: 1.48 !important;
+  }
+  .lab-page::before { display: none !important; } /* no graph-paper texture on the clean canvas */
+  .lab-page :focus-visible { outline: 3px solid #2f5573 !important; outline-offset: 3px; }
+  /* Links: steel, underlined with an offset, no border rule (global.css draws one). */
+  .lab-page :where(a:not(.ghost, .card-b-primary, .brand, .nav a, footer a, .niche-name a, .example h2 a, .find-results a)) { border-bottom-width: 0 !important; text-decoration: underline 1px !important; text-underline-offset: 3px; }
+  .lab-page :where(a:not(.ghost, .card-b-primary, .brand, .nav a, footer a, .niche-name a, .example h2 a, .find-results a)):hover { text-decoration-thickness: 2px !important; }
+  .lab-page h1, .lab-page h2, .lab-page h3 { letter-spacing: -.035em !important; }
+
+  /* Header: white bar, one line, plain navigation words. */
+  .lab-page .masthead { background: #fff !important; border-bottom: 1px solid #d9dfe4 !important; backdrop-filter: none !important; }
+  .lab-page .masthead .bar { height: 72px !important; }
+  .lab-page .brand { font: 600 22px var(--font-display) !important; }
+  .lab-page .brand svg { width: 26px !important; height: 26px !important; display: inline-block; }
+  .lab-page .nav { gap: 24px !important; }
+  .lab-page .nav a { font: 400 17px var(--font-body) !important; letter-spacing: 0 !important; text-transform: none !important; color: #20272a !important; text-decoration: none !important; white-space: nowrap; align-items: center; min-height: 44px; }
+  .lab-page .nav a:not(:nth-child(n+3)) { display: inline-flex; }
+  @media (min-width: 641px) { .lab-page .nav a { display: inline-flex; } }
+  .lab-page .nav a:hover { color: #2f5573 !important; }
+
+  /* Footer: canvas, one rule, muted text. */
+  .lab-page footer { background: transparent !important; border-top: 1px solid #d9dfe4 !important; margin-top: 0 !important; color: #59666b; }
+  .lab-page footer a { color: #20272a !important; text-decoration: none; margin-left: 0 !important; display: block !important; min-height: 0 !important; }
+  .lab-page footer .foot-h { font: 13px var(--font-body) !important; letter-spacing: 0 !important; text-transform: none !important; color: #59666b !important; }
+  .lab-page footer .wrap { display: block !important; }
+
+  /* The language makes every phone link a 44 px block; inline links inside text keep the line. */
+  @media (max-width: 768px) {
+    .lab-page p a, .lab-page li a, .lab-page td a, .lab-page small a, .lab-page caption a, .lab-page .provenance a, .lab-page .crumb a, .lab-page .identity a { display: inline !important; min-height: 0 !important; }
+    .lab-page .masthead .bar { height: 58px !important; }
+    .lab-page .brand { font-size: 19px !important; }
+    .lab-page .nav { gap: 14px !important; }
+    .lab-page .nav a { font-size: 15px !important; }
+  }
+
+  /* Sections: one rule inside the container, as in the mockups. */
+  .lab-page main > .section { border-top: 0 !important; padding-top: 0 !important; }
+  .lab-page main > .section > .wrap::before { content: ""; display: block; border-top: 1px solid #d9dfe4; margin-bottom: 32px; }
+  .lab-page main > .section { padding-bottom: 32px !important; }
+  .lab-page main > .section h2 { font-size: 28px !important; margin: 0 0 16px !important; }
+  .lab-page .sec-sub { color: #20272a !important; font-size: 17px !important; }
+
+  /* Home niches (design B "Active niches"): a ruled list; each niche keeps its live medians. */
+  .lab-page .niche-card { background: transparent !important; border: 0 !important; border-bottom: 1px solid #d9dfe4 !important; border-radius: 0 !important; box-shadow: none !important; padding: 10px 0 14px !important; }
+  .lab-page .niche-name { font: 400 17px var(--font-body) !important; letter-spacing: 0 !important; }
+  .lab-page .niche-name a { color: #20272a !important; text-decoration: none; }
+  .lab-page .niche-name a:hover { text-decoration: underline; }
+  .lab-page .niche-count { font: 14px var(--font-body) !important; color: #59666b !important; }
+  .lab-page .niche-facts dt { font: 13px var(--font-body) !important; letter-spacing: 0 !important; text-transform: none !important; color: #59666b !important; }
+  .lab-page .niche-facts dd, .lab-page .niche-facts dd span { color: #20272a !important; }
+  .lab-page .niche-rising, .lab-page .niche-note { font-size: 14px !important; color: #59666b !important; }
+
+  .lab-page .stat, .lab-page .card, .lab-page .panel { border-radius: 2px !important; box-shadow: none !important; }
+  .lab-page .stat .num { color: #20272a !important; }
+  .lab-page .axis-chip { color: #20272a !important; background: #fff !important; border: 1px solid #d9dfe4 !important; }
+
+  /* Home catalog (RankTable): plain ruled table, as the mockup tables. */
+  .lab-page .rank-wrap { border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+  .lab-page .rank-top { background: transparent !important; padding-left: 0 !important; padding-right: 0 !important; }
+  .lab-page .rank-wrap table th { font: 13px var(--font-body) !important; letter-spacing: 0 !important; text-transform: none !important; color: #59666b !important; }
+  .lab-page .rank-wrap td, .lab-page .rank-wrap th { padding: 4px 12px !important; }
+  .lab-page .badge { color: #20272a !important; }
+
+  /* The phone keeps the niche medians in the tiles: some of them appear nowhere else on the card. */
+  .card-b-tile .tile-extra { display: block; }
+
+  /* Card B (design B). Moved from an inline <style> in CardB.astro into this linked head stylesheet.
+     Every declaration is !important: global.css is unlayered, and these rules must keep the
+     precedence the card's own unlayered style had. Chart images keep their published bytes;
+     aspect-ratio 640/200 matches their viewBox and reserves the box before they load. */
+  .card-b{padding-top:0 !important;padding-bottom:72px !important;color:#20272a !important;max-width:1152px !important}.card-b .crumb{font:13px/1.4 var(--font-body) !important;color:#59666b !important;margin:0 0 4px !important}.card-b-hero{padding:0 !important;border:0 !important}.card-b-eyebrow{font-size:13px !important;line-height:1.4 !important;color:#59666b !important;margin:0 0 8px !important}.card-b h1{font:600 56px/1.12 var(--font-display) !important;letter-spacing:-.035em !important;margin:8px 0 12px !important;text-wrap:balance !important}.card-b-identity{font-size:13px !important;color:#59666b !important;line-height:1.4 !important;margin:0 !important;max-width:none !important;overflow-wrap:anywhere !important}.card-b-answer{font-size:17px !important;line-height:1.48 !important;max-width:790px !important;margin:22px 0 !important;color:#59666b !important}.card-b-answer .first-sentence{font-size:21px !important;color:#20272a !important}.card-b-tiles{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;border-top:1px solid #d9dfe4 !important;border-bottom:1px solid #d9dfe4 !important}.card-b-tile{padding:18px !important;display:flex !important;flex-direction:column !important;gap:6px !important;min-width:0 !important;border-right:1px solid #d9dfe4 !important;font-size:13px !important;line-height:1.4 !important;color:#59666b !important}.card-b-tile:last-child{border-right:0 !important}.card-b-tile-label{display:block !important;font-size:17px !important;line-height:1.3 !important;color:#20272a !important}.card-b-tile-label::first-letter,.card-b-series a::first-letter{text-transform:uppercase !important}.card-b-tile strong{font:400 40px/1.1 var(--font-mono) !important;font-variant-numeric:tabular-nums !important;color:#20272a !important}.card-b-tile-empty{display:block !important;font:17px/1.3 var(--font-body) !important;color:#59666b !important}.card-b-niche{font-size:17px !important;line-height:1.4 !important;color:#20272a !important;margin:6px 0 0 !important}.card-b .no-reading{font-size:.7em !important;color:#59666b !important}.card-b-actions{display:flex !important;align-items:center !important;flex-wrap:wrap !important;gap:8px 20px !important;margin:20px 0 34px !important}.card-b-actions a{display:inline-flex !important;align-items:center !important;min-height:44px !important}.card-b a{color:#2f5573 !important;border-bottom:0 !important;text-decoration:underline !important;text-decoration-thickness:1px !important;text-underline-offset:3px !important}.card-b a:hover{text-decoration-thickness:2px !important}.card-b button{font:inherit !important;cursor:pointer !important;min-height:44px !important;padding:10px 16px !important;background:#fff !important;color:#20272a !important;border:1px solid #8a8e91 !important;border-radius:2px !important}.card-b .card-b-primary{color:#20272a !important;border-bottom:2px solid #20272a !important;text-decoration:none !important;padding:0 !important}.card-b-primary::after{content:" \2193" !important;white-space:pre !important}
+  .card-b-body{display:grid !important;grid-template-columns:minmax(0,2fr) minmax(0,1fr) !important;gap:40px !important;align-items:start !important}.card-b-main,.card-b-aside{min-width:0 !important}.card-b-series{display:flex !important;flex-wrap:wrap !important;gap:0 16px !important}.card-b-series a{display:inline-block !important;padding:10px 0 !important;line-height:24px !important}.card-b-section{border-top:1px solid #d9dfe4 !important;padding:32px 0 !important;min-width:0 !important}.card-b-section h2{font:600 28px/1.12 var(--font-display) !important;margin:0 0 16px !important;letter-spacing:-.035em !important}.card-b-section h3{font:600 20px/1.12 var(--font-display) !important;letter-spacing:-.035em !important}.card-b-section .answer{font-size:17px !important;line-height:1.48 !important;max-width:790px !important}.card-b-section p{max-width:790px !important}.card-b-head{display:flex !important;justify-content:space-between !important;align-items:baseline !important;gap:12px !important}.card-b-head h2{min-width:0 !important}.card-b-head .number{font:400 25px var(--font-mono) !important;white-space:nowrap !important}.card-b-head small{font:13px var(--font-body) !important}.card-b-strip{display:flex !important;justify-content:space-between !important;gap:12px !important;font:13px/1.4 var(--font-mono) !important;padding:0 0 20px !important;overflow-wrap:anywhere !important}.card-b-strip .strip-short{display:none !important}.card-b-code svg{display:block !important;width:100% !important;max-width:800px !important;height:auto !important;margin:16px 0 4px !important}.card-b-code .bar{fill:#20272a !important;opacity:.75 !important}.card-b-code svg text{font:15px var(--font-body) !important;fill:#59666b !important}.card-b-code .callout text{font:14px var(--font-mono) !important;fill:#20272a !important}.card-b-code svg.chart-zero{height:144px !important}.card-b-code .chart-desktop{display:block !important}.card-b-code .chart-mobile{display:none !important}.card-b-chart-link{margin:8px 0 16px !important}.card-b-chart{margin:20px 0 10px !important}.card-b-chart img,.card-b-chart svg{display:block !important;width:100% !important;max-width:800px !important;height:auto !important;aspect-ratio:640/200 !important}.card-b-chart img{filter:grayscale(1) !important;mix-blend-mode:multiply !important}.card-b-chart figcaption,.card-b .provenance{font-size:13px !important;color:#59666b !important;line-height:1.5 !important;margin-top:10px !important}.card-b table{border-collapse:collapse !important;width:100% !important;font-size:15px !important;font-variant-numeric:tabular-nums !important}.card-b th,.card-b td{padding:10px 12px !important;text-align:left !important;border-bottom:1px solid #d9dfe4 !important;vertical-align:top !important}.card-b td{font-family:var(--font-mono) !important}.card-b th{font-weight:400 !important}.card-b thead th{color:#59666b !important;font-size:13px !important}.card-b caption{text-align:left !important;font-size:13px !important;color:#59666b !important;padding:10px 0 !important}.card-b-scroll{overflow-x:auto !important;max-width:100% !important}.card-b-readings table{min-width:1080px !important}.card-b-readings td:nth-child(6){min-width:220px !important}.card-b details{border-top:1px solid #d9dfe4 !important;margin:16px 0 !important;padding:0 !important}.card-b summary{cursor:pointer !important;min-height:44px !important;padding:10px 0 !important;display:list-item !important}.card-b summary h2{display:inline !important;font:17px/1.48 var(--font-body) !important;letter-spacing:0 !important;margin:0 !important}.card-b-readings details{border:0 !important;margin:0 !important}.card-b-focus{background:#eef2f5 !important}.card-b-citation{background:transparent !important}.card-b code,.card-b-citation p{overflow-wrap:anywhere !important}.card-b-indexes{font-size:15px !important;line-height:1.6 !important}.card-b-ruler{font:13px/1.6 var(--font-mono) !important}.card-b-aside .card-b-section{padding:28px 0 !important}.card-b-aside .card-b-section h2{font-size:25px !important}.card-b-aside .card-b-actions{flex-direction:column !important;align-items:flex-start !important;gap:0 !important}.card-b-aside ul{padding:0 !important;list-style:none !important}.card-b-aside li{border-bottom:1px solid #d9dfe4 !important}.card-b-aside li a{display:flex !important;align-items:center !important;min-height:48px !important}.card-b th button{border:0 !important;background:transparent !important;padding:0 !important;min-height:44px !important;color:#20272a !important;font:inherit !important}
+  @media(min-width:769px) and (max-width:1100px){.card-b-body{grid-template-columns:minmax(0,1fr) !important}}
+  @media(max-width:600px){.card-b-code .chart-desktop{display:none !important}.card-b-code .chart-mobile{display:block !important}}
+  @media(max-width:768px){.card-b .crumb{margin:0 !important;line-height:1.25 !important}.card-b-eyebrow{margin:0 !important;line-height:1.25 !important}.card-b h1{font-size:36px !important;margin:6px 0 4px !important}.card-b-identity{line-height:1.3 !important;margin-top:6px !important}.card-b-answer{line-height:1.28 !important;margin:9px 0 !important}.card-b-answer .first-sentence{font-size:17px !important}.card-b-tiles{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.card-b-tile{padding:8px 10px !important;gap:2px !important;font-size:13px !important;line-height:1.2 !important;border-bottom:1px solid #d9dfe4 !important}.card-b-tile:nth-child(2){border-right:0 !important}.card-b-tile:nth-child(n+3){border-bottom:0 !important}.card-b-tile-label{font-size:14px !important;line-height:1.2 !important}.card-b-tile strong{font-size:30px !important}.card-b-actions{gap:4px 12px !important;margin:12px 0 20px !important}.card-b-actions .card-b-primary{min-width:140px !important;justify-content:center !important}.card-b-body{grid-template-columns:minmax(0,1fr) !important;gap:0 !important}.card-b-section{padding:25px 0 !important}.card-b-section h2{font-size:25px !important}.card-b-head h2{font-size:22px !important}.card-b-head .number{font-size:18px !important}.card-b-strip{display:block !important}.card-b-strip .strip-long{display:none !important}.card-b-strip .strip-short{display:block !important}.card-b th,.card-b td{padding:8px !important}}
+}
+
+/* The language sizes every svg and its text (svg { width: 100% }, svg text { 12-15px }). The older
+   instruments kept under Measurement detail draw with presentation attributes, so for them the
+   language rules roll back (revert-layer) and their own sizes, fills and boxes apply again. */
+@layer language {
+  .card-b [data-block="10"] svg, .card-b [data-block="10"] svg text { display: revert-layer; width: revert-layer; height: revert-layer; font: revert-layer; fill: revert-layer; }
+}

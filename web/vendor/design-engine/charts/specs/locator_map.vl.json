@@ -1,0 +1,11 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "usermeta": {"route": "11 / entity locator"},
+  "height": 190,
+  "projection": {"type": "mercator"},
+  "layer": [
+    {"data": {"name": "regions"}, "mark": "geoshape"},
+    {"data": {"name": "table"}, "mark": {"type": "point", "size": 100}, "encoding": {"longitude": {"field": "longitude", "type": "quantitative"}, "latitude": {"field": "latitude", "type": "quantitative"}}},
+    {"data": {"name": "table"}, "mark": {"type": "text", "dy": -15}, "encoding": {"longitude": {"field": "longitude", "type": "quantitative"}, "latitude": {"field": "latitude", "type": "quantitative"}, "text": {"field": "label"}}}
+  ]
+}

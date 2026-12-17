@@ -1,0 +1,11 @@
+---
+import BlockShell from './BlockShell.astro';
+import { display, relatedGroups, t, url } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB' } = Astro.props;
+const groups = relatedGroups(data);
+const rows = data.variant === 'rows';
+---
+<BlockShell block="related_links" data={data} language={language} extraClass={`gem-c-related-navigation${rows ? ' b-related_links--rows' : ''}`}>
+  {groups.map(group => <div><p class="gem-c-related-navigation__sub-heading">{group.name}</p><ul class="gem-c-related-navigation__link-list">{group.items.map(item => <li class="gem-c-related-navigation__link">{rows ? <a class="related-row" href={url(item.href)}><span class="related-row-value">{item.value == null ? '' : display(item.value, language)}</span><span class="related-row-name">{item.name}</span><span class="related-row-date">{item.date && <time datetime={item.date}>{item.date}</time>}</span></a> : <><a href={url(item.href)}>{item.name}</a>{item.value && <span class="link-value"> · {display(item.value, language)}</span>}</>}</li>)}</ul></div>)}
+  {!groups.length && data.parent_href && <p><a href={url(data.parent_href)}>{t(language, 'class_directory')}</a></p>}
+</BlockShell>

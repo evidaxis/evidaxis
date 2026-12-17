@@ -1,0 +1,11 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "usermeta": {"route": "11 / counts"},
+  "height": 190,
+  "projection": {"type": "mercator"},
+  "layer": [
+    {"data": {"name": "regions"}, "mark": "geoshape"},
+    {"data": {"name": "table"}, "mark": {"type": "circle", "opacity": 0.75}, "encoding": {"longitude": {"field": "longitude", "type": "quantitative"}, "latitude": {"field": "latitude", "type": "quantitative"}, "size": {"field": "value", "type": "quantitative", "scale": {"range": [0, 700], "zero": true}, "legend": null}}},
+    {"data": {"name": "table"}, "mark": {"type": "text", "dy": -20}, "encoding": {"longitude": {"field": "longitude", "type": "quantitative"}, "latitude": {"field": "latitude", "type": "quantitative"}, "text": {"field": "display"}}}
+  ]
+}

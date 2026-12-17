@@ -1,0 +1,110 @@
+{
+  "background": "#f7f8fa",
+  "font": "\"Source Sans 3 Variable\", \"Source Sans 3\", system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+  "style": {
+    "peer": {
+      "fill": "#a3acb8"
+    }
+  },
+  "view": {
+    "stroke": null
+  },
+  "axis": {
+    "labelFont": "\"Source Sans 3 Variable\", \"Source Sans 3\", system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+    "titleFont": "\"Source Sans 3 Variable\", \"Source Sans 3\", system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+    "labelFontSize": 12,
+    "titleFontSize": 12,
+    "labelColor": "#232a31",
+    "titleColor": "#232a31",
+    "labelPadding": 7,
+    "titlePadding": 12,
+    "domainColor": "#b4b9b8",
+    "tickColor": "#b4b9b8",
+    "gridColor": "#eef1f4",
+    "gridOpacity": 1,
+    "labelLimit": 185,
+    "titleFontWeight": "normal",
+    "tickCount": 4
+  },
+  "axisY": {
+    "domain": false,
+    "ticks": false,
+    "grid": false,
+    "labelLineHeight": 14,
+    "labelExpr": "isString(datum.label) && length(datum.label) > 16 && indexof(datum.label, ' ') >= 0 ? [join(slice(split(datum.label, ' '), 0, length(split(datum.label, ' ')) - 1), ' '), split(datum.label, ' ')[length(split(datum.label, ' ')) - 1]] : datum.label"
+  },
+  "axisX": {
+    "labelFont": "\"Source Sans 3 Variable\", \"Source Sans 3\", system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif"
+  },
+  "legend": {
+    "labelFont": "\"Source Sans 3 Variable\", \"Source Sans 3\", system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+    "titleFont": "\"Source Sans 3 Variable\", \"Source Sans 3\", system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+    "labelColor": "#232a31",
+    "labelFontSize": 12
+  },
+  "title": {
+    "font": "\"Source Sans 3 Variable\", \"Source Sans 3\", system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+    "color": "#232a31",
+    "fontSize": 16,
+    "anchor": "start"
+  },
+  "text": {
+    "font": "\"Source Sans 3 Variable\", \"Source Sans 3\", system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+    "fontSize": 12,
+    "color": "#232a31"
+  },
+  "mark": {
+    "color": "#394464"
+  },
+  "bar": {
+    "color": "#394464",
+    "stroke": "#5b5e66",
+    "strokeWidth": 1
+  },
+  "point": {
+    "color": "#394464",
+    "filled": true,
+    "size": 65,
+    "opacity": 1,
+    "stroke": "#5b5e66",
+    "strokeWidth": 1
+  },
+  "line": {
+    "color": "#394464",
+    "strokeWidth": 2
+  },
+  "rule": {
+    "color": "#5b5e66",
+    "strokeWidth": 1
+  },
+  "tick": {
+    "color": "#5b5e66"
+  },
+  "area": {
+    "color": "#eef1f4",
+    "opacity": 1
+  },
+  "geoshape": {
+    "fill": "#eef1f4",
+    "stroke": "#f7f8fa"
+  },
+  "range": {
+    "category": [
+      "#0072b2",
+      "#e69f00",
+      "#009e73",
+      "#d55e00",
+      "#cc79a7",
+      "#56b4e9",
+      "#f0e442",
+      "#000000"
+    ],
+    "heatmap": [
+      "#f9f9fa",
+      "#dcdde3",
+      "#a7aaba",
+      "#6b728b",
+      "#3e4868"
+    ]
+  }
+}

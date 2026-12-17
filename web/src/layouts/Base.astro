@@ -15,6 +15,8 @@ import '@fontsource/ibm-plex-mono/latin-500.css';
 import '@fontsource/spectral/latin-400-italic.css';
 import '@fontsource/spectral/latin-400.css';
 import '../styles/global.css';
+// Laboratory language (design B): one linked, hashed stylesheet, only on pages with `lab`.
+import { LAB_CSS_HREF } from '../lib/lab-stylesheet';
 import { SNAP_DATE, snapshot } from '../lib/data';
 import Analytics from '../components/Analytics.astro';
 
@@ -29,8 +31,9 @@ export interface Props {
   citeAs?: string;              // durable claim-URN for signposting (RFC 8574 cite-as)
   noindex?: boolean;
   feedLinks?: boolean;
+  lab?: boolean;
 }
-const { title, description, canonical, jsonLd, ogType = 'website', ogImage = '/og.png', jsonTwin, citeAs, noindex = false, feedLinks = true } = Astro.props;
+const { title, description, canonical, jsonLd, ogType = 'website', ogImage = '/og.png', jsonTwin, citeAs, noindex = false, feedLinks = true, lab = false } = Astro.props;
 const site = 'https://evidaxis.org';
 const url = site + canonical;
 const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
@@ -46,6 +49,7 @@ const nav = [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {lab && <link rel="stylesheet" href={LAB_CSS_HREF} data-language="evidaxis-lab" />}
   <!-- reveal-on-scroll opt-in: content stays fully visible without JS (GEO/no-JS safety) -->
   <script is:inline>document.documentElement.classList.add('js');</script>
   <title>{title}</title>
@@ -74,7 +78,7 @@ const nav = [
     <script type="application/ld+json" set:html={JSON.stringify(b)} />
   ))}
 </head>
-<body>
+<body class={lab ? "lab-page" : undefined}>
   <header class="masthead">
     <div class="wrap bar">
       <a href="/" class="brand" aria-label="Evidaxis home">

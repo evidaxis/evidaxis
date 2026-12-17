@@ -1,0 +1,7 @@
+---
+import { heading } from './commerce_helpers.mjs';
+import { url } from '../../lib/format.mjs';
+const { data = {} } = Astro.props;
+const Heading = heading(data, 'threshold_ladder');
+---
+<section class="commerce-section commerce-ladder"><Heading>{data.title}</Heading><table><thead><tr><th scope="col">{data.level_label}</th><th scope="col">{data.other}</th><th scope="col">{data.ours}</th></tr></thead><tbody>{(data.items ?? []).map(item => <tr><th scope="row">{item.level}</th><td>{item.other}</td><td>{item.ours}</td></tr>)}</tbody></table>{data.source && <p><a href={url(data.source.href)}>{data.source.name}</a></p>}</section>

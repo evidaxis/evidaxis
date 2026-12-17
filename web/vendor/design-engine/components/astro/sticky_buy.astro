@@ -1,0 +1,5 @@
+---
+import { url } from '../../lib/format.mjs';
+const { data = {} } = Astro.props;
+---
+<aside class="commerce-sticky"><div><strong>{data.name}</strong><span>{data.price}</span></div><a class="commerce-button" href={url(data.href)}>{data.label}</a></aside>

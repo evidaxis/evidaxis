@@ -1,0 +1,9 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "usermeta": {"route": "11 / rates only"},
+  "height": 190,
+  "data": {"name": "regions"},
+  "projection": {"type": "mercator"},
+  "mark": {"type": "geoshape", "strokeWidth": 1},
+  "encoding": {"color": {"field": "properties.rate", "type": "quantitative", "scale": {"type": "quantize", "range": "heatmap", "domain": [0, 100]}, "legend": {"title": "Rate, %", "orient": "bottom", "direction": "horizontal"}}}
+}

@@ -1,0 +1,22 @@
+---
+import Disclosure from './Disclosure.astro';
+import { display, t, url, validateRaster } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB' } = Astro.props;
+const plot = data.plot;
+const image = data.image;
+if (image && !['low_sample', 'empty', 'inapplicable'].includes(data.state)) validateRaster(image);
+const compact = plot && ['bullet', 'bars'].includes(plot.shape) && plot.points?.length > 0 && plot.points.length <= 8;
+const focus = plot?.focus_label ?? data.focus_label;
+const category = point => (data.categories ?? []).find(category => category.name === point.label);
+const note = point => category(point) ? t(language, `status_${category(point).status}`) : point.note;
+if (!image && plot && !['low_sample', 'empty', 'inapplicable'].includes(data.state) && (!plot.svg || !plot.small_svg)) throw new Error('graphic needs both built inline SVG variants');
+---
+{image && !['low_sample', 'empty', 'inapplicable'].includes(data.state) && <figure class="b-graphic chart-figure chart-figure--raster" role="group" aria-label={image.alt}>
+  <img src={url(image.src)} srcset={image.srcset ?? image.src} sizes={image.sizes ?? '100vw'} width={image.width} height={image.height} alt={image.alt} loading="lazy" />
+  <figcaption>{data.title && <p class="graphic-title">{data.title}</p>}{data.caption && <p>{data.caption}</p>}{data.source && <p class="source-line">{t(language, 'source')}: <a href={url(data.source.href)}>{data.source.name}</a></p>}</figcaption>
+</figure>}
+{!image && plot && !['low_sample', 'empty', 'inapplicable'].includes(data.state) && <figure class={`b-graphic chart-figure${compact ? ' chart-figure--rows' : ''}`} role="group" aria-label={plot.alt}>
+  {plot.quantity && <p class="chart-quantity">{plot.quantity}</p>}
+  {compact && <><ul class="chart-rows">{plot.points.map(point => <li data-focus={point.label === focus ? 'true' : undefined} data-deviation={category(point) && category(point).status !== 'normal' ? category(point).status : undefined}><span>{point.label}</span><strong>{display(point.display, language)}</strong><>{note(point) && <span class="chart-row-note">{note(point)}</span>}</></li>)}</ul><Disclosure summary={t(language, 'show_chart')} class="chart-mobile-disclosure"><div class="chart-frame"><div class="chart-variant chart-variant--small" set:html={plot.small_svg} /></div></Disclosure></>}
+  <div class="chart-frame">{!compact && <div class="chart-variant chart-variant--small" set:html={plot.small_svg} />}<div class="chart-variant chart-variant--wide" set:html={plot.svg} /></div>
+</figure>}

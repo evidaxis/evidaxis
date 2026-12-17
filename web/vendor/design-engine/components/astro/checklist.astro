@@ -1,0 +1,5 @@
+---
+import BlockShell from './BlockShell.astro';
+const { data = {}, language = 'en-GB' } = Astro.props;
+---
+<BlockShell block="checklist" data={data} language={language}><ol>{(data.items ?? []).map(item => <li>{item}</li>)}</ol></BlockShell>

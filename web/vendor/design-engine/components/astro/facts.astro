@@ -1,0 +1,7 @@
+---
+import BlockShell from './BlockShell.astro';
+import SummaryList from './SummaryList.astro';
+import Freshness from './freshness.astro';
+const { data = {}, language = 'en-GB' } = Astro.props;
+---
+<BlockShell block="facts" data={data} language={language}><SummaryList items={data.items ?? []} language={language} />{data.provenance && <Freshness data={data.provenance} language={language} />}</BlockShell>

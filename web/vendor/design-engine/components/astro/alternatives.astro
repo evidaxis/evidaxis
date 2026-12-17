@@ -1,0 +1,8 @@
+---
+import { heading, status } from './commerce_helpers.mjs';
+const { data = {} } = Astro.props;
+const Heading = heading(data, 'alternatives');
+const ItemHeading = `h${Math.min(data.level ?? 2, 5) + 1}`;
+for (const item of data.items ?? []) for (const criterion of item.criteria ?? []) status(criterion);
+---
+<section class="commerce-section commerce-alternatives">{data.eyebrow && <p class="commerce-eyebrow">{data.eyebrow}</p>}<Heading>{data.title}</Heading><div class="commerce-card-grid">{(data.items ?? []).map(item => <article class:list={['commerce-card', { 'commerce-card--featured': item.featured }]}>{item.icon && <span class="commerce-alternative__icon" aria-hidden="true">{item.icon}</span>}<ItemHeading>{item.name}</ItemHeading><p>{item.reason}</p><ul class="commerce-criteria">{(item.criteria ?? []).map(criterion => <li class={`commerce-status commerce-status--${criterion.status}`}><span aria-hidden="true">{status(criterion)}</span> {criterion.label}</li>)}</ul></article>)}</div></section>

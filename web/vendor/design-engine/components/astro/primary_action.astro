@@ -1,0 +1,6 @@
+---
+import { url } from '../../lib/format.mjs';
+const { data, language = 'en-GB', independence = '' } = Astro.props;
+---
+<p class="b-primary_action"><a class="govuk-button" href={url(data.href ?? data.parent_href)}>{data.label}</a></p>
+{independence && <p class="independence-note independence-note--action">{independence}</p>}

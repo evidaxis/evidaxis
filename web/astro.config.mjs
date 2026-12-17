@@ -5,7 +5,7 @@ import sentry from '@sentry/astro';
 import { loadEnv } from 'vite';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { isIndexable } from './src/lib/cardB/policy.mjs';
+import { cardSitemapEntry } from './src/lib/cardB/sitemap.mjs';
 import { assertProductionPaths } from './src/lib/path-policy.mjs';
 
 assertProductionPaths();
@@ -26,7 +26,7 @@ const methodologyRegistry = JSON.parse(readFileSync(new URL('./src/lib/methodolo
 const methodologyDates = new Map(methodologyRegistry.versions.map((entry) => [entry.page, entry.effective_at]));
 const snapshotDates = new Map();
 const entityLastSeen = new Map();
-const entityIndexability = new Map();
+const entityEntries = new Map();
 for (const date of readdirSync(join(DATA_DIR, 'snapshots')).filter((name) => /^\d{4}-\d{2}-\d{2}$/.test(name)).sort()) {
   const snap = JSON.parse(readFileSync(join(DATA_DIR, 'snapshots', date, 'snapshot.json'), 'utf8'));
   if (snap.snapshot_date !== date) throw new Error(`snapshot date mismatch: directory ${date}, payload ${snap.snapshot_date}`);
@@ -35,19 +35,19 @@ for (const date of readdirSync(join(DATA_DIR, 'snapshots')).filter((name) => /^\
 }
 if (![...snapshotDates.values()].includes(SNAP_DATE)) throw new Error(`data/latest.json points to missing snapshot ${SNAP_DATE}`);
 
-const entityPageIsIndexable = (page) => {
-  const match = new URL(page).pathname.match(/^\/e\/(e_[^/]+)\/$/);
-  if (!match) return true;
-  const id = match[1];
-  if (entityIndexability.has(id)) return entityIndexability.get(id);
+// Robots, export and sitemap share one card decision, read from the JSON twin
+// the page renders. A converted A card carries its release date as lastmod.
+const entityEntry = (page) => {
+  const id = new URL(page).pathname.match(/^\/e\/(e_[^/]+)\/$/)?.[1];
+  if (!id) return undefined;
+  if (entityEntries.has(id)) return entityEntries.get(id);
 
-  let indexable = false;
+  let entry = null;
   try {
-    const twin = JSON.parse(readFileSync(join(DIST, 'e', `${id}.json`), 'utf8'));
-    indexable = isIndexable(twin);
+    entry = cardSitemapEntry(JSON.parse(readFileSync(join(DIST, 'e', `${id}.json`), 'utf8')));
   } catch {}
-  entityIndexability.set(id, indexable);
-  return indexable;
+  entityEntries.set(id, entry);
+  return entry;
 };
 
 export default defineConfig({
@@ -66,12 +66,12 @@ export default defineConfig({
         && !page.includes('/methodology/current/')
         && !new URL(page).pathname.startsWith('/signals/')
         && !new URL(page).pathname.startsWith('/badge/')
-        && entityPageIsIndexable(page),
+        && entityEntry(page) !== null,
       serialize(item) {
         const path = new URL(item.url).pathname;
         item.lastmod = (path.includes('/methodology/') || path.includes('/about/'))
           ? methodologyDates.get(path) ?? METHODOLOGY_FROZEN
-          : snapshotDates.get(path) ?? entityLastSeen.get(path) ?? SNAP_DATE;
+          : snapshotDates.get(path) ?? entityEntry(item.url)?.lastmod ?? entityLastSeen.get(path) ?? SNAP_DATE;
         if (path === '/snapshots/') item.lastmod = SNAP_DATE;
         if (path.includes('/cohorts/') || (path.startsWith('/e/') && entityLastSeen.get(path) === SNAP_DATE)) item.changefreq = 'weekly';
         return item;

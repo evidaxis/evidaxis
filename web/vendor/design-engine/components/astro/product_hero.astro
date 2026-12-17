@@ -1,0 +1,25 @@
+---
+import { url } from '../../lib/format.mjs';
+import BundlePicker from './bundle_picker.astro';
+import TrustRow from './trust_row.astro';
+const { data = {} } = Astro.props;
+const level = data.level ?? (data.variant === 'card' ? 2 : 1);
+if (![1, 2, 3, 4, 5, 6].includes(level)) throw new Error('product_hero: invalid heading level');
+const Heading = `h${level}`;
+const reviews = data.reviews ?? {};
+const verified = Boolean(reviews.source && reviews.count && reviews.checked);
+---
+<section class:list={['commerce-product', data.variant === 'card' && 'commerce-product--card']}>
+  {data.media && <figure class="commerce-product__media"><img src={url(data.media.src)} alt={data.media.alt} />{data.media.reading && <figcaption class="commerce-reading">{data.media.reading}</figcaption>}{data.media.illustrative && <figcaption class="commerce-photo-note">Illustrative photography, not customer pictures.</figcaption>}</figure>}
+  <div class="commerce-product__body">
+    {reviews.label && <p class="commerce-eyebrow">{reviews.label}{verified && <> · <span aria-label="Rating">★ {reviews.rating}</span> · {reviews.count} reviews · {reviews.source} · <time datetime={reviews.checked}>{reviews.checked}</time></>}</p>}
+    {!reviews.label && verified && <p class="commerce-eyebrow"><span aria-label="Rating">★ {reviews.rating}</span> · {reviews.count} reviews · {reviews.source} · <time datetime={reviews.checked}>{reviews.checked}</time></p>}
+    <Heading>{data.title}</Heading>{data.subtitle && <p class="commerce-product__subtitle">{data.subtitle}</p>}
+    {data.benefits?.length > 0 && <ul class="commerce-benefits">{data.benefits.map(item => <li><span aria-hidden="true">✓</span><div><strong>{item.title}</strong>{item.text && <> — {item.text}</>}</div></li>)}</ul>}
+    {data.price && <p class="commerce-price"><strong>{data.price}</strong>{data.price_note && <> {data.price_note}</>}</p>}
+    <slot name="bundle_picker">{data.bundle_picker && <BundlePicker data={{ ...data.bundle_picker, action_label: data.action?.label ?? data.bundle_picker.action_label }} />}</slot>
+    {!data.bundle_picker && data.action && <p><a class="commerce-button" href={url(data.action.href)}>{data.action.label}</a></p>}
+    {data.risk?.length > 0 && <ul class="commerce-risk">{data.risk.map(item => <li>{item}</li>)}</ul>}
+    <slot name="trust_row">{data.trust_row && <TrustRow data={data.trust_row} />}</slot>
+  </div>
+</section>

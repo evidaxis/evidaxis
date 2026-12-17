@@ -1,0 +1,79 @@
+{
+  "$description": "Independent civic service theme. DTCG 2025.10; fluid CSS expressions are extensions of dimension tokens.",
+  "color": {
+    "$type": "color",
+    "bg": {"$value": {"colorSpace": "srgb", "components": [0.96863, 0.97255, 0.98039], "hex": "#f7f8fa"}},
+    "surface": {"$value": {"colorSpace": "srgb", "components": [0.93333, 0.94510, 0.95686], "hex": "#eef1f4"}},
+    "text": {"$value": {"colorSpace": "srgb", "components": [0.13725, 0.16471, 0.19216], "hex": "#232a31"}},
+    "muted": {"$value": {"colorSpace": "srgb", "components": [0.32157, 0.35294, 0.37255], "hex": "#525a5f"}},
+    "line": {"$value": {"colorSpace": "srgb", "components": [0.70588, 0.72549, 0.72157], "hex": "#b4b9b8"}},
+    "accent": {"$value": {"colorSpace": "srgb", "components": [0.22353, 0.26667, 0.39216], "hex": "#394464"}},
+    "accent-text": {"$value": {"colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff"}},
+    "action": {"$value": "{color.accent}"},
+    "action-text": {"$value": "{color.accent-text}"},
+    "focus": {"$value": {"colorSpace": "srgb", "components": [0.94902, 0.76863, 0.35294], "hex": "#f2c45a"}},
+    "better": {"$value": {"colorSpace": "srgb", "components": [0.20784, 0.39216, 0.27843], "hex": "#356447"}},
+    "worse": {"$value": {"colorSpace": "srgb", "components": [0.64314, 0.21569, 0.16471], "hex": "#a4372a"}},
+    "reference": {"$value": {"colorSpace": "srgb", "components": [0.35686, 0.36863, 0.4], "hex": "#5b5e66"}},
+    "chart": {
+      "peer": {"$value": {"colorSpace": "srgb", "components": [0.63922, 0.67451, 0.72157], "hex": "#a3acb8"}},
+      "category": {"1":{"$value":{"colorSpace":"srgb","components":[0,0.4470588235294118,0.6980392156862745],"hex":"#0072b2"}},"2":{"$value":{"colorSpace":"srgb","components":[0.9019607843137255,0.6235294117647059,0],"hex":"#e69f00"}},"3":{"$value":{"colorSpace":"srgb","components":[0,0.6196078431372549,0.45098039215686275],"hex":"#009e73"}},"4":{"$value":{"colorSpace":"srgb","components":[0.8352941176470589,0.3686274509803922,0],"hex":"#d55e00"}},"5":{"$value":{"colorSpace":"srgb","components":[0.8,0.4745098039215686,0.6549019607843137],"hex":"#cc79a7"}},"6":{"$value":{"colorSpace":"srgb","components":[0.33725490196078434,0.7058823529411765,0.9137254901960784],"hex":"#56b4e9"}},"7":{"$value":{"colorSpace":"srgb","components":[0.9411764705882353,0.8941176470588236,0.25882352941176473],"hex":"#f0e442"}},"8":{"$value":{"colorSpace":"srgb","components":[0,0,0],"hex":"#000000"}}},
+      "sequential": {"1":{"$value":{"colorSpace":"srgb","components":[0.9764705882352941,0.9764705882352941,0.9803921568627451],"hex":"#f9f9fa"}},"2":{"$value":{"colorSpace":"srgb","components":[0.8627450980392157,0.8666666666666667,0.8901960784313725],"hex":"#dcdde3"}},"3":{"$value":{"colorSpace":"srgb","components":[0.6549019607843137,0.6666666666666666,0.7294117647058823],"hex":"#a7aaba"}},"4":{"$value":{"colorSpace":"srgb","components":[0.4196078431372549,0.4470588235294118,0.5450980392156862],"hex":"#6b728b"}},"5":{"$value":{"colorSpace":"srgb","components":[0.24313725490196078,0.2823529411764706,0.40784313725490196],"hex":"#3e4868"}}}
+    },
+    "plot-1": {"$value": "{color.accent}"},
+    "plot-2": {"$value": {"colorSpace": "srgb", "components": [0.60392, 0.30588, 0.11765], "hex": "#9a4e1e"}},
+    "plot-3": {"$value": "{color.better}"},
+    "plot-4": {"$value": {"colorSpace": "srgb", "components": [0.49412, 0.2902, 0.45098], "hex": "#7e4a73"}},
+    "plot-5": {"$value": {"colorSpace": "srgb", "components": [0.44314, 0.38824, 0.16078], "hex": "#716329"}},
+    "plot-6": {"$value": {"colorSpace": "srgb", "components": [0.2, 0.36863, 0.45882], "hex": "#335e75"}},
+    "panel": {"$value": "{color.surface}"},
+    "panel-text": {"$value": "{color.text}"},
+    "panel-muted": {"$value": "{color.muted}"},
+    "panel-line": {"$value": "{color.line}"},
+    "selected": {"$value": "{color.surface}"},
+    "action-hover": {"$value": "{color.text}"},
+    "scale": {"50":{"$value":{"colorSpace":"srgb","components":[0.9764705882352941,0.9764705882352941,0.9803921568627451],"hex":"#f9f9fa"}},"100":{"$value":{"colorSpace":"srgb","components":[0.9333333333333333,0.9372549019607843,0.9490196078431372],"hex":"#eeeff2"}},"200":{"$value":{"colorSpace":"srgb","components":[0.8627450980392157,0.8666666666666667,0.8901960784313725],"hex":"#dcdde3"}},"300":{"$value":{"colorSpace":"srgb","components":[0.7686274509803922,0.7764705882352941,0.8196078431372549],"hex":"#c4c6d1"}},"400":{"$value":{"colorSpace":"srgb","components":[0.6549019607843137,0.6666666666666666,0.7294117647058823],"hex":"#a7aaba"}},"500":{"$value":{"colorSpace":"srgb","components":[0.5450980392156862,0.5607843137254902,0.6431372549019608],"hex":"#8b8fa4"}},"600":{"$value":{"colorSpace":"srgb","components":[0.4196078431372549,0.4470588235294118,0.5450980392156862],"hex":"#6b728b"}},"700":{"$value":{"colorSpace":"srgb","components":[0.3333333333333333,0.36470588235294116,0.47843137254901963],"hex":"#555d7a"}},"800":{"$value":{"colorSpace":"srgb","components":[0.24313725490196078,0.2823529411764706,0.40784313725490196],"hex":"#3e4868"}},"900":{"$value":{"colorSpace":"srgb","components":[0.1411764705882353,0.18823529411764706,0.30980392156862746],"hex":"#24304f"}}}
+  },
+  "font": {
+    "$type": "fontFamily",
+    "body": {"$value": ["Source Sans 3 Variable", "Source Sans 3", "Arial", "sans-serif"]},
+    "heading": {"$value": "{font.body}"},
+    "mono": {"$value": ["IBM Plex Mono", "ui-monospace", "monospace"]}
+  },
+  "size": {
+    "$type": "dimension",
+    "small": {"$value": {"value": 0.875, "unit": "rem"}, "$extensions": {"org.design-engine.css": "clamp(0.875rem, 0.84rem + 0.15vw, 1rem)"}},
+    "body": {"$value": {"value": 1, "unit": "rem"}, "$extensions": {"org.design-engine.css": "clamp(1rem, 0.95rem + 0.2vw, 1.125rem)"}},
+    "lead": {"$value": {"value": 1.125, "unit": "rem"}, "$extensions": {"org.design-engine.css": "clamp(1.125rem, 1rem + 0.5vw, 1.375rem)"}},
+    "h3": {"$value": {"value": 1.25, "unit": "rem"}, "$extensions": {"org.design-engine.css": "clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem)"}},
+    "h2": {"$value": {"value": 1.5, "unit": "rem"}, "$extensions": {"org.design-engine.css": "clamp(1.5rem, 1.25rem + 1vw, 2rem)"}},
+    "h1": {"$value": {"value": 1.875, "unit": "rem"}, "$extensions": {"org.design-engine.css": "clamp(1.875rem, 1.4rem + 1.9vw, 3rem)"}},
+    "metric": {"$value": {"value": 1.75, "unit": "rem"}, "$extensions": {"org.design-engine.css": "clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)"}}
+  },
+  "line": {"$type": "number", "body": {"$value": 1.5}, "heading": {"$value": 1.15}},
+  "space": {
+    "$type": "dimension",
+    "0": {"$value": {"value": 0, "unit": "rem"}},
+    "1": {"$value": {"value": 0.25, "unit": "rem"}},
+    "2": {"$value": {"value": 0.5, "unit": "rem"}},
+    "3": {"$value": {"value": 0.75, "unit": "rem"}},
+    "4": {"$value": {"value": 1, "unit": "rem"}},
+    "5": {"$value": {"value": 1.5, "unit": "rem"}},
+    "6": {"$value": {"value": 2, "unit": "rem"}},
+    "7": {"$value": {"value": 3, "unit": "rem"}, "$extensions": {"org.design-engine.css": "clamp(2rem, 1.5rem + 2vw, 3rem)"}},
+    "8": {"$value": {"value": 4, "unit": "rem"}, "$extensions": {"org.design-engine.css": "clamp(3rem, 2rem + 4vw, 5rem)"}}
+  },
+  "radius": {"$type": "dimension", "0": {"$value": {"value": 0, "unit": "px"}}, "control": {"$value": {"value": 2, "unit": "px"}}},
+  "shadow": {"$type": "shadow", "raised": {"$value": {"color": {"colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.12}, "offsetX": {"value": 0, "unit": "px"}, "offsetY": {"value": 2, "unit": "px"}, "blur": {"value": 4, "unit": "px"}, "spread": {"value": 0, "unit": "px"}}}},
+  "duration": {"$type": "duration", "fast": {"$value": {"value": 150, "unit": "ms"}}, "normal": {"$value": {"value": 200, "unit": "ms"}}, "slow": {"$value": {"value": 250, "unit": "ms"}}},
+  "ease": {"$type": "cubicBezier", "out": {"$value": [0.23, 1, 0.32, 1]}},
+  "width": {
+    "$type": "dimension",
+    "page": {"$value": {"value": 72, "unit": "rem"}},
+    "sidebar": {"$value": {"value": 17, "unit": "rem"}},
+    "action": {"$value": {"value": 22, "unit": "rem"}},
+    "grid-min": {"$value": {"value": 20, "unit": "rem"}},
+    "switcher": {"$value": {"value": 48, "unit": "rem"}}
+  },
+  "measure": {"$type": "number", "text": {"$value": 70, "$extensions": {"org.design-engine.css": "70ch"}}}
+}

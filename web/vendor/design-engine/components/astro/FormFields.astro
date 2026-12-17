@@ -1,0 +1,11 @@
+---
+import { display } from '../../lib/format.mjs';
+const { fields = [], prefix, language = 'en-GB', feedback = false } = Astro.props;
+---
+{fields.map(f => <div class={`govuk-form-group${f.error ? ' govuk-form-group--error' : ''}`}>
+  <label class="govuk-label" for={`${prefix}-${f.name}`}>{f.label}</label>
+  {f.example && <p class="govuk-hint" id={`${prefix}-${f.name}-hint`}>{f.example}</p>}
+  {f.error && <p class="govuk-error-message" id={`${prefix}-${f.name}-error`}><span class="visually-hidden">Error: </span>{display(f.error, language)}</p>}
+  {feedback ? <textarea class="govuk-textarea" id={`${prefix}-${f.name}`} name={f.name} rows="3" aria-describedby={[f.example ? `${prefix}-${f.name}-hint` : '', f.error ? `${prefix}-${f.name}-error` : ''].filter(Boolean).join(' ') || undefined}>{f.value ?? ''}</textarea> :
+    <input class={`govuk-input${f.error ? ' govuk-input--error' : ''}`} id={`${prefix}-${f.name}`} name={f.name} type={f.type ?? 'text'} value={f.value ?? ''} placeholder={f.example} aria-invalid={f.error ? 'true' : undefined} aria-describedby={[f.example ? `${prefix}-${f.name}-hint` : '', f.error ? `${prefix}-${f.name}-error` : ''].filter(Boolean).join(' ') || undefined} />}
+</div>)}

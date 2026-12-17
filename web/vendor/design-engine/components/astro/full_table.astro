@@ -1,0 +1,13 @@
+---
+import BlockShell from './BlockShell.astro';
+import DataView from './DataView.astro';
+import Freshness from './freshness.astro';
+import { t, url } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB', reveal = data.disclosure ?? 'open' } = Astro.props;
+---
+<BlockShell block="full_table" data={data} language={language}>
+  {data.quantity_note && <p class="quantity-note">{data.quantity_note}</p>}
+  <DataView data={data} language={language} reveal={reveal} />
+  {data.separate_href && reveal !== 'link' && <p><a href={url(data.separate_href)}>{t(language, 'find_row')}</a></p>}
+  <Freshness data={data.provenance ?? {}} csv={data.csv ?? data.provenance?.csv} language={language} />
+</BlockShell>

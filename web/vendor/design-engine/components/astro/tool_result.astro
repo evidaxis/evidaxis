@@ -1,0 +1,7 @@
+---
+import Evidence from './evidence.astro';
+import { t, url } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB' } = Astro.props;
+---
+<Evidence {...Astro.props} block="tool_result" loud />
+{data.state !== 'inapplicable' && (data.state === 'empty' ? data.next_href && <p><a href={url(data.next_href)}>{data.next_label}</a></p> : data.permalink && <p><a href={url(data.permalink)}>{t(language, 'permalink')}</a></p>)}

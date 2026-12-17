@@ -1,0 +1,11 @@
+---
+import { url } from '../../lib/format.mjs';
+const { data = {} } = Astro.props;
+const level = data.level ?? 2;
+if (![1, 2, 3, 4, 5, 6].includes(level)) throw new Error('bundle_picker: invalid heading level');
+const Heading = `h${level}`;
+const options = data.options ?? [];
+const selected = Math.max(0, options.findIndex(option => option.selected));
+const money = value => Number(value).toFixed(2);
+---
+<section class="commerce-bundles">{data.title && <Heading>{data.title}</Heading>}<form action={url(data.cart_href)} method="get"><fieldset><legend>{data.legend ?? 'Choose a bundle'}</legend><div class="commerce-bundles__options">{options.map((option, index) => <label class="commerce-bundle"><input type="radio" name={data.name ?? 'bundle'} value={option.value} checked={index === selected} required /><span class="commerce-bundle__content"><span class="commerce-bundle__heading"><strong>{option.name}</strong><span class="commerce-bundle__unit">{data.currency ?? '$'}{money(option.total / option.quantity)} <small>each</small></span></span>{option.badge && <span class="commerce-badge">{option.badge}</span>}<span class="commerce-bundle__total">{option.quantity} · {data.currency ?? '$'}{money(option.total)} total</span>{data.list_price * option.quantity > option.total && <><span>List price <del>{data.currency ?? '$'}{money(data.list_price * option.quantity)}</del></span><span class="commerce-bundle__save">Save {data.currency ?? '$'}{money(data.list_price * option.quantity - option.total)}</span></>}{option.gifts?.length > 0 && <span>{option.gifts.map(gift => <span class="commerce-gift">{gift.name} · {data.currency ?? '$'}{money(gift.value)} value</span>)}</span>}</span></label>)}</div></fieldset><button class="commerce-button" type="submit">{data.action_label ?? data.button_label ?? 'Choose this bundle'}</button></form></section>

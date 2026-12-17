@@ -1,0 +1,23 @@
+---
+import BlockShell from './BlockShell.astro';
+import Disclosure from './Disclosure.astro';
+import { display, periodLabel, sourceName, t, url } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB', compact = false, stampOnly = false, csv = data.csv } = Astro.props;
+const unavailable = ['empty', 'inapplicable'].includes(data.state);
+---
+{unavailable ? <BlockShell block="freshness" data={data} language={language} /> : (data.source || csv || data.extracted_on || data.rules_status || data.rules_verified_on || data.checked) &&
+  <div class="b-freshness provenance gem-c-metadata">
+    {data.source && <p class="source-line">{t(language, 'source')}: <a href={url(data.url)} title={data.source}>{sourceName(data)}</a>{data.period && `, ${periodLabel(data.period)}`}</p>}
+    {data.rules_verified_on && data.verified_subject ? <p>Rules checked against the official source: {data.verified_subject} · <time datetime={data.rules_verified_on}>{data.rules_verified_on}</time></p> : data.rules_status === 'unverified' && <p>Rules not checked against the official source. Confirm them before acting.</p>}
+    {data.stale && <p>{t(language, 'stale') + data.expected_release}</p>}
+    {(data.checked || data.rules_verified_on) && !data.verified_subject && <span hidden data-check-warning="Freshness: checked has no subject; it is not shown." />}
+    {!compact && !stampOnly && <Disclosure summary="Data source and dates">
+      <dl class="gem-c-metadata__list">
+        {(data.extracted_on ?? data.modified) && <><dt class="gem-c-metadata__term">{data.extracted_on ? 'Data downloaded:' : 'Local file dated:'}</dt><dd class="gem-c-metadata__definition"><time datetime={data.extracted_on ?? data.modified}>{data.extracted_on ?? data.modified}</time></dd></>}
+        {data.release && <><dt class="gem-c-metadata__term">{t(language, 'release')}:</dt><dd class="gem-c-metadata__definition">{data.release}</dd></>}
+      </dl>
+      {data.unchanged_since && <p>{t(language, 'unchanged') + data.unchanged_since}</p>}
+      <p class="data-stamp">{data.period && <span>{t(language, 'period')}: {periodLabel(data.period)}</span>}{data.n != null && <span> · {t(language, 'sample')}: {display(data.n, language)}</span>}{csv && <>{' · '}<a href={url(csv)}>{t(language, 'download_csv')}</a></>}</p>
+    </Disclosure>}
+  </div>
+}

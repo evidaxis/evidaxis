@@ -3,7 +3,8 @@ import { buildDepsMap, entityUniverse, publicEntity, publicHomepage, publicRepoU
 import { recordAvailability, type ArchivedEntity } from '../../lib/archive';
 import { claimUrnForEntity } from '../../lib/claim_urn';
 import { measurementStateFor, serializeMeasurementState } from '../../lib/measurement';
-import { isTemplateB } from '../../lib/cardB/policy.mjs';
+import { cardIndexability, presentsTemplateB } from '../../lib/cardB/policy.mjs';
+import { cardLastmod } from '../../lib/cardB/presentation.mjs';
 import { cardBFor } from '../../lib/cardB/context';
 import { dependentReadings } from '../../lib/dependent-readings';
 
@@ -36,7 +37,7 @@ export const GET: APIRoute = ({ props }) => {
     ...typedEntity
   } = projected;
   const measurementState = measurementStateFor(e, snapshot);
-  const card = isTemplateB(e.entity_id) ? cardBFor(record) : null;
+  const card = presentsTemplateB(e.entity_id) ? cardBFor(record) : null;
   const body = {
     entity: typedEntity,
     measurement_state: serializeMeasurementState(measurementState, snapshot.methodology_version),
@@ -61,7 +62,11 @@ export const GET: APIRoute = ({ props }) => {
       ...(e.openalex_work_ids?.length ? [`https://openalex.org/${e.openalex_work_ids[0]}`] : []),
     ],
   };
-  const result = card ? { ...body, display: card.display, facets: card.facets, readings: card.readings, changes: card.changes } : body;
+  // The robots tag, sitemap and this export share one decision; the reason is
+  // published with it. Protected shells keep their JSON bytes unchanged.
+  const indexability = card && { ...cardIndexability({ ...body, display: card.display, readings: card.readings }),
+    lastmod: cardLastmod(e.entity_id, record.lastSeenSnapshot) };
+  const result = card ? { ...body, display: card.display, facets: card.facets, readings: card.readings, changes: card.changes, indexability } : body;
   return new Response(JSON.stringify(result, null, 2), {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
   });

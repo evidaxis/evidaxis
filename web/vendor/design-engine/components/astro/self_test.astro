@@ -1,0 +1,6 @@
+---
+import { heading } from './commerce_helpers.mjs';
+const { data = {} } = Astro.props;
+const Heading = heading(data, 'self_test');
+---
+<section class="commerce-section commerce-self-test">{data.eyebrow && <p class="commerce-eyebrow">{data.eyebrow}</p>}<Heading>{data.title}</Heading><ol>{(data.steps ?? []).map(step => <li>{step}</li>)}</ol><p class="commerce-self-test__result"><strong>{data.result_label ?? 'What it means'}:</strong> {data.result}</p></section>

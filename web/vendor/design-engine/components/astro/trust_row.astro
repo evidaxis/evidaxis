@@ -1,0 +1,7 @@
+---
+const { data = {} } = Astro.props;
+const level = data.level ?? 2;
+if (![1, 2, 3, 4, 5, 6].includes(level)) throw new Error('trust_row: invalid heading level');
+const Heading = `h${level}`;
+---
+<section class="commerce-trust">{data.title && <Heading>{data.title}</Heading>}<ul>{(data.items ?? []).map(item => <li>{item.icon && <span class="commerce-trust__icon" aria-hidden="true">{item.icon}</span>}<strong>{item.title}</strong>{item.text && <span>{item.text}</span>}</li>)}</ul>{data.payments?.length > 0 && <p>Payment methods: {data.payments.join(' · ')}</p>}</section>

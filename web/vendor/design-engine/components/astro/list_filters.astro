@@ -1,0 +1,15 @@
+---
+import { t, url } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB' } = Astro.props;
+const filters = (data.filters ?? []).filter(f => f.complete && (f.href || f.options?.length));
+const Heading = `h${data.level ?? 2}`;
+if (![2, 3, 4, 5, 6].includes(data.level ?? 2)) throw new Error('Section heading level must be 2–6');
+---
+{filters.length > 0 && <section class="engine-block b-list_filters moj-filter" data-state={data.state ?? 'ready'}>
+  <div class="moj-filter__header"><Heading id={data.id ?? 'list_filters'}>{data.title ?? 'Filter companies'}</Heading></div>
+  <div class="moj-filter__options l-stack"><p>{data.order}</p>
+    {data.note && <p class="filter-note">{data.note}</p>}
+    {filters.map(f => f.href ? <p><a href={url(f.href)}>{f.label}</a></p> : <div class="govuk-form-group" data-enhance-only hidden><label class="govuk-label" for={`filter-${f.name}`}>{f.label}</label><select class="govuk-select" id={`filter-${f.name}`} name={f.name} data-list-filter><option value="">{t(language, 'all')}</option>{f.options.map(v => <option value={v}>{v}</option>)}</select></div>)}
+    <p class="filter-status" aria-live="polite"></p>
+  </div>
+</section>}

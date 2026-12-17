@@ -1,0 +1,11 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "usermeta": {"pointScale": true, "route": "10"},
+  "height": 180,
+  "data": {"name": "table"},
+  "encoding": {"x": {"field": "x", "type": "quantitative", "axis": {"title": null}}, "y": {"field": "value", "type": "quantitative", "axis": {"title": null, "grid": true}}},
+  "layer": [
+    {"mark": {"type": "point", "opacity": 0.85}, "encoding": {"color": {"field": "role", "type": "nominal", "scale": {"domain": ["focus", "peer"]}, "legend": null}}},
+    {"transform": [{"filter": "datum.role == 'focus'"}], "mark": {"type": "text", "align": "left", "dx": 8, "dy": -10}, "encoding": {"text": {"field": "label"}}}
+  ]
+}

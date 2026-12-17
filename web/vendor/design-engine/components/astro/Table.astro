@@ -1,0 +1,18 @@
+---
+import Cell from './Cell.astro';
+import { captionText, human, isNumeric, mobileLabel, t } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB', suffix = '' } = Astro.props;
+const headers = data.headers ?? [];
+const rows = data.rows ?? [];
+const caption = captionText(data.caption, data.title, headers.join(' · ') || t(language, 'data')) + suffix;
+---
+{rows.length ? <div class="table-frame" tabindex="0" role="region" aria-label={caption}>
+  <table class={`govuk-table${headers.length >= 3 ? ' table-cards' : ''}`}>
+    <caption class="govuk-table__caption">{caption}</caption>
+    <thead class="govuk-table__head"><tr class="govuk-table__row">{headers.map((header, i) => <th scope="col" class={`govuk-table__header${i > 0 && rows.every(row => isNumeric(row[i])) ? ' govuk-table__header--numeric' : ''}`}>{header}</th>)}</tr></thead>
+    <tbody class="govuk-table__body">{rows.map(row => <tr class="govuk-table__row" data-focus={data.focus_label && (row[0]?.text ?? row[0]) === data.focus_label ? 'true' : undefined}>{headers.map((header, i) => i === 0 ?
+      <th scope="row" class="govuk-table__header" data-label={header}><span class="cell-value"><Cell value={row[i]} label={header} language={language} /></span></th> :
+      <td class={`govuk-table__cell${isNumeric(row[i]) ? ' govuk-table__cell--numeric' : ''}`} data-label={header === 'Per 100 tests' ? header : mobileLabel(header)} data-sort-value={isNumeric(row[i]) ? row[i] : undefined}><span class="cell-value"><Cell value={row[i]} label={header} language={language} /></span></td>
+    )}</tr>)}</tbody>
+  </table>
+</div> : <p>{human(t(language, 'no_data') + (data.reason ?? 'no records have been published'))}</p>}

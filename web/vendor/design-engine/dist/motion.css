@@ -1,0 +1,22 @@
+@layer components {
+  /* Смена цвета помогает понять состояние и остаётся при «меньше движения»; обводка фокуса не анимируется — фокус с клавиатуры появляется сразу. */
+  a, button, input, select, textarea, summary, [data-state-demo] {
+    transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 150ms; animation-timing-function: var(--ease-out); }
+    button:not(:disabled), .govuk-button { transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform 160ms var(--ease-out); }
+    button:not(:disabled):active, .govuk-button:active { transform: scale(.97); }
+    /* Раскрытие — только прозрачность (без анимации высоты: она пересчитывает раскладку). */
+    @supports selector(details::details-content) {
+      details::details-content { opacity: 0; transition: opacity var(--duration-fast) var(--ease-out), content-visibility var(--duration-fast) allow-discrete; }
+      details[open]::details-content { opacity: 1; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+    button:active, .govuk-button:active { transform: none; }
+  }
+}

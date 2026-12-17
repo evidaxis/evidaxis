@@ -1,0 +1,11 @@
+---
+import BlockShell from './BlockShell.astro';
+import { display, t, url } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB' } = Astro.props;
+---
+<BlockShell block="steps" data={data} language={language}>
+  <ol class="steps-list">{(data.items ?? []).map(item => <li>
+    <p class="step-title">{item.text}</p>
+    <div class="step-detail"><p>{display(item.timing ?? t(language, 'missing_timing'), language)}{item.cost && ` · ${display(item.cost, language)}`}{item.verified === false && ` · ${t(language, 'unverified')}`}</p><p><a href={url(item.url)}>{item.form ?? t(language, 'official_source')}</a></p></div>
+  </li>)}</ol>
+</BlockShell>

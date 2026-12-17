@@ -1,0 +1,8 @@
+---
+import { heading } from './commerce_helpers.mjs';
+import { url } from '../../lib/format.mjs';
+const { data = {} } = Astro.props;
+const Heading = heading(data, 'stat_cards');
+const items = (data.items ?? []).filter(item => { if (!item.source?.name || !item.source?.href) { console.warn('stat_cards: card needs source.name and source.href'); return false; } return true; });
+---
+{items.length > 0 && <section class="commerce-section commerce-stats"><Heading>{data.title}</Heading><div class="commerce-card-grid">{items.map(item => <article class="commerce-card"><strong class="commerce-stat">{item.value}</strong><p>{item.label}</p><a href={url(item.source.href)}>{item.source.name}</a></article>)}</div></section>}
