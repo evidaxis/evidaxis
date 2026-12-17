@@ -10,6 +10,12 @@ confirmed public discrepancy.
   79,421 dated badges in the same reviewed SHA-256 inventory. Check every
   published byte against the current privacy rules. A conflict stops release.
   Availability columns and other b1 file inputs are frozen as of 2026-12-12, so weekly releases do not rewrite them.
+  Two inputs still follow the current registry. A privacy mask replaces a name or
+  address that the person-free rules no longer allow. A repository rename or
+  transfer updates the source address of that system, and the measured values
+  stay the same. A rehearsal on the 2026-12-19 candidate changed 125 of the
+  210,284 files for these two reasons only: 84 files of two masked systems and
+  41 files of three moved repositories. Any other b1 byte change is a defect.
 * The first actual publication of a reading retains its event identifier.
   Where the old feed used one identifier twice, the second occurrence gets
   a dated identifier. Both July downloads use their corresponding dated
