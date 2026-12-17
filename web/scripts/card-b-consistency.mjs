@@ -2,17 +2,12 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseCSV } from './csv.mjs';
+import { csvRows } from './csv-rows.mjs';
 import { parseHTML, elements, cardArticle, hasClass, plainText } from './card-b-html.mjs';
 
 const dist = resolve(process.env.EVIDAXIS_DIST ?? fileURLToPath(new URL('../dist/', import.meta.url)));
 const failures = [];
 const fail = (id, message) => failures.push(`${id}: ${message}`);
-function csvRows(body) {
-  const [head, ...data] = parseCSV(body);
-  if (!head?.length || !head.includes('metric') && !head.includes('snapshot_date') || !data.length) return [];
-  return data.map(values => Object.fromEntries(head.map((key, i) => [key, values[i] ?? ''])));
-}
 const relativeAsset = path => {
   const clean = decodeURIComponent(path.split(/[?#]/)[0]).replace(/^\//, '');
   return join(dist, clean.endsWith('/') ? `${clean}index.html` : clean);

@@ -26,6 +26,7 @@ import { entityLexiconAllowed, scanEntityLexicon, scanEntityPageWide } from './e
 import { isIndexable, isTemplateB } from '../src/lib/cardB/policy.mjs';
 import { parseHTML, elements, cardArticle, hasClass, plainText } from './card-b-html.mjs';
 import { FLOOR_HANDLES, classifyRegistry, validOwnerEntry, privacyDiagnostic, buildHandleIndex, handleHitsDecoded, dependencyFieldHits, lenientDecoded, decimalEntitiesDecoded, staleSlugHits, neutralName, identityMatcher, registryIdentities, revealsIdentity, personalOwners, revealsPackage } from '../src/lib/personFree.mjs';
+import { immutableAudit, productionManifest, datedAudit, unitHarness } from './presentation-checks.mjs';
 
 assertProductionPaths();
 
@@ -270,6 +271,30 @@ for (const pair of CANARY.pairs ?? []) {
   }
 }
 
+const DATA_DIR = process.env.EVIDAXIS_DATA_DIR ? resolve(process.env.EVIDAXIS_DATA_DIR) : new URL('../../data/', import.meta.url).pathname;
+const SNAPSHOTS = join(DATA_DIR, 'snapshots');
+const archiveSnapshots = readdirSync(SNAPSHOTS, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && /^\d{4}-\d{2}-\d{2}$/.test(entry.name))
+  .map((entry) => ({
+    date: entry.name,
+    snapshot: JSON.parse(readFileSync(join(SNAPSHOTS, entry.name, 'snapshot.json'), 'utf8')),
+  }))
+  .sort((a, b) => a.date.localeCompare(b.date));
+const latestDate = JSON.parse(readFileSync(join(DATA_DIR, 'latest.json'), 'utf8')).snapshot_date;
+const latestSnapshot = archiveSnapshots.find((entry) => entry.date === latestDate)?.snapshot;
+if (!latestSnapshot) errors.push(`data/latest.json points to missing snapshot ${latestDate}`);
+
+let immutable, dated;
+try {
+  const unit = unitHarness();
+  if (!unit || process.env.EVIDAXIS_B1_MANIFEST) {
+    immutable = immutableAudit(productionManifest());
+  }
+  if (!unit) dated = datedAudit(archiveSnapshots, DATA_DIR, DIST);
+} catch (error) {
+  errors.push('presentation: ' + error.message);
+}
+
 // 0. Person-free repository publication is fail-closed. The internal id-map key
 // remains stable, while public output uses the canonical repository identity.
 // Only the hermetic unit harness may point this guard at a fictional registry;
@@ -379,7 +404,10 @@ if (OWNER_TYPES?.schema_version !== 'owner_types_1'
     if (/(^|\/)(SHA256SUMS|manifest\.json)(\/|$)/.test(r)) {
       continue;
     }
-    const raw = readFileSync(file, 'utf8');
+    const bytes = readFileSync(file);
+    immutable?.inspect(r, bytes);
+    const raw = bytes.toString('utf8');
+    dated?.inspect(r, raw);
     if (/(^|\/)dropped\.json$/.test(r)) {
       try {
         const doc = JSON.parse(raw);
@@ -527,19 +555,6 @@ for (const file of htmlFiles) {
 
 // 6. Archive permanence: every published snapshot and every entity ever present
 // must retain both its human and machine-readable static routes.
-const DATA_DIR = process.env.EVIDAXIS_DATA_DIR ? resolve(process.env.EVIDAXIS_DATA_DIR) : new URL('../../data/', import.meta.url).pathname;
-const SNAPSHOTS = join(DATA_DIR, 'snapshots');
-const archiveSnapshots = readdirSync(SNAPSHOTS, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory() && /^\d{4}-\d{2}-\d{2}$/.test(entry.name))
-  .map((entry) => ({
-    date: entry.name,
-    snapshot: JSON.parse(readFileSync(join(SNAPSHOTS, entry.name, 'snapshot.json'), 'utf8')),
-  }))
-  .sort((a, b) => a.date.localeCompare(b.date));
-const latestDate = JSON.parse(readFileSync(join(DATA_DIR, 'latest.json'), 'utf8')).snapshot_date;
-const latestSnapshot = archiveSnapshots.find((entry) => entry.date === latestDate)?.snapshot;
-if (!latestSnapshot) errors.push(`data/latest.json points to missing snapshot ${latestDate}`);
-
 for (const { date } of archiveSnapshots) {
   const snapshotPage = join(DIST, 'snapshots', date, 'index.html');
   if (!existsSync(snapshotPage)) errors.push(`snapshots/${date}/index.html: missing frozen snapshot route`);
@@ -704,6 +719,13 @@ for (const [id, date] of lastSeen) {
     errors.push(`e/${id}/index.html: frozen A historical record shell changed`);
   }
 }
+
+if (immutable) {
+  const { warnings, errors: violations } = immutable.finish();
+  warns.push(...warnings);
+  errors.push(...violations);
+}
+if (dated) for (const error of dated.finish()) errors.push(error);
 
 console.log(`checked ${htmlFiles.length} HTML pages`);
 if (warns.length) {

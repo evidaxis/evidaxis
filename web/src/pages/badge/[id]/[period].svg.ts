@@ -2,6 +2,8 @@ import type { APIRoute } from 'astro';
 import { snapshot } from '../../../lib/data';
 import { archivedName, snapshots, entityUniverse } from '../../../lib/archive';
 import { measurementStateFor } from '../../../lib/measurement';
+import { baselineDate } from '../../../lib/cardB/presentation.mjs';
+import { productionManifest } from '../../../lib/cardB/published.mjs';
 
 export function getStaticPaths() {
   // Every week a system was measured keeps its dated badge: an embedded
@@ -9,11 +11,25 @@ export function getStaticPaths() {
   // arrives (2026-09-26). One record per (system, period): the latest snapshot of
   // that period wins; superseded systems keep the badges of the weeks they had.
   const byKey = new Map<string, { e: any; recordSnapshot: any }>();
+  let inventory: Map<string, string> | undefined;
   for (const snap of snapshots) {
-    for (const e of snap.entities) byKey.set(`${e.entity_id}|${snap.period}`, { e, recordSnapshot: snap });
+    for (const e of snap.entities) {
+      const key = `${e.entity_id}|${snap.period}`;
+      if (snap.snapshot_date > baselineDate && byKey.has(key)) {
+        inventory ??= productionManifest();
+        if (inventory.has(`badge/${e.entity_id}/${snap.period}.svg`)) continue;
+      }
+      byKey.set(key, { e, recordSnapshot: snap });
+    }
   }
   for (const r of entityUniverse) {
-    byKey.set(`${r.entity.entity_id}|${r.snapshot.period ?? snapshot.period}`, { e: r.entity, recordSnapshot: r.snapshot });
+    const period = r.snapshot.period ?? snapshot.period;
+    const key = `${r.entity.entity_id}|${period}`;
+    if (r.snapshot.snapshot_date > baselineDate && byKey.has(key)) {
+      inventory ??= productionManifest();
+      if (inventory.has(`badge/${r.entity.entity_id}/${period}.svg`)) continue;
+    }
+    byKey.set(key, { e: r.entity, recordSnapshot: r.snapshot });
   }
   return [...byKey.values()].map(({ e, recordSnapshot }) => ({
     params: { id: e.entity_id, period: recordSnapshot.period ?? snapshot.period },
