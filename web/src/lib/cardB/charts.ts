@@ -5,6 +5,7 @@ import { CHART_COPY } from './chart-copy';
 import { assertPublicText, interpolate } from './facets';
 import { TEMPLATE_VERSION } from './config';
 import { publishedChart } from './published.mjs';
+import baselineBackfill from '../../data/b1-backfill-2026-12-12.json';
 
 export type Chart = { block: string; title: string; description: string; alt: string; source: string; date: string; claim: string; svg: string; url: string };
 export function chartsFor(m: CardBModel): Record<string, Chart> {
@@ -85,7 +86,10 @@ export function chartsFor(m: CardBModel): Record<string, Chart> {
   }
   for (const [block, points, source, unit] of [
     ['daily', m.dailySeries, 'deps.dev REST (unscored)', 'daily dependents'],
-    ['backfill', m.backfill, 'Git history reconstruction', 'reconstructed commits'],
+    ['backfill', m.version === TEMPLATE_VERSION
+      ? ((baselineBackfill as Record<string, typeof m.backfill>)[m.entity.id] ?? [])
+        .filter(p => p.period <= (m.history.findLast(row => row.snapshot.snapshot_date === m.date)?.snapshot.period ?? ''))
+      : m.backfill, 'Git history reconstruction', 'reconstructed commits'],
   ] as const) {
     if (points.length < 2) continue;
     const values = points.map(p => p.value), max = Math.max(1, ...values), last = points.at(-1)!;

@@ -1,5 +1,5 @@
-import { ambiguousSnapshotIds, snapshots, entityUniverse, provenanceForSnapshot, recordAvailability, type ArchivedEntity } from '../archive';
-import { assetVersion, transitions, releaseDate, collisionId } from './presentation.mjs';
+import { ambiguousSnapshotIds, snapshots, entityUniverse, provenanceForSnapshot, recordAvailability, observationEvidence, observationStatus, type ArchivedEntity } from '../archive';
+import { assetVersion, transitions, releaseDate, collisionId, baselineDate } from './presentation.mjs';
 import { legacyReleases } from './published.mjs';
 import { TEMPLATE_VERSION, PRESENTATION_VERSION, modelCacheKey, legacyReleaseId, presentationReleaseId } from './config';
 import { buildDepsMap, depsSeries, backfillSeries, ownerTypes, publicRepoLabel, publicRepoUrl, publicHomepage, publicRepoApi } from '../data';
@@ -102,6 +102,15 @@ export function cardBFor(record: ArchivedEntity, version: 'b1' | 'b2' = versionF
   return state === record.recordStatus && latest_snapshot === record.latestSnapshot && last_measured === record.lastSeenSnapshot
     ? model : { ...model, availability: recordAvailability(record) };
 }
+let baselineEvidence: ReturnType<typeof observationEvidence>;
+export function baselineAvailability(id: string) {
+  const prior = historyById.get(id)?.findLast(p => p.snapshot.snapshot_date <= baselineDate);
+  if (!prior) throw new Error(`No baseline observation for ${id}`);
+  const lastSeenSnapshot = prior.snapshot.snapshot_date;
+  baselineEvidence ??= observationEvidence(baselineDate);
+  return recordAvailability({ recordStatus: observationStatus(prior.entity, lastSeenSnapshot, baselineDate, baselineEvidence),
+    latestSnapshot: baselineDate, lastSeenSnapshot });
+}
 function versionFor({ entity, snapshot }: ArchivedEntity, ambiguous = ambiguousSnapshotIds()) {
   const start = transitions.get(entity.entity_id);
   if (start && snapshot.snapshot_date < start
@@ -135,7 +144,7 @@ export function assetReleases() {
   for (const record of assetRecords()) {
     const { entity_id: id, sub_niche } = record.entity;
     const { snapshot_id: sid, snapshot_date: date } = record.snapshot;
-    if (legacyReleases(id)?.has(sid)) {
+    if (date <= baselineDate && legacyReleases(id)?.has(sid)) {
       const key = id + ':' + sid;
       if (!legacy.has(key)) legacy.set(key, record);
       if (sid === collisionId && date <= '2026-07-04') representatives.set(sub_niche, record);

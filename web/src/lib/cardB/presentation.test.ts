@@ -5,13 +5,31 @@ import { archiveEntityById, snapshotByDate } from '../archive';
 import { assetReleases, bRecords, cardBFor } from './context';
 import { chartsFor } from './charts';
 import { productionManifest } from './published.mjs';
-import { systemAtom, systemFeed } from './exports';
+import { historyCSV, systemAtom, systemFeed, valuesCSV } from './exports';
 import * as entityRoute from '../../pages/e/[id]/[asset]';
 import * as chartRoute from '../../pages/charts/e/[id]/[asset].svg';
 import * as cohortRoute from '../../pages/ai/cohorts/[cohort]/[asset].csv';
 import { legacyReleaseId, modelCacheKey, presentationReleaseId } from './config';
 
 const id = 'f1f2495d518d';
+
+it('freezes b1 availability while the card and current b2 report the latest observation', () => {
+  const record = archiveEntityById.get('e_H6PPP8CA9RR')!;
+  const current = { ...record, latestSnapshot: '2026-12-19', lastSeenSnapshot: '2026-12-19', recordStatus: 'measured' as const };
+  const b1 = cardBFor(current, 'b1');
+  const b2 = { ...cardBFor(current, 'b2'), date: '2026-12-19' };
+  expect(b1.availability).toMatchObject({ state: 'measured', latest_snapshot: '2026-12-19', last_measured: '2026-12-19' });
+  for (const body of [valuesCSV(b1), historyCSV(b1)]) {
+    const rows = csvRows(body);
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) expect(row).toMatchObject({ record_status: 'absence_unexplained', latest_snapshot: '2026-12-12', last_measured: record.lastSeenSnapshot });
+  }
+  for (const body of [valuesCSV(b2), historyCSV(b2)]) {
+    const rows = csvRows(body);
+    expect(rows.length).toBeGreaterThan(0);
+    for (const row of rows) expect(row).toMatchObject({ record_status: 'measured', latest_snapshot: '2026-12-19', last_measured: '2026-12-19' });
+  }
+});
 
 describe('presentation release keys', () => {
   it('keeps the legacy b1 key free of a date', () => {

@@ -5,6 +5,7 @@ import { neutralName } from '../person_free';
 import { legacyReleaseId, presentationReleaseId } from './config';
 import { assetVersion, baselineDate, readingValues } from './presentation.mjs';
 import { legacyReleases } from './published.mjs';
+import { baselineAvailability } from './context';
 
 const csvCell = (v: unknown) => {
   const text = v === null || v === undefined ? '' : String(v);
@@ -19,8 +20,10 @@ export const xml = (v: string) => v.replace(/[<>&"']/g, c => ({ '<': '&lt;', '>'
 // The card and feeds report today's availability. A dated download describes
 // the observation at its own cutoff, including a last-known transition release.
 function csvAvailability(m: CardBModel) {
+  const availability = m.version === 'b1' && m.availability.latest_snapshot > baselineDate
+    ? baselineAvailability(m.entity.id) : m.availability;
   return m.version === 'b2' ? ['measured', m.date, m.date]
-    : [m.availability.state, m.availability.latest_snapshot, m.availability.last_measured];
+    : [availability.state, availability.latest_snapshot, availability.last_measured];
 }
 export function valuesCSV(m: CardBModel) {
   const availability = csvAvailability(m);
