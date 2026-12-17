@@ -6,7 +6,7 @@ import { ownerTypes, publicEntity, publicRepoApi, publicRepoLabel, publicRepoUrl
 import { publicSource } from './public-source';
 import {
   FAMILIES, FAMILY_META, admitPair, captureDate, alignFamily, assertNeutralText, checkEvidencePair, commonWindow, familyChart, fmt,
-  pairCsv, pairPath, type EvidencePair, type Family, type Observation, type Point,
+  pairCsv, pairPath, type EvidencePair, type EvidenceSystem, type Family, type Observation, type Point,
 } from './compare';
 
 // `date` is the weekly snapshot label. GitHub and OpenAlex readings carry the day the snapshot
@@ -50,32 +50,22 @@ const familyText = (f: Family, p: Point, a: string, b: string) => {
 /** A pair the weekly data no longer supports: no page, no sitemap entry, no links. */
 export type ExcludedPair = { excluded: true; ids: string[]; query: string; reasons: string[] };
 
-/** Authoring errors in the evidence throw; weekly data only excludes the pair. */
-export function buildPair(p: EvidencePair, historyOf: (id: string) => History = id => pairHistory(id)) {
-  checkEvidencePair(p);
+/** One side of a pair: identity already resolved, plus its weekly history. */
+export type PairSystem = History & { id: string; name: string; claim: EvidenceSystem; repoLabel: string; repoUrl: string | null };
+
+/** Admission and page content from two resolved systems. Pure: no archive or registry lookups
+ * beyond the source projection, so failure paths are tested on fixed in-memory records. */
+export function assemblePair(p: EvidencePair, left: PairSystem, right: PairSystem) {
   const ids = p.ids as [string, string];
-  const exclude = (reasons: string[]): ExcludedPair => ({ excluded: true, ids, query: p.query, reasons });
-  const problems: string[] = [];
-  const records = ids.map(id => {
-    const record = archiveEntityById.get(id);
-    if (!record) { problems.push(`${id} is not in the archive`); return null; }
-    const e = record.entity, claim = p.systems[id];
-    if (ownerTypes.repos[e.github_repo]?.repo_id !== claim.repo_id) { problems.push(`${id} does not resolve to repository ID ${claim.repo_id}`); return null; }
-    const name = String(publicEntity(e).name ?? '');
-    if (name.toLowerCase() !== claim.name.toLowerCase()) { problems.push(`${id} is named ${name}, not ${claim.name}`); return null; }
-    return { id, name, entity: e, claim, repoLabel: publicRepoLabel(e), repoUrl: publicRepoUrl(e), ...historyOf(id) };
-  });
-  if (problems.length) return exclude(problems);
-  const [left, right] = records as NonNullable<typeof records[number]>[];
   const names = [left.name, right.name] as [string, string];
   const window = commonWindow(left.dates, right.dates);
   const all = Object.fromEntries(FAMILIES.map(f => [f, alignFamily(
     left.observations.filter(o => o.family === f), right.observations.filter(o => o.family === f), window)])) as Record<Family, Point[]>;
   const admission = admitPair(window, all);
-  if (!admission.admitted) return exclude(admission.reasons);
+  if (!admission.admitted) return { excluded: true, ids, query: p.query, reasons: admission.reasons } as ExcludedPair;
   const families = Object.fromEntries(admission.families.map(f => [f, all[f]])) as Partial<Record<Family, Point[]>>;
   const absent = FAMILIES.filter(f => !admission.families.includes(f)).map(f => {
-    const has = (r: typeof left) => r.observations.some(o => o.family === f && o.value !== null && o.sourceDate && window.includes(o.date));
+    const has = (r: PairSystem) => r.observations.some(o => o.family === f && o.value !== null && o.sourceDate && window.includes(o.date));
     const missing = [left, right].filter(r => !has(r)).map(r => r.name);
     const why = f === 'citations' ? 'no OpenAlex work is linked to' : f === 'dependents' ? 'no dated weekly dependents reading for' : 'no reading for';
     return { family: f, text: `${FAMILY_META[f].label} are not compared: ${why} ${missing.length ? missing.join(' or ') : 'both systems on the same dates'}.` };
@@ -93,6 +83,24 @@ export function buildPair(p: EvidencePair, historyOf: (id: string) => History = 
     absent, latest: latestPoints, answer, answerLead: sentences[0], answerRest: [...sentences.slice(1), ...absent.map(a => a.text), windowText].join(' '),
     charts, csv: pairCsv(ids, names, families), differenceSources: p.difference.sources.map(u => publicSource(u, ownerTypes)),
   };
+}
+
+/** Authoring errors in the evidence throw; weekly data (identity, readings) only excludes the pair. */
+export function buildPair(p: EvidencePair, historyOf: (id: string) => History = id => pairHistory(id)) {
+  checkEvidencePair(p);
+  const ids = p.ids as [string, string];
+  const problems: string[] = [];
+  const systems = ids.map(id => {
+    const record = archiveEntityById.get(id);
+    if (!record) { problems.push(`${id} is not in the archive`); return null; }
+    const e = record.entity, claim = p.systems[id];
+    if (ownerTypes.repos[e.github_repo]?.repo_id !== claim.repo_id) { problems.push(`${id} does not resolve to repository ID ${claim.repo_id}`); return null; }
+    const name = String(publicEntity(e).name ?? '');
+    if (name.toLowerCase() !== claim.name.toLowerCase()) { problems.push(`${id} is named ${name}, not ${claim.name}`); return null; }
+    return { id, name, claim, repoLabel: publicRepoLabel(e), repoUrl: publicRepoUrl(e), ...historyOf(id) } as PairSystem;
+  });
+  if (problems.length) return { excluded: true, ids, query: p.query, reasons: problems } as ExcludedPair;
+  return assemblePair(p, systems[0]!, systems[1]!);
 }
 
 type Built = ReturnType<typeof buildPair>;

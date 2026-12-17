@@ -215,7 +215,8 @@ export function familyChart(family: Family, points: Point[], window: string[], n
   let [ya, yb] = series.map(s => s.last?.[1] ?? 0);
   if (Math.abs(ya - yb) < 26) { const mid = (ya + yb) / 2, up = ya <= yb ? -13 : 13; ya = mid + up; yb = mid - up; }
   const label = (side: 0 | 1, yy: number) => `<text x="${W - R + 8}" y="${(yy - 2).toFixed(1)}" class="cmp-label">${esc(names[side])}</text><text x="${W - R + 8}" y="${(yy + 12).toFixed(1)}" class="cmp-value">${esc(fmt(side === 0 ? lastPoint.left : lastPoint.right))}</text>`;
-  const alt = `${meta.label}, ${meta.source}, ${window[0]} to ${window.at(-1)}, one scale from 0 to ${fmt(max)}. ${names[0]}: ${fmt(lastPoint.left)}; ${names[1]}: ${fmt(lastPoint.right)} on ${lastPoint.date}.`;
+  // The axis names weekly snapshots; the last reading carries its own source date, as in the answer and CSV.
+  const alt = `${meta.label}, ${meta.source}, weekly snapshots ${window[0]} to ${window.at(-1)}, one scale from 0 to ${fmt(max)}. ${names[0]}: ${fmt(lastPoint.left)}; ${names[1]}: ${fmt(lastPoint.right)}, recorded on ${lastPoint.sourceDate}.`;
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(alt)}" class="cmp-chart-svg" xmlns="http://www.w3.org/2000/svg"><title>${esc(alt)}</title>`
     + `<line x1="${L}" y1="${y(max)}" x2="${W - R}" y2="${y(max)}" class="cmp-grid"/><line x1="${L}" y1="${y(0)}" x2="${W - R}" y2="${y(0)}" class="cmp-axis"/>`
     + `<text x="${L - 6}" y="${y(max) + 4}" text-anchor="end" class="cmp-tick">${esc(fmt(max))}</text><text x="${L - 6}" y="${y(0) + 4}" text-anchor="end" class="cmp-tick">0</text>`

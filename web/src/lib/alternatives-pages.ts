@@ -29,7 +29,7 @@ export const resolveFromArchive: Resolver = (id: string) => {
 export type Reading = { value: number | null; date: string | null; source: string };
 /** Latest archived readings of one system. `snapshot` is the weekly label; GitHub readings carry
  * the capture day of that snapshot, dependents their deps.dev partition. */
-function measure(id: string) {
+export function measureFromArchive(id: string) {
   const record = archiveEntityById.get(id)!;
   const e = record.entity, snapshot = record.snapshot.snapshot_date, captured = captureDate(record.snapshot);
   const gh = e.axes?.github_commit_velocity, dd = e.axes?.deps_direct_dependents_momentum;
@@ -45,7 +45,7 @@ function measure(id: string) {
     dependents,
   };
 }
-export type Measured = ReturnType<typeof measure>;
+export type Measured = ReturnType<typeof measureFromArchive>;
 
 const published = new Set(comparisonPairs.map(c => c.path));
 const compareLink = (a: string, b: string) => { const p = pairPath(a, b); return published.has(p) ? p : null; };
@@ -59,7 +59,7 @@ const activity = (m: Measured) => {
 /** A page the weekly data no longer supports: no page, no sitemap entry, no card link. */
 export type ExcludedPage = { excluded: true; id: string; query: string; reasons: string[]; dropped: Dropped[] };
 
-export function buildAlternativesPage(page: AlternativesPage, resolve: Resolver = resolveFromArchive) {
+export function buildAlternativesPage(page: AlternativesPage, resolve: Resolver = resolveFromArchive, measure: (id: string) => Measured = measureFromArchive) {
   const admission = admitPage(page, resolve);
   if (!admission.admitted) return { excluded: true, id: page.source.id, query: page.query, reasons: admission.reasons, dropped: admission.dropped } as ExcludedPage;
   const admitted = admission.page;
