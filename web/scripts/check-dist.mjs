@@ -12,7 +12,7 @@
  *   3. a <script type=application/ld+json> that does not parse / lacks @context
  *   4. a page missing <title>, meta description, or canonical
  *   5. more than one <h1> on a page
- *   6. entity robots/sitemap state disagrees with history sufficiency
+ *   6. entity robots, JSON decision, sitemap membership or lastmod disagree
  * SOFT warnings (reported, exit 0): meta description length, pages with 0 SSR charts.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -23,7 +23,8 @@ import masks from '../src/data/archive-name-masks.json' with { type: 'json' };
 import { relative, resolve } from 'node:path';
 import { join } from 'node:path';
 import { entityLexiconAllowed, scanEntityLexicon, scanEntityPageWide } from './entity-lexicon.mjs';
-import { isIndexable, isTemplateB } from '../src/lib/cardB/policy.mjs';
+import { cardIndexability, presentsTemplateB } from '../src/lib/cardB/policy.mjs';
+import { cardLastmod } from '../src/lib/cardB/presentation.mjs';
 import { parseHTML, elements, cardArticle, hasClass, plainText } from './card-b-html.mjs';
 import { FLOOR_HANDLES, classifyRegistry, validOwnerEntry, privacyDiagnostic, buildHandleIndex, handleHitsDecoded, dependencyFieldHits, lenientDecoded, decimalEntitiesDecoded, staleSlugHits, neutralName, identityMatcher, registryIdentities, revealsIdentity, personalOwners, revealsPackage } from '../src/lib/personFree.mjs';
 import { immutableAudit, productionManifest, datedAudit, unitHarness } from './presentation-checks.mjs';
@@ -145,9 +146,21 @@ for (const pair of CANARY.pairs ?? []) {
   }
 }
 
-// FR-1: the same content evidence drives Base robots and sitemap generation.
+// FR-1: the same content evidence drives Base robots, the JSON export and sitemap generation.
+// The image sitemap lists only indexable cards, but its <loc> does not count as HTML membership.
 const sitemapFiles = distFiles.filter((file) => /(^|\/)sitemap-.*\.xml$/.test(rel(file)));
-const sitemaps = sitemapFiles.map((file) => readFileSync(file, 'utf8'));
+// Page <loc> and <lastmod> of every <url> entry, whatever the formatting or comments; <image:loc> is not a page.
+const sitemapEntries = (files) => {
+  const entries = new Map();
+  for (const file of files) for (const [, entry] of readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '').matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = entry.match(/<loc>\s*([^<]*?)\s*<\/loc>/)?.[1];
+    if (loc) entries.set(loc, entry.match(/<lastmod>\s*([^<]*?)\s*<\/lastmod>/)?.[1] ?? null);
+  }
+  return entries;
+};
+const isImageSitemap = (path) => /sitemap-card-b-images\.xml$/.test(path);
+const contentLastmod = sitemapEntries(sitemapFiles.filter((path) => !isImageSitemap(path)));
+const imageLocs = sitemapEntries(sitemapFiles.filter(isImageSitemap));
 for (const htmlPath of htmlFiles.filter((file) => /\/e\/e_[^/]+\/index\.html$/.test(file))) {
   const id = htmlPath.match(/\/e\/(e_[^/]+)\/index\.html$/)?.[1];
   if (!id) continue;
@@ -165,27 +178,44 @@ for (const htmlPath of htmlFiles.filter((file) => /\/e\/e_[^/]+\/index\.html$/.t
   const robots = html.match(/<meta\s+name="robots"\s+content="([^"]*)"/)?.[1] ?? '';
   const directives = new Set(robots.split(',').map((value) => value.trim()));
   const canonical = `https://evidaxis.org/e/${id}/`;
-  const inSitemap = sitemaps.some((body) => body.includes(`<loc>${canonical}</loc>`));
-  const indexable = isIndexable(record);
+  const inSitemap = contentLastmod.has(canonical);
+  const inImageSitemap = imageLocs.has(canonical);
+  const decision = cardIndexability(record);
+  const indexable = decision.indexable;
+  const served = presentsTemplateB(id);
+  // Converted A cards carry the release date; every other card its last measured date.
+  const lastmod = cardLastmod(id, record.last_seen_snapshot);
 
+  if (!html.includes(`<link rel="canonical" href="${canonical}">`) || record.canonical !== canonical) {
+    errors.push(`e/${id}/: HTML and JSON canonical must be the card's own URL`);
+  }
+  if (served && (record.indexability?.indexable !== indexable || record.indexability?.reason !== decision.reason
+    || record.indexability?.lastmod !== lastmod)) {
+    errors.push(`e/${id}.json: published indexability disagrees with the card decision`);
+  }
+  if (!served && 'indexability' in record) errors.push(`e/${id}.json: protected record contains a B publication field`);
   if (!indexable) {
     if (!directives.has('noindex') || !directives.has('follow')) errors.push(`e/${id}/index.html: non-indexable record must set robots noindex, follow`);
-    if (inSitemap) errors.push(`e/${id}/: non-indexable record must be absent from every sitemap`);
+    if (inSitemap || inImageSitemap) errors.push(`e/${id}/: non-indexable record must be absent from every sitemap`);
   } else {
     if (!directives.has('index') || !directives.has('follow') || directives.has('noindex')) { // boldness-ok: detects unintended index suppression, does not impose it.
       errors.push(`e/${id}/index.html: indexable record must set robots index, follow`);
     }
     if (!inSitemap) {
       errors.push(`e/${id}/: indexable entity must be present in a sitemap`);
+    } else if (contentLastmod.get(canonical)?.slice(0, 10) !== lastmod) {
+      errors.push(`e/${id}/: sitemap lastmod ${contentLastmod.get(canonical)} differs from ${lastmod}`);
     }
   }
-  if (isTemplateB(id)) {
+  if (served) {
     if (record.display?.template !== 'B' || !html.includes('data-card-b')) errors.push(`e/${id}/: B assignment missing its projection`);
     if (!/data-b-citation/.test(html)) errors.push(`e/${id}/: B citation block missing`);
     const answer = html.match(/<p[^>]*data-b-answer[^>]*>([\s\S]*?)<\/p>/)?.[1]?.replace(/<[^>]+>/g, '') ?? '';
     const nicheAssigned = record.display?.niche_assigned !== false;
-    if (!/\d/.test(answer)) errors.push(`e/${id}/: B answer needs a measured number`);
-    if (nicheAssigned && !/\bmedian\b/.test(answer)) errors.push(`e/${id}/: assigned-niche B answer needs a median comparator`);
+    // A card without enough measurements stays published with noindex; only an
+    // admitted card must carry a measured number and, in a niche, its median.
+    if (indexable && !/\d/.test(answer)) errors.push(`e/${id}/: B answer needs a measured number`);
+    if (indexable && nicheAssigned && !/\bmedian\b/.test(answer)) errors.push(`e/${id}/: assigned-niche B answer needs a median comparator`);
     if (!nicheAssigned && /\bniche median\b/i.test(answer)) errors.push(`e/${id}/: unassigned B answer contains a niche comparator`);
     const words = answer.trim().split(/\s+/).length;
     if (words < 40 || words > 60) errors.push(`e/${id}/: B answer has ${words} words, expected 40-60`);
@@ -700,20 +730,22 @@ for (const [id, date] of lastSeen) {
   const record = JSON.parse(readFileSync(jsonPath, 'utf8'));
   const observation = record.observation;
   const states = ['measured', 'observation_skipped', 'departure_confirmed', 'absence_unexplained'];
+  // The sitemap lastmod derives from this date; it must be the archive's.
+  if (record.last_seen_snapshot !== date) errors.push(`e/${id}.json: last_seen_snapshot disagrees with the archive`);
   if (!states.includes(record.record_status) || observation?.state !== record.record_status
     || observation?.last_measured !== date || observation?.latest_snapshot !== latestDate
     || (record.record_status === 'measured') !== (date === latestDate)) {
     errors.push(`e/${id}.json: observation state disagrees with the dated archive record`);
   }
   const html = readFileSync(htmlPath, 'utf8');
-  if (isTemplateB(id)) {
+  if (presentsTemplateB(id)) {
     if (date !== latestDate && (typeof observation?.message !== 'string' || !html.includes(observation.message))) {
       errors.push(`e/${id}/index.html: missing dated observation explanation`);
     }
     if (/record status: superseded/i.test(html) !== (record.record_status === 'departure_confirmed')) {
       errors.push(`e/${id}/index.html: superseded label requires a confirmed departure`);
     }
-  // Template A keeps its byte-frozen absence shell through October; its JSON
+  // The 48 protected shells keep the byte-frozen A absence shell; their JSON
   // already carries the evidence-based state. Canary shell checks stay intact.
   } else if (date !== latestDate && !/superseded/i.test(html)) {
     errors.push(`e/${id}/index.html: frozen A historical record shell changed`);

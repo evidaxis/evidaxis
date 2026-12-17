@@ -1,0 +1,27 @@
+---
+import BlockShell from './BlockShell.astro';
+import Freshness from './freshness.astro';
+import PrimaryAction from './primary_action.astro';
+import { display, metric, metricParts, metricScope, metricWarning, url } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB', provenance = true, action, independence = '' } = Astro.props;
+const Heading = `h${data.level ?? 1}`;
+if (![1, 2, 3, 4, 5, 6].includes(data.level ?? 1)) throw new Error('Answer heading level must be 1–6');
+const [main, ...comparisons] = data.metrics ?? [];
+const answerFirst = data.variant === 'answer-first';
+---
+{['empty', 'inapplicable'].includes(data.state) ? <BlockShell block="answer_hero" data={data} language={language} /> :
+<header class="b-answer_hero" data-loud="1" data-state={data.state ?? 'ready'}>
+  <Heading>{data.title}</Heading>{!answerFirst && <p class="hero-answer">{display(data.answer, language)}</p>}
+  {!answerFirst && data.important && <p class="hero-important">{data.important}</p>}
+  {main && <><dl class="metrics">
+    <div class="metric" data-check-warning={metricWarning(main)}><dt class={answerFirst && main.meaning ? 'visually-hidden' : undefined}>{main.label}</dt><dd><span class="metric-value">{metricParts(main, language).value}{metricParts(main, language).unit && <>{answerFirst && ['%', 'x'].includes(metricParts(main, language).unit) ? '' : ' '}<span class="metric-unit">{metricParts(main, language).unit}</span></>}</span>{main.meaning && <span class="metric-meaning">{main.meaning}</span>}</dd></div>
+    {comparisons.map(m => <div class="metric metric--comparison"><dt class="visually-hidden">{m.label}</dt><dd><span class="metric-comparison">vs {metric(m, language, answerFirst)} {m.comparison ?? `${m.label} ${m.base ?? ''}`}</span></dd></div>)}
+  </dl><p class="metric-base">{metricScope(main, data.provenance, language)}</p></>}
+  {answerFirst && <p class="hero-answer">{display(data.answer, language)}</p>}
+  {answerFirst && data.important && <p class="hero-important">{data.important}</p>}
+  {data.findings?.length > 0 && <ul class="hero-findings">{data.findings.map(finding => <li>{finding}</li>)}</ul>}
+  {data.price_note && <p>{display(data.price_note, language)}</p>}
+  {action && <div class="hero-action"><PrimaryAction data={action} language={language} independence={independence} /></div>}
+  {provenance && data.provenance && <Freshness data={data.provenance} language={language} stampOnly />}
+  {data.links?.length > 0 && <p class="hero-links">{data.links.map(link => <a href={url(link.href)}>{link.label}</a>)}</p>}
+</header>}

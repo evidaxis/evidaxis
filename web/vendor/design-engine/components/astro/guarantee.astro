@@ -1,0 +1,7 @@
+---
+import { heading } from './commerce_helpers.mjs';
+import { url } from '../../lib/format.mjs';
+const { data = {} } = Astro.props;
+const Heading = heading(data, 'guarantee');
+---
+<section class="commerce-section commerce-guarantee"><p class="commerce-seal">{data.seal}</p><Heading>{data.title}</Heading><ol class="commerce-card-grid">{(data.items ?? []).map(item => <li class="commerce-card"><strong>{item.title}</strong><p>{item.text}</p></li>)}</ol><a href={url(data.href)}>{data.link_label}</a></section>

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "usermeta": {"route": "7"},
+  "height": 180,
+  "data": {"name": "table"},
+  "encoding": {"x": {"field": "period", "type": "quantitative", "scale": {"zero": false}, "axis": {"title": null, "format": "d", "tickMinStep": 1}}, "y": {"field": "value", "type": "quantitative", "axis": {"title": null, "grid": true}}, "detail": {"field": "series"}},
+  "layer": [
+    {"transform": [{"filter": "datum.low != null && datum.high != null"}], "mark": "area", "encoding": {"y": {"field": "low", "type": "quantitative"}, "y2": {"field": "high"}}},
+    {"mark": {"type": "line", "point": true}, "encoding": {"color": {"field": "role", "type": "nominal", "scale": {"domain": ["focus", "peer"]}, "legend": null}}},
+    {"transform": [{"joinaggregate": [{"op": "max", "field": "period", "as": "last"}], "groupby": ["series"]}, {"filter": "datum.period == datum.last"}], "mark": {"type": "text", "align": "left", "dx": 7, "dy": -8}, "encoding": {"text": {"field": "display"}}}
+  ]
+}

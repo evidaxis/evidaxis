@@ -1,0 +1,11 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "usermeta": {"route": "13 / additive flow", "rowHeight": 40},
+  "data": {"name": "table"},
+  "transform": [{"window": [{"op": "sum", "field": "value", "as": "end"}], "sort": [{"field": "order"}], "frame": [null, 0]}, {"calculate": "datum.end - datum.value", "as": "start"}],
+  "encoding": {"y": {"field": "label", "type": "nominal", "sort": {"field": "order"}, "axis": {"title": null}}, "x": {"field": "start", "type": "quantitative", "axis": {"title": null}}, "x2": {"field": "end"}},
+  "layer": [
+    {"mark": {"type": "bar", "height": 16}},
+    {"mark": {"type": "text", "align": "right"}, "encoding": {"x": {"value": {"expr": "width + 42"}}, "x2": null, "text": {"field": "display"}}}
+  ]
+}

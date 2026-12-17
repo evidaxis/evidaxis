@@ -1,0 +1,16 @@
+---
+import Table from './Table.astro';
+import Disclosure from './Disclosure.astro';
+import { disclosure, tableParts, t, url } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB', reveal = data.disclosure ?? 'open' } = Astro.props;
+const mode = disclosure(reveal);
+const parts = tableParts(data);
+if (mode === 'link' && !data.separate_href && !['empty', 'inapplicable'].includes(data.state)) throw new Error('link disclosure needs separate_href');
+---
+{mode === 'open' ? parts.rest.length > 0 ? <div class="table-preview">
+  {(data.rows ?? []).length > 20 && <div class="govuk-form-group" data-enhance-only hidden><label class="govuk-label" for={`${data.id ?? 'data'}-search`}>{t(language, 'find_table_row')}</label><input class="govuk-input" id={`${data.id ?? 'data'}-search`} type="search" data-table-search /><p class="search-status" aria-live="polite"></p></div>}
+  <Table data={{ ...data, rows: parts.first }} language={language} suffix={` · ${t(language, 'first_rows')}`} />
+  <Disclosure summary={t(language, 'remaining_rows', { count: parts.rest.length })} class="table-rest"><Table data={{ ...data, rows: parts.rest }} language={language} suffix={` · ${t(language, 'continuation')}`} /></Disclosure>
+</div> : <Table data={{ ...data, rows: [...parts.first, ...parts.rest] }} language={language} /> : mode === 'summary' ?
+  <Disclosure summary={data.disclosure_label ?? `Full table (${(data.rows ?? []).length} rows)`}><Table data={data} language={language} /></Disclosure> :
+  data.separate_href && <p class="data-links"><a href={url(data.separate_href)}>{data.link_label ?? 'View the full data'}</a></p>}

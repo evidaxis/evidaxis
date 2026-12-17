@@ -1,0 +1,6 @@
+---
+import BlockShell from './BlockShell.astro';
+import { t, url } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB' } = Astro.props;
+---
+{data.verified && <BlockShell block="source_quote" data={data} language={language}><blockquote cite={url(data.url)}><p>{data.quote}</p></blockquote><p>{data.meaning}</p><p><a href={url(data.url)}>{data.citation}</a></p>{data.checked && data.verified_subject && <p class="provenance">Quoted text checked against the source: {data.verified_subject} · <time datetime={data.checked}>{data.checked}</time></p>}</BlockShell>}

@@ -1,0 +1,11 @@
+---
+import Steps from './commerce_steps.astro';
+import Reviews from './reviews.astro';
+import { heading } from './commerce_helpers.mjs';
+import { url } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB' } = Astro.props;
+const Heading = heading(data, 'story_article');
+const Subheading = `h${Math.min(data.level ?? 1, 5) + 1}`;
+if (data.disclosure) for (const section of data.sections ?? []) if (section.science && (!Array.isArray(section.references) || !section.references.length || section.references.some(ref => !ref.name || !ref.href))) throw new Error('story_article: science needs references with addresses');
+---
+{data.disclosure && <article class="commerce-section commerce-story"><p class="commerce-disclosure">{data.disclosure}</p>{data.category && <p class="commerce-eyebrow">{data.category}</p>}<Heading>{data.title}</Heading>{data.intro && <p class="commerce-story__intro">{data.intro}</p>}<p>{data.author}{data.date && <> · <time datetime={data.date}>{data.date}</time></>}{data.reading_time && <> · {data.reading_time}</>}</p>{data.opening && <p class="commerce-story__opening">{data.opening}</p>}{(data.sections ?? []).map(section => <section><Subheading>{section.title}</Subheading>{section.image && <figure class="commerce-inline-photo"><img src={url(section.image.src)} alt={section.image.alt} loading="lazy" />{section.image.illustrative && <figcaption class="commerce-photo-note">Illustrative photography, not customer pictures.</figcaption>}</figure>}{(section.paragraphs ?? []).map(paragraph => <p>{paragraph}</p>)}{section.steps && <Steps data={section.steps} language={language} />}{section.reviews && <Reviews data={section.reviews} />}{section.quote && <blockquote><p>{section.quote}</p></blockquote>}{section.action && <p><a class="commerce-button" href={url(section.action.href)}>{section.action.label}</a></p>}{section.update && <aside class="commerce-card"><strong>Update</strong><p>{section.update}</p></aside>}{section.references?.length > 0 && <ol>{section.references.map(ref => <li><a href={url(ref.href)}>{ref.name}</a></li>)}</ol>}</section>)}{data.references?.length > 0 && <section><Subheading>Sources</Subheading><ol>{data.references.map(ref => <li><a href={url(ref.href)}>{ref.name}</a></li>)}</ol></section>}</article>}

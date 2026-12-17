@@ -1,0 +1,11 @@
+---
+import { url } from '../../lib/format.mjs';
+import { independence } from '../../lib/brand.mjs';
+const { data = {}, brand = {} } = Astro.props;
+const name = data.wordmark ?? data.name ?? brand.wordmark ?? brand.name;
+if (!name) throw new Error('site_header needs a site name');
+---
+<header class="b-site_header">
+  <div class="site-header"><div class="site-header__inner l-center"><a class="site-header__name" href={url(data.href ?? brand.href ?? '/')}>{name}</a></div></div>
+  {(data.independence ?? independence(brand)) && <p class="independence-note l-center">{data.independence ?? independence(brand)}</p>}
+</header>

@@ -1,0 +1,7 @@
+---
+import BlockShell from './BlockShell.astro';
+import DataView from './DataView.astro';
+import Freshness from './freshness.astro';
+const { data = {}, language = 'en-GB', reveal = data.disclosure ?? 'open' } = Astro.props;
+---
+<BlockShell block="compare_matrix" data={data} language={language}><DataView data={data} language={language} reveal={reveal} /><Freshness data={data.provenance ?? {}} csv={data.csv ?? data.provenance?.csv} language={language} /></BlockShell>

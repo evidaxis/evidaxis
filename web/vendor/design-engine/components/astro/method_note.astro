@@ -1,0 +1,6 @@
+---
+import BlockShell from './BlockShell.astro';
+import { t, url } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB' } = Astro.props;
+---
+<BlockShell block="method_note" data={data} language={language}>{(data.paragraphs ?? []).map(p => <p>{p}</p>)}{data.href && <p><a href={url(data.href)}>{t(language, 'methodology')}</a></p>}</BlockShell>

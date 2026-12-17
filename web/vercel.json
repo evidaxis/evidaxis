@@ -8,6 +8,10 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {
+      "source": "/styles/:file(evidaxis-lab\\.[0-9a-f]{12}\\.css)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
       "source": "/charts/e/:entity_id/:chart([^/]+-b1\\.svg)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },

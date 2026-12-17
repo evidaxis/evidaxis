@@ -1,0 +1,48 @@
+{
+  "name": "@ivitskiy/design-engine",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Design engine: shared components, tokens, charts and checks for forge sites",
+  "scripts": {
+    "bin:test": "node --test bin/test/*.test.mjs",
+    "build:tokens": "node tokens/build.mjs",
+    "build:css": "node css/build.mjs",
+    "build:language": "npm run build:tokens && npm run build:fonts && npm run build:css && node languages/build.mjs",
+    "build:stand": "node stand/build.mjs",
+    "build:showcase": "npm run build && node showcase/build.mjs",
+    "showcase:test": "node --test showcase/test.mjs",
+    "build": "npm run build:tokens && npm run build:icons && npm run build:fonts && npm run build:css && npm run build:stand",
+    "charts:test": "node charts/theme.mjs && node --test charts/test.mjs",
+    "check:legal": "node check/legal.mjs",
+    "legal:test": "node --test check/legal.test.mjs",
+    "languages:test": "node --test languages/test.mjs",
+    "build:icons": "node icons/build.mjs",
+    "build:fonts": "node fonts/build.mjs",
+    "recipes:test": "node --test color/test.mjs icons/test.mjs fonts/test.mjs stand/recipes.test.mjs"
+  },
+  "dependencies": {
+    "@adobe/leonardo-contrast-colors": "^1.1.0",
+    "@fontsource-variable/hanken-grotesk": "latest",
+    "@fontsource-variable/public-sans": "latest",
+    "@fontsource-variable/schibsted-grotesk": "latest",
+    "@fontsource-variable/source-sans-3": "latest",
+    "@fontsource-variable/source-serif-4": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible-next": "latest",
+    "@fontsource/familjen-grotesk": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "latest",
+    "@ministryofjustice/frontend": "11.1.0",
+    "@ons/design-system": "^73.13.1",
+    "axe-core": "4.10.3",
+    "govuk-frontend": "6.5.1",
+    "lucide-static": "1.56.0",
+    "parse5": "7.2.1"
+  },
+  "devDependencies": {
+    "astro": "7.3.8",
+    "sass": "1.105.1",
+    "vega": "6.4.0",
+    "vega-lite": "6.5.0"
+  }
+}

@@ -4,12 +4,12 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ambiguousSnapshotIds, archiveEntityById, entityUniverse, snapshotByDate, snapshots } from '../archive';
 import { dataPath } from '../data-path';
-import { HEADLINE_EXPERIMENT, isTemplateB } from './policy.mjs';
+import { HEADLINE_EXPERIMENT, isTemplateB, presentsTemplateB } from './policy.mjs';
 import { buildCardB } from './build';
 import { assetReleases, datedAssetRecords, bRecords, cardBFor, contextFor } from './context';
 import { presentationReleaseId } from './config';
 import { sha256 } from './published.mjs';
-import { baselineDate, transitions } from './presentation.mjs';
+import { FORMER_A_MIGRATION, baselineDate, releaseDate, transitionOf } from './presentation.mjs';
 import { getStaticPaths, GET } from '../../pages/e/[id]/[asset]';
 import * as chartRoute from '../../pages/charts/e/[id]/[asset].svg';
 import * as cohortRoute from '../../pages/ai/cohorts/[cohort]/[asset].csv';
@@ -194,29 +194,32 @@ it('builds both versions independently and derives every link from the selected 
 });
 
 it('moving A to B cannot create earlier downloads or change the b1 inventory', () => {
-  const a = entityUniverse.filter(r => !isTemplateB(r.entity.entity_id)
-    && !HEADLINE_EXPERIMENT.has('https://evidaxis.org/e/' + r.entity.entity_id + '/'));
-  const before = getStaticPaths().filter(p => p.params.asset.endsWith('-b1.csv')).length;
-  const length = bRecords.length;
-  try {
-    for (const record of a) transitions.set(record.entity.entity_id, record.latestSnapshot);
-    bRecords.push(...a);
-    const paths = getStaticPaths();
-    expect(paths.filter(p => p.params.asset.endsWith('-b1.csv')).length).toBe(before);
-    const ids = new Set(a.map(r => r.entity.entity_id));
-    const moved = datedAssetRecords().filter(r => ids.has(r.entity.entity_id));
-    expect(moved.length).toBe(a.length);
-    expect(moved.every(r => r.snapshot.snapshot_date === r.lastSeenSnapshot)).toBe(true);
-    expect(moved.filter(r => r.snapshot.snapshot_date === r.latestSnapshot)).toHaveLength(a.filter(r => r.lastSeenSnapshot === r.latestSnapshot).length);
-    const row = moved.find(r => r.firstSeenSnapshot < r.latestSnapshot && r.lastSeenSnapshot === r.latestSnapshot)!;
-    const card = cardBFor(row);
-    expect(historyCSV(card)).toContain(row.firstSeenSnapshot);
-    expect(card.historyUrl).toContain(row.latestSnapshot);
-    expect(systemFeed(card).items.some(i => i.url.endsWith('/snapshots/' + row.firstSeenSnapshot + '/snapshot.json'))).toBe(true);
-  } finally {
-    bRecords.length = length;
-    for (const record of a) transitions.delete(record.entity.entity_id);
+  // Former A by the reviewed inventory; a later admission with A parity never was A.
+  const a = entityUniverse.filter(r => transitionOf(r.entity.entity_id) !== undefined);
+  expect(a.length).toBeGreaterThan(0);
+  expect(a.every(r => !isTemplateB(r.entity.entity_id) && !HEADLINE_EXPERIMENT.has('https://evidaxis.org/e/' + r.entity.entity_id + '/'))).toBe(true);
+  const ids = new Set(a.map(r => r.entity.entity_id));
+  expect(bRecords.filter(r => ids.has(r.entity.entity_id))).toHaveLength(a.length);
+  expect(getStaticPaths().filter(p => p.params.asset.endsWith('-b1.csv') && ids.has(p.params.id))).toEqual([]);
+  // Individual files start at the recorded transition. An absent former A
+  // publishes its last measurement once; nothing earlier gets a file.
+  const seenById = new Map<string, string[]>();
+  for (const s of snapshots) for (const e of s.entities) {
+    if (ids.has(e.entity_id)) seenById.set(e.entity_id, [...seenById.get(e.entity_id) ?? [], s.snapshot_date]);
   }
+  const expected = new Map(a.map(r => {
+    const id = r.entity.entity_id, start = transitionOf(id)!, seen = seenById.get(id)!;
+    const last = seen.findLast(date => date <= start);
+    return [id, seen.filter(date => date >= start || date === last)];
+  }));
+  const moved = datedAssetRecords().filter(r => ids.has(r.entity.entity_id));
+  expect(moved.map(r => r.entity.entity_id + ':' + r.snapshot.snapshot_date).sort())
+    .toEqual([...expected].flatMap(([id, dates]) => dates.map(date => id + ':' + date)).sort());
+  const row = a.find(r => r.firstSeenSnapshot < r.latestSnapshot && r.lastSeenSnapshot === r.latestSnapshot)!;
+  const card = cardBFor(row);
+  expect(historyCSV(card)).toContain(row.firstSeenSnapshot);
+  expect(card.historyUrl).toContain(row.latestSnapshot);
+  expect(systemFeed(card).items.some(i => i.url.endsWith('/snapshots/' + row.firstSeenSnapshot + '/snapshot.json'))).toBe(true);
 });
 
 it('checks the actual July routes and embedded identities against both snapshots', async () => {
@@ -233,12 +236,13 @@ it('checks the actual July routes and embedded identities against both snapshots
     const { id, asset } = row.params;
     if (july(asset)) await inspect(`e/${id}/${asset}`, GET(row as any));
   }
-  // Restrict chart rendering to systems in this audit's archive.
+  // Restrict chart rendering to systems in this audit's archive. Former A
+  // systems have no July files; their transition charts are not July routes.
   const ids = new Set(dates.flatMap(s => s.entities.map(e => e.entity_id)));
   const all = bRecords.splice(0);
   let charts;
   try {
-    bRecords.push(...all.filter(r => ids.has(r.entity.entity_id)));
+    bRecords.push(...all.filter(r => ids.has(r.entity.entity_id) && transitionOf(r.entity.entity_id) === undefined));
     charts = chartRoute.getStaticPaths();
   } finally {
     bRecords.splice(0, bRecords.length, ...all);
@@ -252,7 +256,12 @@ it('checks the actual July routes and embedded identities against both snapshots
     if (july(asset)) await inspect(`ai/cohorts/${cohort}/${asset}.csv`, cohortRoute.GET(row as any));
   }
   expect(seen.size).toBe(519);
-  expect(audit.finish().filter((message: string) => !message.includes('/feed.'))).toEqual([]);
+  // A July-only replay ends before the P8a transition, so the audit also
+  // expects the transition release of each former A; those are not July routes.
+  const transition = '-' + FORMER_A_MIGRATION.snapshot + '-';
+  const errors = audit.finish().filter((message: string) => !message.includes('/feed.')
+    && !(message.startsWith('presentation: missing ') && message.includes(transition)));
+  expect(errors).toEqual([]);
 });
 
 it('keeps the dated values and history bytes when the current observation changes', () => {
@@ -271,13 +280,15 @@ it('keeps the dated values and history bytes when the current observation change
 });
 
 it('publishes one transition release for each absent former A with full history and real targets', async () => {
-  const absent = entityUniverse.filter(r => !isTemplateB(r.entity.entity_id)
-    && !HEADLINE_EXPERIMENT.has('https://evidaxis.org/e/' + r.entity.entity_id + '/')
-    && r.lastSeenSnapshot < r.latestSnapshot);
+  // Absent at the recorded transition and not measured since: exactly one release.
+  const absent = entityUniverse.filter(r => {
+    const start = transitionOf(r.entity.entity_id);
+    return start !== undefined && r.lastSeenSnapshot < start;
+  });
   expect(absent.length).toBeGreaterThan(0);
+  expect(absent.every(r => presentsTemplateB(r.entity.entity_id))).toBe(true);
   const original = bRecords.splice(0);
   try {
-    for (const record of absent) transitions.set(record.entity.entity_id, record.latestSnapshot);
     bRecords.push(...absent);
     const paths = getStaticPaths();
     const charts = chartRoute.getStaticPaths();
@@ -287,7 +298,8 @@ it('publishes one transition release for each absent former A with full history 
       const m = cardBFor(record);
       const csv = paths.filter(p => p.params.id === id && p.params.asset.endsWith('.csv'));
       expect(csv.map(p => m.path + p.params.asset), id).toEqual([m.valuesUrl, m.historyUrl]);
-      expect(m.release.startsWith(record.latestSnapshot + '-')).toBe(true);
+      expect(m.release.startsWith(transitionOf(id) + '-')).toBe(true);
+      expect(releaseDate(id, record.lastSeenSnapshot)).toBe(transitionOf(id));
       expect(m.date).toBe(record.lastSeenSnapshot);
       const history = await (await GET(csv[1] as any)).text();
       expect(history).toContain(record.firstSeenSnapshot);
@@ -298,7 +310,6 @@ it('publishes one transition release for each absent former A with full history 
     }
   } finally {
     bRecords.splice(0, bRecords.length, ...original);
-    for (const record of absent) transitions.delete(record.entity.entity_id);
   }
 });
 

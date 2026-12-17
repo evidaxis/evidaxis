@@ -1,11 +1,11 @@
 import { ambiguousSnapshotIds, snapshots, entityUniverse, provenanceForSnapshot, recordAvailability, observationEvidence, observationStatus, type ArchivedEntity } from '../archive';
-import { assetVersion, transitions, releaseDate, collisionId, baselineDate } from './presentation.mjs';
+import { assetVersion, transitionOf, releaseDate, collisionId, baselineDate } from './presentation.mjs';
 import { legacyReleases } from './published.mjs';
 import { TEMPLATE_VERSION, PRESENTATION_VERSION, modelCacheKey, legacyReleaseId, presentationReleaseId } from './config';
 import { buildDepsMap, depsSeries, backfillSeries, ownerTypes, publicRepoLabel, publicRepoUrl, publicHomepage, publicRepoApi } from '../data';
 import { measurementStateFor } from '../measurement';
 import { userHandleIndex } from '../person_free';
-import { isTemplateB } from './policy.mjs';
+import { presentsTemplateB } from './policy.mjs';
 import { buildCardB, summarizeCohort, median, metrics, numeric, type Context, type CardBModel, type HistoryPoint } from './build';
 
 const seriesByDate = new Map<string, Record<string, number[]>>();
@@ -112,14 +112,14 @@ export function baselineAvailability(id: string) {
     latestSnapshot: baselineDate, lastSeenSnapshot });
 }
 function versionFor({ entity, snapshot }: ArchivedEntity, ambiguous = ambiguousSnapshotIds()) {
-  const start = transitions.get(entity.entity_id);
+  const start = transitionOf(entity.entity_id);
   if (start && snapshot.snapshot_date < start
     && historyById.get(entity.entity_id)?.findLast(p => p.snapshot.snapshot_date <= start)?.snapshot.snapshot_date === snapshot.snapshot_date) {
     return PRESENTATION_VERSION;
   }
   return assetVersion(entity.entity_id, snapshot.snapshot_date, snapshot.snapshot_id, ambiguous);
 }
-export const bRecords = entityUniverse.filter(r => isTemplateB(r.entity.entity_id));
+export const bRecords = entityUniverse.filter(r => presentsTemplateB(r.entity.entity_id));
 
 // Versioned download and image URLs remain addressable after the next release.
 export function assetRecords(): ArchivedEntity[] {

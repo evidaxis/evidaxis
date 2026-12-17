@@ -1,0 +1,16 @@
+{
+  "color": {
+    "text": {"$type": "color", "$value": "#202a30"},
+    "muted": {"$type": "color", "$value": "#65747d"},
+    "accent": {"$type": "color", "$value": "#245a78"},
+    "reference": {"$type": "color", "$value": "#924b12"},
+    "border": {"$type": "color", "$value": "#cbd2d6"},
+    "surface": {"$type": "color", "$value": "#ffffff"},
+    "subtle": {"$type": "color", "$value": "#e7ecef"},
+    "plot-3": {"$type": "color", "$value": "#497568"},
+    "plot-4": {"$type": "color", "$value": "#84728e"}
+  },
+  "font": {
+    "body": {"$type": "fontFamily", "$value": ["Public Sans", "Arial", "sans-serif"]}
+  }
+}

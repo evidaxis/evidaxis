@@ -1,0 +1,4 @@
+---
+const { data = {} } = Astro.props;
+---
+{data.fact && <p class="b-status_note"><strong>Note:</strong> {data.fact} <time datetime={data.checked}>{data.checked}</time>. {data.action}</p>}

@@ -1,0 +1,15 @@
+---
+import BlockShell from './BlockShell.astro';
+import { display, url } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB' } = Astro.props;
+const card = data.variant === 'card' || Boolean(data.name || data.facts || data.note);
+---
+{data.available && <BlockShell block="offer" data={data} language={language} extraClass={card ? 'b-offer--card' : ''}>
+  {data.name && <p slot="before-heading" class="offer-name"><a href={url(data.name_href ?? data.href)}>{data.name}</a></p>}
+  {card ? <>
+    {data.description && <p>{data.description}</p>}
+    {data.facts ? <dl class="offer-facts">{data.facts.map(fact => <div><dt>{fact.label}</dt><dd>{display(fact.value, language)}</dd></div>)}</dl> : <>{data.price && <p>{display(data.price, language)}</p>}{data.timing && <p>{data.timing}</p>}</>}
+    {data.note ? <p class="offer-note">{data.note}</p> : <>{data.guarantee && <p>{data.guarantee}</p>}{data.boundary && <p>{data.boundary}</p>}</>}
+  </> : <><p>{data.description}</p><p>{display(data.price, language)}</p><p>{data.timing}</p><p>{data.guarantee}</p><p>{data.boundary}</p></>}
+  <p><a class={card ? 'offer-button' : undefined} href={url(data.href)}>{data.label}</a></p>
+</BlockShell>}

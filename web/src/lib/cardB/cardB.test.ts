@@ -7,7 +7,7 @@ import { buildCardB, commitRuler, median, metrics, paperRef, type Context } from
 import { contextFor } from './context';
 import { selectClasses, assertPublicText, interpolate } from './facets';
 import { FACETS } from '../../data/card-b-facets';
-import { isIndexable, isTemplateB, HEADLINE_EXPERIMENT, CROCKFORD } from './policy.mjs';
+import { isIndexable, isTemplateB, presentsTemplateB, HEADLINE_EXPERIMENT, CROCKFORD } from './policy.mjs';
 import { valuesCSV, historyCSV, systemFeed, systemAtom } from './exports';
 import { chartsFor } from './charts';
 import { CARD_B_CLIENT } from './client';
@@ -26,6 +26,10 @@ describe('Card B assignment and facet predicates', () => {
       expect(isTemplateB(id, '/unrelated/')).toBe(false);
     }
     expect(() => isTemplateB('e_invalid!')).toThrow();
+    // The served template follows the shells only; the arm stays for analysis.
+    for (const char of CROCKFORD) expect(presentsTemplateB(`e_0000000000${char}`)).toBe(true);
+    for (const url of HEADLINE_EXPERIMENT) expect(presentsTemplateB(new URL(url).pathname.split('/')[2])).toBe(false);
+    expect(() => presentsTemplateB('e_invalid!')).toThrow();
   });
   it('keeps a measured zero separate from a missing partition reading', () => {
     expect(selectClasses({ ...input, depsStatus: 'below_floor', dependents: 0 }).dependents).toBe('C13');
@@ -175,8 +179,10 @@ describe('twelve forced B fixtures and content indexability', () => {
     const measured = render(ids[0]);
     expect(isIndexable({ entity: { entity_id: 'e_WRONG00000X' }, display: measured.display, readings: measured.readings })).toBe(false);
   });
-  it('uses history sufficiency unchanged for A and the headline experiment', () => {
+  it('uses history sufficiency unchanged only for the headline experiment', () => {
     for (const state of ['sufficient', 'insufficient']) expect(isIndexable({ entity: { entity_id: ids[0] }, measurement_state: { history_sufficiency: { state } } })).toBe(state === 'sufficient');
+    // A former A card is admitted by its B projection alone, never by history.
+    expect(isIndexable({ entity: { entity_id: 'e_093XKS44M6Q' }, measurement_state: { history_sufficiency: { state: 'sufficient' } } })).toBe(false);
   });
   it.each(['zz-drill-person', 'widget-zz-drill-person-plugin', 'widget-zz-drill-person%61'])(
     'drops a daily-dependents source link with a personal package token: %s', (pkg) => {

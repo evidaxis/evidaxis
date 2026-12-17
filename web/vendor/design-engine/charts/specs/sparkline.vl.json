@@ -1,0 +1,12 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "usermeta": {"route": "7 / table sparkline"},
+  "height": 55,
+  "data": {"name": "table"},
+  "encoding": {"x": {"field": "period", "type": "quantitative", "scale": {"zero": false}, "axis": null}, "y": {"field": "value", "type": "quantitative", "axis": null}},
+  "layer": [
+    {"mark": "line"},
+    {"transform": [{"joinaggregate": [{"op": "max", "field": "period", "as": "last"}]}, {"filter": "datum.period == datum.last"}], "mark": "point"},
+    {"transform": [{"joinaggregate": [{"op": "max", "field": "period", "as": "last"}]}, {"filter": "datum.period == datum.last"}], "mark": {"type": "text", "align": "left", "dx": 7}, "encoding": {"text": {"field": "display"}}}
+  ]
+}

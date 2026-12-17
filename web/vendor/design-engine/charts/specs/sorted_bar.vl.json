@@ -1,0 +1,10 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "usermeta": {"route": "4 / cause_breakdown", "rowHeight": 40},
+  "data": {"name": "table"},
+  "encoding": {"y": {"field": "label", "type": "nominal", "sort": {"field": "value", "op": "max", "order": "descending"}, "axis": {"title": null}}, "x": {"field": "value", "type": "quantitative", "stack": null, "scale": {"zero": true}, "axis": {"title": null}}},
+  "layer": [
+    {"mark": {"type": "bar", "height": 15}, "encoding": {"color": {"field": "role", "type": "nominal", "scale": {"domain": ["focus", "peer"]}, "legend": null}}},
+    {"mark": {"type": "text", "align": "left", "dx": 6}, "encoding": {"text": {"field": "display"}}}
+  ]
+}

@@ -1,0 +1,7 @@
+---
+import { heading } from './commerce_helpers.mjs';
+import { url } from '../../lib/format.mjs';
+const { data = {} } = Astro.props;
+const Heading = heading(data, 'founder_note');
+---
+<section class="commerce-section commerce-founder"><div>{(data.photo || data.portrait) && <><img src={url((data.photo || data.portrait).src)} alt={(data.photo || data.portrait).alt} />{data.photo?.illustrative && <p class="commerce-photo-note">Illustrative photography, not customer pictures.</p>}</>}</div><div><Heading>{data.title}</Heading><blockquote><p>{data.quote}</p></blockquote><p><strong>{data.name}</strong>{data.role && <> · {data.role}</>}</p></div></section>

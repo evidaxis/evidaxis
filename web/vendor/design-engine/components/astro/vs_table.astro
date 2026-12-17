@@ -1,0 +1,7 @@
+---
+import { heading, status } from './commerce_helpers.mjs';
+const { data = {} } = Astro.props;
+const Heading = heading(data, 'vs_table');
+for (const row of data.rows ?? []) { status(row.ours); status(row.other); }
+---
+<section class="commerce-section commerce-comparison"><Heading>{data.title}</Heading><table><thead><tr><th scope="col">{data.criteria_label ?? 'Feature'}</th><th scope="col">{data.ours}</th><th scope="col">{data.other}</th></tr></thead><tbody>{(data.rows ?? []).map(row => <tr><th scope="row">{row.label}</th>{[row.ours, row.other].map(cell => <td><span class={`commerce-status commerce-status--${cell.status}`}><span aria-hidden="true">{status(cell)}</span> {cell.label}</span></td>)}</tr>)}</tbody></table></section>

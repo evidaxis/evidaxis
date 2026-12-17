@@ -1,0 +1,8 @@
+---
+import { heading, pair } from './commerce_helpers.mjs';
+const { data = {} } = Astro.props;
+const Heading = heading(data, 'problem_pairs');
+const ItemHeading = `h${Math.min(data.level ?? 2, 5) + 1}`;
+for (const item of data.items ?? []) pair(item);
+---
+<section class="commerce-section commerce-problems">{data.eyebrow && <p class="commerce-eyebrow">{data.eyebrow}</p>}<Heading>{data.title}</Heading><div class="commerce-card-grid">{(data.items ?? []).map(item => <article class="commerce-card"><div class="commerce-pair">{item.images.map(image => <figure><div class="commerce-pair__image"><img src={image.src} alt={image.alt} loading="lazy" />{item.illustrative && <span class="commerce-illustration">Illustration</span>}</div><figcaption>{image.label}</figcaption></figure>)}</div>{item.illustrative && <p class="commerce-photo-note">Illustrative photography, not customer pictures.</p>}<ItemHeading>{item.title}</ItemHeading><p class="commerce-problem"><span aria-hidden="true">✗</span> {item.problem}</p><p class="commerce-solution"><span aria-hidden="true">✓</span> {item.solution}</p></article>)}</div></section>

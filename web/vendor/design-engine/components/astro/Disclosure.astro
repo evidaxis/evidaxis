@@ -1,0 +1,12 @@
+---
+const { summary, open = false, id, class: className = '' } = Astro.props;
+const content = (await Astro.slots.render('default')) ?? '';
+const items = (content.match(/<li(?:\s|>)/g) ?? []).length;
+const words = content.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+const shortHelp = content.includes('b-checklist') && items > 0 && items <= 5 && words <= 60;
+---
+{shortHelp ? <div class={className || undefined} id={id} set:html={content} /> :
+<details class={`govuk-details${className ? ` ${className}` : ''}`} id={id} open={open}>
+  <summary class="govuk-details__summary"><span class="govuk-details__summary-text">{summary}</span></summary>
+  <div class="govuk-details__text" set:html={content} />
+</details>}

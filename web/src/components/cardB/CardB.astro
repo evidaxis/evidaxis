@@ -7,6 +7,7 @@ import { CARD_B_CLIENT } from '../../lib/cardB/client';
 import { archiveEntityById } from '../../lib/archive';
 import { badgeData } from '../../lib/badges';
 import { axis3Permalink, axis3MethodLabel } from '../../lib/methodology';
+import WeeklyBars from './WeeklyBars.astro';
 import Chart from './Chart.astro';
 import Number from './Number.astro';
 import Sentence from './Sentence.astro';
@@ -43,65 +44,83 @@ if (new TextEncoder().encode(CARD_B_CLIENT).length > 1024) throw new Error('Card
 const EMPTY_LABEL: Record<string, string> = { 'not linked': 'no paper linked', 'outside panel': 'not in the scored panel', 'no partition': 'not captured this week', 'no reading captured for the linked work': 'not captured this week' };
 const peerRows = m.peers.slice(0, 50);
 const peerOverflow = m.peers.length > peerRows.length;
+// Design B: the first sentence of the measured answer is set larger; the text is unchanged.
+const answerSplit = m.display.answer.match(/^(.+?[.!?])\s+(?=[A-Z0-9])([\s\S]+)$/);
+const answerLead = answerSplit?.[1] ?? null, answerRest = answerSplit?.[2] ?? '';
+const commitAverage = m.readings.find(r => r.key === 'commits')!.value as number | null;
+// In-page links to the measurement sections this card renders, named as the tiles name them.
+const series: [string, string][] = [
+  ...(m.ruler.weeks.length > 0 ? [['#code', 'commits/wk'] as [string, string]] : []),
+  ...(m.workIds.length > 0 ? [['#citations', 'citations'] as [string, string]] : []),
+  ...((m.deps?.latest != null || m.daily) ? [['#dependents', 'direct dependents'] as [string, string]] : []),
+];
 ---
-<style is:inline>
-  /* aspect-ratio 640/200 matches the chart viewBox and reserves the box before the SVG loads. */
-  .card-b{padding-top:24px;padding-bottom:64px;color:var(--ink);max-width:1160px}.card-b .crumb{font-size:12px;margin-bottom:20px}.card-b-hero{border-top:3px solid var(--velocity);padding-top:18px}.card-b-eyebrow{font:11px var(--font-mono);text-transform:uppercase;letter-spacing:.09em;color:var(--velocity);margin:0 0 9px}.card-b h1{font:600 clamp(28px,4vw,46px)/1.05 var(--font-display);margin:0 0 10px;letter-spacing:-.025em}.card-b-identity{font-size:12px;color:var(--ink-soft);max-width:100ch;line-height:1.5;margin:0}.card-b-answer{font-size:clamp(16px,1.7vw,21px);line-height:1.5;max-width:91ch;margin:18px 0}.card-b-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--hairline);border-radius:10px;overflow:hidden}.card-b-tile{padding:14px;display:flex;flex-direction:column;gap:5px;background:var(--surface);border-right:1px solid var(--hairline);font-size:12px}.card-b-tile:last-child{border:0}.card-b-tile strong{font:600 30px/1.1 var(--font-display);font-variant-numeric:tabular-nums;color:var(--velocity)}.card-b-tile-label{font:11px var(--font-mono);text-transform:uppercase}.card-b-tile small{font-size:10px;color:var(--ink-soft)}.card-b-stars{background:var(--paper)}.card-b-stars strong{color:var(--ink-soft)}.card-b-tile-empty{font-size:17px;font-weight:500;color:var(--ink-soft)}.card-b .no-reading{font-size:.7em;color:var(--ink-soft)}.card-b-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:16px 0}.card-b a{color:var(--velocity)}.card-b button{font:inherit;cursor:pointer;background:var(--surface);color:var(--velocity);border:1px solid var(--hairline);border-radius:5px;padding:6px 10px}.card-b-primary{padding:9px 13px;background:var(--velocity);color:white!important;border-radius:5px;text-decoration:none}.card-b-body{display:flex;flex-direction:column}.card-b-section{border-top:1px solid var(--hairline);padding:28px 0;min-width:0}.card-b-section h2{font:600 25px/1.2 var(--font-display);margin:0 0 14px;letter-spacing:-.02em}.card-b-section .answer{font-size:17px;line-height:1.5;max-width:90ch}.card-b-chart{margin:20px 0 10px}.card-b-chart img,.card-b-chart svg{display:block;width:100%;max-width:800px;height:auto;aspect-ratio:640/200}.card-b-chart figcaption,.card-b .provenance{font-size:12px;color:var(--ink-soft);line-height:1.6;margin-top:10px}.card-b table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}.card-b th,.card-b td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--hairline);vertical-align:top}.card-b th{font-weight:500}.card-b thead{background:var(--paper)}.card-b caption{text-align:left;font-size:12px;color:var(--ink-soft);padding:10px 0}.card-b-scroll{overflow-x:auto;max-width:100%}.card-b-readings table{min-width:1080px}.card-b-readings td:nth-child(6){min-width:220px}.card-b details{margin:16px 0}.card-b summary{cursor:pointer;font-weight:500}.card-b-focus{background:#e6f0e9}.card-b-citation{border-left:3px solid var(--velocity);padding-left:20px;background:var(--surface)}.card-b code,.card-b-citation p{overflow-wrap:anywhere}.card-b-indexes{font-size:14px;line-height:1.7}.card-b-ruler{font:12px/1.6 var(--font-mono)}
-  @media(max-width:600px){.card-b{padding-top:16px}.card-b .crumb{font-size:10px;margin-bottom:12px}.card-b-hero{padding-top:12px}.card-b-eyebrow{font-size:9px;margin-bottom:6px}.card-b h1{font-size:29px}.card-b-identity{font-size:10px;line-height:1.35}.card-b-answer{font-size:15px;line-height:1.4;margin:12px 0}.card-b-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.card-b-tile{padding:9px;gap:3px;font-size:10px;border-bottom:1px solid var(--hairline)}.card-b-tile strong{font-size:25px}.card-b-tile-label{font-size:9px}.card-b-tile small{font-size:9px}.card-b-actions{font-size:12px;gap:8px 12px}.card-b-section h2{font-size:23px}.card-b-readings{order:-1}.card-b th,.card-b td{padding:8px}.card-b-section{padding:22px 0}}
-</style>
 <article class="card-b wrap" data-card-b data-entity={m.entity.id} data-release={m.release}>
-  <nav class="crumb mono" aria-label="Breadcrumb">
+  <nav class="crumb breadcrumb" aria-label="Breadcrumb">
     <a href="/coverage/">coverage</a> / {m.nicheAssigned && <><a href={`/ai/fields/${industry}/`}>{industryLabel.toLowerCase()}</a> / <a href={`/ai/cohorts/${subNiche}/`}>{m.cohortLabel}</a> / </>}<span>{m.entity.name}</span>
   </nav>
   {m.availability.state !== 'measured' && <p>{m.availability.message}</p>}
   <header class="card-b-hero">
-    <div class="card-b-eyebrow">Dated record</div>
+    <div class="card-b-eyebrow date">Dated record</div>
     <h1>{m.entity.name}</h1>
-    <div class="card-b-identity">{m.entity.type} · {m.nicheAssigned && <>{m.cohortLabel}, n = <data value={m.cohortN}>{m.cohortN}</data> · </>}{m.repoUrl ? <a href={m.repoUrl}>{m.repoLabel}</a> : m.repoLabel} · paper: {m.workIds.length ? m.workIds.join(', ') : m.paper ? `arXiv:${m.paper} (on file; not matched in OpenAlex)` : 'not linked'} · as of <time datetime={m.date}>{m.date}</time></div>{!m.nicheAssigned && <p class="card-b-identity" style="margin-top:6px">Niche: not yet assigned.</p>}
-    <p class="answer card-b-answer" data-b-answer data-claim={m.display.answer_claims.join(' ')}><Sentence text={m.display.answer} /></p>
-    <div class="card-b-tiles">
-      {tileKeys.map(key => { const r = readings.find(r => r.key === key)!; return <div class:list={['card-b-tile', { 'card-b-stars': key === 'stars' }]}>
+    <div class="card-b-identity identity">{m.entity.type} · {m.nicheAssigned && <>{m.cohortLabel}, n = <data value={m.cohortN}>{m.cohortN}</data> · </>}{m.repoUrl ? <a href={m.repoUrl}>{m.repoLabel}</a> : m.repoLabel} · paper: {m.workIds.length ? m.workIds.join(', ') : m.paper ? `arXiv:${m.paper} (on file; not matched in OpenAlex)` : 'not linked'} · as of <time datetime={m.date}>{m.date}</time></div>{!m.nicheAssigned && <p class="card-b-niche">Niche: not yet assigned.</p>}
+    <p class="answer card-b-answer" data-b-answer data-claim={m.display.answer_claims.join(' ')}>{answerLead ? <><span class="first-sentence"><Sentence text={answerLead} /></span> <Sentence text={answerRest} /></> : <Sentence text={m.display.answer} />}</p>
+    <div class="card-b-tiles measurements">
+      {tileKeys.map(key => { const r = readings.find(r => r.key === key)!; return <div class:list={['card-b-tile', 'measurement', { 'card-b-stars': key === 'stars' }]}>
         <span class="card-b-tile-label">{key === 'commits' ? 'commits/wk' : key === 'dependents' ? 'direct dependents' : key}</span>
         <strong>{r.value === null ? <span class="card-b-tile-empty">{EMPTY_LABEL[m.missing.find(x => x.key === key)?.reason ?? ''] ?? 'not captured'}</span> : <Number value={r.value as number | null} source={r.source} date={r.date} entity={m.entity.id} />}</strong>
         <span>{key === 'commits' ? 'averaged, trailing window' : key === 'citations' ? 'all years, indexed to date' : key === 'dependents' ? `weekly axis input; partition ${r.date}` : 'recorded, not scored'}</span>
-        {r.median !== null && r.n > 0 && <span>niche median <Number value={r.median} /> (n = <data value={r.n}>{r.n}</data>)</span>}
-        {key === 'commits' && <span>{m.ruler.lastCommitWeek ? <>last commit week {m.ruler.lastCommitWeek}</> : <>Δ vs 26 weeks ago: <Number value={m.ruler.delta26} /></>}</span>}
-        
-        <small>{r.value === null ? 'no reading' : 'measured'} · {r.source ? <a href={r.source}>{key === 'citations' ? 'OpenAlex' : key === 'dependents' ? 'deps.dev snapshot' : 'GitHub'}</a> : 'no source reading'} · <time datetime={r.date}>{r.date}</time></small>
+        {r.median !== null && r.n > 0 && <span class="tile-extra">niche median <Number value={r.median} /> (n = <data value={r.n}>{r.n}</data>)</span>}
+        {key === 'commits' && <span class="tile-extra">{m.ruler.lastCommitWeek ? <>last commit week {m.ruler.lastCommitWeek}</> : <>Δ vs 26 weeks ago: <Number value={m.ruler.delta26} /></>}</span>}
+        <small class="measurement-source">{r.value === null ? 'no reading' : 'measured'} · {r.source ? <a href={r.source}>{key === 'citations' ? 'OpenAlex' : key === 'dependents' ? 'deps.dev snapshot' : 'GitHub'}</a> : 'no source reading'} · <time datetime={r.date}>{r.date}</time></small>
       </div>; })}
     </div>
-    <div class="card-b-actions">
+    <div class="card-b-actions actions">
       <a class="card-b-primary" href={m.valuesUrl} download data-fnd="fnd_download">Download values (CSV)</a>
-      <a href={m.jsonUrl} data-fnd="fnd_download">JSON record</a>
       <button data-fnd="fnd_cite_copy" data-copy={m.texts.citation.text}>Copy citation</button>
+      <a href={m.jsonUrl} data-fnd="fnd_download">JSON record</a>
       <a href={m.feedUrl} data-fnd="fnd_follow">Follow this system (feed)</a>
       <a href={report} data-fnd="fnd_report_error">Report an error</a>
       {hasBadge && <a href={`/badge/${m.entity.id}/`} data-fnd="fnd_badge_open">README badge</a>}
     </div>
   </header>
   <div class="card-b-body">
+    <div class="card-b-main">
+    {series.length > 1 && <nav class="card-b-series" aria-label="Measurement sections">{series.map(([href, text]) => <a href={href}>{text}</a>)}</nav>}
     {m.ruler.weeks.length > 0 && <section class="card-b-section card-b-code" id="code" data-block="1" data-claim={m.facets.code.claim_id} data-class={m.facets.code.id} data-release={m.release}>
-      <h2>Is {m.entity.name} still maintained?</h2>
+      <div class="card-b-strip"><span class="strip-long">evidaxis.org / e / {m.entity.id} · {m.ruler.weeks.length} weeks</span><span class="strip-short">{m.entity.id} · {m.ruler.weeks.length} weeks</span><span>as of <time datetime={m.date}>{m.date}</time></span></div>
+      <div class="card-b-head"><h2>Is {m.entity.name} still maintained?</h2>{commitAverage !== null && <span class="number">{fmt(commitAverage)} <small>commits/wk</small></span>}</div>
       <p class="answer"><Sentence text={m.facets.code.text} /></p>
       <p data-claim={m.texts.average.claim_id}><Sentence text={m.texts.average.text} /></p>
       <p data-claim={m.texts.code.claim_id}><Sentence text={m.texts.code.text} /></p>
+      <WeeklyBars weeks={m.ruler.weeks} average={commitAverage} entityId={m.entity.id} />
       <p class="card-b-ruler">Commits in the latest captured week vs 4 weeks earlier: <Number value={m.ruler.delta4} /> · vs 26 weeks earlier: <Number value={m.ruler.delta26} /> · 52-week range: <Number value={m.ruler.range?.[0] ?? null} /> to <Number value={m.ruler.range?.[1] ?? null} /> commits in an individual week.</p>
-      <Chart chart={charts.commits} />
-      <div class="card-b-scroll"><table><caption>Latest eight weeks</caption><thead><tr><th>Week starting</th><th>Commits</th>{m.nicheAssigned && <><th>Niche P25</th><th>Niche P75</th></>}</tr></thead><tbody>
-        {m.ruler.weeks.slice(-8).map((p, i) => { const b = m.commitBand[m.ruler.weeks.length - Math.min(8, m.ruler.weeks.length) + i]; return <tr><th>{p.date}</th><td><Number value={p.value} /></td>{m.nicheAssigned && <><td><Number value={b?.p25 ?? null} /></td><td><Number value={b?.p75 ?? null} /></td></>}</tr>; })}
-      </tbody></table></div>
-      <Chart chart={charts.heatmap} />
+      <details><summary>Chart details</summary>
+        <Chart chart={charts.commits} />
+        <div class="card-b-scroll"><table><caption>Latest eight weeks</caption><thead><tr><th>Week starting</th><th>Commits</th>{m.nicheAssigned && <><th>Niche P25</th><th>Niche P75</th></>}</tr></thead><tbody>
+          {m.ruler.weeks.slice(-8).map((p, i) => { const b = m.commitBand[m.ruler.weeks.length - Math.min(8, m.ruler.weeks.length) + i]; return <tr><th>{p.date}</th><td><Number value={p.value} /></td>{m.nicheAssigned && <><td><Number value={b?.p25 ?? null} /></td><td><Number value={b?.p75 ?? null} /></td></>}</tr>; })}
+        </tbody></table></div>
+        <Chart chart={charts.heatmap} />
+      </details>
       <details><summary>All {m.ruler.weeks.length} weeks</summary><table><caption>Weekly commits</caption><thead><tr><th>Week starting</th><th>Commits</th></tr></thead><tbody>{m.ruler.weeks.map(p => <tr><th>{p.date}</th><td><Number value={p.value} /></td></tr>)}</tbody></table></details>
       <Provenance model={m} source="GitHub commit_activity" href={codeSource} period={`${m.ruler.firstWeek} to ${m.ruler.weeks.at(-1)!.date}`} n={m.ruler.weeks.length} unit="weeks" method="weekly totals; reconstructed dates"> · <a href={m.valuesUrl} download data-fnd="fnd_download">CSV</a></Provenance>
     </section>}
 
-    <section class="card-b-section card-b-readings" id="readings" data-block="readings" data-claim={m.texts.readings.claim_id} data-class="READINGS" data-release={m.release}>
-      <h2>Readings</h2>
-      <div class="card-b-scroll"><table><caption>Recorded values and sources</caption><thead><tr><th>Reading</th><th>Value</th><th>Δ 4 weeks</th><th>Δ 26 weeks</th><th>52-week range</th><th>Instrument</th><th>Date</th><th>Reproduce</th><th>Previous reading</th></tr></thead><tbody>
-        {readings.map(r => <tr><th>{r.label}</th><td><Number value={r.value as number | null} source={r.source} date={r.date} entity={m.entity.id} /></td><td><Number value={r.delta4} /></td><td><Number value={r.delta26} /></td><td>{r.range ? <><Number value={r.range[0]} /> to <Number value={r.range[1]} /></> : 'no reading'}</td><td><a href={r.key === 'dependents' || r.key === 'daily' ? axis3Href : `/methodology/${m.methodology}/`}>{r.key === 'daily' ? 'deps.dev REST, unscored' : r.key === 'citations' ? 'OpenAlex, all years' : r.key === 'commits' ? 'GitHub, trailing 12 weeks' : r.key === 'stars' ? 'GitHub stars, unscored' : r.label}</a></td><td>{r.date}</td><td>{r.source ? <a href={r.source}>Public query</a> : 'not linked'}</td><td><Number value={r.previous} /></td></tr>)}
-      </tbody></table></div>
-      <Provenance model={m} source="Evidaxis snapshot" n={1} unit="systems" method="source linked readings" />
+    <section class="card-b-section" id="changes" data-block="5" data-claim={m.texts.changes.claim_id} data-class="CHANGES" data-release={m.release}>
+      <h2>What changed since the last snapshot?</h2><p class="answer"><Sentence text={m.texts.changes.text} /></p>
+      <Chart chart={charts.changes} />
+      <table><caption>Snapshot values</caption><thead><tr><th>Metric</th><th>Previous</th><th>Current</th><th>Delta</th></tr></thead><tbody>{m.changes.map(c => <tr><th>{c.label}</th><td><Number value={c.previous} /></td><td><Number value={c.current} /></td><td><Number value={c.delta} /></td></tr>)}</tbody></table>
+      <Provenance model={m} source="Evidaxis snapshots" period={`${m.history.filter(p => p.snapshot.snapshot_date < m.date).at(-1)?.snapshot.snapshot_date ?? m.date} to ${m.date}`} n={m.history.length} unit="partitions" method="paired snapshot values"> · <a href={m.historyUrl} download data-fnd="fnd_download">History CSV</a></Provenance>
     </section>
+
+    {m.nicheAssigned && <section class="card-b-section" id="niche" data-block="4" data-claim={m.texts.niche.claim_id} data-class="NICHE" data-release={m.release}>
+      <h2>How does {m.entity.name} compare with its niche?</h2><p class="answer"><Sentence text={m.texts.niche.text} /></p>
+      <Chart chart={charts.niche} />
+      <div class="card-b-scroll"><table class="card-b-neighbours"><caption>{peerOverflow ? `First ${peerRows.length} of ${m.peers.length}` : `All ${m.peers.length}`} systems, alphabetical; choose a heading to sort</caption><thead><tr>{['System', 'Commits/wk', 'Citations', 'Direct dependents', 'Stars'].map((label, i) => <th scope="col"><button data-sort={i + 1} data-fnd="fnd_tool_run">{label} ↕</button></th>)}</tr></thead><tbody>
+        {peerRows.map(p => <tr class:list={{ 'card-b-focus': p.id === m.entity.id }}><th scope="row" data-value={p.name}><a href={`/e/${p.id}/`}>{p.name}</a></th>{[p.commits, p.citations, p.dependents, p.stars].map(v => <td data-value={v ?? ''}><Number value={v} /></td>)}</tr>)}
+      </tbody></table></div>{peerOverflow && <p><a href={`/ai/cohorts/${subNiche}/`}>See the full niche catalog</a></p>}
+      <Provenance model={m} source="Evidaxis snapshot" n={m.peers.length} unit="systems" method="medians of measured values"> · <a href={m.nicheCsv} download data-fnd="fnd_download">CSV for this niche</a></Provenance>
+    </section>}
 
     {m.workIds.length > 0 && <section class="card-b-section" id="citations" data-block="2" data-claim={m.facets.citations.claim_id} data-class={m.facets.citations.id} data-release={m.release}>
       <h2>How many citations does {m.entity.name} have?</h2>
@@ -111,12 +130,6 @@ const peerOverflow = m.peers.length > peerRows.length;
       <Provenance model={m} source="OpenAlex" href={annualSource} period={`${m.years[0]?.year ?? m.date} to ${m.years.at(-1)?.year ?? m.date}`} n={m.years.length} unit="years" method="completed calendar years"> · <a href={m.valuesUrl} download data-fnd="fnd_download">CSV by year</a></Provenance>
       <p class="card-b-indexes" data-claim={m.texts.citations_difference.claim_id}>{m.texts.citations_difference.text} Check the same work: {m.workIds.map(id => <span><a href={`https://openalex.org/${id}`} data-fnd="fnd_outbound">OpenAlex {id}</a> · <a href={`https://www.semanticscholar.org/search?q=${workSearch(id)}`} data-fnd="fnd_outbound">Semantic Scholar search</a> · <a href={`https://scholar.google.com/scholar?q=${workSearch(id)}`} data-fnd="fnd_outbound">Google Scholar search</a>. </span>)} <a href={report} data-fnd="fnd_report_error">{m.texts.citations_report.text}</a></p>
     </section>}
-
-    <section class="card-b-section card-b-citation" id="cite" data-b-citation data-block="2a" data-claim={m.urn} data-class="CITE" data-release={m.release}>
-      <h2>How to cite {m.entity.name}'s record?</h2>
-      <p>{m.texts.citation.text}</p><button data-fnd="fnd_cite_copy" data-copy={m.texts.citation.text}>Copy citation</button>
-      <Provenance model={m} method="claim URN" />
-    </section>
 
     {(m.deps?.latest != null || m.daily) && <section class="card-b-section" id="dependents" data-block="3" data-claim={m.facets.dependents.claim_id} data-class={m.facets.dependents.id} data-release={m.release}>
       <h2>Is anyone using {m.entity.name}?</h2><p class="answer"><Sentence text={m.facets.dependents.text} /></p>
@@ -129,36 +142,15 @@ const peerOverflow = m.peers.length > peerRows.length;
       <Provenance model={m} source="deps.dev" href={`/snapshots/${m.date}/snapshot.json`} period={m.deps?.as_of_partition ?? m.date} n={m.deps?.points ?? 0} unit="partitions" method={axis3Method}> · <a href={m.valuesUrl} download data-fnd="fnd_download">CSV</a></Provenance>
     </section>}
 
-    {m.nicheAssigned && <section class="card-b-section" id="niche" data-block="4" data-claim={m.texts.niche.claim_id} data-class="NICHE" data-release={m.release}>
-      <h2>How does {m.entity.name} compare with its niche?</h2><p class="answer"><Sentence text={m.texts.niche.text} /></p>
-      <Chart chart={charts.niche} />
-      <div class="card-b-scroll"><table class="card-b-neighbours"><caption>{peerOverflow ? `First ${peerRows.length} of ${m.peers.length}` : `All ${m.peers.length}`} systems, alphabetical; choose a heading to sort</caption><thead><tr>{['System', 'Commits/wk', 'Citations', 'Direct dependents', 'Stars'].map((label, i) => <th scope="col"><button data-sort={i + 1} data-fnd="fnd_tool_run">{label} ↕</button></th>)}</tr></thead><tbody>
-        {peerRows.map(p => <tr class:list={{ 'card-b-focus': p.id === m.entity.id }}><th scope="row" data-value={p.name}><a href={`/e/${p.id}/`}>{p.name}</a></th>{[p.commits, p.citations, p.dependents, p.stars].map(v => <td data-value={v ?? ''}><Number value={v} /></td>)}</tr>)}
-      </tbody></table></div>{peerOverflow && <p><a href={`/ai/cohorts/${subNiche}/`}>See the full niche catalog</a></p>}
-      <Provenance model={m} source="Evidaxis snapshot" n={m.peers.length} unit="systems" method="medians of measured values"> · <a href={m.nicheCsv} download data-fnd="fnd_download">CSV for this niche</a></Provenance>
-    </section>}
-
-    <section class="card-b-section" id="changes" data-block="5" data-claim={m.texts.changes.claim_id} data-class="CHANGES" data-release={m.release}>
-      <h2>What changed since the last snapshot?</h2><p class="answer"><Sentence text={m.texts.changes.text} /></p>
-      <Chart chart={charts.changes} />
-      <table><caption>Snapshot values</caption><thead><tr><th>Metric</th><th>Previous</th><th>Current</th><th>Delta</th></tr></thead><tbody>{m.changes.map(c => <tr><th>{c.label}</th><td><Number value={c.previous} /></td><td><Number value={c.current} /></td><td><Number value={c.delta} /></td></tr>)}</tbody></table>
-      <Provenance model={m} source="Evidaxis snapshots" period={`${m.history.filter(p => p.snapshot.snapshot_date < m.date).at(-1)?.snapshot.snapshot_date ?? m.date} to ${m.date}`} n={m.history.length} unit="partitions" method="paired snapshot values"> · <a href={m.historyUrl} download data-fnd="fnd_download">History CSV</a></Provenance>
+    <section class="card-b-section card-b-readings" id="readings" data-block="readings" data-claim={m.texts.readings.claim_id} data-class="READINGS" data-release={m.release}>
+      <details><summary><h2>Readings</h2></summary>
+      <div class="card-b-scroll"><table><caption>Recorded values and sources</caption><thead><tr><th>Reading</th><th>Value</th><th>Δ 4 weeks</th><th>Δ 26 weeks</th><th>52-week range</th><th>Instrument</th><th>Date</th><th>Reproduce</th><th>Previous reading</th></tr></thead><tbody>
+        {readings.map(r => <tr><th>{r.label}</th><td><Number value={r.value as number | null} source={r.source} date={r.date} entity={m.entity.id} /></td><td><Number value={r.delta4} /></td><td><Number value={r.delta26} /></td><td>{r.range ? <><Number value={r.range[0]} /> to <Number value={r.range[1]} /></> : 'no reading'}</td><td><a href={r.key === 'dependents' || r.key === 'daily' ? axis3Href : `/methodology/${m.methodology}/`}>{r.key === 'daily' ? 'deps.dev REST, unscored' : r.key === 'citations' ? 'OpenAlex, all years' : r.key === 'commits' ? 'GitHub, trailing 12 weeks' : r.key === 'stars' ? 'GitHub stars, unscored' : r.label}</a></td><td>{r.date}</td><td>{r.source ? <a href={r.source}>Public query</a> : 'not linked'}</td><td><Number value={r.previous} /></td></tr>)}
+      </tbody></table></div>
+      <Provenance model={m} source="Evidaxis snapshot" n={1} unit="systems" method="source linked readings" />
+      </details>
     </section>
 
-    <section class="card-b-section" id="data" data-block="6" data-claim={m.texts.exports.claim_id} data-class="EXPORTS" data-release={m.release}>
-      <h2>Take the data or follow changes</h2><p class="answer">{m.texts.exports.text}</p>
-      <div class="card-b-actions"><a href={m.valuesUrl} download data-fnd="fnd_download">Values CSV</a><a href={m.historyUrl} download data-fnd="fnd_download">History CSV</a><a href={m.jsonUrl} data-fnd="fnd_download">JSON record</a><a href={m.feedUrl} data-fnd="fnd_follow">Atom feed</a><a href={`${m.path}feed.json`} data-fnd="fnd_follow">JSON Feed</a><button data-copy={`https://evidaxis.org${m.feedUrl}`} data-fnd="fnd_follow">Copy feed URL</button><a href="https://www.google.com/preferences/source?q=evidaxis.org" data-fnd="fnd_follow">Add Evidaxis as a preferred source on Google</a><a href={report} data-fnd="fnd_report_error">Report an error</a></div>
-      <Provenance model={m} method="CC0-1.0 open export" />
-    </section>
-    <section class="card-b-section" data-block="7" data-claim={m.texts.teams.claim_id} data-class="TEAMS" data-release={m.release}>
-      <h2>For teams tracking many systems</h2><p class="answer">{m.texts.teams.text}</p>
-      <p><a href={m.nicheCsv} download data-fnd="fnd_download">Cohort CSV</a> · <a href="/snapshots/">Snapshot archive</a> · <a href={`/snapshots/${m.date}/manifest.json`} data-fnd="fnd_download">Membership manifest</a></p>
-    </section>
-    <section class="card-b-section" data-block="8" data-claim={m.texts.links.claim_id} data-class="LINKS" data-release={m.release}>
-      <h2>Paper and links</h2><p class="answer">{m.texts.links.text}</p>
-      {m.facets.paper_ref && <p data-claim={m.facets.paper_ref.claim_id}>{m.facets.paper_ref.text}</p>}
-      <ul>{m.workIds.map(id => <li><a href={`https://openalex.org/${id}`} data-fnd="fnd_outbound">OpenAlex {id}</a></li>)}{m.paper && <li><a href={`https://arxiv.org/abs/${m.paper}`} data-fnd="fnd_outbound">arXiv:{m.paper}</a></li>}{m.repoUrl && <li><a href={m.repoUrl} data-fnd="fnd_outbound">{m.repoLabel}</a></li>}{m.homepage && m.homepage !== m.repoUrl && <li><a href={m.homepage} data-fnd="fnd_outbound">Project homepage</a></li>}</ul>
-    </section>
     <section class="card-b-section" id="coverage" data-block="9" data-claim={m.texts.missing.claim_id} data-class="COVERAGE" data-release={m.release}>
       <h2>What is not measured for {m.entity.name}, and why</h2><p class="answer">{m.texts.missing.text}</p>
       {m.missing.length > 0 && <table><caption>Unmeasured slots</caption><thead><tr><th>Reading</th><th>Reason</th></tr></thead><tbody>{m.missing.map(p => <tr><th>{p.label}</th><td>{p.reason}</td></tr>)}</tbody></table>}
@@ -177,6 +169,30 @@ const peerOverflow = m.peers.length > peerRows.length;
         <Provenance model={m} method="measurement detail"> · <a href={m.jsonUrl} data-fnd="fnd_download">record JSON</a> · <a href={`/snapshots/${m.date}/manifest.json`} data-fnd="fnd_download">snapshot receipt</a></Provenance>
       </details>
     </section>
+
+    <section class="card-b-section card-b-citation" id="cite" data-b-citation data-block="2a" data-claim={m.urn} data-class="CITE" data-release={m.release}>
+      <h2>How to cite {m.entity.name}'s record?</h2>
+      <p>{m.texts.citation.text}</p><button data-fnd="fnd_cite_copy" data-copy={m.texts.citation.text}>Copy citation</button>
+      <Provenance model={m} method="claim URN" />
+    </section>
+    </div>
+
+    <aside class="card-b-aside">
+    <section class="card-b-section" id="data" data-block="6" data-claim={m.texts.exports.claim_id} data-class="EXPORTS" data-release={m.release}>
+      <h2>Take the data or follow changes</h2><p class="answer">{m.texts.exports.text}</p>
+      <div class="card-b-actions"><a href={m.valuesUrl} download data-fnd="fnd_download">Values CSV</a><a href={m.historyUrl} download data-fnd="fnd_download">History CSV</a><a href={m.jsonUrl} data-fnd="fnd_download">JSON record</a><a href={m.feedUrl} data-fnd="fnd_follow">Atom feed</a><a href={`${m.path}feed.json`} data-fnd="fnd_follow">JSON Feed</a><button data-copy={`https://evidaxis.org${m.feedUrl}`} data-fnd="fnd_follow">Copy feed URL</button><a href="https://www.google.com/preferences/source?q=evidaxis.org" data-fnd="fnd_follow">Add Evidaxis as a preferred source on Google</a><a href={report} data-fnd="fnd_report_error">Report an error</a></div>
+      <Provenance model={m} method="CC0-1.0 open export" />
+    </section>
+    <section class="card-b-section" data-block="7" data-claim={m.texts.teams.claim_id} data-class="TEAMS" data-release={m.release}>
+      <h2>For teams tracking many systems</h2><p class="answer">{m.texts.teams.text}</p>
+      <p><a href={m.nicheCsv} download data-fnd="fnd_download">Cohort CSV</a> · <a href="/snapshots/">Snapshot archive</a> · <a href={`/snapshots/${m.date}/manifest.json`} data-fnd="fnd_download">Membership manifest</a></p>
+    </section>
+    <section class="card-b-section" data-block="8" data-claim={m.texts.links.claim_id} data-class="LINKS" data-release={m.release}>
+      <h2>Paper and links</h2><p class="answer">{m.texts.links.text}</p>
+      {m.facets.paper_ref && <p data-claim={m.facets.paper_ref.claim_id}>{m.facets.paper_ref.text}</p>}
+      <ul>{m.workIds.map(id => <li><a href={`https://openalex.org/${id}`} data-fnd="fnd_outbound">OpenAlex {id}</a></li>)}{m.paper && <li><a href={`https://arxiv.org/abs/${m.paper}`} data-fnd="fnd_outbound">arXiv:{m.paper}</a></li>}{m.repoUrl && <li><a href={m.repoUrl} data-fnd="fnd_outbound">{m.repoLabel}</a></li>}{m.homepage && m.homepage !== m.repoUrl && <li><a href={m.homepage} data-fnd="fnd_outbound">Project homepage</a></li>}</ul>
+    </section>
+    </aside>
   </div>
 </article>
 <script is:inline set:html={CARD_B_CLIENT} />

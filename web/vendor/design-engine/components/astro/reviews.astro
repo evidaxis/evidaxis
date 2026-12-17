@@ -1,0 +1,8 @@
+---
+import { heading } from './commerce_helpers.mjs';
+import { url } from '../../lib/format.mjs';
+const { data = {} } = Astro.props;
+const Heading = heading(data, 'reviews');
+const verified = Boolean(data.source && data.count && data.checked);
+---
+<section class="commerce-section commerce-reviews"><Heading>{data.title}</Heading>{verified && <p><span aria-label="Rating">★ {data.rating}</span> · {data.count} reviews · {data.source} · <time datetime={data.checked}>{data.checked}</time></p>}<div class="commerce-card-grid">{(data.items ?? []).map(item => <article class="commerce-card">{item.photo && <img src={url(item.photo.src)} alt={item.photo.alt} loading="lazy" />}<blockquote><p>{item.text}</p></blockquote><p><strong>{item.name}</strong>{item.detail && <> · {item.detail}</>}{item.bundle && <> · {item.bundle}</>}{item.date && <> · <time datetime={item.date}>{item.date}</time></>}</p></article>)}</div></section>

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "usermeta": {"pointScale": true, "route": "3 / dense peers; 9 / percentile"},
+  "height": 70,
+  "layer": [
+    {"data": {"name": "reference"}, "mark": {"type": "rule", "strokeWidth": 10, "opacity": 0.18}, "encoding": {"x": {"field": "p25", "type": "quantitative"}, "x2": {"field": "p75"}, "y": {"value": 35}}},
+    {"data": {"name": "reference"}, "mark": "rule", "encoding": {"x": {"field": "value", "type": "quantitative"}}},
+    {"data": {"name": "reference"}, "mark": {"type": "text", "baseline": "top", "dy": 12}, "encoding": {"x": {"field": "value", "type": "quantitative"}, "y": {"value": 35}, "text": {"field": "display"}}},
+    {"data": {"name": "table"}, "transform": [{"filter": "datum.role != 'focus'"}], "mark": {"type": "tick", "orient": "vertical", "size": 9, "thickness": 1, "aria": false}, "encoding": {"x": {"field": "value", "type": "quantitative", "scale": {"zero": false}, "axis": {"title": null}}, "y": {"value": 35}, "color": {"datum": "peer", "type": "nominal", "scale": {"domain": ["focus", "peer"]}, "legend": null}}},
+    {"data": {"name": "table"}, "transform": [{"filter": "datum.role == 'focus'"}], "mark": {"type": "point", "size": 100}, "encoding": {"x": {"field": "value", "type": "quantitative"}, "y": {"value": 35}}},
+    {"data": {"name": "table"}, "transform": [{"filter": "datum.role == 'focus'"}], "mark": {"type": "text", "dy": -16}, "encoding": {"x": {"field": "value", "type": "quantitative"}, "y": {"value": 35}, "text": {"field": "display"}}}
+  ]
+}

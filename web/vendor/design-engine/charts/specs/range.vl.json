@@ -1,0 +1,13 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "usermeta": {"pointScale": true, "route": "cost_range / min–median–max", "rowHeight": 54},
+  "data": {"name": "table"},
+  "encoding": {"y": {"field": "label", "type": "nominal", "sort": null, "axis": {"title": null}}},
+  "layer": [
+    {"mark": {"type": "rule", "strokeWidth": 3}, "encoding": {"x": {"field": "min", "type": "quantitative", "scale": {"zero": false}, "axis": {"title": null}}, "x2": {"field": "max"}}},
+    {"mark": {"type": "tick", "orient": "vertical", "size": 14}, "encoding": {"x": {"field": "min", "type": "quantitative"}}},
+    {"mark": {"type": "tick", "orient": "vertical", "size": 14}, "encoding": {"x": {"field": "max", "type": "quantitative"}}},
+    {"mark": "point", "encoding": {"x": {"field": "median", "type": "quantitative"}}},
+    {"mark": {"type": "text", "dy": -18}, "encoding": {"x": {"field": "median", "type": "quantitative"}, "text": {"field": "display"}}}
+  ]
+}

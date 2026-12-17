@@ -1,0 +1,12 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "usermeta": {"route": "9 / binned distribution"},
+  "height": 180,
+  "data": {"name": "table"},
+  "transform": [{"calculate": "(datum.start + datum.end) / 2", "as": "mid"}],
+  "encoding": {"y": {"field": "count", "type": "quantitative", "axis": {"title": null, "grid": true}}},
+  "layer": [
+    {"mark": {"type": "bar", "binSpacing": 2}, "encoding": {"x": {"field": "start", "type": "quantitative", "bin": "binned", "axis": {"title": null}}, "x2": {"field": "end"}}},
+    {"mark": {"type": "text", "dy": -8}, "encoding": {"x": {"field": "mid", "type": "quantitative"}, "text": {"field": "count"}}}
+  ]
+}

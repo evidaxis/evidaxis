@@ -2,9 +2,9 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 import { elements, parseHTML, plainText } from './card-b-html.mjs';
 import { csvRows } from './csv-rows.mjs';
-import { assetVersion, collisionId, baselineDate, readingValues, releaseDate, transitions } from '../src/lib/cardB/presentation.mjs';
+import { assetVersion, collisionId, baselineDate, readingValues, releaseDate, transitionOf } from '../src/lib/cardB/presentation.mjs';
 import { ambiguousSnapshotIds } from '../src/lib/snapshot-ids.mjs';
-import { isTemplateB } from '../src/lib/cardB/policy.mjs';
+import { presentsTemplateB } from '../src/lib/cardB/policy.mjs';
 import { legacyReleases, sha256 } from '../src/lib/cardB/published.mjs';
 export { parseManifest, productionManifest, unitHarness } from '../src/lib/cardB/published.mjs';
 
@@ -257,9 +257,12 @@ export function datedAudit(archive, data, dist) {
     return observations.get(name);
   }
   const atTransition = new Map();
-  const hasBaseline = archive.some(a => a.date === baselineDate);
-  if (transitions.size) for (const { date, snapshot } of archive) {
-    for (const { entity_id: id } of snapshot.entities) if (date <= transitions.get(id)) atTransition.set(id, date);
+  const archiveDates = new Set(archive.map(a => a.date));
+  for (const { date, snapshot } of archive) {
+    for (const { entity_id: id } of snapshot.entities) {
+      const start = transitionOf(id);
+      if (start && date <= start) atTransition.set(id, date);
+    }
   }
   const pinPath = join(data, 'deps_id_map.json');
   const pins = existsSync(pinPath) ? JSON.parse(readFileSync(pinPath, 'utf8')).pins : {};
@@ -279,7 +282,7 @@ export function datedAudit(archive, data, dist) {
     const dailyFor = dailyReadings(snapshot, byEntity, observationRows);
     for (const entity of snapshot.entities) {
       const id = entity.entity_id;
-      if (!isTemplateB(id)) continue;
+      if (!presentsTemplateB(id)) continue;
       if (!histories.has(id)) {
         histories.set(id, []);
         for (const ext of ['json', 'atom']) pending.set(`e/${id}/feed.${ext}`, { kind: 'feed', history: histories.get(id) });
@@ -325,9 +328,11 @@ export function datedAudit(archive, data, dist) {
           }
           if (observation && observation.state !== 'measured') events.push(`https://evidaxis.org/e/${id}/#observation-${observation.latest_snapshot}`);
         }
-        const prior = entry.history.findLast(row => row.date <= baselineDate);
-        if (hasBaseline && prior && prior.date < baselineDate && legacyReleases(id)) {
-          events.push(`https://evidaxis.org/e/${id}/#observation-${baselineDate}`);
+        // Legacy B keeps the reference build's gap, former A the transition build's.
+        const gap = legacyReleases(id) ? baselineDate : transitionOf(id);
+        const prior = gap && entry.history.findLast(row => row.date <= gap);
+        if (prior && prior.date < gap && archiveDates.has(gap)) {
+          events.push(`https://evidaxis.org/e/${id}/#observation-${gap}`);
         }
         for (const error of checkFeedLinks(dist, body, path, entry.history, events, ambiguous)) errors.push(error);
       } else if (!matchesAsset(entry, body)) errors.push('presentation: wrong identity ' + path);

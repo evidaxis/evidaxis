@@ -1,0 +1,7 @@
+---
+import { iconName } from '../../icons/build.mjs';
+import { url } from '../../lib/format.mjs';
+const { name, label, sprite = 'assets/icons.svg' } = Astro.props;
+iconName(name);
+---
+<svg class="engine-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden={label ? undefined : 'true'} aria-label={label || undefined} role={label ? 'img' : undefined} focusable="false"><use href={`${url(sprite)}#${name}`} /></svg>

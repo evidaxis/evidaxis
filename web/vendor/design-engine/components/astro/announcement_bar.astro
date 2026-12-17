@@ -1,0 +1,6 @@
+---
+const { data = {} } = Astro.props;
+const end = data.ends_at;
+if (end && (!/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$/.test(end) || Number.isNaN(Date.parse(end)) || new Date(end.slice(0, 10) + 'T00:00:00Z').toISOString().slice(0, 10) !== end.slice(0, 10))) throw new Error('announcement_bar: ends_at must be an ISO date');
+---
+<aside class="commerce-announcement"><p>{data.text}{end && <> · Ends <time datetime={end}>{end}</time></>}</p></aside>

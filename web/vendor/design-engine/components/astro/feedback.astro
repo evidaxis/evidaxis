@@ -1,0 +1,10 @@
+---
+import BlockShell from './BlockShell.astro';
+import FormFields from './FormFields.astro';
+import { t, url } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB' } = Astro.props;
+---
+{data.action && <BlockShell block="feedback" data={data} language={language} extraClass="gem-c-feedback">
+  <form class="gem-c-feedback__form" method="post" action={url(data.action)}><FormFields fields={data.fields ?? []} prefix={data.id ?? 'feedback'} language={language} feedback /><button class="govuk-button" type="submit">{t(language, 'send')}</button></form>
+  {(data.responses ?? 0) < 3 && <p class="provenance">{t(language, 'feedback_results')}</p>}
+</BlockShell>}

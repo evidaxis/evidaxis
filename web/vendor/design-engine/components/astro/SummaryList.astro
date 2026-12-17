@@ -1,0 +1,5 @@
+---
+import Cell from './Cell.astro';
+const { items = [], language = 'en-GB' } = Astro.props;
+---
+<dl class="govuk-summary-list">{items.map(item => <div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">{item.name}</dt><dd class="govuk-summary-list__value"><Cell value={item.value} label={item.name} language={language} /></dd></div>)}</dl>

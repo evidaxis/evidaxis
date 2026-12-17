@@ -1,0 +1,19 @@
+---
+import BlockShell from './BlockShell.astro';
+import Freshness from './freshness.astro';
+import { display, t, url } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB' } = Astro.props;
+if (data.state === 'empty' && !data.reason) throw new Error('variant_picker: an empty state needs a reason');
+const shellData = data.state === 'empty' ? { ...data, state: 'ready' } : data;
+const nextStep = data.next_step ?? (data.state === 'empty' ? 'Check the source for your own case.' : undefined);
+const nextHref = data.next_href ?? (data.state === 'empty' ? data.provenance?.url : undefined);
+---
+<BlockShell block="variant_picker" data={shellData} language={language}>
+  {data.state === 'empty' && <p>{data.reason}</p>}
+  <ul class="variant-options">{(data.variants ?? []).map(v => <li data-unavailable={v.available === false ? 'true' : undefined}>
+    {v.available !== false && v.href ? <a href={url(v.href)}>{v.name}</a> : <strong>{v.name}</strong>}
+    {v.available === false ? <><p>{v.reason ?? 'This option has no published data.'}</p><p>{v.next_step ?? 'Check the source for your specific case.'}{v.next_href && <>{' '}<a href={url(v.next_href)}>{v.next_label ?? 'Check your case'}</a></>}</p></> : <>{v.value && ` · ${display(v.value, language)}`}{v.low_sample && ` · ${t(language, 'low_sample')}`}</>}
+  </li>)}</ul>
+  {nextStep && <p>{nextStep}{nextHref && <>{' '}<a href={url(nextHref)}>{data.next_label ?? 'Check your case'}</a></>}</p>}
+  {data.provenance && <Freshness data={data.provenance} language={language} compact />}
+</BlockShell>

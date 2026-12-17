@@ -1,0 +1,37 @@
+---
+import BlockShell from './BlockShell.astro';
+import Graphic from './graphic.astro';
+import DataView from './DataView.astro';
+import Freshness from './freshness.astro';
+import Disclosure from './Disclosure.astro';
+import { captionText, disclosure, display, peerWarning, periodLabel, t, url } from '../../lib/format.mjs';
+const { data: input = {}, language = 'en-GB', block = 'evidence', reveal = input.disclosure ?? 'summary', loud = false } = Astro.props;
+const noFigures = !input.rows?.length && !input.plot?.points?.length && !input.chart?.points?.length;
+const data = noFigures && !input.image && !input.categories?.length && !['empty', 'inapplicable'].includes(input.state) ? { ...input, state: 'empty', reason: input.reason ?? 'the source has no figures for this question' } : input;
+const mode = disclosure(reveal);
+const warning = block === 'peer_compare' ? peerWarning(data) : undefined;
+const peer = block === 'peer_compare';
+const shellData = peer ? { ...data, title: data.conclusion || 'Compare with similar models' } : data;
+const categoriesInRows = data.plot && ['bullet', 'bars'].includes(data.plot.shape) && data.plot.points.length <= 8 && data.categories?.length === data.plot.points.length && data.categories.every(category => data.plot.points.some(point => point.label === category.name));
+---
+<BlockShell block={block} data={shellData} language={language} loud={loud}>
+  {peer && data.class_count && <p class="comparison-scope">{(data.chart?.points ?? data.rows ?? []).length} selected models; class median from {data.class_count} models</p>}
+  {peer && data.rank_note && <p class="peer-rank-note">{data.rank_note}</p>}
+  {data.state === 'low_sample' && !data.limitation && <p class="missing">{t(language, 'low_sample_note', { n: display(data.provenance?.n, language) })}</p>}
+  {data.limitation && <p class="missing">{data.limitation}</p>}
+  {block === 'cause_breakdown' && data.categories?.length > 0 && <div class="checked-parts"><p>{data.categories.length} {data.categories.length === 1 ? 'part checked' : 'parts checked'}</p><ul class={`category-statuses${categoriesInRows ? ' categories-in-rows' : ''}`}>{data.categories.map(category => <li data-deviation={category.status === 'normal' ? undefined : category.status}><span>{category.name}</span><strong>{t(language, `status_${category.status}`)}</strong></li>)}</ul></div>}
+  {data.quantity_note && <p class="quantity-note">{data.quantity_note}</p>}
+  <Graphic data={data} language={language} />
+  {!peer && data.conclusion && <p class="data-conclusion">{display(data.conclusion, language)}</p>}
+  {!data.conclusion && <span hidden data-check-warning={`${block}: add a short conclusion for the reader; explanation stays in details.`} />}
+  {warning && <p class="missing" data-check-warning={warning}>These selected models do not show both sides of the class median.</p>}
+  <Freshness data={data.provenance ?? {}} language={language} compact />
+  {!noFigures && <Disclosure summary={t(language, 'figures_explanation')}>
+    {data.answer && <p>{display(data.answer, language)}</p>}
+    {data.plot?.caption && <p class="chart-caption">{captionText(data.plot.caption, data.title, 'Chart values')}</p>}
+    <DataView data={data} language={language} reveal={mode === 'link' ? 'link' : 'open'} />
+    {data.tail && <p>{display(data.tail, language)}</p>}
+    {data.provenance && <p class="data-stamp">{periodLabel(data.provenance.period)} · {t(language, 'sample')}: {display(data.provenance.n, language)}{data.provenance.release && ` · ${t(language, 'release')}: ${data.provenance.release}`}{data.provenance.extracted_on && ` · Data downloaded: ${data.provenance.extracted_on}`}</p>}
+    {(data.csv ?? data.provenance?.csv) && <p class="data-stamp"><a href={url(data.csv ?? data.provenance.csv)}>{t(language, 'download_csv')}</a></p>}
+  </Disclosure>}
+</BlockShell>

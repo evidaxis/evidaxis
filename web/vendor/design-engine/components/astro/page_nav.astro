@@ -1,0 +1,14 @@
+---
+import Disclosure from './Disclosure.astro';
+import { t, url } from '../../lib/format.mjs';
+const { data = {}, language = 'en-GB' } = Astro.props;
+const breadcrumbs = data.breadcrumbs ?? [];
+const sections = data.sections ?? [];
+const label = data.label ?? t(language, 'jump_section');
+const sidebar = data.variant === 'sidebar';
+---
+{breadcrumbs.length > 0 && <nav class="b-page_nav govuk-breadcrumbs" aria-label="Breadcrumbs"><ol class="govuk-breadcrumbs__list">{breadcrumbs.map(item => <li class="govuk-breadcrumbs__list-item"><a class="govuk-breadcrumbs__link" href={url(item.href)}>{item.name}</a></li>)}</ol></nav>}
+{sections.length > 0 && <nav class={`b-page_nav gem-c-contents-list${sidebar ? ' b-page_nav--sidebar' : ''}`} aria-label={label}>
+  {sidebar ? <><p class="page-nav-label">{label}</p><ol class="gem-c-contents-list__list">{sections.map((item, index) => <li class="gem-c-contents-list__list-item"><a class="gem-c-contents-list__link" href={url('#' + item.id)} aria-current={item.current === true ? 'location' : item.current || undefined}><span class="page-nav-number" aria-hidden="true">{item.number ?? String(index + 1).padStart(2, '0')}</span><span>{item.name}</span></a></li>)}</ol></> :
+  <Disclosure summary={label} open={data.open ?? false} class="toc"><ol class="gem-c-contents-list__list">{sections.map(item => <li class="gem-c-contents-list__list-item"><a class="gem-c-contents-list__link" href={url('#' + item.id)} aria-current={item.current === true ? 'location' : item.current || undefined}>{item.name}</a></li>)}</ol></Disclosure>}
+</nav>}

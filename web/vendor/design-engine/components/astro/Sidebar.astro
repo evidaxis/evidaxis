@@ -1,0 +1,4 @@
+---
+const { class: className = '' } = Astro.props;
+---
+<div class={`l-sidebar${className ? ` ${className}` : ''}`}><slot /></div>

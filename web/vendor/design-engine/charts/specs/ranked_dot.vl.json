@@ -1,0 +1,14 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "usermeta": {"pointScale": true, "route": "3", "rowHeight": 36, "ranking": true},
+  "data": {"name": "table"},
+  "encoding": {"y": {"field": "label", "type": "nominal", "sort": {"field": "value", "order": "ascending"}, "axis": null}},
+  "layer": [
+    {"data": {"name": "reference"}, "transform": [{"filter": "datum.p25 != null && datum.p75 != null"}], "mark": {"type": "rect", "opacity": 0.12}, "encoding": {"y": {"value": 0}, "y2": {"value": {"expr": "height"}}, "x": {"field": "p25", "type": "quantitative"}, "x2": {"field": "p75"}}},
+    {"data": {"name": "reference"}, "mark": {"type": "rule", "strokeWidth": 1, "strokeDash": [4, 4]}, "encoding": {"y": {"value": 0}, "y2": {"value": {"expr": "height"}}, "x": {"field": "value", "type": "quantitative"}}},
+    {"data": {"name": "reference"}, "mark": {"type": "text", "align": "right", "baseline": "bottom", "dy": -8, "fontSize": 13}, "encoding": {"x": {"value": {"expr": "max(96, min(width, scale('x', datum.value)))"}}, "y": {"value": 0}, "text": {"field": "display"}}},
+    {"mark": {"type": "point", "stroke": null}, "encoding": {"x": {"field": "value", "type": "quantitative", "scale": {"zero": false}, "axis": {"title": null}}, "size": {"condition": {"test": "datum.role === 'focus'", "value": 81}, "value": 36}, "color": {"field": "role", "type": "nominal", "scale": {"domain": ["focus", "peer"]}, "legend": null}}},
+    {"mark": {"type": "text", "align": "left"}, "encoding": {"x": {"value": {"expr": "width + 16"}}, "text": {"field": "display"}}},
+    {"mark": {"type": "text", "align": "right", "fontWeight": {"expr": "datum.role === 'focus' ? 700 : 400"}}, "encoding": {"x": {"value": -16}, "text": {"field": "label"}}}
+  ]
+}

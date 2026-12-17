@@ -25,7 +25,7 @@ import { DEPENDENTS_AXIS, methodologyAxes, axis3Permalink, axis3Version } from '
 import CardB from '../../../components/cardB/CardB.astro';
 import { cardBFor } from '../../../lib/cardB/context';
 import { cardBGraphs } from '../../../lib/cardB/jsonld';
-import { isTemplateB, isIndexable } from '../../../lib/cardB/policy.mjs';
+import { presentsTemplateB, isIndexable } from '../../../lib/cardB/policy.mjs';
 
 export function getStaticPaths() {
   return entityUniverse.map((record) => ({ params: { id: record.entity.entity_id }, props: { record } }));
@@ -33,8 +33,8 @@ export function getStaticPaths() {
 const { record } = Astro.props as { record: ArchivedEntity };
 const e = record.entity;
 const snapshot = record.snapshot;
-// Template A HTML is byte-frozen through October; its legacy absence shell
-// stays intact while JSON and B use the evidence-based observation state.
+// Template A HTML serves only the 48 protected shells, byte-frozen; its legacy
+// absence shell stays intact while JSON and B use the evidence-based observation state.
 const isSuperseded = record.lastSeenSnapshot !== record.latestSnapshot;
 // Null-guard: thin/older-schema historical records may lack axes entirely
 // (review 2026-07-10)  -  a preserved record must render, never crash the build.
@@ -85,16 +85,16 @@ const momStr = e.momentum != null ? `${e.momentum.toFixed(1)} of 100` : 'not yet
 const bluf = `${e.name} holds an Evidaxis momentum score of ${momStr} on methodology ${snapshot.methodology_version}, snapshot ${snapshot.snapshot_date}, measured within the ${cohortName} cohort (n = ${cohortN}). ${statePhrases.axis_coverage} ${statePhrases.gate}`;
 const answerFirst = treatmentAnswerFirst(e.name, cohortName, measurementState);
 const pageTitle = isTreatment ? treatmentTitle(e.name, measurementState) : `${e.name}, Evidaxis measurement`;
-const templateB = isTemplateB(e.entity_id, `/e/${e.entity_id}/`);
+const templateB = presentsTemplateB(e.entity_id, `/e/${e.entity_id}/`);
 const card = templateB ? cardBFor(record) : null;
-const indexRecord = { entity: e, measurement_state: measurementState, ...(card ? { display: card.display, readings: card.readings } : {}) };
+const indexRecord = { entity: e, canonical: `https://evidaxis.org/e/${e.entity_id}/`, measurement_state: measurementState, ...(card ? { display: card.display, readings: card.readings } : {}) };
 const graphs = [entityGraph(e, snapshot, urn, dep), crumbs];
 const pageGraphs = card ? cardBGraphs(graphs, card) : graphs;
 const cardDescription = card?.nicheAssigned
   ? `Dated measurements for ${e.name}: commits, OpenAlex citing works, direct dependents and stars, with niche medians and source records.`
   : `Dated measurements for ${e.name}: commits, OpenAlex citing works, direct dependents and stars, with source records.`;
 ---
-<Base title={pageTitle} description={templateB ? cardDescription : desc} canonical={`/e/${e.entity_id}/`} ogType="article" jsonTwin={`/e/${e.entity_id}.json`} citeAs={urn} jsonLd={pageGraphs} noindex={!isIndexable(indexRecord)} feedLinks={canary !== 'control'}>
+<Base lab={!!card} title={pageTitle} description={templateB ? cardDescription : desc} canonical={`/e/${e.entity_id}/`} ogType="article" jsonTwin={`/e/${e.entity_id}.json`} citeAs={urn} jsonLd={pageGraphs} noindex={!isIndexable(indexRecord)} feedLinks={canary !== 'control'}>
   {card ? <CardB model={card} industry={e.industry} industryLabel={indLabel} subNiche={e.sub_niche}>
     <Fragment slot="measurement">
       {!isSuperseded && <EntityCard entity={e} />}

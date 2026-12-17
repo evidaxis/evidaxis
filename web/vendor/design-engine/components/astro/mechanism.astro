@@ -1,0 +1,8 @@
+---
+import { url } from '../../lib/format.mjs';
+import Steps from './commerce_steps.astro';
+import { heading } from './commerce_helpers.mjs';
+const { data = {}, language = 'en-GB' } = Astro.props;
+const Heading = heading(data, 'mechanism');
+---
+<section class="commerce-section commerce-mechanism">{data.eyebrow && <p class="commerce-eyebrow">{data.eyebrow}</p>}<Heading>{data.title}</Heading>{data.text && <p>{data.text}</p>}{data.image && <figure class="commerce-inline-photo"><img src={url(data.image.src)} alt={data.image.alt} loading="lazy" />{data.image.illustrative && <figcaption class="commerce-photo-note">Illustrative photography, not customer pictures.</figcaption>}</figure>}{data.svg && <div class="commerce-mechanism__diagram" set:html={data.svg} />}<ul>{(data.items ?? []).map(item => <li>{item}</li>)}</ul>{data.steps && <Steps data={data.steps} language={language} />}</section>
