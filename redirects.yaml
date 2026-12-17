@@ -44,3 +44,33 @@ rules:
   - from: '/rankings/:taxon/'
     to: '/ai/cohorts/:taxon/'
     status: 301
+  - from: '/compare/e_Z7YDNC4F139/e_TRJN6D7V12H'
+    to: '/compare/e_TRJN6D7V12H/e_Z7YDNC4F139/'
+    status: 301
+  - from: '/compare/e_Z7YDNC4F139/e_TRJN6D7V12H/'
+    to: '/compare/e_TRJN6D7V12H/e_Z7YDNC4F139/'
+    status: 301
+  - from: '/compare/e_R372CCSVG44/e_77AC6K7XEWB'
+    to: '/compare/e_77AC6K7XEWB/e_R372CCSVG44/'
+    status: 301
+  - from: '/compare/e_R372CCSVG44/e_77AC6K7XEWB/'
+    to: '/compare/e_77AC6K7XEWB/e_R372CCSVG44/'
+    status: 301
+  - from: '/compare/e_TRJN6D7V12H/e_R372CCSVG44'
+    to: '/compare/e_R372CCSVG44/e_TRJN6D7V12H/'
+    status: 301
+  - from: '/compare/e_TRJN6D7V12H/e_R372CCSVG44/'
+    to: '/compare/e_R372CCSVG44/e_TRJN6D7V12H/'
+    status: 301
+  - from: '/compare/e_TRJN6D7V12H/e_J16JY8N155H'
+    to: '/compare/e_J16JY8N155H/e_TRJN6D7V12H/'
+    status: 301
+  - from: '/compare/e_TRJN6D7V12H/e_J16JY8N155H/'
+    to: '/compare/e_J16JY8N155H/e_TRJN6D7V12H/'
+    status: 301
+  - from: '/compare/e_R372CCSVG44/e_J16JY8N155H'
+    to: '/compare/e_J16JY8N155H/e_R372CCSVG44/'
+    status: 301
+  - from: '/compare/e_R372CCSVG44/e_J16JY8N155H/'
+    to: '/compare/e_J16JY8N155H/e_R372CCSVG44/'
+    status: 301

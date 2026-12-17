@@ -106,6 +106,56 @@
       "source": "/rankings/:taxon/",
       "destination": "/ai/cohorts/:taxon/",
       "permanent": true
+    },
+    {
+      "source": "/compare/e_Z7YDNC4F139/e_TRJN6D7V12H",
+      "destination": "/compare/e_TRJN6D7V12H/e_Z7YDNC4F139/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/e_Z7YDNC4F139/e_TRJN6D7V12H/",
+      "destination": "/compare/e_TRJN6D7V12H/e_Z7YDNC4F139/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/e_R372CCSVG44/e_77AC6K7XEWB",
+      "destination": "/compare/e_77AC6K7XEWB/e_R372CCSVG44/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/e_R372CCSVG44/e_77AC6K7XEWB/",
+      "destination": "/compare/e_77AC6K7XEWB/e_R372CCSVG44/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/e_TRJN6D7V12H/e_R372CCSVG44",
+      "destination": "/compare/e_R372CCSVG44/e_TRJN6D7V12H/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/e_TRJN6D7V12H/e_R372CCSVG44/",
+      "destination": "/compare/e_R372CCSVG44/e_TRJN6D7V12H/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/e_TRJN6D7V12H/e_J16JY8N155H",
+      "destination": "/compare/e_J16JY8N155H/e_TRJN6D7V12H/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/e_TRJN6D7V12H/e_J16JY8N155H/",
+      "destination": "/compare/e_J16JY8N155H/e_TRJN6D7V12H/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/e_R372CCSVG44/e_J16JY8N155H",
+      "destination": "/compare/e_J16JY8N155H/e_R372CCSVG44/",
+      "permanent": true
+    },
+    {
+      "source": "/compare/e_R372CCSVG44/e_J16JY8N155H/",
+      "destination": "/compare/e_J16JY8N155H/e_R372CCSVG44/",
+      "permanent": true
     }
   ]
 }

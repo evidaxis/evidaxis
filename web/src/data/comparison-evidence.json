@@ -1,0 +1,183 @@
+{
+  "schema": "evidaxis-comparison-evidence/1",
+  "decision": "governance/COMPARISON-ADMISSION-2026-12-16.md",
+  "checked": "2026-12-17",
+  "demand_source": {
+    "provider": "DataForSEO, Google Ads search_volume",
+    "market": "us",
+    "measured": "2026-12-13",
+    "volume_month": "2026-11",
+    "condition": "at least 30 Google US searches per month for the comparison (DataForSEO)",
+    "note": "Reversed names count as one pair; the largest measured monthly volume across formulations and sources is used, never a sum. The annual average is kept separately."
+  },
+  "pairs": [
+    {
+      "ids": ["e_TRJN6D7V12H", "e_Z7YDNC4F139"],
+      "query": "ollama vs llama.cpp",
+      "demand": { "value": 1900, "month": "2026-11", "annual_average": 1300, "measured": "2026-12-13", "market": "us", "meets": "dataforseo_30" },
+      "relation": "same_task",
+      "task": "Run open language models on local hardware.",
+      "scenarios": [
+        "Chat with a downloaded model on a laptop or workstation without a cloud service.",
+        "Give a local application an HTTP endpoint that answers with a local model."
+      ],
+      "difference": {
+        "text": "llama.cpp is a C and C++ library and server built on the ggml tensor library. Ollama is an application with a desktop app and a command line, can also send requests to cloud-hosted models, and imports GGUF files that are quantized beforehand, for example with the llama.cpp quantize tool.",
+        "sources": ["https://github.com/ggml-org/llama.cpp", "https://docs.ollama.com/", "https://docs.ollama.com/import"]
+      },
+      "systems": {
+        "e_TRJN6D7V12H": {
+          "name": "Ollama", "repository": "ollama/ollama", "repo_id": 658928958, "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json; the archive holds no other system named Ollama.",
+          "purpose": "Ollama is an application for running open models through a desktop app, a command line or a local API that works with OpenAI and Anthropic client libraries. It can also route requests to cloud-hosted models.",
+          "source": "https://docs.ollama.com/", "checked": "2026-12-17"
+        },
+        "e_Z7YDNC4F139": {
+          "name": "llama.cpp", "repository": "ggml-org/llama.cpp", "repo_id": 612354784, "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json; the archive holds no other system named llama.cpp.",
+          "purpose": "llama.cpp is an inference library written in C and C++ on top of ggml that runs language and multimodal models stored as GGUF files on many kinds of hardware. It ships a server with an OpenAI-compatible HTTP API.",
+          "source": "https://github.com/ggml-org/llama.cpp", "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": ["e_77AC6K7XEWB", "e_R372CCSVG44"],
+      "query": "vllm vs sglang",
+      "demand": { "value": 880, "month": "2026-11", "annual_average": 590, "measured": "2026-12-13", "market": "us", "meets": "dataforseo_30" },
+      "relation": "same_task",
+      "task": "Serve language models to many requests on GPUs.",
+      "scenarios": [
+        "Put a model behind an HTTP endpoint that an application or a team calls.",
+        "Run large batches of prompts on one GPU or across a cluster."
+      ],
+      "difference": {
+        "text": "The vLLM documentation names PagedAttention for managing attention key and value memory. The SGLang documentation names RadixAttention for reusing shared prompt prefixes.",
+        "sources": ["https://docs.vllm.ai/en/latest/", "https://docs.sglang.io/"]
+      },
+      "systems": {
+        "e_77AC6K7XEWB": {
+          "name": "SGLang", "repository": "sgl-project/sglang", "repo_id": 740303686, "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json. sglang-omni and mini-sglang are separate repositories with other names.",
+          "purpose": "SGLang is a serving framework for language and multimodal models, built for high-volume inference from a single GPU up to large clusters. Its runtime reuses shared prompt prefixes through RadixAttention.",
+          "source": "https://docs.sglang.io/", "checked": "2026-12-17"
+        },
+        "e_R372CCSVG44": {
+          "name": "vLLM", "repository": "vllm-project/vllm", "repo_id": 599547518, "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json. Nano-vLLM, vllm-omni and other forks are separate repositories with other names.",
+          "purpose": "vLLM is a Python library and server for language model inference that manages attention memory with PagedAttention. It offers an OpenAI-compatible API and runs on NVIDIA and AMD GPUs and on several CPU architectures.",
+          "source": "https://docs.vllm.ai/en/latest/", "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": ["e_R372CCSVG44", "e_TRJN6D7V12H"],
+      "query": "ollama vs vllm",
+      "demand": { "value": 720, "month": "2026-11", "annual_average": 590, "measured": "2026-12-13", "market": "us", "meets": "dataforseo_30" },
+      "relation": "same_task",
+      "task": "Run open language models behind an API.",
+      "scenarios": [
+        "Run a model on a personal computer during local development.",
+        "Serve a model from GPU servers to many users at once."
+      ],
+      "difference": {
+        "text": "Ollama processes one request per model at a time on most backends unless OLLAMA_NUM_PARALLEL is set. vLLM is a serving library that manages attention memory with PagedAttention and lists NVIDIA and AMD GPUs and x86, ARM and PowerPC CPUs as targets.",
+        "sources": ["https://docs.ollama.com/faq", "https://docs.vllm.ai/en/latest/"]
+      },
+      "systems": {
+        "e_R372CCSVG44": {
+          "name": "vLLM", "repository": "vllm-project/vllm", "repo_id": 599547518, "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json.",
+          "purpose": "vLLM is a Python library and server for language model inference that manages attention memory with PagedAttention. It offers an OpenAI-compatible API and runs on NVIDIA and AMD GPUs and on several CPU architectures.",
+          "source": "https://docs.vllm.ai/en/latest/", "checked": "2026-12-17"
+        },
+        "e_TRJN6D7V12H": {
+          "name": "Ollama", "repository": "ollama/ollama", "repo_id": 658928958, "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json.",
+          "purpose": "Ollama is an application for running open models through a desktop app, a command line or a local API that works with OpenAI and Anthropic client libraries. It can also route requests to cloud-hosted models.",
+          "source": "https://docs.ollama.com/", "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": ["e_J16JY8N155H", "e_TRJN6D7V12H"],
+      "query": "ollama vs unsloth",
+      "demand": { "value": 110, "month": "2026-11", "annual_average": 50, "measured": "2026-12-13", "market": "us", "meets": "dataforseo_30" },
+      "relation": "layers_of_one_task",
+      "task": "Adapt an open model and run it locally. Unsloth covers the training layer, Ollama the running layer.",
+      "scenarios": [
+        "Fine-tune a model on your own data with Unsloth, export it as GGUF and run it in Ollama.",
+        "Run an existing open model in Ollama without any training step."
+      ],
+      "difference": {
+        "text": "Unsloth trains and fine-tunes models and exports them to formats such as GGUF. Ollama imports GGUF or Safetensors files through a Modelfile and runs them.",
+        "sources": ["https://unsloth.ai/docs", "https://docs.ollama.com/import"]
+      },
+      "systems": {
+        "e_J16JY8N155H": {
+          "name": "Unsloth", "repository": "unslothai/unsloth", "repo_id": 725205304, "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json; the archive holds no other system named Unsloth.",
+          "purpose": "Unsloth is an open-source framework for fine-tuning and training language and other models on your own GPU, with export to formats such as GGUF. It can also run models locally behind an OpenAI-compatible API.",
+          "source": "https://unsloth.ai/docs", "checked": "2026-12-17"
+        },
+        "e_TRJN6D7V12H": {
+          "name": "Ollama", "repository": "ollama/ollama", "repo_id": 658928958, "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json.",
+          "purpose": "Ollama is an application for running open models through a desktop app, a command line or a local API that works with OpenAI and Anthropic client libraries. It imports GGUF and Safetensors models through a Modelfile.",
+          "source": "https://docs.ollama.com/import", "checked": "2026-12-17"
+        }
+      }
+    },
+    {
+      "ids": ["e_J16JY8N155H", "e_R372CCSVG44"],
+      "query": "vllm vs unsloth",
+      "demand": { "value": 30, "month": "2026-11", "annual_average": 10, "measured": "2026-12-13", "market": "us", "meets": "dataforseo_30" },
+      "relation": "layers_of_one_task",
+      "task": "Adapt an open model and serve it. Unsloth covers the training layer, vLLM the serving layer.",
+      "scenarios": [
+        "Fine-tune a model on a single GPU with Unsloth.",
+        "Serve a model to many users from GPU servers with vLLM."
+      ],
+      "difference": {
+        "text": "The Unsloth documentation centres on training and fine-tuning and reports about twice the training speed with roughly 70% less GPU memory. The vLLM documentation centres on inference and serving with PagedAttention.",
+        "sources": ["https://unsloth.ai/docs", "https://docs.vllm.ai/en/latest/"]
+      },
+      "systems": {
+        "e_J16JY8N155H": {
+          "name": "Unsloth", "repository": "unslothai/unsloth", "repo_id": 725205304, "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json.",
+          "purpose": "Unsloth is an open-source framework for fine-tuning and training language and other models on your own GPU, with export to formats such as GGUF. It can also run models locally behind an OpenAI-compatible API.",
+          "source": "https://unsloth.ai/docs", "checked": "2026-12-17"
+        },
+        "e_R372CCSVG44": {
+          "name": "vLLM", "repository": "vllm-project/vllm", "repo_id": 599547518, "identity": "confirmed",
+          "identity_note": "Repository ID matches data/registry_ids.json.",
+          "purpose": "vLLM is a Python library and server for language model inference that manages attention memory with PagedAttention. It offers an OpenAI-compatible API and runs on NVIDIA and AMD GPUs and on several CPU architectures.",
+          "source": "https://docs.vllm.ai/en/latest/", "checked": "2026-12-17"
+        }
+      }
+    }
+  ],
+  "rejected": [
+    { "query": "langchain vs langgraph", "demand": 3600, "ids": ["e_13NVVKJA2MM", "e_SW0DQ4N81NG"], "reason": "fewer_than_three_families", "note": "Only commits and stars compare. LangChain is outside the dependents panel, LangGraph's dependents carry no partition date, neither has a linked OpenAlex work. The namesake e_RQT2A119WZV (a .NET port) was resolved by repository ID." },
+    { "query": "ponytail vs caveman", "demand": 170, "ids": ["e_5AE2F3GDM57", "e_9CDJXKFG3CJ"], "reason": "fewer_than_three_families", "note": "Only commits and stars compare; no dated dependents and no linked OpenAlex work on either side." },
+    { "query": "paddleocr vs tesseract", "demand": 140, "ids": ["e_52RJ4AYNG35", "e_5VB3GYJAWRC"], "reason": "fewer_than_three_families", "note": "Only commits and stars compare. Tesseract is outside the dependents panel, PaddleOCR's dependents carry no partition date. The namesake e_ZMAX5BXYTXW (a .NET wrapper) was resolved by repository ID." },
+    { "query": "langchain vs llamaindex", "demand": 140, "ids": ["e_HCYGXT0JCHH", "e_SW0DQ4N81NG"], "reason": "fewer_than_three_families", "note": "Only commits and stars compare." },
+    { "query": "crewai vs autogen", "demand": 30, "ids": ["e_EDX1R1KVT3X", "e_SV60T2QMXGE"], "reason": "unresolved_namesake", "note": "AutoGen also names AG2 (e_6YGRHNBSSP5), the fork published as formerly AutoGen; search results checked 2026-12-17 discuss both. The query cannot be resolved to one repository." },
+    { "query": "taste-skill vs impeccable", "demand": 90, "ids": ["e_81FTWFJCT3R", "e_HJQMZJBWY59"], "reason": "fewer_than_eight_weeks", "note": "6 common weekly dates; only commits and stars compare." },
+    { "query": "paperclip vs herdr", "demand": 90, "ids": ["e_9EZDXGXH5BE", "e_PQGAVQ9ZT94"], "reason": "fewer_than_eight_weeks", "note": "6 common weekly dates; only commits and stars compare." },
+    { "query": "superpowers vs openspec", "demand": 70, "ids": ["e_7JW04Q252D6", "e_VYZ3F276TRB"], "reason": "fewer_than_three_families", "note": "Only commits and stars compare." },
+    { "query": "streamlit vs gradio", "demand": 70, "ids": ["e_FWVGDT69YKX", "e_YBZXRM1C0VS"], "reason": "fewer_than_three_families", "note": "Only commits and stars compare." },
+    { "query": "strix vs artex", "demand": 70, "ids": ["e_10VB6VXCZ8R", "e_YW9VKN5CXZK"], "reason": "fewer_than_eight_weeks", "note": "1 common weekly date." },
+    { "query": "orca vs paperclip", "demand": 50, "ids": ["e_CX38VRJW42V", "e_PQGAVQ9ZT94"], "reason": "fewer_than_eight_weeks", "note": "6 common weekly dates; the name orca also has namesakes outside the archive." },
+    { "query": "firecrawl vs crawl4ai", "demand": 50, "ids": ["e_291FVHEKPA8", "e_ZV3H84Q13C1"], "reason": "fewer_than_three_families", "note": "Only commits and stars compare." },
+    { "query": "rtk vs headroom", "demand": 50, "ids": ["e_GP8J1E7TFDC", "e_TP1WNE77VC5"], "reason": "fewer_than_three_families", "note": "Only commits and stars compare." },
+    { "query": "ollama vs localai", "demand": 50, "ids": ["e_MKKHHKYC4QM", "e_TRJN6D7V12H"], "reason": "fewer_than_three_families", "note": "Only commits and stars compare." },
+    { "query": "langflow vs langgraph", "demand": 50, "ids": ["e_13NVVKJA2MM", "e_FWG4CE0H6WC"], "reason": "fewer_than_three_families", "note": "Only commits and stars compare." },
+    { "query": "langflow vs langchain", "demand": 50, "ids": ["e_FWG4CE0H6WC", "e_SW0DQ4N81NG"], "reason": "fewer_than_three_families", "note": "Only commits and stars compare." },
+    { "query": "milvus vs qdrant", "demand": 50, "ids": ["e_5KDH98J0A8B", "e_JK3185AM772"], "reason": "fewer_than_three_families", "note": "Only commits and stars compare." },
+    { "query": "pentagi vs artex", "demand": 40, "ids": ["e_10VB6VXCZ8R", "e_QQV43ZFWWC2"], "reason": "fewer_than_eight_weeks", "note": "1 common weekly date." },
+    { "query": "hermes-agent vs paperclip", "demand": 30, "ids": ["e_PQGAVQ9ZT94", "e_TEXN6TK2CRK"], "reason": "fewer_than_eight_weeks", "note": "4 common weekly dates." },
+    { "query": "graphify vs understand-anything", "demand": 30, "ids": ["e_15DZEMC0CJY", "e_JYS5BHD9SQG"], "reason": "fewer_than_three_families", "note": "Only commits and stars compare." },
+    { "query": "whisper.cpp vs faster-whisper", "demand": 30, "ids": ["e_FJR4TMY1CZN", "e_GGG3D7FNNXX"], "reason": "fewer_than_three_families", "note": "Only commits and stars compare." }
+  ]
+}
