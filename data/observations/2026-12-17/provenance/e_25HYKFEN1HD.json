@@ -1,0 +1,33 @@
+{
+  "subscribers_count": 4,
+  "fork": false,
+  "name": "local-attention",
+  "open_issues_count": 12,
+  "updated_at": "2026-11-25T20:41:02Z",
+  "topics": [
+    "artificial-intelligence",
+    "attention-mechanisms",
+    "deep-learning"
+  ],
+  "description": "An implementation of local windowed attention for language modeling",
+  "archived": false,
+  "id": 277365805,
+  "watchers_count": 504,
+  "node_id": "MDEwOlJlcG9zaXRvcnkyNzczNjU4MDU=",
+  "language": "Python",
+  "forks_count": 54,
+  "created_at": "2020-07-05T19:03:44Z",
+  "network_count": 54,
+  "size": 35762,
+  "stargazers_count": 504,
+  "disabled": false,
+  "homepage": "",
+  "default_branch": "master",
+  "visibility": "public",
+  "pushed_at": "2025-07-16T14:42:30Z",
+  "full_name": "lucidrains/local-attention",
+  "private": false,
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

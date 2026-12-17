@@ -1,0 +1,33 @@
+{
+  "subscribers_count": 7,
+  "fork": false,
+  "name": "zotero-mcp",
+  "open_issues_count": 16,
+  "updated_at": "2026-12-17T04:24:31Z",
+  "topics": [
+    "literature-review",
+    "mcp-server",
+    "zotero"
+  ],
+  "description": "It's a plugin extension in Zotero.  Zotero MCP Plugin enables integration between AI assistants and Zotero through MCP. Zotero MCP Plugin 是一个 Zotero 插件，通过 MCP协议实现 AI 助手与 Zotero深度集成。插件支持文献检索、元   数据管理、全文分析和智能问答等功能，让 Claude、ChatGPT 等 AI 工具能够直接访问和操作您的文献库。",
+  "archived": false,
+  "id": 1037892603,
+  "watchers_count": 1311,
+  "node_id": "R_kgDOPdz7-w",
+  "language": "TypeScript",
+  "forks_count": 108,
+  "created_at": "2025-08-14T09:31:55Z",
+  "network_count": 108,
+  "size": 10316,
+  "stargazers_count": 1311,
+  "disabled": false,
+  "homepage": "",
+  "default_branch": "main",
+  "visibility": "public",
+  "pushed_at": "2026-12-17T01:59:51Z",
+  "full_name": "cookjohn/zotero-mcp",
+  "private": false,
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

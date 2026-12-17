@@ -1,0 +1,33 @@
+{
+  "subscribers_count": 11,
+  "fork": false,
+  "name": "kronk",
+  "open_issues_count": 12,
+  "updated_at": "2026-12-16T13:51:46Z",
+  "topics": [
+    "golang",
+    "local-ai",
+    "local-inference"
+  ],
+  "description": "Go With Your Own Intelligence! Use Go for hardware accelerated local inference with llama.cpp, whisper.cpp, and stable-diffusion.cpp directly integrated into your Go applications. Kronk provides a high-level API and production ready model server.",
+  "archived": false,
+  "id": 1098774407,
+  "watchers_count": 885,
+  "node_id": "R_kgDOQX33hw",
+  "language": "Go",
+  "forks_count": 68,
+  "created_at": "2025-11-18T06:00:04Z",
+  "network_count": 68,
+  "size": 135355,
+  "stargazers_count": 885,
+  "disabled": false,
+  "homepage": "https://www.kronkai.com/",
+  "default_branch": "main",
+  "visibility": "public",
+  "pushed_at": "2026-12-17T00:20:17Z",
+  "full_name": "ardanlabs/kronk",
+  "private": false,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

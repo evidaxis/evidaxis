@@ -1,0 +1,33 @@
+{
+  "subscribers_count": 8,
+  "fork": false,
+  "name": "numbat",
+  "open_issues_count": 22,
+  "updated_at": "2026-12-17T11:04:34Z",
+  "topics": [
+    "agent-security",
+    "ai-agent-security",
+    "ai-agents"
+  ],
+  "description": "Visibility into AI agent activity on endpoints, with on-device detection, optional pre-action blocking, and forensic reconstruction.",
+  "archived": false,
+  "id": 1310691580,
+  "watchers_count": 1200,
+  "node_id": "R_kgDOTh-Q_A",
+  "language": "Go",
+  "forks_count": 133,
+  "created_at": "2026-07-24T06:07:59Z",
+  "network_count": 133,
+  "size": 2365,
+  "stargazers_count": 1200,
+  "disabled": false,
+  "homepage": "",
+  "default_branch": "main",
+  "visibility": "public",
+  "pushed_at": "2026-12-17T12:25:18Z",
+  "full_name": "perplexityai/numbat",
+  "private": false,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
