@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import evidence from '../data/comparison-evidence.json';
 import { comparisonPairs } from './compare-pairs';
-import { MIN_FAMILIES, MIN_WEEKS } from './compare';
+import { MIN_FAMILIES, MIN_WEEKS, fmt } from './compare';
 
 describe('static comparison pairs on the live archive', () => {
   it('builds every evidence pair and no other', () => {
@@ -15,10 +15,13 @@ describe('static comparison pairs on the live archive', () => {
       for (const points of Object.values(c.families)) for (const p of points!) expect(c.window).toContain(p.date);
     }
   });
-  it('pilot Ollama and llama.cpp: dependents difference 1,051 on the 2026-12-12 snapshot', () => {
+  // Weekly releases add snapshots: the control value holds while 2026-12-12 is in the
+  // 13-week window, and the answer always states the latest difference of the window.
+  it('pilot Ollama and llama.cpp: dependents difference 1,051 on 2026-12-12; the answer states the latest difference', () => {
     const pilot = comparisonPairs.find(c => c.ids.join('/') === 'e_TRJN6D7V12H/e_Z7YDNC4F139')!;
-    const dec12 = pilot.families.dependents!.find(p => p.date === '2026-12-12')!;
-    expect(dec12.difference).toBe(1051);
-    expect(pilot.answer).toContain('1,051');
+    const dependents = pilot.families.dependents!;
+    const dec12 = dependents.find(p => p.date === '2026-12-12');
+    if (dec12) expect(dec12.difference).toBe(1051);
+    expect(pilot.answer).toContain(`is ${fmt(dependents.at(-1)!.difference)}`);
   });
 });
