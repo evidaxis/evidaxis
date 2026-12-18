@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "default_branch": "main",
+  "forks_count": 1061,
+  "created_at": "2022-04-07T04:14:08Z",
+  "fork": false,
+  "homepage": "",
+  "watchers_count": 11297,
+  "node_id": "R_kgDOHIpDBQ",
+  "archived": false,
+  "updated_at": "2026-12-18T05:47:29Z",
+  "language": "Python",
+  "pushed_at": "2024-05-11T19:18:10Z",
+  "topics": [
+    "artificial-intelligence",
+    "deep-learning",
+    "text-to-image"
+  ],
+  "disabled": false,
+  "stargazers_count": 11297,
+  "description": "Implementation of DALL-E 2, OpenAI's updated text-to-image synthesis neural network,  in Pytorch",
+  "id": 478823173,
+  "network_count": 1061,
+  "name": "DALLE2-pytorch",
+  "size": 3946,
+  "full_name": "lucidrains/DALLE2-pytorch",
+  "subscribers_count": 115,
+  "open_issues_count": 73,
+  "visibility": "public",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

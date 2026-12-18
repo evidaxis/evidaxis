@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "default_branch": "main",
+  "forks_count": 912,
+  "created_at": "2017-11-15T15:38:46Z",
+  "fork": false,
+  "homepage": "https://highway-env.farama.org/",
+  "watchers_count": 3357,
+  "node_id": "MDEwOlJlcG9zaXRvcnkxMTA4NTI0MTI=",
+  "archived": false,
+  "updated_at": "2026-12-18T12:32:33Z",
+  "language": "Python",
+  "pushed_at": "2026-12-17T08:27:13Z",
+  "topics": [
+    "autonomous-driving",
+    "gymnasium-environment",
+    "reinforcement-learning"
+  ],
+  "disabled": false,
+  "stargazers_count": 3357,
+  "description": "A collection of environments for autonomous driving and tactical decision-making tasks",
+  "id": 110852412,
+  "network_count": 912,
+  "name": "HighwayEnv",
+  "size": 68999,
+  "full_name": "Farama-Foundation/HighwayEnv",
+  "subscribers_count": 27,
+  "open_issues_count": 54,
+  "visibility": "public",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "default_branch": "main",
+  "forks_count": 96,
+  "created_at": "2023-06-26T21:08:38Z",
+  "fork": false,
+  "homepage": "https://guochengqian.github.io/project/magic123",
+  "watchers_count": 1625,
+  "node_id": "R_kgDOJ0baJw",
+  "archived": false,
+  "updated_at": "2026-12-03T20:28:07Z",
+  "language": "Jupyter Notebook",
+  "pushed_at": "2026-07-06T02:45:31Z",
+  "topics": [
+    "3d-generation",
+    "diffusion-models",
+    "image-to-3d"
+  ],
+  "disabled": false,
+  "stargazers_count": 1625,
+  "description": "[ICLR'24] Official PyTorch Implementation of Magic123: One Image to High-Quality 3D Object Generation Using Both 2D and 3D Diffusion Priors",
+  "id": 658954791,
+  "network_count": 96,
+  "name": "Magic123",
+  "size": 117967,
+  "full_name": "guochengqian/Magic123",
+  "subscribers_count": 0,
+  "open_issues_count": 0,
+  "visibility": "public",
+  "owner_type": "User",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

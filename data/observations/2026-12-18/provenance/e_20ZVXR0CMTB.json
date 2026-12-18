@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "default_branch": "main",
+  "forks_count": 34,
+  "created_at": "2025-05-27T06:38:29Z",
+  "fork": false,
+  "homepage": "https://arxiv.org/pdf/2510.01051",
+  "watchers_count": 519,
+  "node_id": "R_kgDOOxM8hw",
+  "archived": false,
+  "updated_at": "2026-12-08T07:36:07Z",
+  "language": "Python",
+  "pushed_at": "2026-01-21T15:38:39Z",
+  "topics": [
+    "gym",
+    "llm",
+    "rl"
+  ],
+  "disabled": false,
+  "stargazers_count": 519,
+  "description": "A Gym for Agentic LLMs",
+  "id": 991116423,
+  "network_count": 34,
+  "name": "gem",
+  "size": 737,
+  "full_name": "axon-rl/gem",
+  "subscribers_count": 6,
+  "open_issues_count": 10,
+  "visibility": "public",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "default_branch": "master",
+  "forks_count": 248,
+  "created_at": "2020-06-16T18:38:32Z",
+  "fork": false,
+  "homepage": "",
+  "watchers_count": 1901,
+  "node_id": "MDEwOlJlcG9zaXRvcnkyNzI3ODUyOTA=",
+  "archived": false,
+  "updated_at": "2026-12-17T03:29:48Z",
+  "language": "Python",
+  "pushed_at": "2026-04-27T20:33:48Z",
+  "topics": [
+    "artificial-intelligence",
+    "deep-learning",
+    "self-supervised-learning"
+  ],
+  "disabled": false,
+  "stargazers_count": 1901,
+  "description": "Usable Implementation of \"Bootstrap Your Own Latent\" self-supervised learning, from Deepmind, in Pytorch",
+  "id": 272785290,
+  "network_count": 248,
+  "name": "byol-pytorch",
+  "size": 77,
+  "full_name": "lucidrains/byol-pytorch",
+  "subscribers_count": 23,
+  "open_issues_count": 41,
+  "visibility": "public",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
