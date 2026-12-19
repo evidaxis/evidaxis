@@ -1,0 +1,33 @@
+{
+  "language": "Python",
+  "forks_count": 194,
+  "size": 4877,
+  "description": "A Simple PointPillars PyTorch Implementation for 3D LiDAR(KITTI) Detection.",
+  "network_count": 194,
+  "topics": [
+    "kitty",
+    "lidar-detection",
+    "pointpillars"
+  ],
+  "watchers_count": 920,
+  "name": "PointPillars",
+  "disabled": false,
+  "created_at": "2022-05-28T07:18:40Z",
+  "fork": false,
+  "id": 497244131,
+  "full_name": "zhulf0804/PointPillars",
+  "subscribers_count": 4,
+  "updated_at": "2026-12-18T08:53:40Z",
+  "homepage": "",
+  "visibility": "public",
+  "node_id": "R_kgDOHaNX4w",
+  "archived": false,
+  "stargazers_count": 920,
+  "private": false,
+  "open_issues_count": 51,
+  "default_branch": "main",
+  "pushed_at": "2025-02-15T23:55:34Z",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
