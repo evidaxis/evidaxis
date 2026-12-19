@@ -14,10 +14,10 @@ classification:
   sub_niche: llm-inference-serving
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 1369d5074de2
-  captured_at: 2026-12-12T03:41:23+00:00
-  period: 2026-w50
-  momentum: 46.3
+  snapshot_id: 0823521c13fa
+  captured_at: 2026-12-19T03:46:54+00:00
+  period: 2026-w51
+  momentum: 44.0
   percentile: 38
   confidence: low
   axes_present: ["github_commit_velocity"]
@@ -25,12 +25,12 @@ score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   rising: false
   status: single-axis
   axes:
-    github_commit_velocity: {"slope": 0.021139272678621132, "cohort_z": -0.293, "recent_weekly_commits": 226.7, "stars_not_scored": 15252}
+    github_commit_velocity: {"slope": 0.01775650416973038, "cohort_z": -0.48, "recent_weekly_commits": 243.6, "stars_not_scored": 15305}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
-    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 0, "points": 34, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
+    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 0, "points": 35, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "batch#01 2026-07-01 (taxonomy v1, provisional, not-yet-deployed)"
 ---
 
 # TensorRT-LLM
 
-Evidaxis measures **TensorRT-LLM** on methodology m5. Momentum 46.3/100; 1 axes present, 0 axes converging.
+Evidaxis measures **TensorRT-LLM** on methodology m5. Momentum 44.0/100; 1 axes present, 0 axes converging.

@@ -1,0 +1,16 @@
+{
+ "snapshot_date": "2026-12-19",
+ "departures": [
+  {
+   "github_repo": "J3n5en/voicekey",
+   "reason": "gone",
+   "detected_at": "2026-12-19T02:28:13Z"
+  },
+  {
+   "github_repo": "RunLLM/aqueduct",
+   "reason": "gone",
+   "detected_at": "2026-12-19T02:28:13Z"
+  }
+ ],
+ "note": "Seeds retired by the weekly preflight (collectors/gh_graphql.py): the tracked repository id is gone on GitHub (repo_id_changed: its name now belongs to another one). Their history and archived cards stay; they are no longer collected."
+}

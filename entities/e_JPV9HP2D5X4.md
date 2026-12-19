@@ -14,9 +14,9 @@ classification:
   sub_niche: drug-discovery
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 1369d5074de2
-  captured_at: 2026-12-12T03:41:23+00:00
-  period: 2026-w50
+  snapshot_id: 0823521c13fa
+  captured_at: 2026-12-19T03:46:54+00:00
+  period: 2026-w51
   momentum: 14.8
   percentile: 6
   confidence: low
@@ -25,8 +25,8 @@ score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   rising: false
   status: single-axis
   axes:
-    github_commit_velocity: {"slope": -0.030644791365898157, "cohort_z": -2.815, "recent_weekly_commits": 0.4, "stars_not_scored": 899}
-    openalex_citation_momentum: {"status": "insufficient", "slope": null, "cohort_z": null, "total_citations": 586, "by_year": {"2026": 459, "2025": 125, "2024": 2}, "proxy": null}
+    github_commit_velocity: {"slope": -0.039510521643759865, "cohort_z": -2.814, "recent_weekly_commits": 0.4, "stars_not_scored": 899}
+    openalex_citation_momentum: {"status": "insufficient", "slope": null, "cohort_z": null, "total_citations": 607, "by_year": {"2026": 477, "2025": 128, "2024": 2}, "proxy": null}
     deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": 0, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 ---
 

@@ -14,23 +14,23 @@ classification:
   sub_niche: unassigned
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 1369d5074de2
-  captured_at: 2026-12-12T03:41:23+00:00
-  period: 2026-w50
-  momentum: 77.0
-  percentile: 82
+  snapshot_id: 0823521c13fa
+  captured_at: 2026-12-19T03:46:54+00:00
+  period: 2026-w51
+  momentum: 70.2
+  percentile: 79
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: ["github_commit_velocity"]
   rising: false
   status: watch
   axes:
-    github_commit_velocity: {"slope": 0.03895768978870913, "cohort_z": 2.156, "recent_weekly_commits": 7.0, "stars_not_scored": 4076}
+    github_commit_velocity: {"slope": 0.030431078858065858, "cohort_z": 1.617, "recent_weekly_commits": 7.0, "stars_not_scored": 4083}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
-    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 7, "points": 6, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
+    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 7, "points": 7, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
 ---
 
 # semantic-router
 
-Evidaxis measures **semantic-router** on methodology m5. Momentum 77.0/100; 1 axes present, 1 axes converging.
+Evidaxis measures **semantic-router** on methodology m5. Momentum 70.2/100; 1 axes present, 1 axes converging.

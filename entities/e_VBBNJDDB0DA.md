@@ -14,9 +14,9 @@ classification:
   sub_niche: agent-frameworks
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 1369d5074de2
-  captured_at: 2026-12-12T03:41:23+00:00
-  period: 2026-w50
+  snapshot_id: 0823521c13fa
+  captured_at: 2026-12-19T03:46:54+00:00
+  period: 2026-w51
   momentum: 37.6
   percentile: 0
   confidence: medium
@@ -25,9 +25,9 @@ score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   rising: false
   status: tracked
   axes:
-    github_commit_velocity: {"slope": -0.05574182585349332, "cohort_z": -2.215, "recent_weekly_commits": 1.1, "stars_not_scored": 18109}
-    openalex_citation_momentum: {"status": "present", "slope": 1.5216503452365502, "cohort_z": -1.023, "total_citations": 2984, "by_year": {"2026": 1807, "2025": 817, "2024": 321, "2023": 38, "2018": 1}, "proxy": null}
-    deps_direct_dependents_momentum: {"status": "scored", "slope": 0.027174, "theil_sen": 0.025144, "cohort_z": 0.262, "latest": 16, "points": 34, "points_reconstructable": 15, "as_of_partition": "2026-11-23", "unstable": false, "rising_vote": false}
+    github_commit_velocity: {"slope": -0.06084359388276757, "cohort_z": -2.336, "recent_weekly_commits": 1.1, "stars_not_scored": 18140}
+    openalex_citation_momentum: {"status": "present", "slope": 1.5498025984041017, "cohort_z": -0.904, "total_citations": 3032, "by_year": {"2026": 1845, "2025": 820, "2024": 330, "2023": 36, "2018": 1}, "proxy": null}
+    deps_direct_dependents_momentum: {"status": "scored", "slope": 0.026464, "theil_sen": 0.024703, "cohort_z": 0.259, "latest": 16, "points": 35, "points_reconstructable": 15, "as_of_partition": "2026-11-30", "unstable": false, "rising_vote": false}
 note: "paper_ref: 2303.17760; batch#01 2026-07-01 (taxonomy v1, provisional, not-yet-deployed)"
 ---
 
