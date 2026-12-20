@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "subscribers_count": 731,
+  "id": 42586612,
+  "open_issues_count": 4,
+  "private": false,
+  "pushed_at": "2026-10-30T16:34:04Z",
+  "default_branch": "master",
+  "size": 24652,
+  "topics": [
+    "deep-learning",
+    "face-recognition",
+    "facenet"
+  ],
+  "visibility": "public",
+  "language": "Lua",
+  "fork": false,
+  "description": "Face recognition with deep neural networks.",
+  "full_name": "cmusatyalab/openface",
+  "watchers_count": 15461,
+  "created_at": "2015-09-16T12:47:27Z",
+  "name": "openface",
+  "node_id": "MDEwOlJlcG9zaXRvcnk0MjU4NjYxMg==",
+  "stargazers_count": 15461,
+  "forks_count": 3539,
+  "updated_at": "2026-12-20T08:45:32Z",
+  "homepage": "http://cmusatyalab.github.io/openface/",
+  "disabled": false,
+  "network_count": 3539,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

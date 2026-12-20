@@ -1,0 +1,32 @@
+{
+  "archived": false,
+  "subscribers_count": 29,
+  "id": 648152119,
+  "open_issues_count": 48,
+  "private": false,
+  "pushed_at": "2026-08-29T15:52:12Z",
+  "default_branch": "main",
+  "size": 18162,
+  "topics": [
+    "vocoder",
+    "vocos"
+  ],
+  "visibility": "public",
+  "language": "Python",
+  "fork": false,
+  "description": "Vocos: Closing the gap between time-domain and Fourier-based neural vocoders for high-quality audio synthesis",
+  "full_name": "gemelo-ai/vocos",
+  "watchers_count": 1170,
+  "created_at": "2023-06-01T10:20:23Z",
+  "name": "vocos",
+  "node_id": "R_kgDOJqIENw",
+  "stargazers_count": 1170,
+  "forks_count": 137,
+  "updated_at": "2026-12-08T11:02:30Z",
+  "homepage": "https://gemelo-ai.github.io/vocos/",
+  "disabled": false,
+  "network_count": 137,
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

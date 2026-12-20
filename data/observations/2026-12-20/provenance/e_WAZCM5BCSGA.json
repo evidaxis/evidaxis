@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "subscribers_count": 53,
+  "id": 290909192,
+  "open_issues_count": 1568,
+  "private": false,
+  "pushed_at": "2026-12-18T18:54:26Z",
+  "default_branch": "main",
+  "size": 36171,
+  "topics": [
+    "evaluation-framework",
+    "language-model",
+    "transformer"
+  ],
+  "visibility": "public",
+  "language": "Python",
+  "fork": false,
+  "description": "A framework for few-shot evaluation of language models.",
+  "full_name": "EleutherAI/lm-evaluation-harness",
+  "watchers_count": 14710,
+  "created_at": "2020-08-28T00:09:15Z",
+  "name": "lm-evaluation-harness",
+  "node_id": "MDEwOlJlcG9zaXRvcnkyOTA5MDkxOTI=",
+  "stargazers_count": 14710,
+  "forks_count": 3968,
+  "updated_at": "2026-12-20T07:02:12Z",
+  "homepage": "https://www.eleuther.ai",
+  "disabled": false,
+  "network_count": 3968,
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "subscribers_count": 9,
+  "id": 311979847,
+  "open_issues_count": 32,
+  "private": false,
+  "pushed_at": "2026-12-18T16:52:03Z",
+  "default_branch": "main",
+  "size": 170883,
+  "topics": [
+    "documentation",
+    "documentation-generator",
+    "markdown-to-html"
+  ],
+  "visibility": "public",
+  "language": "TypeScript",
+  "fork": false,
+  "description": "Instantly serve markdown from any GitHub branch as modern, agent-ready docs, with AI chat, MCP, and llms.txt.",
+  "full_name": "invertase/docs.page",
+  "watchers_count": 691,
+  "created_at": "2020-11-11T13:32:06Z",
+  "name": "docs.page",
+  "node_id": "MDEwOlJlcG9zaXRvcnkzMTE5Nzk4NDc=",
+  "stargazers_count": 691,
+  "forks_count": 104,
+  "updated_at": "2026-12-11T23:48:42Z",
+  "homepage": "https://docs.page",
+  "disabled": false,
+  "network_count": 104,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

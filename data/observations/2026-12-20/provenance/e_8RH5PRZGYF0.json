@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "subscribers_count": 12,
+  "id": 120684701,
+  "open_issues_count": 88,
+  "private": false,
+  "pushed_at": "2026-12-19T23:20:07Z",
+  "default_branch": "master",
+  "size": 11872,
+  "topics": [
+    "approximate-nearest-neighbor-search",
+    "knn-graphs",
+    "nearest-neighbor-search"
+  ],
+  "visibility": "public",
+  "language": "Python",
+  "fork": false,
+  "description": "A Python nearest neighbor descent for approximate nearest neighbors",
+  "full_name": "lmcinnes/pynndescent",
+  "watchers_count": 986,
+  "created_at": "2018-02-07T23:23:54Z",
+  "name": "pynndescent",
+  "node_id": "MDEwOlJlcG9zaXRvcnkxMjA2ODQ3MDE=",
+  "stargazers_count": 986,
+  "forks_count": 129,
+  "updated_at": "2026-12-11T00:59:38Z",
+  "homepage": null,
+  "disabled": false,
+  "network_count": 129,
+  "owner_type": "User",
+  "license_spdx_id": "BSD-2-Clause",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

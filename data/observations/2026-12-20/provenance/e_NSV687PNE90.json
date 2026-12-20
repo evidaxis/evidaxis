@@ -1,0 +1,32 @@
+{
+  "archived": false,
+  "subscribers_count": 10,
+  "id": 1130872806,
+  "open_issues_count": 25,
+  "private": false,
+  "pushed_at": "2026-03-20T03:10:16Z",
+  "default_branch": "main",
+  "size": 17375,
+  "topics": [
+    "image2image",
+    "text2image"
+  ],
+  "visibility": "public",
+  "language": "Python",
+  "fork": false,
+  "description": "GLM-Image: Auto-regressive for Dense-knowledge and High-fidelity Image Generation.",
+  "full_name": "zai-org/GLM-Image",
+  "watchers_count": 1101,
+  "created_at": "2026-01-09T06:16:55Z",
+  "name": "GLM-Image",
+  "node_id": "R_kgDOQ2e_5g",
+  "stargazers_count": 1101,
+  "forks_count": 107,
+  "updated_at": "2026-12-19T04:36:42Z",
+  "homepage": "https://z.ai/blog/glm-image",
+  "disabled": false,
+  "network_count": 107,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

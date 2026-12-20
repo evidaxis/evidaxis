@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "subscribers_count": 141,
+  "id": 992765151,
+  "open_issues_count": 12,
+  "private": false,
+  "pushed_at": "2026-12-12T03:55:18Z",
+  "default_branch": "main",
+  "size": 64825,
+  "topics": [
+    "kvcache",
+    "llm",
+    "reasoning-models"
+  ],
+  "visibility": "public",
+  "language": "Python",
+  "fork": false,
+  "description": "[Neurips 2025] R-KV: Redundancy-aware KV Cache Compression for Reasoning Models",
+  "full_name": "Zefan-Cai/R-KV",
+  "watchers_count": 1223,
+  "created_at": "2025-05-29T17:15:54Z",
+  "name": "R-KV",
+  "node_id": "R_kgDOOyxk3w",
+  "stargazers_count": 1223,
+  "forks_count": 198,
+  "updated_at": "2026-12-14T12:10:12Z",
+  "homepage": "https://zefan-cai.github.io/R-KV.page/",
+  "disabled": false,
+  "network_count": 198,
+  "owner_type": "User",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

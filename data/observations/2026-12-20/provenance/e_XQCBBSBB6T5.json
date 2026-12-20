@@ -1,0 +1,32 @@
+{
+  "archived": false,
+  "subscribers_count": 111,
+  "id": 127351529,
+  "open_issues_count": 18,
+  "private": false,
+  "pushed_at": "2026-10-27T16:21:49Z",
+  "default_branch": "master",
+  "size": 100772,
+  "topics": [
+    "benchmark",
+    "machine-learning"
+  ],
+  "visibility": "public",
+  "language": "Python",
+  "fork": false,
+  "description": "Reference implementations of MLPerf® training benchmarks",
+  "full_name": "mlcommons/training",
+  "watchers_count": 1783,
+  "created_at": "2018-03-29T21:56:06Z",
+  "name": "training",
+  "node_id": "MDEwOlJlcG9zaXRvcnkxMjczNTE1Mjk=",
+  "stargazers_count": 1783,
+  "forks_count": 595,
+  "updated_at": "2026-12-16T02:58:05Z",
+  "homepage": "https://mlcommons.org/en/groups/training",
+  "disabled": false,
+  "network_count": 595,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

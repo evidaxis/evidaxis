@@ -1,0 +1,31 @@
+{
+  "archived": false,
+  "subscribers_count": 10,
+  "id": 1168456418,
+  "open_issues_count": 8,
+  "private": false,
+  "pushed_at": "2026-07-13T09:40:42Z",
+  "default_branch": "main",
+  "size": 386,
+  "topics": [
+    "mcp-server"
+  ],
+  "visibility": "public",
+  "language": "TypeScript",
+  "fork": false,
+  "description": "Semantic Intelligence for Large-Scale Engineering. Context+ is an MCP server designed for developers who demand 99% accuracy. By combining RAG, Tree-sitter AST, Spectral Clustering, and Obsidian-style linking, Context+ turns a massive codebase into a searchable, hierarchical feature graph.",
+  "full_name": "forloopcodes/contextplus",
+  "watchers_count": 1987,
+  "created_at": "2026-02-27T12:12:20Z",
+  "name": "contextplus",
+  "node_id": "R_kgDORaU64g",
+  "stargazers_count": 1987,
+  "forks_count": 164,
+  "updated_at": "2026-12-17T05:41:09Z",
+  "homepage": "https://contextplus.vercel.app",
+  "disabled": false,
+  "network_count": 164,
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
