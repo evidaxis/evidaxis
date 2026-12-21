@@ -1,0 +1,33 @@
+{
+  "name": "civitai",
+  "node_id": "R_kgDOIMW_DQ",
+  "disabled": false,
+  "full_name": "civitai/civitai",
+  "language": "TypeScript",
+  "updated_at": "2026-12-21T13:03:31Z",
+  "open_issues_count": 151,
+  "created_at": "2022-10-11T20:03:20Z",
+  "stargazers_count": 7340,
+  "default_branch": "main",
+  "private": false,
+  "topics": [
+    "ai",
+    "social-network",
+    "stable-diffusion"
+  ],
+  "homepage": "https://civitai.com",
+  "id": 549830413,
+  "network_count": 739,
+  "description": "A repository of models, textual inversions, and more",
+  "size": 537303,
+  "forks_count": 739,
+  "pushed_at": "2026-12-21T15:58:44Z",
+  "archived": false,
+  "visibility": "public",
+  "watchers_count": 7340,
+  "fork": false,
+  "subscribers_count": 63,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "n8n-skills",
+  "node_id": "R_kgDOQFmuYA",
+  "disabled": false,
+  "full_name": "czlonkowski/n8n-skills",
+  "language": "Shell",
+  "updated_at": "2026-12-21T14:40:21Z",
+  "open_issues_count": 23,
+  "created_at": "2025-10-20T05:51:27Z",
+  "stargazers_count": 6828,
+  "default_branch": "main",
+  "private": false,
+  "topics": [
+    "ai-agents",
+    "n8n",
+    "workflow-automation"
+  ],
+  "homepage": "https://www.n8n-skills.com",
+  "id": 1079619168,
+  "network_count": 1117,
+  "description": "n8n skillset for Claude Code to build flawless n8n workflows",
+  "size": 6035,
+  "forks_count": 1117,
+  "pushed_at": "2026-12-08T23:02:32Z",
+  "archived": false,
+  "visibility": "public",
+  "watchers_count": 6828,
+  "fork": false,
+  "subscribers_count": 64,
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

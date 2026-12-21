@@ -1,0 +1,33 @@
+{
+  "name": "LiteRT-LM",
+  "node_id": "R_kgDOOZnjNg",
+  "disabled": false,
+  "full_name": "google-ai-edge/LiteRT-LM",
+  "language": "C++",
+  "updated_at": "2026-12-21T15:34:33Z",
+  "open_issues_count": 595,
+  "created_at": "2025-04-14T21:00:20Z",
+  "stargazers_count": 7206,
+  "default_branch": "main",
+  "private": false,
+  "topics": [
+    "edge-ai",
+    "on-device-ai",
+    "on-device-llm"
+  ],
+  "homepage": "https://ai.google.dev/edge/litert-lm",
+  "id": 966386486,
+  "network_count": 847,
+  "description": "LiteRT-LM is Google's production-ready, high-performance, open-source inference framework for deploying Large Language Models on edge devices.",
+  "size": 527089,
+  "forks_count": 847,
+  "pushed_at": "2026-12-21T05:08:24Z",
+  "archived": false,
+  "visibility": "public",
+  "watchers_count": 7206,
+  "fork": false,
+  "subscribers_count": 72,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

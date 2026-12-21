@@ -1,0 +1,33 @@
+{
+  "name": "MiniRAG",
+  "node_id": "R_kgDONo49-Q",
+  "disabled": false,
+  "full_name": "HKUDS/MiniRAG",
+  "language": "Python",
+  "updated_at": "2026-12-21T15:40:36Z",
+  "open_issues_count": 39,
+  "created_at": "2025-01-11T13:24:14Z",
+  "stargazers_count": 2050,
+  "default_branch": "main",
+  "private": false,
+  "topics": [
+    "large-language-models",
+    "rag",
+    "retrieval-augmented-generation"
+  ],
+  "homepage": "https://arxiv.org/abs/2501.06713",
+  "id": 915291641,
+  "network_count": 259,
+  "description": "[ACL2026] \"MiniRAG: Making RAG Simpler with Small and Open-Sourced Language Models\"",
+  "size": 5758,
+  "forks_count": 259,
+  "pushed_at": "2025-10-16T07:43:16Z",
+  "archived": false,
+  "visibility": "public",
+  "watchers_count": 2050,
+  "fork": false,
+  "subscribers_count": 18,
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

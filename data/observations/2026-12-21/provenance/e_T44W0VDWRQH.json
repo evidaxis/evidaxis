@@ -1,0 +1,33 @@
+{
+  "name": "magic-copy",
+  "node_id": "R_kgDOJTxp4w",
+  "disabled": false,
+  "full_name": "kevmo314/magic-copy",
+  "language": "TypeScript",
+  "updated_at": "2026-12-20T13:44:44Z",
+  "open_issues_count": 24,
+  "created_at": "2023-04-07T04:59:51Z",
+  "stargazers_count": 2445,
+  "default_branch": "main",
+  "private": false,
+  "topics": [
+    "chrome-extension",
+    "computer-vision",
+    "image-processing"
+  ],
+  "homepage": "",
+  "id": 624716259,
+  "network_count": 149,
+  "description": "Magic Copy is a Chrome extension that uses Meta's Segment Anything Model to extract a foreground object from an image and copy it to the clipboard.",
+  "size": 34532,
+  "forks_count": 149,
+  "pushed_at": "2024-05-06T20:41:13Z",
+  "archived": false,
+  "visibility": "public",
+  "watchers_count": 2445,
+  "fork": false,
+  "subscribers_count": 17,
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
