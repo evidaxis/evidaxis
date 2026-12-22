@@ -1,0 +1,31 @@
+{
+  "id": 1029550379,
+  "topics": [
+    "managed-by-terraform"
+  ],
+  "default_branch": "main",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 113,
+  "created_at": "2025-07-31T08:02:49Z",
+  "pushed_at": "2026-11-27T16:49:00Z",
+  "size": 175149,
+  "private": false,
+  "watchers_count": 834,
+  "open_issues_count": 9,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "groq/openbench",
+  "node_id": "R_kgDOPV2xKw",
+  "subscribers_count": 4,
+  "network_count": 113,
+  "stargazers_count": 834,
+  "updated_at": "2026-12-21T12:38:50Z",
+  "name": "openbench",
+  "language": "Python",
+  "description": "Provider-agnostic, open-source evaluation infrastructure for language models",
+  "homepage": "https://openbench.dev",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

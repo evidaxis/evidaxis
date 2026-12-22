@@ -1,0 +1,31 @@
+{
+  "id": 538180525,
+  "topics": [
+    "machine-learning"
+  ],
+  "default_branch": "master",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 2047,
+  "created_at": "2022-09-18T17:07:19Z",
+  "pushed_at": "2026-12-16T09:55:48Z",
+  "size": 45110,
+  "private": false,
+  "watchers_count": 16425,
+  "open_issues_count": 404,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "ggml-org/ggml",
+  "node_id": "R_kgDOIBP7rQ",
+  "subscribers_count": 152,
+  "network_count": 2047,
+  "stargazers_count": 16425,
+  "updated_at": "2026-12-22T10:40:17Z",
+  "name": "ggml",
+  "language": "C++",
+  "description": "Tensor library for machine learning",
+  "homepage": "https://github.com/ggml-org",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

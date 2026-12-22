@@ -1,0 +1,32 @@
+{
+  "id": 271834742,
+  "topics": [
+    "machine-learning",
+    "optimization"
+  ],
+  "default_branch": "main",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 419,
+  "created_at": "2020-06-12T15:45:35Z",
+  "pushed_at": "2026-12-11T21:39:36Z",
+  "size": 10239,
+  "private": false,
+  "watchers_count": 2392,
+  "open_issues_count": 200,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "google-deepmind/optax",
+  "node_id": "MDEwOlJlcG9zaXRvcnkyNzE4MzQ3NDI=",
+  "subscribers_count": 32,
+  "network_count": 419,
+  "stargazers_count": 2392,
+  "updated_at": "2026-12-22T14:36:12Z",
+  "name": "optax",
+  "language": "Python",
+  "description": "Optax is a gradient processing and optimization library for JAX.",
+  "homepage": "https://optax.readthedocs.io",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,32 @@
+{
+  "id": 641213599,
+  "topics": [
+    "comfyui",
+    "stable-diffusion"
+  ],
+  "default_branch": "main",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 125,
+  "created_at": "2023-05-16T02:40:34Z",
+  "pushed_at": "2026-06-22T04:09:55Z",
+  "size": 2651,
+  "private": false,
+  "watchers_count": 1596,
+  "open_issues_count": 66,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "ssitu/ComfyUI_UltimateSDUpscale",
+  "node_id": "R_kgDOJjgknw",
+  "subscribers_count": 6,
+  "network_count": 125,
+  "stargazers_count": 1596,
+  "updated_at": "2026-12-21T05:14:31Z",
+  "name": "ComfyUI_UltimateSDUpscale",
+  "language": "Python",
+  "description": "ComfyUI nodes for the Ultimate Stable Diffusion Upscale script by Coyote-A.",
+  "homepage": "",
+  "owner_type": "User",
+  "license_spdx_id": "GPL-3.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

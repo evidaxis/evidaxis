@@ -1,0 +1,32 @@
+{
+  "id": 916084587,
+  "topics": [
+    "ai",
+    "weixin"
+  ],
+  "default_branch": "main",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 461,
+  "created_at": "2025-01-13T12:32:39Z",
+  "pushed_at": "2026-12-16T07:18:56Z",
+  "size": 5026,
+  "private": false,
+  "watchers_count": 3293,
+  "open_issues_count": 5,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "liyown/ai-trend-publish",
+  "node_id": "R_kgDONppXaw",
+  "subscribers_count": 22,
+  "network_count": 461,
+  "stargazers_count": 3293,
+  "updated_at": "2026-12-22T06:19:04Z",
+  "name": "ai-trend-publish",
+  "language": "TypeScript",
+  "description": "Automated AI content pipeline: multi-source trend fetching, LLM ranking, and scheduled WeChat Official Account publishing.",
+  "homepage": "https://liyown.github.io/ai-trend-publish/",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,33 @@
+{
+  "id": 66944590,
+  "topics": [
+    "jest",
+    "testing",
+    "typescript"
+  ],
+  "default_branch": "main",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 478,
+  "created_at": "2016-08-30T13:47:17Z",
+  "pushed_at": "2026-12-22T08:07:36Z",
+  "size": 297809,
+  "private": false,
+  "watchers_count": 7069,
+  "open_issues_count": 77,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "kulshekhar/ts-jest",
+  "node_id": "MDEwOlJlcG9zaXRvcnk2Njk0NDU5MA==",
+  "subscribers_count": 32,
+  "network_count": 478,
+  "stargazers_count": 7069,
+  "updated_at": "2026-12-21T21:17:56Z",
+  "name": "ts-jest",
+  "language": "TypeScript",
+  "description": "A Jest transformer with source map support that lets you use Jest to test projects written in TypeScript.",
+  "homepage": "https://kulshekhar.github.io/ts-jest",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

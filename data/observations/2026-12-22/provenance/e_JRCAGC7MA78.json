@@ -1,0 +1,33 @@
+{
+  "id": 887265538,
+  "topics": [
+    "ai",
+    "evals",
+    "typescript"
+  ],
+  "default_branch": "main",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 111,
+  "created_at": "2024-11-12T13:00:20Z",
+  "pushed_at": "2026-11-09T12:06:11Z",
+  "size": 2807,
+  "private": false,
+  "watchers_count": 1733,
+  "open_issues_count": 64,
+  "visibility": "public",
+  "archived": true,
+  "full_name": "mattpocock/evalite",
+  "node_id": "R_kgDONOKZAg",
+  "subscribers_count": 17,
+  "network_count": 111,
+  "stargazers_count": 1733,
+  "updated_at": "2026-12-18T15:34:17Z",
+  "name": "evalite",
+  "language": "TypeScript",
+  "description": "Deprecated and no longer maintained. Langfuse is the recommended replacement: see the README.",
+  "homepage": "https://www.evalite.dev/",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,31 @@
+{
+  "id": 796293295,
+  "topics": [
+    "forced-alignment"
+  ],
+  "default_branch": "main",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 102,
+  "created_at": "2024-05-05T14:21:09Z",
+  "pushed_at": "2026-12-13T12:35:47Z",
+  "size": 113,
+  "private": false,
+  "watchers_count": 591,
+  "open_issues_count": 19,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "MahmoudAshraf97/ctc-forced-aligner",
+  "node_id": "R_kgDOL3Z4rw",
+  "subscribers_count": 8,
+  "network_count": 102,
+  "stargazers_count": 591,
+  "updated_at": "2026-12-20T11:45:50Z",
+  "name": "ctc-forced-aligner",
+  "language": "Python",
+  "description": "Text to speech alignment using CTC forced alignment",
+  "homepage": "",
+  "owner_type": "User",
+  "license_spdx_id": "BSD-2-Clause",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

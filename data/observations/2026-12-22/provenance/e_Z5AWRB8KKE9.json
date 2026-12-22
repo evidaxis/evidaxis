@@ -1,0 +1,31 @@
+{
+  "id": 219078084,
+  "topics": [
+    "information-retrieval"
+  ],
+  "default_branch": "master",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 718,
+  "created_at": "2019-11-01T23:36:34Z",
+  "pushed_at": "2026-12-19T10:48:37Z",
+  "size": 12559,
+  "private": false,
+  "watchers_count": 2254,
+  "open_issues_count": 101,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "castorini/pyserini",
+  "node_id": "MDEwOlJlcG9zaXRvcnkyMTkwNzgwODQ=",
+  "subscribers_count": 13,
+  "network_count": 718,
+  "stargazers_count": 2254,
+  "updated_at": "2026-12-15T20:51:59Z",
+  "name": "pyserini",
+  "language": "Python",
+  "description": "Pyserini is a Python toolkit for reproducible information retrieval research with sparse and dense representations.",
+  "homepage": "http://pyserini.io/",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,33 @@
+{
+  "id": 971091060,
+  "topics": [
+    "llm",
+    "reasoning",
+    "rl"
+  ],
+  "default_branch": "main",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 83,
+  "created_at": "2025-04-23T02:15:03Z",
+  "pushed_at": "2026-04-15T02:47:09Z",
+  "size": 9521,
+  "private": false,
+  "watchers_count": 1141,
+  "open_issues_count": 17,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "PRIME-RL/TTRL",
+  "node_id": "R_kgDOOeGsdA",
+  "subscribers_count": 17,
+  "network_count": 83,
+  "stargazers_count": 1141,
+  "updated_at": "2026-12-15T14:23:39Z",
+  "name": "TTRL",
+  "language": "Python",
+  "description": "[NeurIPS 2025] TTRL: Test-Time Reinforcement Learning",
+  "homepage": "https://arxiv.org/abs/2504.16084",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

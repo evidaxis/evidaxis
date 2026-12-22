@@ -1,0 +1,33 @@
+{
+  "id": 684718636,
+  "topics": [
+    "python",
+    "realtime",
+    "speech-to-text"
+  ],
+  "default_branch": "master",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 868,
+  "created_at": "2023-08-29T17:58:28Z",
+  "pushed_at": "2026-12-20T13:31:37Z",
+  "size": 6844,
+  "private": false,
+  "watchers_count": 10288,
+  "open_issues_count": 146,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "KoljaB/RealtimeSTT",
+  "node_id": "R_kgDOKM_6LA",
+  "subscribers_count": 71,
+  "network_count": 868,
+  "stargazers_count": 10288,
+  "updated_at": "2026-12-22T10:11:47Z",
+  "name": "RealtimeSTT",
+  "language": "Python",
+  "description": "A robust, efficient, low-latency speech-to-text library with advanced voice activity detection, wake word activation and instant transcription.",
+  "homepage": "",
+  "owner_type": "User",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

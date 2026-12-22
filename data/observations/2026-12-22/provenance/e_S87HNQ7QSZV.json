@@ -1,0 +1,33 @@
+{
+  "id": 790957648,
+  "topics": [
+    "large-language-model",
+    "linear-transformer",
+    "llm"
+  ],
+  "default_branch": "master",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 215,
+  "created_at": "2024-04-23T20:44:31Z",
+  "pushed_at": "2026-09-06T08:13:51Z",
+  "size": 1650,
+  "private": false,
+  "watchers_count": 3183,
+  "open_issues_count": 25,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "ridgerchu/matmulfreellm",
+  "node_id": "R_kgDOLyUOUA",
+  "subscribers_count": 49,
+  "network_count": 215,
+  "stargazers_count": 3183,
+  "updated_at": "2026-12-22T08:40:03Z",
+  "name": "matmulfreellm",
+  "language": "Python",
+  "description": "Implementation for MatMul-free LM.",
+  "homepage": "",
+  "owner_type": "User",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,33 @@
+{
+  "id": 558766124,
+  "topics": [
+    "anomaly-detection",
+    "deep-anomaly-detection",
+    "outlier-detection"
+  ],
+  "default_branch": "main",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 70,
+  "created_at": "2022-10-28T08:45:59Z",
+  "pushed_at": "2025-07-24T13:43:54Z",
+  "size": 3698,
+  "private": false,
+  "watchers_count": 580,
+  "open_issues_count": 10,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "xuhongzuo/DeepOD",
+  "node_id": "R_kgDOIU4YLA",
+  "subscribers_count": 10,
+  "network_count": 70,
+  "stargazers_count": 580,
+  "updated_at": "2026-12-20T13:47:39Z",
+  "name": "DeepOD",
+  "language": "Python",
+  "description": "Deep learning-based outlier/anomaly detection",
+  "homepage": "https://deepod.readthedocs.io/",
+  "owner_type": "User",
+  "license_spdx_id": "BSD-2-Clause",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,32 @@
+{
+  "id": 132914667,
+  "topics": [
+    "go",
+    "tor"
+  ],
+  "default_branch": "master",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 77,
+  "created_at": "2018-05-10T14:49:46Z",
+  "pushed_at": "2023-07-28T08:24:22Z",
+  "size": 2141,
+  "private": false,
+  "watchers_count": 828,
+  "open_issues_count": 27,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "cretz/bine",
+  "node_id": "MDEwOlJlcG9zaXRvcnkxMzI5MTQ2Njc=",
+  "subscribers_count": 16,
+  "network_count": 77,
+  "stargazers_count": 828,
+  "updated_at": "2026-12-17T01:10:20Z",
+  "name": "bine",
+  "language": "Go",
+  "description": "Go library for accessing and embedding Tor clients and servers",
+  "homepage": "",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,32 @@
+{
+  "id": 904370907,
+  "topics": [
+    "ai-azd-templates",
+    "azd-templates"
+  ],
+  "default_branch": "main",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 882,
+  "created_at": "2024-12-16T18:56:55Z",
+  "pushed_at": "2026-12-16T06:31:58Z",
+  "size": 36493,
+  "private": false,
+  "watchers_count": 907,
+  "open_issues_count": 22,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "microsoft/Multi-Agent-Custom-Automation-Engine-Solution-Accelerator",
+  "node_id": "R_kgDONeea2w",
+  "subscribers_count": 22,
+  "network_count": 882,
+  "stargazers_count": 907,
+  "updated_at": "2026-12-17T08:54:46Z",
+  "name": "Multi-Agent-Custom-Automation-Engine-Solution-Accelerator",
+  "language": "Python",
+  "description": "The Multi-Agent Custom Automation Engine Solution Accelerator is an AI-driven system that manages a group of AI agents to accomplish tasks based on user input. Powered by Microsoft Agent Framework, Azure Foundry, Azure Cosmos DB, and infrastructure services, it provides a reference application, allowing you to hit the ground running.",
+  "homepage": "",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

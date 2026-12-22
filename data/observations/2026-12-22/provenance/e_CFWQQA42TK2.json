@@ -1,0 +1,33 @@
+{
+  "id": 983246568,
+  "topics": [
+    "agentic-coding",
+    "harness-engineering",
+    "llm-agent"
+  ],
+  "default_branch": "main",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 2211,
+  "created_at": "2025-05-14T05:23:02Z",
+  "pushed_at": "2026-12-21T10:19:20Z",
+  "size": 97510,
+  "private": false,
+  "watchers_count": 16945,
+  "open_issues_count": 102,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "HKUDS/DeepCode",
+  "node_id": "R_kgDOOpsm6A",
+  "subscribers_count": 118,
+  "network_count": 2211,
+  "stargazers_count": 16945,
+  "updated_at": "2026-12-22T13:55:30Z",
+  "name": "DeepCode",
+  "language": "Python",
+  "description": "\"DeepCode: Open Agentic Coding (Agent Harness & Loop Engineering & Multi-Agent Orchestration)\"",
+  "homepage": "http://arxiv.org/abs/2512.07921",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

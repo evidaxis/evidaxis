@@ -1,0 +1,32 @@
+{
+  "id": 103874990,
+  "topics": [
+    "linux-pam",
+    "wsl"
+  ],
+  "default_branch": "master",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 56,
+  "created_at": "2017-09-18T01:05:26Z",
+  "pushed_at": "2023-05-21T13:53:55Z",
+  "size": 1696,
+  "private": false,
+  "watchers_count": 1315,
+  "open_issues_count": 33,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "nullpo-head/WSL-Hello-sudo",
+  "node_id": "MDEwOlJlcG9zaXRvcnkxMDM4NzQ5OTA=",
+  "subscribers_count": 15,
+  "network_count": 56,
+  "stargazers_count": 1315,
+  "updated_at": "2026-12-11T20:48:25Z",
+  "name": "WSL-Hello-sudo",
+  "language": "Rust",
+  "description": "Let's sudo by face recognition of Windows Hello on Windows Subsystem for Linux (WSL). It runs on both WSL 1 and WSL 2. This is a PAM module for Linux on WSL.",
+  "homepage": "",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

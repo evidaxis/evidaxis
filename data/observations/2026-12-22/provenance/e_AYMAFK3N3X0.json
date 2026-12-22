@@ -1,0 +1,33 @@
+{
+  "id": 196891428,
+  "topics": [
+    "computer-vision",
+    "deep-learning",
+    "semantic-segmentation"
+  ],
+  "default_branch": "master",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 387,
+  "created_at": "2019-07-14T23:00:30Z",
+  "pushed_at": "2025-02-23T19:05:28Z",
+  "size": 723,
+  "private": false,
+  "watchers_count": 1815,
+  "open_issues_count": 16,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "yassouali/pytorch-segmentation",
+  "node_id": "MDEwOlJlcG9zaXRvcnkxOTY4OTE0Mjg=",
+  "subscribers_count": 20,
+  "network_count": 387,
+  "stargazers_count": 1815,
+  "updated_at": "2026-11-27T06:32:34Z",
+  "name": "pytorch-segmentation",
+  "language": "Jupyter Notebook",
+  "description": ":art: Semantic segmentation models, datasets and losses implemented in PyTorch.",
+  "homepage": "",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

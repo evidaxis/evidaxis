@@ -1,0 +1,33 @@
+{
+  "id": 48925865,
+  "topics": [
+    "datetime",
+    "nlp",
+    "parser"
+  ],
+  "default_branch": "master",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 170,
+  "created_at": "2016-01-02T22:23:12Z",
+  "pushed_at": "2026-03-25T21:35:13Z",
+  "size": 692,
+  "private": false,
+  "watchers_count": 662,
+  "open_issues_count": 9,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "akoumjian/datefinder",
+  "node_id": "MDEwOlJlcG9zaXRvcnk0ODkyNTg2NQ==",
+  "subscribers_count": 14,
+  "network_count": 170,
+  "stargazers_count": 662,
+  "updated_at": "2026-11-19T19:50:08Z",
+  "name": "datefinder",
+  "language": "Python",
+  "description": "Find dates inside text using Python and get back datetime objects",
+  "homepage": "http://datefinder.readthedocs.org/en/latest/",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

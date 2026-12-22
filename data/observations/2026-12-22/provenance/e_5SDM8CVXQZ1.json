@@ -1,0 +1,32 @@
+{
+  "id": 1075291996,
+  "topics": [
+    "asr",
+    "funasr"
+  ],
+  "default_branch": "master",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 127,
+  "created_at": "2025-10-13T09:52:12Z",
+  "pushed_at": "2026-12-02T09:44:29Z",
+  "size": 9323,
+  "private": false,
+  "watchers_count": 1051,
+  "open_issues_count": 33,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "233stone/vocotype-cli",
+  "node_id": "R_kgDOQBenXA",
+  "subscribers_count": 6,
+  "network_count": 127,
+  "stargazers_count": 1051,
+  "updated_at": "2026-12-22T09:04:14Z",
+  "name": "vocotype-cli",
+  "language": "Python",
+  "description": "VocoType 是一款运行在本地端侧的隐私安全语音输入工具，通过快捷键即可将语音实时转换为文字并自动输入到当前应用。支持语音转文字MCP、AI 优化文本、自定义替换词典、录音视频转文字等功能，让语音输入更高效、更安全。",
+  "homepage": "https://vocotype.com",
+  "owner_type": "User",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

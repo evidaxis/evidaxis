@@ -1,0 +1,33 @@
+{
+  "id": 270106841,
+  "topics": [
+    "deep-learning",
+    "graph-neural-networks",
+    "pytorch"
+  ],
+  "default_branch": "master",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 56,
+  "created_at": "2020-06-06T21:17:38Z",
+  "pushed_at": "2025-11-24T05:17:02Z",
+  "size": 1838,
+  "private": false,
+  "watchers_count": 574,
+  "open_issues_count": 24,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "snap-stanford/deepsnap",
+  "node_id": "MDEwOlJlcG9zaXRvcnkyNzAxMDY4NDE=",
+  "subscribers_count": 57,
+  "network_count": 56,
+  "stargazers_count": 574,
+  "updated_at": "2026-12-02T02:38:02Z",
+  "name": "deepsnap",
+  "language": "Python",
+  "description": "Python library assists deep learning on graphs",
+  "homepage": "https://snap.stanford.edu/deepsnap/",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

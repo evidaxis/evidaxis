@@ -1,0 +1,33 @@
+{
+  "id": 855588588,
+  "topics": [
+    "artificial-intelligence",
+    "chatgpt",
+    "vision-language-model"
+  ],
+  "default_branch": "master",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 1019,
+  "created_at": "2024-09-11T05:53:54Z",
+  "pushed_at": "2026-10-27T07:03:19Z",
+  "size": 33702,
+  "private": false,
+  "watchers_count": 8986,
+  "open_issues_count": 23,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "jingyaogong/minimind-v",
+  "node_id": "R_kgDOMv8-7A",
+  "subscribers_count": 53,
+  "network_count": 1019,
+  "stargazers_count": 8986,
+  "updated_at": "2026-12-22T14:12:02Z",
+  "name": "minimind-v",
+  "language": "Python",
+  "description": "👀 Train a 65M-parameter VLM from scratch in just 2h! ",
+  "homepage": "https://jingyaogong.github.io/minimind-v",
+  "owner_type": "User",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

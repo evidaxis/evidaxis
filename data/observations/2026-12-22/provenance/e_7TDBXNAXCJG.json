@@ -1,0 +1,32 @@
+{
+  "id": 834369920,
+  "topics": [
+    "artificial-intelligence",
+    "large-language-model"
+  ],
+  "default_branch": "master",
+  "disabled": false,
+  "fork": false,
+  "forks_count": 10001,
+  "created_at": "2024-07-27T04:34:12Z",
+  "pushed_at": "2026-12-17T13:10:40Z",
+  "size": 39641,
+  "private": false,
+  "watchers_count": 77694,
+  "open_issues_count": 84,
+  "visibility": "public",
+  "archived": false,
+  "full_name": "jingyaogong/minimind",
+  "node_id": "R_kgDOMbt5gA",
+  "subscribers_count": 339,
+  "network_count": 10001,
+  "stargazers_count": 77694,
+  "updated_at": "2026-12-22T14:12:58Z",
+  "name": "minimind",
+  "language": "Python",
+  "description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+  "homepage": "https://jingyaogong.github.io/minimind",
+  "owner_type": "User",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
