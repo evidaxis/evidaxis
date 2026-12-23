@@ -932,3 +932,33 @@ flagged exactly the two known-bad partitions. Artifact
 **`score_m3.py --verify`: PASS** — "files match recomputation".
 
 **Next tact:** Monday 2026-12-21, partition 2026-12-14; 2026-12-07 becomes eligible for CLEAN.
+
+## 2026-12-23 — tact: partition 2026-12-14, 6/6; score_m3 --verify PASS; query ceiling amended
+
+**Operational incident.** On 2026-12-22 the capture stopped at the 600 GB ceiling: the query needs
+610,436,907,008 bytes. Nothing was billed or captured. The ceiling was raised to 1,000 GB by
+`AXIS3-DEPS-V2H1-CEILING-AMENDMENT-2026-12-23.md` before the capture; query text and panel unchanged.
+Same commit: the collector now reports the BigQuery error text (it goes to stdout, not stderr).
+
+**Capture.** `t2_deps_v2h1_collect.py --snapshot 2026-12-14` — panel manifest `026eaa45377a…`
+(90 systems / 628 frozen packages + 12 canaries): **1220/2432 matched**, 10 canaries
+(`bqjob_r4969ef904a6b9749_000001a2a08033ab_1`, 610.4 GB billed, ~40 min, Mac mini). Manifest
+`data/observations/2026-12-23/deps_v2h1-2026-12-14-manifest.json`: `captured_at` 2026-12-23T02:04:34Z,
+`partition_day` 2026-12-14, upstream SnapshotAt 2026-12-14 21:00:58, observations sha256 `5fbdfe9d0e22…`.
+Coverage 1207 → 1220.
+
+**Sidecar** (`--sidecar 2026-12-14`, run on 2026-12-22): PV2P 1160 rows, Projects 4830 rows. Retention
+tripwire: earliest 20230410, latest 20261221, n 192.
+
+**Sanity gate** (calibration `sanity-calibration-3e51319d9817.json`, `--series v2h1`): 39 partitions
+checked; **2026-12-07 promoted CLEAN** (cov=1207); 2026-12-14 PROVISIONAL (cov=1220). KILL-BAR PASS,
+flagged exactly the two known-bad partitions. Artifact
+`data/quarantine/axis3-deps-v2/sanity-check-cca7917760c5.json`.
+
+**Evaluation** (`--as-of 2026-12-07 --label live`): status EVALUATED, official cutoff **2026-12-07**,
+48 voting / 6 rising (`e_03QFRGK7VQX`, `e_3K17NV4B0JF`, `e_97SYW64PA3G`, `e_SV60T2QMXGE`, `e_VBBNJDDB0DA`, `e_Z7YDNC4F139`). **c1–c6 PASS — 6/6.** Artifact
+`data/quarantine/axis3-deps-v2/eval/v2h1-live-2026-12-07-521eb1845721.json`.
+
+**`score_m3.py --verify`: PASS** — "files match recomputation".
+
+**Next tact:** Monday 2026-12-28, partition 2026-12-21; 2026-12-14 becomes eligible for CLEAN.

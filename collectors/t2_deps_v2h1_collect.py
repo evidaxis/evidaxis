@@ -41,7 +41,7 @@ REPO = Path(__file__).resolve().parent.parent
 COLLECTOR_VERSION = "t2_deps_v2h1"
 DATASET = "bigquery-public-data.deps_dev_v1"
 BQ_PROJECT = "evidaxis-analytics"  # neutral: person-free job ids
-MAX_BYTES_BILLED = 600 * 10**9     # same circuit breaker as v2h
+MAX_BYTES_BILLED = 1000 * 10**9    # amended 2026-12-23: governance/AXIS3-DEPS-V2H1-CEILING-AMENDMENT-2026-12-23.md
 
 MANIFEST = REPO / "data/quarantine/axis3-deps-v2/expansion-manifest-DRAFT.json"
 LEGACY_PINS = REPO / "data/deps_id_map.json"
@@ -277,7 +277,8 @@ def _bq(sql: str, dry_run: bool = False) -> tuple:
         cmd.append(f"--maximum_bytes_billed={MAX_BYTES_BILLED}")
     proc = subprocess.run([*cmd, sql], capture_output=True, text=True, timeout=BQ_QUERY_TIMEOUT_S)
     if proc.returncode != 0:
-        raise RuntimeError(f"bq failed: {proc.stderr.strip()[:400]}")
+        # bq prints query errors to stdout; stderr carries only library warnings.
+        raise RuntimeError(f"bq failed: {((proc.stdout or '').strip() or proc.stderr.strip())[:400]}")
     if dry_run:
         return [], None
     rows = json.loads(proc.stdout or "[]")
