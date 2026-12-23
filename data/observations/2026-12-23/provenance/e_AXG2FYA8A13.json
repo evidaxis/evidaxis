@@ -1,0 +1,33 @@
+{
+  "id": 1146004684,
+  "topics": [
+    "agno",
+    "ai-agents",
+    "text-to-sql"
+  ],
+  "network_count": 256,
+  "name": "dash",
+  "subscribers_count": 18,
+  "disabled": false,
+  "open_issues_count": 14,
+  "node_id": "R_kgDORE6kzA",
+  "stargazers_count": 2289,
+  "homepage": "https://agno.com",
+  "default_branch": "main",
+  "updated_at": "2026-12-21T15:56:37Z",
+  "archived": false,
+  "language": "Python",
+  "size": 260,
+  "description": "A self-learning data agent built with systems engineering principles. It grounds answers in 6 layers of context and improves with every query.",
+  "visibility": "public",
+  "forks_count": 256,
+  "watchers_count": 2289,
+  "fork": false,
+  "pushed_at": "2026-07-10T10:21:52Z",
+  "private": false,
+  "full_name": "agno-agi/dash",
+  "created_at": "2026-01-30T13:54:17Z",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

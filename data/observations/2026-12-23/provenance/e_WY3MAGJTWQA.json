@@ -1,0 +1,33 @@
+{
+  "id": 894988451,
+  "topics": [
+    "generative-ai",
+    "materials-design",
+    "materials-science"
+  ],
+  "network_count": 365,
+  "name": "mattergen",
+  "subscribers_count": 30,
+  "disabled": false,
+  "open_issues_count": 18,
+  "node_id": "R_kgDONVhwow",
+  "stargazers_count": 1878,
+  "homepage": "https://www.nature.com/articles/s41586-025-08628-5",
+  "default_branch": "main",
+  "updated_at": "2026-12-22T05:50:28Z",
+  "archived": false,
+  "language": "Python",
+  "size": 3631,
+  "description": "Official implementation of MatterGen -- a generative model for inorganic materials design across the periodic table that can be fine-tuned to steer the generation towards a wide range of property constraints.",
+  "visibility": "public",
+  "forks_count": 365,
+  "watchers_count": 1878,
+  "fork": false,
+  "pushed_at": "2026-12-16T13:25:57Z",
+  "private": false,
+  "full_name": "microsoft/mattergen",
+  "created_at": "2024-11-27T11:09:38Z",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

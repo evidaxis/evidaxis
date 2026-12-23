@@ -1,0 +1,33 @@
+{
+  "id": 1304331546,
+  "topics": [
+    "agents",
+    "emulators",
+    "simulators"
+  ],
+  "network_count": 53,
+  "name": "simlock",
+  "subscribers_count": 0,
+  "disabled": false,
+  "open_issues_count": 145,
+  "node_id": "R_kgDOTb6FGg",
+  "stargazers_count": 798,
+  "homepage": "https://incubator.callstack.com/simlock/",
+  "default_branch": "main",
+  "updated_at": "2026-12-23T08:54:36Z",
+  "archived": false,
+  "language": "TypeScript",
+  "size": 61777,
+  "description": "A control plane so parallel coding agents stop fighting over the same simulator.",
+  "visibility": "public",
+  "forks_count": 53,
+  "watchers_count": 798,
+  "fork": false,
+  "pushed_at": "2026-12-23T15:17:28Z",
+  "private": false,
+  "full_name": "callstackincubator/simlock",
+  "created_at": "2026-07-17T19:34:16Z",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

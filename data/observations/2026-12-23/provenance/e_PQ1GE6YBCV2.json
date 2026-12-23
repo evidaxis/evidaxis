@@ -1,0 +1,33 @@
+{
+  "id": 545104023,
+  "topics": [
+    "machine-learning",
+    "pytorch",
+    "reinforcement-learning"
+  ],
+  "network_count": 485,
+  "name": "trlx",
+  "subscribers_count": 47,
+  "disabled": false,
+  "open_issues_count": 102,
+  "node_id": "R_kgDOIH2glw",
+  "stargazers_count": 4756,
+  "homepage": "",
+  "default_branch": "main",
+  "updated_at": "2026-12-07T16:07:24Z",
+  "archived": false,
+  "language": "Python",
+  "size": 47806,
+  "description": "A repo for distributed training of language models with Reinforcement Learning via Human Feedback (RLHF)",
+  "visibility": "public",
+  "forks_count": 485,
+  "watchers_count": 4756,
+  "fork": false,
+  "pushed_at": "2024-01-08T20:07:19Z",
+  "private": false,
+  "full_name": "CarperAI/trlx",
+  "created_at": "2022-10-03T19:42:40Z",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

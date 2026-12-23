@@ -1,0 +1,33 @@
+{
+  "id": 810707714,
+  "topics": [
+    "kv-cache",
+    "kv-cache-compression",
+    "llm"
+  ],
+  "network_count": 182,
+  "name": "KVCache-Factory",
+  "subscribers_count": 92,
+  "disabled": false,
+  "open_issues_count": 4,
+  "node_id": "R_kgDOMFJrAg",
+  "stargazers_count": 1398,
+  "homepage": "",
+  "default_branch": "main",
+  "updated_at": "2026-12-14T13:16:04Z",
+  "archived": false,
+  "language": "Python",
+  "size": 191449,
+  "description": "Unified KV Cache Compression Methods for Auto-Regressive Models",
+  "visibility": "public",
+  "forks_count": 182,
+  "watchers_count": 1398,
+  "fork": false,
+  "pushed_at": "2026-08-13T07:35:40Z",
+  "private": false,
+  "full_name": "Zefan-Cai/KVCache-Factory",
+  "created_at": "2024-06-05T08:02:23Z",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
