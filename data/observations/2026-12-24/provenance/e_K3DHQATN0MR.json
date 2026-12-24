@@ -1,0 +1,33 @@
+{
+  "subscribers_count": 20,
+  "fork": false,
+  "language": "Python",
+  "stargazers_count": 765,
+  "homepage": "https://diff.fish.audio",
+  "topics": [
+    "diffusion",
+    "pytorch",
+    "soundgenerator"
+  ],
+  "watchers_count": 765,
+  "network_count": 108,
+  "open_issues_count": 10,
+  "updated_at": "2026-12-11T17:58:23Z",
+  "name": "fish-diffusion",
+  "private": false,
+  "node_id": "R_kgDOIvp4qw",
+  "default_branch": "main",
+  "pushed_at": "2026-12-07T20:07:05Z",
+  "id": 586840235,
+  "forks_count": 108,
+  "created_at": "2023-01-09T11:01:24Z",
+  "description": "An easy to understand TTS / SVS / SVC framework",
+  "size": 64404,
+  "archived": false,
+  "visibility": "public",
+  "disabled": false,
+  "full_name": "fishaudio/fish-diffusion",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

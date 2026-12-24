@@ -1,0 +1,32 @@
+{
+  "subscribers_count": 9,
+  "fork": false,
+  "language": "Python",
+  "stargazers_count": 915,
+  "homepage": "",
+  "topics": [
+    "ai",
+    "productivity"
+  ],
+  "watchers_count": 915,
+  "network_count": 109,
+  "open_issues_count": 4,
+  "updated_at": "2026-12-17T23:29:52Z",
+  "name": "auto-news",
+  "private": false,
+  "node_id": "R_kgDOJeLRKQ",
+  "default_branch": "main",
+  "pushed_at": "2025-07-19T06:31:38Z",
+  "id": 635621673,
+  "forks_count": 109,
+  "created_at": "2023-05-03T05:07:34Z",
+  "description": "A personal news aggregator to pull information from multi-sources + LLM (ChatGPT/Gemini/Ollama via LangChain) to help us reading efficiently with less noises, the sources including: Tweets, RSS, YouTube, Web Articles, Reddit, and personal Journal notes.",
+  "size": 430,
+  "archived": false,
+  "visibility": "public",
+  "disabled": false,
+  "full_name": "finaldie/auto-news",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
