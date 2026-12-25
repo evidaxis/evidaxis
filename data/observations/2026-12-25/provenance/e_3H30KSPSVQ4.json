@@ -1,0 +1,31 @@
+{
+  "forks_count": 341,
+  "topics": [
+    "speculative-decoding"
+  ],
+  "default_branch": "main",
+  "size": 59382,
+  "name": "speculators",
+  "updated_at": "2026-12-24T17:37:52Z",
+  "id": 962894449,
+  "disabled": false,
+  "private": false,
+  "watchers_count": 1046,
+  "open_issues_count": 223,
+  "description": "A unified library for building, evaluating, and storing speculative decoding algorithms for LLM inference in vLLM",
+  "archived": false,
+  "subscribers_count": 14,
+  "created_at": "2025-04-08T20:53:33Z",
+  "full_name": "vllm-project/speculators",
+  "network_count": 341,
+  "language": "Python",
+  "stargazers_count": 1046,
+  "fork": false,
+  "pushed_at": "2026-12-25T02:18:30Z",
+  "homepage": "https://docs.vllm.ai/projects/speculators",
+  "node_id": "R_kgDOOWSacQ",
+  "visibility": "public",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
