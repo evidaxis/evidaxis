@@ -14,23 +14,23 @@ classification:
   sub_niche: multimodal-vlm
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 0823521c13fa
-  captured_at: 2026-12-19T03:46:54+00:00
-  period: 2026-w51
-  momentum: 45.6
-  percentile: 73
+  snapshot_id: 91e7df2d4d9b
+  captured_at: 2026-12-26T03:50:47+00:00
+  period: 2026-w52
+  momentum: 46.0
+  percentile: 58
   confidence: medium
   axes_present: ["github_commit_velocity", "openalex_citation_momentum"]
   convergent_axes: []
   rising: false
   status: tracked
   axes:
-    github_commit_velocity: {"slope": 0.0, "cohort_z": 0.137, "recent_weekly_commits": 0.0, "stars_not_scored": 5421}
-    openalex_citation_momentum: {"status": "present", "slope": 2.495216293389368, "cohort_z": -0.847, "total_citations": 1055, "by_year": {"2026": 608, "2025": 440, "2024": 5, "2023": 2}, "proxy": null}
+    github_commit_velocity: {"slope": 0.0, "cohort_z": 0.22, "recent_weekly_commits": 0.0, "stars_not_scored": 5425}
+    openalex_citation_momentum: {"status": "present", "slope": 2.475560583281924, "cohort_z": -0.858, "total_citations": 1075, "by_year": {"2026": 645, "2025": 423, "2024": 5, "2023": 2}, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "paper_ref: arXiv:2412.10302; batch#02 2026-07-01 (taxonomy v1, provisional, not-yet-deployed)"
 ---
 
 # DeepSeek-VL2
 
-Evidaxis measures **DeepSeek-VL2** on methodology m5. Momentum 45.6/100; 2 axes present, 0 axes converging.
+Evidaxis measures **DeepSeek-VL2** on methodology m5. Momentum 46.0/100; 2 axes present, 0 axes converging.

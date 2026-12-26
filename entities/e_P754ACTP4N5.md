@@ -14,23 +14,23 @@ classification:
   sub_niche: unassigned
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 0823521c13fa
-  captured_at: 2026-12-19T03:46:54+00:00
-  period: 2026-w51
-  momentum: 85.5
-  percentile: 88
+  snapshot_id: 91e7df2d4d9b
+  captured_at: 2026-12-26T03:50:47+00:00
+  period: 2026-w52
+  momentum: 85.6
+  percentile: 89
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: ["github_commit_velocity"]
   rising: false
   status: watch
   axes:
-    github_commit_velocity: {"slope": 0.08190967440441142, "cohort_z": 2.841, "recent_weekly_commits": 13.3, "stars_not_scored": 7353}
+    github_commit_velocity: {"slope": 0.061569659054015756, "cohort_z": 2.846, "recent_weekly_commits": 12.8, "stars_not_scored": 7381}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
-    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 536, "points": 7, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
+    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 536, "points": 8, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
 ---
 
 # trafilatura
 
-Evidaxis measures **trafilatura** on methodology m5. Momentum 85.5/100; 1 axes present, 1 axes converging.
+Evidaxis measures **trafilatura** on methodology m5. Momentum 85.6/100; 1 axes present, 1 axes converging.

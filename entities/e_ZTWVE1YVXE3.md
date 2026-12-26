@@ -14,10 +14,10 @@ classification:
   sub_niche: unassigned
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 0823521c13fa
-  captured_at: 2026-12-19T03:46:54+00:00
-  period: 2026-w51
-  momentum: 62.8
+  snapshot_id: 91e7df2d4d9b
+  captured_at: 2026-12-26T03:50:47+00:00
+  period: 2026-w52
+  momentum: 61.2
   percentile: 74
   confidence: low
   axes_present: ["github_commit_velocity"]
@@ -25,7 +25,7 @@ score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   rising: false
   status: single-axis
   axes:
-    github_commit_velocity: {"slope": 0.020142738580374478, "cohort_z": 1.021, "recent_weekly_commits": 2.6, "stars_not_scored": 4798}
+    github_commit_velocity: {"slope": 0.017773004629742187, "cohort_z": 0.896, "recent_weekly_commits": 2.6, "stars_not_scored": 4810}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
@@ -33,4 +33,4 @@ note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
 
 # all-agentic-architectures
 
-Evidaxis measures **all-agentic-architectures** on methodology m5. Momentum 62.8/100; 1 axes present, 0 axes converging.
+Evidaxis measures **all-agentic-architectures** on methodology m5. Momentum 61.2/100; 1 axes present, 0 axes converging.

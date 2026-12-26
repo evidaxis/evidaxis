@@ -14,20 +14,20 @@ classification:
   sub_niche: coding-agents
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 0823521c13fa
-  captured_at: 2026-12-19T03:46:54+00:00
-  period: 2026-w51
+  snapshot_id: 91e7df2d4d9b
+  captured_at: 2026-12-26T03:50:47+00:00
+  period: 2026-w52
   momentum: 46.6
-  percentile: 33
+  percentile: 39
   confidence: medium
   axes_present: ["github_commit_velocity", "deps_direct_dependents_momentum"]
   convergent_axes: []
   rising: false
   status: tracked
   axes:
-    github_commit_velocity: {"slope": -0.009353998123548616, "cohort_z": -0.213, "recent_weekly_commits": 0.0, "stars_not_scored": 36699}
+    github_commit_velocity: {"slope": -0.010454468491024924, "cohort_z": -0.196, "recent_weekly_commits": 0.0, "stars_not_scored": 36732}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
-    deps_direct_dependents_momentum: {"status": "scored", "slope": 0.003904, "theil_sen": 0.0, "cohort_z": -0.337, "latest": 7, "points": 35, "points_reconstructable": 15, "as_of_partition": "2026-11-30", "unstable": true, "rising_vote": false}
+    deps_direct_dependents_momentum: {"status": "scored", "slope": 0.003975, "theil_sen": 0.0, "cohort_z": -0.341, "latest": 7, "points": 36, "points_reconstructable": 15, "as_of_partition": "2026-12-07", "unstable": true, "rising_vote": false}
 note: "No academic paper; axis-2 absent."
 ---
 

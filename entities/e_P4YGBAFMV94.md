@@ -14,10 +14,10 @@ classification:
   sub_niche: coding-agents
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 0823521c13fa
-  captured_at: 2026-12-19T03:46:54+00:00
-  period: 2026-w51
-  momentum: 34.2
+  snapshot_id: 91e7df2d4d9b
+  captured_at: 2026-12-26T03:50:47+00:00
+  period: 2026-w52
+  momentum: 34.6
   percentile: 11
   confidence: medium
   axes_present: ["github_commit_velocity", "deps_direct_dependents_momentum"]
@@ -25,14 +25,14 @@ score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   rising: false
   status: tracked
   axes:
-    github_commit_velocity: {"slope": -0.09773332049102151, "cohort_z": -2.525, "recent_weekly_commits": 30.6, "stars_not_scored": 72233}
+    github_commit_velocity: {"slope": -0.11951165557914853, "cohort_z": -2.466, "recent_weekly_commits": 24.8, "stars_not_scored": 72358}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
-    deps_direct_dependents_momentum: {"status": "scored", "slope": 0.010946, "theil_sen": 0.010981, "cohort_z": 0.0, "latest": 21, "points": 35, "points_reconstructable": 15, "as_of_partition": "2026-11-30", "unstable": false, "rising_vote": false}
+    deps_direct_dependents_momentum: {"status": "scored", "slope": 0.010746, "theil_sen": 0.010603, "cohort_z": 0.0, "latest": 21, "points": 36, "points_reconstructable": 15, "as_of_partition": "2026-12-07", "unstable": false, "rising_vote": false}
 note: "No academic paper; axis-2 absent."
 ---
 
 # Cline
 
-Evidaxis measures **Cline** on methodology m5. Momentum 34.2/100; 2 axes present, 0 axes converging.
+Evidaxis measures **Cline** on methodology m5. Momentum 34.6/100; 2 axes present, 0 axes converging.
 
 This axis measures the trajectory of a system's own packages: declared in its own tree, published under that name, and not attributed by deps.dev to another repository. A package with no repository link is unverified and stays. The self-name exclusion list is fixed at the v2h.1 panel. Systems with no admitted package are not measured on this axis. Points that cannot be derived exactly are withheld, and the series restarts after a withheld point.

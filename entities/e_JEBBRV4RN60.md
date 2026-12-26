@@ -14,18 +14,18 @@ classification:
   sub_niche: unassigned
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 0823521c13fa
-  captured_at: 2026-12-19T03:46:54+00:00
-  period: 2026-w51
-  momentum: 81.3
-  percentile: 84
+  snapshot_id: 91e7df2d4d9b
+  captured_at: 2026-12-26T03:50:47+00:00
+  period: 2026-w52
+  momentum: 86.4
+  percentile: 91
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: []
   rising: false
   status: single-axis
   axes:
-    github_commit_velocity: {"slope": 0.04620097994732119, "cohort_z": 2.503, "recent_weekly_commits": 4.2, "stars_not_scored": 4066}
+    github_commit_velocity: {"slope": 0.05571858349531021, "cohort_z": 2.913, "recent_weekly_commits": 4.6, "stars_not_scored": 4066}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
@@ -33,4 +33,4 @@ note: "Admitted by AI-v1 census 2026-12; axis-2 unresolved."
 
 # morph-code
 
-Evidaxis measures **morph-code** on methodology m5. Momentum 81.3/100; 1 axes present, 0 axes converging.
+Evidaxis measures **morph-code** on methodology m5. Momentum 86.4/100; 1 axes present, 0 axes converging.

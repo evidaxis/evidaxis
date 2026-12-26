@@ -14,18 +14,18 @@ classification:
   sub_niche: unassigned
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 0823521c13fa
-  captured_at: 2026-12-19T03:46:54+00:00
-  period: 2026-w51
-  momentum: 83.9
-  percentile: 86
+  snapshot_id: 91e7df2d4d9b
+  captured_at: 2026-12-26T03:50:47+00:00
+  period: 2026-w52
+  momentum: 74.7
+  percentile: 82
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: ["github_commit_velocity"]
   rising: false
   status: watch
   axes:
-    github_commit_velocity: {"slope": 0.04802668509258314, "cohort_z": 2.712, "recent_weekly_commits": 52.0, "stars_not_scored": 1622}
+    github_commit_velocity: {"slope": 0.034713548246111475, "cohort_z": 1.974, "recent_weekly_commits": 35.8, "stars_not_scored": 1629}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "Admitted by AI-v1 census 2026-11; axis-2 unresolved."
@@ -33,4 +33,4 @@ note: "Admitted by AI-v1 census 2026-11; axis-2 unresolved."
 
 # ClaudeBar
 
-Evidaxis measures **ClaudeBar** on methodology m5. Momentum 83.9/100; 1 axes present, 1 axes converging.
+Evidaxis measures **ClaudeBar** on methodology m5. Momentum 74.7/100; 1 axes present, 1 axes converging.

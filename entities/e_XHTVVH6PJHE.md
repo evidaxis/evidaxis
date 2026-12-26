@@ -14,23 +14,23 @@ classification:
   sub_niche: unassigned
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 0823521c13fa
-  captured_at: 2026-12-19T03:46:54+00:00
-  period: 2026-w51
-  momentum: 9.5
-  percentile: 0
+  snapshot_id: 91e7df2d4d9b
+  captured_at: 2026-12-26T03:50:47+00:00
+  period: 2026-w52
+  momentum: 9.6
+  percentile: 1
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: []
   rising: false
   status: single-axis
   axes:
-    github_commit_velocity: {"slope": -0.05656036476681835, "cohort_z": -3.24, "recent_weekly_commits": 61.5, "stars_not_scored": 14781}
+    github_commit_velocity: {"slope": -0.06461881622802526, "cohort_z": -3.233, "recent_weekly_commits": 33.8, "stars_not_scored": 14788}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
-    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 3144, "points": 7, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
+    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 3144, "points": 8, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
 ---
 
 # nltk
 
-Evidaxis measures **nltk** on methodology m5. Momentum 9.5/100; 1 axes present, 0 axes converging.
+Evidaxis measures **nltk** on methodology m5. Momentum 9.6/100; 1 axes present, 0 axes converging.

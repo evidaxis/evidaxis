@@ -14,10 +14,10 @@ classification:
   sub_niche: embodied-ai
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 0823521c13fa
-  captured_at: 2026-12-19T03:46:54+00:00
-  period: 2026-w51
-  momentum: 56.8
+  snapshot_id: 91e7df2d4d9b
+  captured_at: 2026-12-26T03:50:47+00:00
+  period: 2026-w52
+  momentum: 58.1
   percentile: 53
   confidence: low
   axes_present: ["github_commit_velocity"]
@@ -25,7 +25,7 @@ score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   rising: false
   status: single-axis
   axes:
-    github_commit_velocity: {"slope": 0.0, "cohort_z": 0.543, "recent_weekly_commits": 0.0, "stars_not_scored": 2632}
+    github_commit_velocity: {"slope": 0.0, "cohort_z": 0.65, "recent_weekly_commits": 0.0, "stars_not_scored": 2648}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "paper_ref: 2306.03310; batch#01 2026-07-01 (taxonomy v1, provisional, not-yet-deployed)"
@@ -33,4 +33,4 @@ note: "paper_ref: 2306.03310; batch#01 2026-07-01 (taxonomy v1, provisional, not
 
 # LIBERO
 
-Evidaxis measures **LIBERO** on methodology m5. Momentum 56.8/100; 1 axes present, 0 axes converging.
+Evidaxis measures **LIBERO** on methodology m5. Momentum 58.1/100; 1 axes present, 0 axes converging.

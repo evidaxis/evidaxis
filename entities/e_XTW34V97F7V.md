@@ -14,22 +14,22 @@ classification:
   sub_niche: drug-discovery
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 0823521c13fa
-  captured_at: 2026-12-19T03:46:54+00:00
-  period: 2026-w51
-  momentum: 30.6
-  percentile: 11
+  snapshot_id: 91e7df2d4d9b
+  captured_at: 2026-12-26T03:50:47+00:00
+  period: 2026-w52
+  momentum: 66.4
+  percentile: 89
   confidence: medium
   axes_present: ["github_commit_velocity", "openalex_citation_momentum"]
   convergent_axes: []
   rising: false
   status: tracked
   axes:
-    github_commit_velocity: {"slope": -0.0001489889550221732, "cohort_z": -2.851, "recent_weekly_commits": 0.5, "stars_not_scored": 1046}
-    openalex_citation_momentum: {"status": "present", "slope": 0.5146662365338041, "cohort_z": -0.247, "total_citations": 1215, "by_year": {"2026": 473, "2025": 311, "2024": 190, "2023": 172, "2022": 57, "2021": 12}, "proxy": null}
+    github_commit_velocity: {"slope": 0.006915254618782418, "cohort_z": 2.936, "recent_weekly_commits": 0.5, "stars_not_scored": 1048}
+    openalex_citation_momentum: {"status": "present", "slope": 0.506358534387171, "cohort_z": -0.308, "total_citations": 1250, "by_year": {"2026": 502, "2025": 313, "2024": 191, "2023": 173, "2022": 59, "2021": 12}, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 ---
 
 # gnina
 
-Evidaxis measures **gnina** on methodology m5. Momentum 30.6/100; 2 axes present, 0 axes converging.
+Evidaxis measures **gnina** on methodology m5. Momentum 66.4/100; 2 axes present, 0 axes converging.

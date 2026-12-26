@@ -14,23 +14,23 @@ classification:
   sub_niche: drug-discovery
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 0823521c13fa
-  captured_at: 2026-12-19T03:46:54+00:00
-  period: 2026-w51
-  momentum: 48.2
-  percentile: 39
+  snapshot_id: 91e7df2d4d9b
+  captured_at: 2026-12-26T03:50:47+00:00
+  period: 2026-w52
+  momentum: 47.4
+  percentile: 33
   confidence: medium
   axes_present: ["github_commit_velocity", "openalex_citation_momentum"]
   convergent_axes: []
   rising: false
   status: tracked
   axes:
-    github_commit_velocity: {"slope": 0.0, "cohort_z": 0.042, "recent_weekly_commits": 0.0, "stars_not_scored": 1617}
-    openalex_citation_momentum: {"status": "present", "slope": 0.45143385577100714, "cohort_z": -0.322, "total_citations": 1166, "by_year": {"2026": 438, "2025": 332, "2024": 259, "2023": 134, "2022": 3}, "proxy": null}
+    github_commit_velocity: {"slope": 0.0, "cohort_z": -0.018, "recent_weekly_commits": 0.0, "stars_not_scored": 1617}
+    openalex_citation_momentum: {"status": "present", "slope": 0.46036266447101015, "cohort_z": -0.395, "total_citations": 1206, "by_year": {"2026": 470, "2025": 338, "2024": 261, "2023": 134, "2022": 3}, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "paper_ref: 2210.01776; batch#01 2026-07-01 (taxonomy v1, provisional, not-yet-deployed)"
 ---
 
 # DiffDock
 
-Evidaxis measures **DiffDock** on methodology m5. Momentum 48.2/100; 2 axes present, 0 axes converging.
+Evidaxis measures **DiffDock** on methodology m5. Momentum 47.4/100; 2 axes present, 0 axes converging.
