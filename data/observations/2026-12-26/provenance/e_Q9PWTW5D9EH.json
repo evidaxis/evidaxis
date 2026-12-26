@@ -1,0 +1,32 @@
+{
+  "id": 817962136,
+  "size": 45296,
+  "language": "Python",
+  "node_id": "R_kgDOMMEcmA",
+  "full_name": "vllm-project/llm-compressor",
+  "default_branch": "main",
+  "open_issues_count": 252,
+  "stargazers_count": 4057,
+  "disabled": false,
+  "description": "State-of-the-art LLM compression, built for production inference with vLLM",
+  "watchers_count": 4057,
+  "network_count": 795,
+  "updated_at": "2026-12-25T12:09:51Z",
+  "archived": false,
+  "name": "llm-compressor",
+  "forks_count": 795,
+  "created_at": "2024-06-20T20:13:34Z",
+  "private": false,
+  "subscribers_count": 31,
+  "topics": [
+    "compression",
+    "quantization"
+  ],
+  "pushed_at": "2026-12-25T06:49:21Z",
+  "fork": false,
+  "homepage": "https://docs.vllm.ai/projects/llm-compressor",
+  "visibility": "public",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

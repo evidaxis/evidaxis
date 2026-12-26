@@ -1,0 +1,33 @@
+{
+  "id": 758762367,
+  "size": 109472,
+  "language": "Python",
+  "node_id": "R_kgDOLTnLfw",
+  "full_name": "stanfordnlp/pyreft",
+  "default_branch": "main",
+  "open_issues_count": 43,
+  "stargazers_count": 1593,
+  "disabled": false,
+  "description": "Stanford NLP Python library for Representation Finetuning (ReFT)",
+  "watchers_count": 1593,
+  "network_count": 137,
+  "updated_at": "2026-12-24T15:40:34Z",
+  "archived": false,
+  "name": "pyreft",
+  "forks_count": 137,
+  "created_at": "2024-02-17T02:36:45Z",
+  "private": false,
+  "subscribers_count": 14,
+  "topics": [
+    "interpretability",
+    "reft",
+    "representation-finetuning"
+  ],
+  "pushed_at": "2026-03-05T11:16:52Z",
+  "fork": false,
+  "homepage": "https://arxiv.org/abs/2404.03592",
+  "visibility": "public",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
