@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "id": 635240594,
+  "pushed_at": "2026-12-23T08:12:41Z",
+  "network_count": 7644,
+  "watchers_count": 57700,
+  "stargazers_count": 57700,
+  "updated_at": "2026-12-27T13:02:23Z",
+  "created_at": "2023-05-02T09:15:31Z",
+  "default_branch": "main",
+  "homepage": "https://www.zylon.ai/private-gpt",
+  "archived": false,
+  "disabled": false,
+  "open_issues_count": 63,
+  "visibility": "public",
+  "node_id": "R_kgDOJd0Akg",
+  "description": "Complete API layer for private AI applications on local models: RAG, skills, tools, MCP, text-to-sql, and more. Works with any OpenAI-compatible inference server.",
+  "full_name": "zylon-ai/private-gpt",
+  "forks_count": 7644,
+  "size": 227238,
+  "subscribers_count": 446,
+  "name": "private-gpt",
+  "topics": [
+    "ai",
+    "ai-tools",
+    "on-premise"
+  ],
+  "fork": false,
+  "language": "Python",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "id": 712629129,
+  "pushed_at": "2026-12-01T00:05:39Z",
+  "network_count": 108,
+  "watchers_count": 3340,
+  "stargazers_count": 3340,
+  "updated_at": "2026-12-25T20:17:57Z",
+  "created_at": "2023-10-31T21:19:12Z",
+  "default_branch": "main",
+  "homepage": "https://vectara.com",
+  "archived": false,
+  "disabled": false,
+  "open_issues_count": 28,
+  "visibility": "public",
+  "node_id": "R_kgDOKnnbiQ",
+  "description": "Leaderboard Comparing LLM Performance at Producing Hallucinations when Summarizing Short Documents",
+  "full_name": "vectara/hallucination-leaderboard",
+  "forks_count": 108,
+  "size": 550172,
+  "subscribers_count": 61,
+  "name": "hallucination-leaderboard",
+  "topics": [
+    "generative-ai",
+    "hallucinations",
+    "llm"
+  ],
+  "fork": false,
+  "language": "Python",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

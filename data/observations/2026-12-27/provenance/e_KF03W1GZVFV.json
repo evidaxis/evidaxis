@@ -1,0 +1,32 @@
+{
+  "private": false,
+  "id": 470594388,
+  "pushed_at": "2026-12-27T03:12:35Z",
+  "network_count": 571,
+  "watchers_count": 643,
+  "stargazers_count": 643,
+  "updated_at": "2026-12-26T19:08:19Z",
+  "created_at": "2022-03-16T13:26:14Z",
+  "default_branch": "main",
+  "homepage": "http://hf.co/docs/hub",
+  "archived": false,
+  "disabled": false,
+  "open_issues_count": 232,
+  "visibility": "public",
+  "node_id": "R_kgDOHAyzVA",
+  "description": "Docs of the Hugging Face Hub",
+  "full_name": "huggingface/hub-docs",
+  "forks_count": 571,
+  "size": 40968,
+  "subscribers_count": 49,
+  "name": "hub-docs",
+  "topics": [
+    "hacktoberfest",
+    "machine-learning"
+  ],
+  "fork": false,
+  "language": "TypeScript",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

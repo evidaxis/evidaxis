@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "id": 283215238,
+  "pushed_at": "2026-12-18T18:19:15Z",
+  "network_count": 365,
+  "watchers_count": 3680,
+  "stargazers_count": 3680,
+  "updated_at": "2026-12-26T07:31:38Z",
+  "created_at": "2020-07-28T13:07:26Z",
+  "default_branch": "main",
+  "homepage": "https://pair-code.github.io/lit",
+  "archived": false,
+  "disabled": false,
+  "open_issues_count": 138,
+  "visibility": "public",
+  "node_id": "MDEwOlJlcG9zaXRvcnkyODMyMTUyMzg=",
+  "description": "The Learning Interpretability Tool: Interactively analyze ML models to understand their behavior in an extensible and framework agnostic interface.",
+  "full_name": "PAIR-code/lit",
+  "forks_count": 365,
+  "size": 211386,
+  "subscribers_count": 58,
+  "name": "lit",
+  "topics": [
+    "machine-learning",
+    "natural-language-processing",
+    "visualization"
+  ],
+  "fork": false,
+  "language": "TypeScript",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "id": 715778092,
+  "pushed_at": "2026-12-12T14:00:36Z",
+  "network_count": 97,
+  "watchers_count": 969,
+  "stargazers_count": 969,
+  "updated_at": "2026-12-27T02:20:01Z",
+  "created_at": "2023-11-07T20:15:00Z",
+  "default_branch": "master",
+  "homepage": "https://dropbox.github.io/hqq_blog/",
+  "archived": false,
+  "disabled": false,
+  "open_issues_count": 2,
+  "visibility": "public",
+  "node_id": "R_kgDOKqnoLA",
+  "description": "Official implementation of Half-Quadratic Quantization (HQQ)",
+  "full_name": "dropbox/hqq",
+  "forks_count": 97,
+  "size": 554,
+  "subscribers_count": 15,
+  "name": "hqq",
+  "topics": [
+    "llm",
+    "machine-learning",
+    "quantization"
+  ],
+  "fork": false,
+  "language": "Python",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

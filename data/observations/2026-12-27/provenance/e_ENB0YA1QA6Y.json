@@ -1,0 +1,32 @@
+{
+  "private": false,
+  "id": 130375797,
+  "pushed_at": "2025-07-31T23:53:10Z",
+  "network_count": 3055,
+  "watchers_count": 14305,
+  "stargazers_count": 14305,
+  "updated_at": "2026-12-26T10:19:38Z",
+  "created_at": "2018-04-20T14:49:09Z",
+  "default_branch": "master",
+  "homepage": "http://dgl.ai",
+  "archived": false,
+  "disabled": false,
+  "open_issues_count": 619,
+  "visibility": "public",
+  "node_id": "MDEwOlJlcG9zaXRvcnkxMzAzNzU3OTc=",
+  "description": "Python package built to ease deep learning on graph, on top of existing DL frameworks.",
+  "full_name": "dmlc/dgl",
+  "forks_count": 3055,
+  "size": 30768,
+  "subscribers_count": 170,
+  "name": "dgl",
+  "topics": [
+    "deep-learning",
+    "graph-neural-networks"
+  ],
+  "fork": false,
+  "language": "Python",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

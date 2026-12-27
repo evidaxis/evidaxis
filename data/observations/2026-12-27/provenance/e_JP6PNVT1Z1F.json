@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "id": 30792770,
+  "pushed_at": "2026-12-27T12:16:20Z",
+  "network_count": 63,
+  "watchers_count": 925,
+  "stargazers_count": 925,
+  "updated_at": "2026-12-27T03:05:14Z",
+  "created_at": "2015-02-14T09:47:00Z",
+  "default_branch": "main",
+  "homepage": "https://janome.mocobeta.dev",
+  "archived": false,
+  "disabled": false,
+  "open_issues_count": 15,
+  "visibility": "public",
+  "node_id": "MDEwOlJlcG9zaXRvcnkzMDc5Mjc3MA==",
+  "description": "Japanese morphological analysis engine written in pure Python",
+  "full_name": "mocobeta/janome",
+  "forks_count": 63,
+  "size": 422848,
+  "subscribers_count": 29,
+  "name": "janome",
+  "topics": [
+    "japanese-language",
+    "nlp-library",
+    "python"
+  ],
+  "fork": false,
+  "language": "Python",
+  "owner_type": "User",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

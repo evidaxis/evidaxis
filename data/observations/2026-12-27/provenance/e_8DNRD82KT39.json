@@ -1,0 +1,33 @@
+{
+  "private": false,
+  "id": 1375069862,
+  "pushed_at": "2026-12-25T14:04:37Z",
+  "network_count": 771,
+  "watchers_count": 10997,
+  "stargazers_count": 10997,
+  "updated_at": "2026-12-27T14:36:39Z",
+  "created_at": "2026-09-17T20:49:39Z",
+  "default_branch": "main",
+  "homepage": "",
+  "archived": false,
+  "disabled": false,
+  "open_issues_count": 49,
+  "visibility": "public",
+  "node_id": "R_kgDOUfXmpg",
+  "description": "Jev-like family of decision models built on top of Qwen3.5/3.8 you can train and run on your own",
+  "full_name": "jaredpalmer/kev",
+  "forks_count": 771,
+  "size": 182957,
+  "subscribers_count": 34,
+  "name": "kev",
+  "topics": [
+    "decision-model",
+    "jev",
+    "qwen3"
+  ],
+  "fork": false,
+  "language": "Python",
+  "owner_type": "User",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
