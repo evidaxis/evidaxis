@@ -8,6 +8,8 @@
 ## Hard rules (CI fails loudly on each)
 - NO em-dash (U+2014) anywhere in rendered HTML.
 - `etl/` is FROZEN - never edit anything under it.
+  Organization renamed or moved and its system name got masked: add it to `etl/project_accounts.json`
+  yourself, under the conditions in governance/PROJECT-ACCOUNTS-ADDENDUM-2026-12-27.md (Authorization).
 - `governance/` records are dated and immutable - new dated files only, never rewrite.
 - Methodology freeze until the AXIS3 verdict: no methodology/threshold/axis changes
   (correctness defects go via dated errata; see METHODOLOGY-FREEZE-2026-08-20).
