@@ -991,3 +991,29 @@ outside the repository and are not an official cutoff. The last official cutoff 
 re-run of the gate and the evaluation for cutoff 2026-12-14, before the Saturday snapshot 2027-01-02.
 
 **Next tact:** Monday 2027-01-04, partition 2026-12-28.
+
+## 2026-12-28 — amendment: coverage median per panel epoch; gate PASS, evaluation for 2026-12-14, 6/6
+
+**Amendment.** `AXIS3-DEPS-V2H1-COVERAGE-MEDIAN-AMENDMENT-2026-12-28.md` closes the open item of the entry
+above. The relative-coverage rule now compares a partition with the median of its own panel epoch, read from
+`panel_manifest_sha256` in the capture manifest. The factor 0.90 and the calibration are unchanged.
+
+**Correction to the entry above.** It called 2026-10-12 a pre-m4 partition. It is the first m4 partition
+(entry of 2026-10-19), captured one week before the panel catch-up. The series has three epochs, not two:
+27 / 1 / 10 reference partitions with medians 63 / 57 / 1207.
+
+**Sanity gate** (`data_sanity_gate_2`, calibration `sanity-calibration-3e51319d9817.json`,
+`--series v2h1`): 40 partitions checked; **2026-12-14 promoted CLEAN** (cov=1220); 2026-10-12 CLEAN again
+(cov=57); 2026-12-21 PROVISIONAL (cov=1218). KILL-BAR PASS, flagged exactly the two known-bad partitions.
+Artifact `data/quarantine/axis3-deps-v2/sanity-check-ebcd8c99de0a.json`.
+
+**Evaluation** (`--as-of 2026-12-14 --label live`): status EVALUATED, official cutoff **2026-12-14**,
+50 voting / 6 rising (`e_3K17NV4B0JF`, `e_97SYW64PA3G`, `e_M5SCCQPBZ89`, `e_SV60T2QMXGE`,
+`e_VBBNJDDB0DA`, `e_Z7YDNC4F139`), 1 unstable vetoed (`e_J16JY8N155H`). **c1–c6 PASS — 6/6.** Rising set vs
+the 2026-12-07 evaluation: `e_M5SCCQPBZ89` in, `e_03QFRGK7VQX` out, five kept. The withheld run on the failed
+gate had the same voting count and rising set. Artifact
+`data/quarantine/axis3-deps-v2/eval/v2h1-live-2026-12-14-2a846e12fcf6.json`.
+
+**`score_m3.py --verify`: PASS** — "files match recomputation".
+
+**Next tact:** Monday 2027-01-04, partition 2026-12-28; 2026-12-21 becomes eligible for CLEAN.

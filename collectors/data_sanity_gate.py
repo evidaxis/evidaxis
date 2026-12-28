@@ -46,7 +46,8 @@ REPO = Path(__file__).resolve().parent.parent
 OBS = REPO / "data" / "observations"
 OUT = REPO / "data" / "quarantine" / "axis3-deps-v2"
 
-GATE_VERSION = "data_sanity_gate_1"
+GATE_VERSION = "data_sanity_gate_1"   # calibration procedure; unchanged, so its artifact bytes stay stable
+CHECK_VERSION = "data_sanity_gate_2"  # --check; 2 = coverage median per panel epoch (amendment 2026-12-28)
 COVERAGE_MIN = 30          # pre-existing pre-registered criterion constant (PREREG c1)
 CHALLENGE = {"2026-06-11", "2026-06-15"}  # declared corrupt; calibration-excluded
 SAFETY_MARGIN = 3.0        # multiplier over max clean observation (declared, not tuned:
@@ -77,6 +78,35 @@ def deps_v2h1_series() -> tuple:
             series[row["entity_id"]][snap] = int(sig["value"])
             coverage[snap] += 1
     return series, coverage
+
+
+def deps_v2h1_panel_epochs() -> dict:
+    """snap -> panel hash recorded by the collector at capture time.
+
+    The epoch is read from the capture manifest, never from a date typed here: the
+    panel changed twice (m4 on 2026-10-12, catch-up on 2026-10-19), not once."""
+    epochs = {}
+    files = sorted((OBS / "backfill" / "axis3-deps-v2h1").glob("deps_v2h1-????-??-??-manifest.json")) + \
+        sorted(OBS.glob("*/deps_v2h1-????-??-??-manifest.json"))
+    for f in files:
+        manifest = json.loads(f.read_text())
+        snap, panel = manifest["snapshot_at"][:10], manifest["panel_manifest_sha256"]
+        if epochs.setdefault(snap, panel) != panel:
+            raise ValueError(f"partition {snap} was captured under two panels")
+    return epochs
+
+
+def coverage_medians(coverage: dict, epochs: dict) -> dict:
+    """panel epoch -> {median, partitions} over its non-challenge partitions.
+
+    Matched counts are comparable only within one panel. A median over the whole
+    series drifts towards the largest panel and then rejects every smaller one."""
+    groups = defaultdict(list)
+    for snap, count in coverage.items():
+        if snap not in CHALLENGE:
+            groups[epochs[snap]].append(count)
+    return {epoch: {"median": sorted(counts)[len(counts) // 2], "partitions": len(counts)}
+            for epoch, counts in sorted(groups.items())}
 
 
 def deps_v2_series() -> tuple:
@@ -276,8 +306,12 @@ def check(calibration_path: str, series_kind: str = "v2") -> int:
         series, coverage = deps_v2_series()
     rel_thr = cal.get("coverage_rel_threshold", 0.90)
     snaps = sorted({s for pts in series.values() for s in pts})
-    cov_clean = [coverage[s] for s in snaps if s not in CHALLENGE]
-    cov_med = sorted(cov_clean)[len(cov_clean) // 2] if cov_clean else 0
+    # the 41-pin v2 panel never changed, so that series is one epoch
+    epochs = deps_v2h1_panel_epochs() if series_kind == "v2h1" else dict.fromkeys(snaps, "v2")
+    unknown = [s for s in snaps if s not in epochs]
+    if unknown:
+        raise ValueError(f"no capture manifest for partitions {unknown}: panel epoch unknown (fail closed)")
+    references = coverage_medians({s: coverage[s] for s in snaps}, epochs)
     verdicts = {}
     for i, snap in enumerate(snaps):
         if coverage.get(snap, 0) < COVERAGE_MIN and coverage.get(snap, 0) < max(coverage.values()):
@@ -297,10 +331,11 @@ def check(calibration_path: str, series_kind: str = "v2") -> int:
     # stage-1 coverage contracts: absolute pre-registered floor + relative-to-median
     for snap in snaps:
         c = coverage.get(snap, 0)
+        cov_med = references.get(epochs[snap], {}).get("median", 0)
         if cov_med and c < rel_thr * cov_med:
             v = verdicts.setdefault(snap, {})
             v["coverage"] = c
-            v["coverage_contract"] = (f"matched {c} < {rel_thr:.2f} x series median {cov_med} "
+            v["coverage_contract"] = (f"matched {c} < {rel_thr:.2f} x panel-epoch median {cov_med} "
                                       "(relative-coverage rule, calibration-derived)")
             if v.get("status") not in ("SUSPECT_CORRUPT",):
                 v["status"] = "INVALID_COVERAGE"
@@ -315,13 +350,13 @@ def check(calibration_path: str, series_kind: str = "v2") -> int:
 
     flagged = sorted(s for s, v in verdicts.items()
                      if v["status"] in ("SUSPECT_CORRUPT", "INVALID_COVERAGE"))
-    result = {"v": GATE_VERSION, "calibration_sha256_prefix": calibration_path.split("-")[-1].split(".")[0],
-              "verdicts": verdicts, "flagged": flagged}
+    result = {"v": CHECK_VERSION, "calibration_sha256_prefix": calibration_path.split("-")[-1].split(".")[0],
+              "coverage_reference": references, "verdicts": verdicts, "flagged": flagged}
     blob = json.dumps(result, indent=2, sort_keys=True) + "\n"
     digest = hashlib.sha256(blob.encode()).hexdigest()
     path = OUT / f"sanity-check-{digest[:12]}.json"
     path.write_text(blob)
-    print(f"[{GATE_VERSION}] {len(snaps)} partitions checked")
+    print(f"[{CHECK_VERSION}] {len(snaps)} partitions checked")
     for s in snaps:
         v = verdicts[s]
         extra = f" cov={v.get('coverage')}" + (f" share={v.get('reversal_share')}" if 'reversal_share' in v else "")
