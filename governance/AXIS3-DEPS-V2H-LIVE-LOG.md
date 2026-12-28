@@ -962,3 +962,32 @@ flagged exactly the two known-bad partitions. Artifact
 **`score_m3.py --verify`: PASS** — "files match recomputation".
 
 **Next tact:** Monday 2026-12-28, partition 2026-12-21; 2026-12-14 becomes eligible for CLEAN.
+
+## 2026-12-28 — tact: partition 2026-12-21 captured; sanity gate KILL-BAR FAIL, evaluation withheld
+
+**Capture.** `t2_deps_v2h1_collect.py --snapshot 2026-12-21` — panel manifest `026eaa45377a…`
+(90 systems / 628 frozen packages + 12 canaries): **1218/2432 matched**, 10 canaries
+(`bqjob_r1f79b343fc49492f_000001a2bc07bdf5_1`, ~40 min, Mac mini). Manifest
+`data/observations/2026-12-28/deps_v2h1-2026-12-21-manifest.json`: `captured_at` 2026-12-28T10:22:16Z,
+`partition_day` 2026-12-21, upstream SnapshotAt 2026-12-21 21:01:17, observations sha256 `adf6049a5097…`.
+Coverage 1220 → 1218.
+
+**Sidecar** (`--sidecar 2026-12-21`): PV2P 1163 rows, Projects 4840 rows. Retention tripwire:
+earliest 20230410, latest 20261221, n 192.
+
+**Sanity gate** (calibration `sanity-calibration-3e51319d9817.json`, `--series v2h1`): 40 partitions
+checked; 2026-12-14 reads CLEAN (cov=1220), 2026-12-21 PROVISIONAL (cov=1218). **KILL-BAR FAIL**:
+flagged 2026-06-11, 2026-06-15 and also **2026-10-12**, CLEAN in every earlier tact.
+The 2026-10-12 data did not change (matched 57). The relative-coverage rule compares each partition with
+0.90 × the median of the whole series, and that median moved from 63 to 64 as partitions of the larger m4
+panel accumulated: 57 ≥ 56.7 before, 57 < 57.6 now. Left as is, the same rule will reject every
+pre-m4 partition once m4 partitions become the majority.
+
+**Evaluation withheld.** The evaluator ran on the failed gate; its output and the gate artifact are kept
+outside the repository and are not an official cutoff. The last official cutoff stays **2026-12-07**.
+`score_m3.py --verify`: PASS — "files match recomputation".
+
+**Open:** an amendment that computes the reference median within a panel epoch (pre-m4 / m4), then a
+re-run of the gate and the evaluation for cutoff 2026-12-14, before the Saturday snapshot 2027-01-02.
+
+**Next tact:** Monday 2027-01-04, partition 2026-12-28.
