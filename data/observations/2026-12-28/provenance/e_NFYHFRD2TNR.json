@@ -1,0 +1,33 @@
+{
+  "created_at": "2022-11-08T17:00:55Z",
+  "subscribers_count": 15,
+  "archived": false,
+  "size": 9586,
+  "homepage": "https://triton-inference-server.github.io/pytriton/",
+  "disabled": false,
+  "visibility": "public",
+  "open_issues_count": 13,
+  "stargazers_count": 846,
+  "name": "pytriton",
+  "language": "Python",
+  "fork": false,
+  "updated_at": "2026-12-28T14:58:32Z",
+  "topics": [
+    "deep-learning",
+    "gpu",
+    "inference"
+  ],
+  "pushed_at": "2025-08-13T13:31:14Z",
+  "full_name": "triton-inference-server/pytriton",
+  "description": "PyTriton is a Flask/FastAPI-like interface that simplifies Triton's deployment in Python environments.",
+  "network_count": 66,
+  "forks_count": 66,
+  "default_branch": "main",
+  "id": 563462295,
+  "node_id": "R_kgDOIZXAlw",
+  "private": false,
+  "watchers_count": 846,
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

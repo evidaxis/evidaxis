@@ -1,0 +1,31 @@
+{
+  "created_at": "2026-02-16T13:38:41Z",
+  "subscribers_count": 36,
+  "archived": false,
+  "size": 40384,
+  "homepage": "https://gentlemanprogramming.com/engram/",
+  "disabled": false,
+  "visibility": "public",
+  "open_issues_count": 107,
+  "stargazers_count": 8715,
+  "name": "engram",
+  "language": "Go",
+  "fork": false,
+  "updated_at": "2026-12-28T14:59:17Z",
+  "topics": [
+    "gentle-shell-package"
+  ],
+  "pushed_at": "2026-12-28T09:28:13Z",
+  "full_name": "Gentleman-Programming/engram",
+  "description": "Persistent memory system for AI coding agents. Agent-agnostic Go binary with SQLite + FTS5, MCP server, HTTP API, CLI, and TUI.",
+  "network_count": 860,
+  "forks_count": 860,
+  "default_branch": "main",
+  "id": 1159234860,
+  "node_id": "R_kgDORRiFLA",
+  "private": false,
+  "watchers_count": 8715,
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
