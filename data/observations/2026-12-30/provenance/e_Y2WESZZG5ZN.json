@@ -1,0 +1,31 @@
+{
+  "archived": false,
+  "default_branch": "main",
+  "network_count": 31,
+  "visibility": "public",
+  "pushed_at": "2026-12-25T14:19:17Z",
+  "updated_at": "2026-12-30T07:35:27Z",
+  "id": 1422246121,
+  "homepage": "",
+  "name": "ephyra",
+  "watchers_count": 1020,
+  "private": false,
+  "created_at": "2026-10-16T14:08:25Z",
+  "stargazers_count": 1020,
+  "fork": false,
+  "open_issues_count": 59,
+  "full_name": "datadog-labs/ephyra",
+  "subscribers_count": 1,
+  "node_id": "R_kgDOVMXA6Q",
+  "topics": [
+    "rust"
+  ],
+  "description": "A property-based testing library for the LLM era",
+  "size": 6106,
+  "disabled": false,
+  "forks_count": 31,
+  "language": "Rust",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

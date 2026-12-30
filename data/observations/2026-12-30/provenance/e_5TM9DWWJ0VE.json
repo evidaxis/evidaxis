@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "default_branch": "main",
+  "network_count": 106,
+  "visibility": "public",
+  "pushed_at": "2025-01-12T14:26:17Z",
+  "updated_at": "2026-12-18T06:17:27Z",
+  "id": 612275000,
+  "homepage": "",
+  "name": "gigagan-pytorch",
+  "watchers_count": 1940,
+  "private": false,
+  "created_at": "2023-03-10T15:21:25Z",
+  "stargazers_count": 1940,
+  "fork": false,
+  "open_issues_count": 20,
+  "full_name": "lucidrains/gigagan-pytorch",
+  "subscribers_count": 70,
+  "node_id": "R_kgDOJH6TOA",
+  "topics": [
+    "artificial-intelligence",
+    "deep-learning",
+    "generative-adversarial-network"
+  ],
+  "description": "Implementation of GigaGAN, new SOTA GAN out of Adobe. Culmination of nearly a decade of research into GANs",
+  "size": 1088,
+  "disabled": false,
+  "forks_count": 106,
+  "language": "Python",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

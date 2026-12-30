@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "default_branch": "main",
+  "network_count": 33,
+  "visibility": "public",
+  "pushed_at": "2023-06-22T05:16:00Z",
+  "updated_at": "2026-12-26T19:38:02Z",
+  "id": 508479580,
+  "homepage": "",
+  "name": "magic",
+  "watchers_count": 842,
+  "private": false,
+  "created_at": "2022-06-28T23:04:37Z",
+  "stargazers_count": 842,
+  "fork": false,
+  "open_issues_count": 0,
+  "full_name": "nettlep/magic",
+  "subscribers_count": 11,
+  "node_id": "R_kgDOHk7IXA",
+  "topics": [
+    "computer-vision",
+    "magic",
+    "swift"
+  ],
+  "description": "Scanner for decks of cards with bar codes printed on card edges",
+  "size": 43089,
+  "disabled": false,
+  "forks_count": 33,
+  "language": "Swift",
+  "owner_type": "User",
+  "license_spdx_id": "BSD-3-Clause",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

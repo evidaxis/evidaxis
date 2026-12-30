@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "default_branch": "master",
+  "network_count": 157,
+  "visibility": "public",
+  "pushed_at": "2020-07-21T00:34:15Z",
+  "updated_at": "2026-12-29T03:39:34Z",
+  "id": 132820235,
+  "homepage": null,
+  "name": "ggcnn",
+  "watchers_count": 641,
+  "private": false,
+  "created_at": "2018-05-09T22:43:22Z",
+  "stargazers_count": 641,
+  "fork": false,
+  "open_issues_count": 17,
+  "full_name": "dougsm/ggcnn",
+  "subscribers_count": 9,
+  "node_id": "MDEwOlJlcG9zaXRvcnkxMzI4MjAyMzU=",
+  "topics": [
+    "deep-learning",
+    "grasping",
+    "robotics"
+  ],
+  "description": "Generative Grasping CNN from \"Closing the Loop for Robotic Grasping: A Real-time, Generative Grasp Synthesis Approach\" (RSS 2018)",
+  "size": 48,
+  "disabled": false,
+  "forks_count": 157,
+  "language": "Python",
+  "owner_type": "User",
+  "license_spdx_id": "BSD-3-Clause",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

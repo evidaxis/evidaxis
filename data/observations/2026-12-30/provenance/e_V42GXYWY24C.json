@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "default_branch": "main",
+  "network_count": 13261,
+  "visibility": "public",
+  "pushed_at": "2026-12-30T10:13:19Z",
+  "updated_at": "2026-12-30T13:13:53Z",
+  "id": 468576060,
+  "homepage": "https://cookbook.openai.com",
+  "name": "openai-cookbook",
+  "watchers_count": 78846,
+  "private": false,
+  "created_at": "2022-03-11T02:08:53Z",
+  "stargazers_count": 78846,
+  "fork": false,
+  "open_issues_count": 9,
+  "full_name": "openai/openai-cookbook",
+  "subscribers_count": 1012,
+  "node_id": "R_kgDOG-3nPA",
+  "topics": [
+    "chatgpt",
+    "openai",
+    "openai-api"
+  ],
+  "description": "Examples and guides for using the OpenAI API",
+  "size": 1128347,
+  "disabled": false,
+  "forks_count": 13261,
+  "language": "Python",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "default_branch": "main",
+  "network_count": 435,
+  "visibility": "public",
+  "pushed_at": "2026-12-01T04:29:35Z",
+  "updated_at": "2026-12-28T21:01:16Z",
+  "id": 1146664329,
+  "homepage": "https://autensa.com",
+  "name": "mission-control",
+  "watchers_count": 2169,
+  "private": false,
+  "created_at": "2026-01-31T13:27:48Z",
+  "stargazers_count": 2169,
+  "fork": false,
+  "open_issues_count": 21,
+  "full_name": "crshdn/mission-control",
+  "subscribers_count": 15,
+  "node_id": "R_kgDORFi1iQ",
+  "topics": [
+    "aiagent",
+    "automation",
+    "openclaw"
+  ],
+  "description": "The world's first Autonomous Product Engine (APE): AI agents research your market, generate features, and ship code as PRs. Convoy mode, crash recovery, cost tracking, 80+ API endpoints. Self-hosted via OpenClaw Gateway.",
+  "size": 2293,
+  "disabled": false,
+  "forks_count": 435,
+  "language": "TypeScript",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

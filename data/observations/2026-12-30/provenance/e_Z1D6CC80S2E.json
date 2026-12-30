@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "default_branch": "main",
+  "network_count": 47,
+  "visibility": "public",
+  "pushed_at": "2024-11-19T12:21:57Z",
+  "updated_at": "2026-12-26T21:49:07Z",
+  "id": 760223932,
+  "homepage": "https://hubertsiuzdak.github.io/snac/",
+  "name": "snac",
+  "watchers_count": 784,
+  "private": false,
+  "created_at": "2024-02-20T02:33:25Z",
+  "stargazers_count": 784,
+  "fork": false,
+  "open_issues_count": 20,
+  "full_name": "hubertsiuzdak/snac",
+  "subscribers_count": 7,
+  "node_id": "R_kgDOLVAYvA",
+  "topics": [
+    "audio",
+    "audio-codec",
+    "deep-learning"
+  ],
+  "description": "Multi-Scale Neural Audio Codec (SNAC) compresses audio into discrete codes at a low bitrate",
+  "size": 5252,
+  "disabled": false,
+  "forks_count": 47,
+  "language": "Python",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

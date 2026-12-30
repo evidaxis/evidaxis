@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "default_branch": "main",
+  "network_count": 129,
+  "visibility": "public",
+  "pushed_at": "2026-12-29T19:25:48Z",
+  "updated_at": "2026-12-30T14:47:15Z",
+  "id": 1457919852,
+  "homepage": "https://tiny-voca.n4ze3m.com",
+  "name": "tiny-voca",
+  "watchers_count": 1085,
+  "private": false,
+  "created_at": "2026-11-14T16:02:56Z",
+  "stargazers_count": 1085,
+  "fork": false,
+  "open_issues_count": 3,
+  "full_name": "n4ze3m/tiny-voca",
+  "subscribers_count": 7,
+  "node_id": "R_kgDOVuYXbA",
+  "topics": [
+    "onnx",
+    "text-to-speech",
+    "tts"
+  ],
+  "description": "A 4.5M-parameter two-voice English text-to-speech model, trained from scratch",
+  "size": 314,
+  "disabled": false,
+  "forks_count": 129,
+  "language": "Python",
+  "owner_type": "User",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

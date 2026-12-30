@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "default_branch": "master",
+  "network_count": 706,
+  "visibility": "public",
+  "pushed_at": "2026-12-29T18:44:09Z",
+  "updated_at": "2026-12-29T12:09:37Z",
+  "id": 1999522,
+  "homepage": "http://compromise.cool",
+  "name": "compromise",
+  "watchers_count": 12178,
+  "private": false,
+  "created_at": "2011-07-05T09:04:38Z",
+  "stargazers_count": 12178,
+  "fork": false,
+  "open_issues_count": 26,
+  "full_name": "spencermountain/compromise",
+  "subscribers_count": 145,
+  "node_id": "MDEwOlJlcG9zaXRvcnkxOTk5NTIy",
+  "topics": [
+    "named-entity-recognition",
+    "nlp",
+    "part-of-speech"
+  ],
+  "description": "modest natural-language processing",
+  "size": 71252,
+  "disabled": false,
+  "forks_count": 706,
+  "language": "JavaScript",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

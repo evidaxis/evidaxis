@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "default_branch": "main",
+  "network_count": 36,
+  "visibility": "public",
+  "pushed_at": "2024-03-15T10:33:38Z",
+  "updated_at": "2026-12-28T05:52:11Z",
+  "id": 730107963,
+  "homepage": "",
+  "name": "microagents",
+  "watchers_count": 822,
+  "private": false,
+  "created_at": "2023-12-11T08:17:09Z",
+  "stargazers_count": 822,
+  "fork": false,
+  "open_issues_count": 5,
+  "full_name": "aymenfurter/microagents",
+  "subscribers_count": 6,
+  "node_id": "R_kgDOK4SQOw",
+  "topics": [
+    "gpt-4-turbo",
+    "llm",
+    "openai"
+  ],
+  "description": "Self-improving Agents",
+  "size": 8007,
+  "disabled": false,
+  "forks_count": 36,
+  "language": "Python",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

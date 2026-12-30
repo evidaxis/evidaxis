@@ -1,0 +1,32 @@
+{
+  "archived": false,
+  "default_branch": "development",
+  "network_count": 65,
+  "visibility": "public",
+  "pushed_at": "2026-12-30T09:03:29Z",
+  "updated_at": "2026-12-23T05:49:13Z",
+  "id": 688398751,
+  "homepage": "https://chat.dialx.ai",
+  "name": "ai-dial-chat",
+  "watchers_count": 500,
+  "private": false,
+  "created_at": "2023-09-07T09:11:16Z",
+  "stargazers_count": 500,
+  "fork": false,
+  "open_issues_count": 85,
+  "full_name": "epam/ai-dial-chat",
+  "subscribers_count": 14,
+  "node_id": "R_kgDOKQghnw",
+  "topics": [
+    "ai-dial",
+    "llm"
+  ],
+  "description": "A default UI for AI DIAL",
+  "size": 149432,
+  "disabled": false,
+  "forks_count": 65,
+  "language": "TypeScript",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

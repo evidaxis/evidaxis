@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "default_branch": "main",
+  "network_count": 70,
+  "visibility": "public",
+  "pushed_at": "2026-12-13T19:05:28Z",
+  "updated_at": "2026-12-30T11:22:11Z",
+  "id": 862040420,
+  "homepage": "https://mac-vo.github.io/",
+  "name": "MAC-VO",
+  "watchers_count": 958,
+  "private": false,
+  "created_at": "2024-09-23T23:48:25Z",
+  "stargazers_count": 958,
+  "fork": false,
+  "open_issues_count": 6,
+  "full_name": "MAC-VO/MAC-VO",
+  "subscribers_count": 13,
+  "node_id": "R_kgDOM2GxZA",
+  "topics": [
+    "computer-vision",
+    "slam-algorithms",
+    "visual-odometry"
+  ],
+  "description": "[ICRA 2025 Best Paper] MAC-VO: Metrics-aware Covariance for Learning-based Stereo Visual Odometry",
+  "size": 45339,
+  "disabled": false,
+  "forks_count": 70,
+  "language": "Python",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "default_branch": "main",
+  "network_count": 141,
+  "visibility": "public",
+  "pushed_at": "2026-10-26T16:19:22Z",
+  "updated_at": "2026-12-17T15:09:06Z",
+  "id": 344676740,
+  "homepage": "",
+  "name": "perceiver-pytorch",
+  "watchers_count": 1226,
+  "private": false,
+  "created_at": "2021-03-05T02:58:52Z",
+  "stargazers_count": 1226,
+  "fork": false,
+  "open_issues_count": 32,
+  "full_name": "lucidrains/perceiver-pytorch",
+  "subscribers_count": 29,
+  "node_id": "MDEwOlJlcG9zaXRvcnkzNDQ2NzY3NDA=",
+  "topics": [
+    "artificial-intelligence",
+    "attention-mechanism",
+    "deep-learning"
+  ],
+  "description": "Implementation of Perceiver, General Perception with Iterative Attention, in Pytorch",
+  "size": 129,
+  "disabled": false,
+  "forks_count": 141,
+  "language": "Python",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

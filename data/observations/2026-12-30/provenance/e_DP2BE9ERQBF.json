@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "default_branch": "main",
+  "network_count": 66,
+  "visibility": "public",
+  "pushed_at": "2026-05-25T08:34:35Z",
+  "updated_at": "2026-12-30T08:53:19Z",
+  "id": 1146547653,
+  "homepage": "https://acp-ui.github.io/",
+  "name": "acp-ui",
+  "watchers_count": 538,
+  "private": false,
+  "created_at": "2026-01-31T09:19:35Z",
+  "stargazers_count": 538,
+  "fork": false,
+  "open_issues_count": 18,
+  "full_name": "formulahendry/acp-ui",
+  "subscribers_count": 6,
+  "node_id": "R_kgDORFbtxQ",
+  "topics": [
+    "acp",
+    "agent-client-protocol",
+    "agentclientprotocol"
+  ],
+  "description": "A modern, cross-platform client for the Agent Client Protocol (ACP) on desktop, mobile, and the web — connect to any ACP-compatible AI agent (Claude, Codex, Copilot, Qwen, Gemini, OpenCode, OpenClaw and more)",
+  "size": 1220,
+  "disabled": false,
+  "forks_count": 66,
+  "language": "Vue",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "default_branch": "main",
+  "network_count": 43,
+  "visibility": "public",
+  "pushed_at": "2026-12-22T02:38:29Z",
+  "updated_at": "2026-12-20T17:01:30Z",
+  "id": 561389689,
+  "homepage": "https://risor.io",
+  "name": "risor",
+  "watchers_count": 920,
+  "private": false,
+  "created_at": "2022-11-03T15:30:27Z",
+  "stargazers_count": 920,
+  "fork": false,
+  "open_issues_count": 3,
+  "full_name": "deepnoodle-ai/risor",
+  "subscribers_count": 9,
+  "node_id": "R_kgDOIXYgeQ",
+  "topics": [
+    "go",
+    "golang",
+    "scripting"
+  ],
+  "description": "Risor is a fast, embeddable scripting language for Go applications.  Add dynamic expressions, filters, and user-defined logic to your Go programs without embedding a heavy runtime like V8 or Python. Expressions compile to bytecode and run on a lightweight VM. Pure Go, minimal dependencies.",
+  "size": 15235,
+  "disabled": false,
+  "forks_count": 43,
+  "language": "Go",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

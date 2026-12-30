@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "default_branch": "master",
+  "network_count": 148,
+  "visibility": "public",
+  "pushed_at": "2026-07-22T05:37:20Z",
+  "updated_at": "2026-12-20T11:05:47Z",
+  "id": 139618618,
+  "homepage": "",
+  "name": "tcav",
+  "watchers_count": 653,
+  "private": false,
+  "created_at": "2018-07-03T17:45:35Z",
+  "stargazers_count": 653,
+  "fork": false,
+  "open_issues_count": 17,
+  "full_name": "tensorflow/tcav",
+  "subscribers_count": 28,
+  "node_id": "MDEwOlJlcG9zaXRvcnkxMzk2MTg2MTg=",
+  "topics": [
+    "interpretability",
+    "machine-learning",
+    "tcav"
+  ],
+  "description": "Code for the TCAV ML interpretability project",
+  "size": 590,
+  "disabled": false,
+  "forks_count": 148,
+  "language": "Jupyter Notebook",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "default_branch": "main",
+  "network_count": 383,
+  "visibility": "public",
+  "pushed_at": "2025-12-29T08:06:02Z",
+  "updated_at": "2026-12-28T19:26:47Z",
+  "id": 739562545,
+  "homepage": "",
+  "name": "ComfyUI-3D-Pack",
+  "watchers_count": 3963,
+  "private": false,
+  "created_at": "2024-01-05T21:49:14Z",
+  "stargazers_count": 3963,
+  "fork": false,
+  "open_issues_count": 25,
+  "full_name": "MrForExample/ComfyUI-3D-Pack",
+  "subscribers_count": 55,
+  "node_id": "R_kgDOLBTUMQ",
+  "topics": [
+    "comfy",
+    "comfyui",
+    "machine-learning"
+  ],
+  "description": "An extensive node suite that enables ComfyUI to process 3D inputs (Mesh & UV Texture, etc) using cutting edge algorithms (3DGS, NeRF, etc.)",
+  "size": 844909,
+  "disabled": false,
+  "forks_count": 383,
+  "language": "Python",
+  "owner_type": "User",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

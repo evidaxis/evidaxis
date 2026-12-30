@@ -1,0 +1,33 @@
+{
+  "archived": false,
+  "default_branch": "master",
+  "network_count": 150,
+  "visibility": "public",
+  "pushed_at": "2026-12-26T14:03:27Z",
+  "updated_at": "2026-12-29T07:04:11Z",
+  "id": 1263494700,
+  "homepage": "",
+  "name": "reflect-open",
+  "watchers_count": 1666,
+  "private": false,
+  "created_at": "2026-06-09T02:23:15Z",
+  "stargazers_count": 1666,
+  "fork": false,
+  "open_issues_count": 120,
+  "full_name": "team-reflect/reflect-open",
+  "subscribers_count": 7,
+  "node_id": "R_kgDOS09mLA",
+  "topics": [
+    "agent",
+    "markdown",
+    "note-taking"
+  ],
+  "description": "Open-source Reflect rewrite: A local-first AI agent-friendly Markdown note-taking app",
+  "size": 141505,
+  "disabled": false,
+  "forks_count": 150,
+  "language": "TypeScript",
+  "owner_type": "Organization",
+  "license_spdx_id": "MIT",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
