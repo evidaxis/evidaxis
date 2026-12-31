@@ -1,0 +1,33 @@
+{
+  "homepage": "",
+  "full_name": "aqlaboratory/openfold",
+  "private": false,
+  "description": "Trainable, memory-efficient, and GPU-friendly PyTorch reproduction of AlphaFold 2",
+  "visibility": "public",
+  "size": 20038,
+  "pushed_at": "2025-12-16T09:41:53Z",
+  "default_branch": "main",
+  "updated_at": "2026-12-29T19:44:47Z",
+  "subscribers_count": 48,
+  "name": "openfold",
+  "fork": false,
+  "forks_count": 707,
+  "created_at": "2021-09-14T23:59:02Z",
+  "archived": false,
+  "topics": [
+    "alphafold2",
+    "protein-structure",
+    "pytorch"
+  ],
+  "network_count": 707,
+  "disabled": false,
+  "open_issues_count": 251,
+  "language": "Python",
+  "watchers_count": 3470,
+  "stargazers_count": 3470,
+  "id": 406555580,
+  "node_id": "MDEwOlJlcG9zaXRvcnk0MDY1NTU1ODA=",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,60 @@
+{
+  "collector_version": "t2_m0",
+  "captured_at": "2026-12-31T14:46:41Z",
+  "date": "2026-12-31",
+  "period": "2026-w53",
+  "entity_count": 7238,
+  "error_count": 2,
+  "error_rate": 0.0003,
+  "max_error_rate": 0.2,
+  "degraded": false,
+  "errors": [
+    {
+      "repo": "bytedance/UI-TARS-desktop",
+      "http_status": 404
+    },
+    {
+      "repo": "Robotics-Ark/ark_framework",
+      "http_status": 404
+    }
+  ],
+  "observations_sha256": "75430cd60c04674d8b23c85c451b06cbe36d2191d75b6796810f0f72c8a454a1",
+  "signal_spec": [
+    {
+      "name": "watchers",
+      "github_field": "subscribers_count",
+      "reconstructable": "false"
+    },
+    {
+      "name": "open_issues",
+      "github_field": "open_issues_count",
+      "reconstructable": "partial"
+    },
+    {
+      "name": "forks",
+      "github_field": "forks_count",
+      "reconstructable": "partial"
+    },
+    {
+      "name": "network",
+      "github_field": "network_count",
+      "reconstructable": "partial"
+    },
+    {
+      "name": "stars_reference_not_scored",
+      "github_field": "stargazers_count",
+      "reconstructable": "partial"
+    },
+    {
+      "name": "size_kb",
+      "github_field": "size",
+      "reconstructable": "true"
+    },
+    {
+      "name": "pushed_at",
+      "github_field": "pushed_at",
+      "reconstructable": "true"
+    }
+  ],
+  "note": "Type-2 (non-reconstructable) point-in-time capture; NOT scored; additive to frozen etl/."
+}

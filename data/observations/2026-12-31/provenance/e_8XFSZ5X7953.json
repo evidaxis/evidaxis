@@ -1,0 +1,33 @@
+{
+  "homepage": "https://www.interstice.cloud",
+  "full_name": "Acly/krita-ai-diffusion",
+  "private": false,
+  "description": "Streamlined interface for generating images with AI in Krita. Inpaint and outpaint with optional text prompt, no tweaking required.",
+  "visibility": "public",
+  "size": 34417,
+  "pushed_at": "2026-12-29T11:49:45Z",
+  "default_branch": "main",
+  "updated_at": "2026-12-31T14:34:39Z",
+  "subscribers_count": 89,
+  "name": "krita-ai-diffusion",
+  "fork": false,
+  "forks_count": 691,
+  "created_at": "2023-09-01T22:52:13Z",
+  "archived": false,
+  "topics": [
+    "generative-ai",
+    "krita-plugin",
+    "stable-diffusion"
+  ],
+  "network_count": 691,
+  "disabled": false,
+  "open_issues_count": 80,
+  "language": "Python",
+  "watchers_count": 11157,
+  "stargazers_count": 11157,
+  "id": 686161611,
+  "node_id": "R_kgDOKOX-yw",
+  "owner_type": "User",
+  "license_spdx_id": "GPL-3.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

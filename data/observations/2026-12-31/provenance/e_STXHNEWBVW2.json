@@ -1,0 +1,32 @@
+{
+  "homepage": "https://qpdf.sourceforge.io/",
+  "full_name": "qpdf/qpdf",
+  "private": false,
+  "description": "qpdf: A content-preserving PDF document transformer",
+  "visibility": "public",
+  "size": 43851,
+  "pushed_at": "2026-12-28T17:32:16Z",
+  "default_branch": "main",
+  "updated_at": "2026-12-31T14:28:32Z",
+  "subscribers_count": 75,
+  "name": "qpdf",
+  "fork": false,
+  "forks_count": 445,
+  "created_at": "2012-06-03T17:40:19Z",
+  "archived": false,
+  "topics": [
+    "pdf",
+    "pdf-document-processor"
+  ],
+  "network_count": 445,
+  "disabled": false,
+  "open_issues_count": 226,
+  "language": "C++",
+  "watchers_count": 5722,
+  "stargazers_count": 5722,
+  "id": 4539167,
+  "node_id": "MDEwOlJlcG9zaXRvcnk0NTM5MTY3",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}

@@ -1,0 +1,32 @@
+{
+  "homepage": "https://huggingface.co/spaces/allenai/reward-bench",
+  "full_name": "allenai/reward-bench",
+  "private": false,
+  "description": "RewardBench: the first evaluation tool for reward models.",
+  "visibility": "public",
+  "size": 29965,
+  "pushed_at": "2026-12-13T16:04:24Z",
+  "default_branch": "main",
+  "updated_at": "2026-12-29T11:20:06Z",
+  "subscribers_count": 6,
+  "name": "reward-bench",
+  "fork": false,
+  "forks_count": 123,
+  "created_at": "2023-12-23T16:20:07Z",
+  "archived": false,
+  "topics": [
+    "preference-learning",
+    "rlhf"
+  ],
+  "network_count": 123,
+  "disabled": false,
+  "open_issues_count": 18,
+  "language": "Python",
+  "watchers_count": 754,
+  "stargazers_count": 754,
+  "id": 735090310,
+  "node_id": "R_kgDOK9CWhg",
+  "owner_type": "Organization",
+  "license_spdx_id": "Apache-2.0",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
