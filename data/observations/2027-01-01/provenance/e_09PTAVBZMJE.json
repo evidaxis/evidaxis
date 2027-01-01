@@ -1,0 +1,33 @@
+{
+  "open_issues_count": 31,
+  "default_branch": "main",
+  "created_at": "2022-06-29T09:55:30Z",
+  "name": "FastestDet",
+  "language": "Python",
+  "watchers_count": 864,
+  "topics": [
+    "computer-vision",
+    "deep-learning",
+    "object-detection"
+  ],
+  "size": 25496,
+  "forks_count": 150,
+  "visibility": "public",
+  "full_name": "dog-qiuqiu/FastestDet",
+  "archived": false,
+  "subscribers_count": 11,
+  "disabled": false,
+  "updated_at": "2026-12-31T19:37:05Z",
+  "fork": false,
+  "node_id": "R_kgDOHlEoIg",
+  "private": false,
+  "stargazers_count": 864,
+  "id": 508635170,
+  "description": ":zap: A newly designed ultra lightweight anchor free target detection algorithm， weight only 250K parameters， reduces the time consumption by 10% compared with yolo-fastest, and the post-processing is simpler",
+  "homepage": "",
+  "pushed_at": "2026-05-12T13:55:32Z",
+  "network_count": 150,
+  "owner_type": "User",
+  "license_spdx_id": "BSD-3-Clause",
+  "_note": "person-free filtered; response_sha256 (in observations.jsonl) is of the full upstream body"
+}
