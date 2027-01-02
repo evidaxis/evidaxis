@@ -14,9 +14,9 @@ classification:
   sub_niche: unassigned
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 91e7df2d4d9b
-  captured_at: 2026-12-26T03:50:47+00:00
-  period: 2026-w52
+  snapshot_id: 413fd4d8a158
+  captured_at: 2027-01-02T03:49:16+00:00
+  period: 2026-w53
   momentum: 50.2
   percentile: 44
   confidence: low

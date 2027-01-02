@@ -14,23 +14,23 @@ classification:
   sub_niche: coding-agents
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 91e7df2d4d9b
-  captured_at: 2026-12-26T03:50:47+00:00
-  period: 2026-w52
-  momentum: 55.6
-  percentile: 61
+  snapshot_id: 413fd4d8a158
+  captured_at: 2027-01-02T03:49:16+00:00
+  period: 2026-w53
+  momentum: 50.0
+  percentile: 50
   confidence: low
   axes_present: ["github_commit_velocity"]
   convergent_axes: []
   rising: false
   status: single-axis
   axes:
-    github_commit_velocity: {"slope": 0.033497660445117164, "cohort_z": 0.449, "recent_weekly_commits": 315.9, "stars_not_scored": 140062}
+    github_commit_velocity: {"slope": 0.004456548345354321, "cohort_z": -0.001, "recent_weekly_commits": 302.4, "stars_not_scored": 141005}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
-    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 1412, "points": 9, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
+    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 2266, "points": 10, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "batch#01 2026-07-01 (taxonomy v1, provisional, not-yet-deployed)"
 ---
 
 # Codex CLI
 
-Evidaxis measures **Codex CLI** on methodology m5. Momentum 55.6/100; 1 axes present, 0 axes converging.
+Evidaxis measures **Codex CLI** on methodology m5. Momentum 50.0/100; 1 axes present, 0 axes converging.

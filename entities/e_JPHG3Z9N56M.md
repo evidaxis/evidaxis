@@ -14,22 +14,22 @@ classification:
   sub_niche: gui-agents
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 91e7df2d4d9b
-  captured_at: 2026-12-26T03:50:47+00:00
-  period: 2026-w52
-  momentum: 43.8
-  percentile: 33
-  confidence: low
-  axes_present: ["github_commit_velocity"]
+  snapshot_id: 413fd4d8a158
+  captured_at: 2027-01-02T03:49:16+00:00
+  period: 2026-w53
+  momentum: 50.0
+  percentile: 60
+  confidence: medium
+  axes_present: ["github_commit_velocity", "openalex_citation_momentum"]
   convergent_axes: []
   rising: false
-  status: single-axis
+  status: tracked
   axes:
-    github_commit_velocity: {"slope": 0.0, "cohort_z": -0.499, "recent_weekly_commits": 0.0, "stars_not_scored": 1941}
-    openalex_citation_momentum: {"status": "insufficient", "slope": null, "cohort_z": null, "total_citations": 396, "by_year": {"2026": 300, "2025": 92, "2024": 4}, "proxy": null}
+    github_commit_velocity: {"slope": 0.0, "cohort_z": -0.476, "recent_weekly_commits": 0.0, "stars_not_scored": 1941}
+    openalex_citation_momentum: {"status": "present", "slope": 2.060330935269737, "cohort_z": 0.48, "total_citations": 403, "by_year": {"2026": 307, "2025": 92, "2024": 4}, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 ---
 
 # ShowUI
 
-Evidaxis measures **ShowUI** on methodology m5. Momentum 43.8/100; 1 axes present, 0 axes converging.
+Evidaxis measures **ShowUI** on methodology m5. Momentum 50.0/100; 2 axes present, 0 axes converging.

@@ -14,22 +14,22 @@ classification:
   sub_niche: gui-agents
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 91e7df2d4d9b
-  captured_at: 2026-12-26T03:50:47+00:00
-  period: 2026-w52
-  momentum: 87.8
+  snapshot_id: 413fd4d8a158
+  captured_at: 2027-01-02T03:49:16+00:00
+  period: 2026-w53
+  momentum: 73.5
   percentile: 100
-  confidence: low
-  axes_present: ["github_commit_velocity"]
+  confidence: medium
+  axes_present: ["github_commit_velocity", "openalex_citation_momentum"]
   convergent_axes: ["github_commit_velocity"]
   rising: false
   status: watch
   axes:
-    github_commit_velocity: {"slope": 0.1566390357711571, "cohort_z": 3.028, "recent_weekly_commits": 33.8, "stars_not_scored": 13342}
-    openalex_citation_momentum: {"status": "insufficient", "slope": null, "cohort_z": null, "total_citations": 285, "by_year": {"2026": 207, "2025": 75, "2024": 3}, "proxy": null}
-    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 1, "points": 8, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
+    github_commit_velocity: {"slope": 0.15900431292667133, "cohort_z": 3.151, "recent_weekly_commits": 34.9, "stars_not_scored": 13400}
+    openalex_citation_momentum: {"status": "present", "slope": 1.9827818861780881, "cohort_z": 0.615, "total_citations": 288, "by_year": {"2026": 210, "2025": 75, "2024": 3}, "proxy": null}
+    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 1, "points": 9, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 ---
 
 # Agent S
 
-Evidaxis measures **Agent S** on methodology m5. Momentum 87.8/100; 1 axes present, 1 axes converging.
+Evidaxis measures **Agent S** on methodology m5. Momentum 73.5/100; 2 axes present, 1 axes converging.

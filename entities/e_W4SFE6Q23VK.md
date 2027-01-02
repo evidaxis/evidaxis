@@ -14,23 +14,23 @@ classification:
   sub_niche: diffusion-media-gen
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 91e7df2d4d9b
-  captured_at: 2026-12-26T03:50:47+00:00
-  period: 2026-w52
-  momentum: 24.3
-  percentile: 0
-  confidence: low
-  axes_present: ["github_commit_velocity"]
+  snapshot_id: 413fd4d8a158
+  captured_at: 2027-01-02T03:49:16+00:00
+  period: 2026-w53
+  momentum: 52.1
+  percentile: 57
+  confidence: medium
+  axes_present: ["github_commit_velocity", "openalex_citation_momentum"]
   convergent_axes: []
   rising: false
-  status: single-axis
+  status: tracked
   axes:
-    github_commit_velocity: {"slope": -0.007968008250715579, "cohort_z": -2.058, "recent_weekly_commits": 0.2, "stars_not_scored": 12985}
-    openalex_citation_momentum: {"status": "insufficient", "slope": null, "cohort_z": null, "total_citations": 2401, "by_year": {"2026": 1818, "2025": 576, "2024": 7}, "proxy": null}
+    github_commit_velocity: {"slope": 0.00047394679012645834, "cohort_z": 0.591, "recent_weekly_commits": 0.0, "stars_not_scored": 13017}
+    openalex_citation_momentum: {"status": "present", "slope": 2.723907188846974, "cohort_z": -0.254, "total_citations": 2439, "by_year": {"2027": 1, "2026": 1857, "2025": 574, "2024": 7}, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "paper_ref: arXiv:2412.03603; batch#02 2026-07-01 (taxonomy v1, provisional, not-yet-deployed)"
 ---
 
 # HunyuanVideo
 
-Evidaxis measures **HunyuanVideo** on methodology m5. Momentum 24.3/100; 1 axes present, 0 axes converging.
+Evidaxis measures **HunyuanVideo** on methodology m5. Momentum 52.1/100; 2 axes present, 0 axes converging.

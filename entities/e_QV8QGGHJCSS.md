@@ -14,23 +14,23 @@ classification:
   sub_niche: drug-discovery
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 91e7df2d4d9b
-  captured_at: 2026-12-26T03:50:47+00:00
-  period: 2026-w52
-  momentum: 44.9
+  snapshot_id: 413fd4d8a158
+  captured_at: 2027-01-02T03:49:16+00:00
+  period: 2026-w53
+  momentum: 40.2
   percentile: 22
   confidence: medium
   axes_present: ["github_commit_velocity", "openalex_citation_momentum"]
-  convergent_axes: ["openalex_citation_momentum"]
+  convergent_axes: []
   rising: false
-  status: watch
+  status: tracked
   axes:
-    github_commit_velocity: {"slope": -0.004976441296327813, "cohort_z": -2.947, "recent_weekly_commits": 0.0, "stars_not_scored": 3172}
-    openalex_citation_momentum: {"status": "present", "slope": 1.8140183763597855, "cohort_z": 2.127, "total_citations": 3830, "by_year": {"2026": 2020, "2025": 1066, "2024": 592, "2023": 148, "2022": 3, "2020": 1}, "proxy": null}
+    github_commit_velocity: {"slope": -0.00545038808645427, "cohort_z": -2.557, "recent_weekly_commits": 0.0, "stars_not_scored": 3176}
+    openalex_citation_momentum: {"status": "present", "slope": 1.4463747290694067, "cohort_z": 0.99, "total_citations": 3880, "by_year": {"2027": 4, "2026": 2065, "2025": 1067, "2024": 592, "2023": 148, "2022": 3, "2020": 1}, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "paper_ref: biorxiv:2022.12.09.519842; batch#01 2026-07-01 (taxonomy v1, provisional, not-yet-deployed)"
 ---
 
 # RFdiffusion
 
-Evidaxis measures **RFdiffusion** on methodology m5. Momentum 44.9/100; 2 axes present, 1 axes converging.
+Evidaxis measures **RFdiffusion** on methodology m5. Momentum 40.2/100; 2 axes present, 0 axes converging.

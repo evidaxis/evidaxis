@@ -14,23 +14,25 @@ classification:
   sub_niche: embodied-ai
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 91e7df2d4d9b
-  captured_at: 2026-12-26T03:50:47+00:00
-  period: 2026-w52
-  momentum: 75.1
-  percentile: 93
-  confidence: low
-  axes_present: ["github_commit_velocity"]
+  snapshot_id: 413fd4d8a158
+  captured_at: 2027-01-02T03:49:16+00:00
+  period: 2026-w53
+  momentum: 56.5
+  percentile: 60
+  confidence: medium
+  axes_present: ["github_commit_velocity", "deps_direct_dependents_momentum"]
   convergent_axes: ["github_commit_velocity"]
   rising: false
   status: watch
   axes:
-    github_commit_velocity: {"slope": 0.043785344970042425, "cohort_z": 2.007, "recent_weekly_commits": 37.2, "stars_not_scored": 30546}
+    github_commit_velocity: {"slope": 0.048743720749047835, "cohort_z": 1.989, "recent_weekly_commits": 41.7, "stars_not_scored": 30610}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
-    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 4, "points": 36, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
+    deps_direct_dependents_momentum: {"status": "scored", "slope": -7.7e-05, "theil_sen": 0.0, "cohort_z": -0.95, "latest": 6, "points": 37, "points_reconstructable": 15, "as_of_partition": "2026-12-14", "unstable": true, "rising_vote": false}
 note: "No canonical peer paper in OpenAlex; axis-2 absent."
 ---
 
 # Genesis
 
-Evidaxis measures **Genesis** on methodology m5. Momentum 75.1/100; 1 axes present, 1 axes converging.
+Evidaxis measures **Genesis** on methodology m5. Momentum 56.5/100; 2 axes present, 1 axes converging.
+
+This axis measures the trajectory of a system's own packages: declared in its own tree, published under that name, and not attributed by deps.dev to another repository. A package with no repository link is unverified and stays. The self-name exclusion list is fixed at the v2h.1 panel. Systems with no admitted package are not measured on this axis. Points that cannot be derived exactly are withheld, and the series restarts after a withheld point.

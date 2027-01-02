@@ -14,10 +14,10 @@ classification:
   sub_niche: unassigned
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 91e7df2d4d9b
-  captured_at: 2026-12-26T03:50:47+00:00
-  period: 2026-w52
-  momentum: 48.8
+  snapshot_id: 413fd4d8a158
+  captured_at: 2027-01-02T03:49:16+00:00
+  period: 2026-w53
+  momentum: 48.5
   percentile: 34
   confidence: low
   axes_present: ["github_commit_velocity"]
@@ -25,7 +25,7 @@ score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   rising: false
   status: single-axis
   axes:
-    github_commit_velocity: {"slope": -0.0007109201851896875, "cohort_z": -0.099, "recent_weekly_commits": 0.0, "stars_not_scored": 3174}
+    github_commit_velocity: {"slope": -0.001184866975316146, "cohort_z": -0.122, "recent_weekly_commits": 0.0, "stars_not_scored": 3185}
     openalex_citation_momentum: {"status": "absent", "slope": null, "cohort_z": null, "total_citations": 0, "by_year": null, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
@@ -33,4 +33,4 @@ note: "Admitted by AI-v1 census 2026-09; axis-2 unresolved."
 
 # DeepCamera
 
-Evidaxis measures **DeepCamera** on methodology m5. Momentum 48.8/100; 1 axes present, 0 axes converging.
+Evidaxis measures **DeepCamera** on methodology m5. Momentum 48.5/100; 1 axes present, 0 axes converging.

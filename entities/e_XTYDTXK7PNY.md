@@ -14,23 +14,23 @@ classification:
   sub_niche: diffusion-media-gen
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 91e7df2d4d9b
-  captured_at: 2026-12-26T03:50:47+00:00
-  period: 2026-w52
-  momentum: 49.7
-  percentile: 29
-  confidence: low
-  axes_present: ["github_commit_velocity"]
+  snapshot_id: 413fd4d8a158
+  captured_at: 2027-01-02T03:49:16+00:00
+  period: 2026-w53
+  momentum: 45.6
+  percentile: 36
+  confidence: medium
+  axes_present: ["github_commit_velocity", "openalex_citation_momentum"]
   convergent_axes: []
   rising: false
-  status: single-axis
+  status: tracked
   axes:
-    github_commit_velocity: {"slope": 0.0, "cohort_z": -0.022, "recent_weekly_commits": 0.0, "stars_not_scored": 30016}
-    openalex_citation_momentum: {"status": "present", "slope": 2.7212088552608966, "cohort_z": null, "total_citations": 1163, "by_year": {"2026": 645, "2025": 461, "2024": 56, "2023": 1}, "proxy": null}
+    github_commit_velocity: {"slope": 0.0, "cohort_z": 0.43, "recent_weekly_commits": 0.0, "stars_not_scored": 30021}
+    openalex_citation_momentum: {"status": "present", "slope": 1.2223163753250303, "cohort_z": -1.129, "total_citations": 1174, "by_year": {"2027": 2, "2026": 656, "2025": 459, "2024": 56, "2023": 1}, "proxy": null}
     deps_direct_dependents_momentum: {"status": "out_of_panel", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": null, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "paper_ref: arXiv:2503.09642; batch#02 2026-07-01 (taxonomy v1, provisional, not-yet-deployed)"
 ---
 
 # Open-Sora
 
-Evidaxis measures **Open-Sora** on methodology m5. Momentum 49.7/100; 1 axes present, 0 axes converging.
+Evidaxis measures **Open-Sora** on methodology m5. Momentum 45.6/100; 2 axes present, 0 axes converging.

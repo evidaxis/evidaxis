@@ -14,22 +14,22 @@ classification:
   sub_niche: llm-inference-serving
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 91e7df2d4d9b
-  captured_at: 2026-12-26T03:50:47+00:00
-  period: 2026-w52
-  momentum: 49.8
-  percentile: 54
-  confidence: low
-  axes_present: ["github_commit_velocity"]
+  snapshot_id: 413fd4d8a158
+  captured_at: 2027-01-02T03:49:16+00:00
+  period: 2026-w53
+  momentum: 43.8
+  percentile: 31
+  confidence: medium
+  axes_present: ["github_commit_velocity", "openalex_citation_momentum"]
   convergent_axes: []
   rising: false
-  status: single-axis
+  status: tracked
   axes:
-    github_commit_velocity: {"slope": 0.02193599881122012, "cohort_z": -0.015, "recent_weekly_commits": 78.3, "stars_not_scored": 7364}
-    openalex_citation_momentum: {"status": "insufficient", "slope": null, "cohort_z": null, "total_citations": 419, "by_year": {"2026": 283, "2025": 117, "2024": 19}, "proxy": null}
-    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 0, "points": 36, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
+    github_commit_velocity: {"slope": 0.021163815138713796, "cohort_z": 0.004, "recent_weekly_commits": 83.3, "stars_not_scored": 7413}
+    openalex_citation_momentum: {"status": "present", "slope": 1.3439237468923453, "cohort_z": -0.999, "total_citations": 429, "by_year": {"2026": 293, "2025": 117, "2024": 19}, "proxy": null}
+    deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": 1, "points": 37, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 ---
 
 # Mooncake
 
-Evidaxis measures **Mooncake** on methodology m5. Momentum 49.8/100; 1 axes present, 0 axes converging.
+Evidaxis measures **Mooncake** on methodology m5. Momentum 43.8/100; 2 axes present, 0 axes converging.

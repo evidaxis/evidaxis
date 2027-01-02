@@ -14,23 +14,23 @@ classification:
   sub_niche: diffusion-media-gen
 score:  # DERIVED — never edited by hand; rebuilt from data each snapshot
   methodology_version: m5
-  snapshot_id: 91e7df2d4d9b
-  captured_at: 2026-12-26T03:50:47+00:00
-  period: 2026-w52
-  momentum: 58.5
-  percentile: 71
-  confidence: low
-  axes_present: ["github_commit_velocity"]
+  snapshot_id: 413fd4d8a158
+  captured_at: 2027-01-02T03:49:16+00:00
+  period: 2026-w53
+  momentum: 69.8
+  percentile: 86
+  confidence: medium
+  axes_present: ["github_commit_velocity", "openalex_citation_momentum"]
   convergent_axes: []
   rising: false
-  status: single-axis
+  status: tracked
   axes:
-    github_commit_velocity: {"slope": 0.0026067073456955206, "cohort_z": 0.681, "recent_weekly_commits": 0.1, "stars_not_scored": 11839}
-    openalex_citation_momentum: {"status": "insufficient", "slope": null, "cohort_z": null, "total_citations": 899, "by_year": {"2026": 732, "2025": 164, "2024": 3}, "proxy": null}
+    github_commit_velocity: {"slope": 0.0021327605555690626, "cohort_z": 2.864, "recent_weekly_commits": 0.1, "stars_not_scored": 11935}
+    openalex_citation_momentum: {"status": "present", "slope": 2.616222311198664, "cohort_z": 0.298, "total_citations": 913, "by_year": {"2026": 748, "2025": 162, "2024": 3}, "proxy": null}
     deps_direct_dependents_momentum: {"status": "below_floor", "slope": null, "theil_sen": null, "cohort_z": null, "latest": null, "points": 0, "points_reconstructable": null, "as_of_partition": null, "unstable": null, "rising_vote": false}
 note: "paper_ref: arXiv:2501.00103; batch#02 2026-07-01 (taxonomy v1, provisional, not-yet-deployed)"
 ---
 
 # LTX-Video
 
-Evidaxis measures **LTX-Video** on methodology m5. Momentum 58.5/100; 1 axes present, 0 axes converging.
+Evidaxis measures **LTX-Video** on methodology m5. Momentum 69.8/100; 2 axes present, 0 axes converging.
